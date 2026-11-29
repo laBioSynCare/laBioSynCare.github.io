@@ -17,7 +17,8 @@ themselves, their release history and the release procedure are in
 | Anthropic plugin directory, SSTIM Reference | The hosted endpoint plus a skill | Scan passed 19 November; waiting for an Anthropic reviewer | [Anthropic record](ANTHROPIC_PLUGIN_SUBMISSION.md) |
 | This repository's Claude Code marketplace | Both Claude plugins, hosted or stdio | Installable | [`plugins/`](../../plugins/README.md) |
 | mcprush.com | A listing for this repository | Claim filed 13 October; no decision recorded | [below](#mcprushcom-claim-pending) |
-| Glama, Awesome MCP Servers, MCP.so | | Not submitted | [below](#community-directory-publishing) |
+| [Glama connector](https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference) | The hosted endpoint, scored by Glama | Listed by Glama from the registry entry, 29 November 2026 | [below](#community-directory-publishing) |
+| Glama server, Awesome MCP Servers, Awesome Remote MCP Servers, MCP.so | | Not yet listed | [below](#community-directory-publishing) |
 
 ## npm and the official MCP Registry
 
@@ -145,10 +146,18 @@ text.
 
 ## Community directory publishing
 
-**Not yet submitted:** Glama, Awesome MCP Servers, MCP.so and other community
-directories. Public registry publication does not itself prove a separate
-directory entry exists. Do not mark them complete without a live listing or
-accepted pull request.
+**Glama connector, listed 29 November 2026.** Glama created
+[`io.github.w3c-cg/sstim-reference`](https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference)
+by itself within hours of the hosted entry reaching the official registry. Its
+badge is in [`services/sstim-mcp-remote/README.md`](../../services/sstim-mcp-remote/README.md),
+the backlink both awesome lists ask for. Glama's badge image answers HTTP 200
+even for a connector that does not exist, so check the page, not the badge.
+
+**Not yet listed:** the Glama server page for the stdio package, Awesome MCP
+Servers (it requires that page), Awesome Remote MCP Servers, MCP.so and other
+community directories. Public registry publication does not itself prove a
+separate directory entry exists. Do not mark them complete without a live
+listing or accepted pull request.
 
 ### mcprush.com (claim pending)
 

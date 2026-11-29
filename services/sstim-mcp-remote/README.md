@@ -1,5 +1,7 @@
 # SSTIM remote MCP adapter (Netlify)
 
+[![SSTIM Reference MCP connector](https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference)
+
 A public, **read-only** Streamable HTTP MCP adapter for SSTIM's existing released Concept Reference API. This is an independently deployed service, **not** the SSTIM Workbench static site. The ontology, frozen releases, and GitHub Pages content remain the authority.
 
 **Source**: `@sstim/mcp/client` from the published `@sstim/mcp@0.3.1` package. **Runtime**: official MCP SDK in a stateless Netlify Function. No user accounts, user database, credentials or submission tool; it keeps aggregate usage counts only ([ADR 0069](../../docs/decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md)).
