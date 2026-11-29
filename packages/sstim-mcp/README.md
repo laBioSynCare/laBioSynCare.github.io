@@ -1,5 +1,7 @@
 # SSTIM MCP: senses, stimuli, perception and research
 
+[![w3c-cg/sstim MCP server](https://glama.ai/mcp/servers/w3c-cg/sstim/badges/score.svg)](https://glama.ai/mcp/servers/w3c-cg/sstim)
+
 **Status:** since version 0.3.0, an explicitly authorized, GitHub-backed
 contribution workflow accompanies the read-only knowledge tools. The server
 supports the **current MCP `2026-07-28` stateless protocol** and legacy

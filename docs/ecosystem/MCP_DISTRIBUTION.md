@@ -18,7 +18,9 @@ themselves, their release history and the release procedure are in
 | This repository's Claude Code marketplace | Both Claude plugins, hosted or stdio | Installable | [`plugins/`](../../plugins/README.md) |
 | mcprush.com | A listing for this repository | Claim filed 13 October; no decision recorded | [below](#mcprushcom-claim-pending) |
 | [Glama connector](https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference) | The hosted endpoint, scored by Glama | Listed by Glama from the registry entry, 29 November 2026 | [below](#community-directory-publishing) |
-| Glama server, Awesome MCP Servers, Awesome Remote MCP Servers, MCP.so | | Not yet listed | [below](#community-directory-publishing) |
+| [Glama server](https://glama.ai/mcp/servers/w3c-cg/sstim) | The stdio package | Listed 29 November 2026, submitted by the maintainer | [below](#community-directory-publishing) |
+| Awesome Remote MCP Servers | The hosted endpoint | Pull request [#6479](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479) open; its submission check passed | [below](#community-directory-publishing) |
+| Awesome MCP Servers, MCP.so | | Not yet listed | [below](#community-directory-publishing) |
 
 ## npm and the official MCP Registry
 
@@ -146,16 +148,22 @@ text.
 
 ## Community directory publishing
 
-**Glama connector, listed 29 November 2026.** Glama created
+**Glama, listed 29 November 2026.** Glama created the connector
 [`io.github.w3c-cg/sstim-reference`](https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference)
-by itself within hours of the hosted entry reaching the official registry. Its
-badge is in [`services/sstim-mcp-remote/README.md`](../../services/sstim-mcp-remote/README.md),
-the backlink both awesome lists ask for. Glama's badge image answers HTTP 200
-even for a connector that does not exist, so check the page, not the badge.
+by itself within hours of the hosted entry reaching the official registry. The
+maintainer submitted the stdio package the same day, as
+[`w3c-cg/sstim`](https://glama.ai/mcp/servers/w3c-cg/sstim). Their badges, in
+[`services/sstim-mcp-remote/README.md`](../../services/sstim-mcp-remote/README.md),
+the root README and [`packages/sstim-mcp/README.md`](../../packages/sstim-mcp/README.md),
+are the backlinks the awesome lists ask for. Glama's badge image answers HTTP
+200 even for a listing that does not exist, so check the page, not the badge.
 
-**Not yet listed:** the Glama server page for the stdio package, Awesome MCP
-Servers (it requires that page), Awesome Remote MCP Servers, MCP.so and other
-community directories. Public registry publication does not itself prove a
+**Awesome Remote MCP Servers:** pull request
+[#6479](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479),
+opened 29 November 2026; its submission check passed.
+
+**Not yet listed:** Awesome MCP Servers, MCP.so and other community
+directories. Public registry publication does not itself prove a
 separate directory entry exists. Do not mark them complete without a live
 listing or accepted pull request.
 

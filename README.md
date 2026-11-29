@@ -1,6 +1,7 @@
 # SSTIM
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21286974.svg)](https://doi.org/10.5281/zenodo.21286974)
+[![w3c-cg/sstim MCP server](https://glama.ai/mcp/servers/w3c-cg/sstim/badges/score.svg)](https://glama.ai/mcp/servers/w3c-cg/sstim)
 
 **SSTIM** is an open, evolving reference for stimuli and sensory stimulation,
 designed to connect human knowledge, AI systems, scientific research, and
