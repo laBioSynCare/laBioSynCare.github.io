@@ -14,12 +14,12 @@ does an ontology entry prove a therapeutic outcome.
 
 ## Packages
 
-Five plugin folders. [plugins/README.md](../../plugins/README.md) gives each
+Four plugin folders. [plugins/README.md](../../plugins/README.md) gives each
 one's host, MCP transport, distribution channel and current state.
 
 - Portable Agent Plugins 1.0 directory: plugins/sstim/
-  Includes a sensory-reference skill and stdio MCP for VS Code and other
-  compatible Agent Plugins hosts.
+  Includes a sensory-reference skill and stdio MCP for VS Code, Copilot CLI,
+  the Copilot app and other Agent Plugins 1.0 hosts.
 - Claude Code (original local stdio): plugins/claude-code/sstim/
   Includes the eight-tool local MCP package and proposal draft/read/submit tools.
 - Claude public read-only: plugins/claude/sstim-reference/
@@ -30,11 +30,8 @@ one's host, MCP transport, distribution channel and current state.
   The package published in ChatGPT's plugin directory as SSTIM Reference: the
   hosted endpoint's four read-only tools plus a research skill. No GitHub
   writes. This is the ChatGPT route for web and mobile.
-- ChatGPT local: plugins/chatgpt/
-  Portable skill plus optional local stdio MCP. Compatible ChatGPT Desktop
-  installations may run the local MCP after required permissions and setup.
 
-The three local folders run npx --yes @sstim/mcp@latest, which resolves 0.3.1
+The two local folders run npx --yes @sstim/mcp@latest, which resolves 0.3.1
 since 2026-11-27 (0.3.0, with the same eight tools, from 2026-10-11).
 Submission stays disabled unless the operator opts in, as described below.
 The two public folders use https://sstim-mcp.netlify.app/mcp, which has no
@@ -70,16 +67,20 @@ uses the hosted endpoint and its four read-only tools.
 If marketplace support differs, use the standalone documented MCP
 installation in packages/sstim-mcp/README.md instead.
 
-VS Code and Copilot users may load the portable folder plugins/sstim/
-via their installed Agent Plugins feature, or copy
-packages/sstim-mcp/examples/vscode.mcp.json into their project's
-.vscode/mcp.json for MCP access. A VSIX is not required for basic MCP usage.
-Client-specific behavior still needs testing.
+VS Code users can install the portable folder plugins/sstim/ with
+Chat: Install Plugin from Source, giving the folder's path in a copy of this
+repository; Copilot CLI and the Copilot app accept the same Agent Plugins 1.0
+package. For MCP access without the skill, copy
+packages/sstim-mcp/examples/vscode.mcp.json into the project's
+.vscode/mcp.json. A VSIX is not required. Client-specific behavior still needs
+testing.
 
 ChatGPT users can add SSTIM Reference from ChatGPT's plugin directory: the
 hosted endpoint's four read-only tools plus the skill (plugins/chatgpt-remote/).
-On desktop hosts that run local MCP servers, plugins/chatgpt/ adds the stdio
-server with its proposal tools. A public ChatGPT plugin with proposal tools
+There is no local ChatGPT plugin: ChatGPT's desktop app accepts plugins with a
+local MCP server only from approved partners. (plugins/chatgpt/, identical to
+plugins/sstim/ but for its name, was removed on 29 November 2026.) A public
+ChatGPT plugin with proposal tools
 would still need user-specific authorization, moderation, rate limits and
 proof of secure write behavior; the hosted endpoint deliberately has no write
 tool.

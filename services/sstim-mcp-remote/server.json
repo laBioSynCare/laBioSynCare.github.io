@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.w3c-cg/sstim-reference",
+  "title": "SSTIM Reference (hosted)",
+  "description": "Hosted, read-only SSTIM reference for senses, stimuli and perception. No install or account.",
+  "websiteUrl": "https://w3c-cg.github.io/sstim/",
+  "repository": {
+    "url": "https://github.com/w3c-cg/sstim",
+    "source": "github",
+    "subfolder": "services/sstim-mcp-remote"
+  },
+  "version": "0.3.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sstim-mcp.netlify.app/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "author": {
+        "name": "SSTIM W3C Community Group",
+        "url": "https://www.w3.org/community/sstim/"
+      },
+      "acknowledgement": {
+        "name": "BioSynCare",
+        "url": "https://biosyncare.com"
+      }
+    }
+  }
+}

@@ -114,7 +114,8 @@ are chosen but not yet installed — do not describe them as how the app works.
 | Dev toolchain | Nix flake | flakes | First-class: `flake.nix` pins Node, Python+pySHACL, WABT; CI runs inside it. `flake.lock` is the source of truth — regenerate via `nix flake update` |
 
 **Remote MCP adapter (deployed, 2026-11-17).** The existing `@sstim/mcp`
-stdio server and official MCP Registry entry remain unchanged. A separate
+stdio server and official MCP Registry entry remain unchanged; the hosted
+endpoint has its own registry entry, `io.github.w3c-cg/sstim-reference`. A separate
 read-only Streamable HTTP service is implemented in
 `services/sstim-mcp-remote/` and deployed independently on Netlify, with
 `plugins/chatgpt-remote/` as the public OpenAI plugin. Its source

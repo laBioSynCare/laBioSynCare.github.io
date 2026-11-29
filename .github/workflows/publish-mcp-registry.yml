@@ -2,8 +2,17 @@ name: Publish SSTIM MCP to Official Registry
 
 # Registry publication is an explicit maintainer action, not part of routine
 # source pushes or the ontology release process. Run ONLY on w3c-cg/sstim.
+#   stdio:  io.github.w3c-cg/sstim, the @sstim/mcp npm package (after npm publish)
+#   hosted: io.github.w3c-cg/sstim-reference, the hosted endpoint (when the
+#           version it reports changes)
 on:
   workflow_dispatch:
+    inputs:
+      entry:
+        description: Which registry entry to publish
+        type: choice
+        options: [stdio, hosted]
+        default: stdio
 
 permissions:
   contents: read
@@ -17,11 +26,14 @@ jobs:
     permissions:
       contents: read
       id-token: write # GitHub Actions OIDC for io.github.w3c-cg/*
+    env:
+      ENTRY_FILE: ${{ inputs.entry == 'hosted' && 'services/sstim-mcp-remote/server.json' || 'packages/sstim-mcp/server.json' }}
     steps:
       - name: Check out canonical repository
         uses: actions/checkout@v6
 
       - name: Check identity, immutable npm package and registry descriptor
+        if: inputs.entry != 'hosted'
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict'
@@ -39,6 +51,34 @@ jobs:
           assert.equal(pkg.contributors?.find(x => x.name === 'BioSynCare')?.url, 'https://biosyncare.com')
           NODE
 
+      - name: Check the hosted entry against the live endpoint
+        if: inputs.entry == 'hosted'
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readFileSync } from 'node:fs'
+          const entry = JSON.parse(readFileSync('services/sstim-mcp-remote/server.json', 'utf8'))
+          const source = readFileSync('services/sstim-mcp-remote/netlify/functions/mcp.mjs', 'utf8')
+          const reported = source.match(/serverInfo = \{ name: 'sstim-reference', version: '([^']+)' \}/)?.[1]
+          assert.equal(entry.name, 'io.github.w3c-cg/sstim-reference')
+          assert.equal(entry.version, reported, 'entry version must be the version the endpoint reports')
+          assert.equal(entry.packages, undefined, 'the hosted entry lists no package; the stdio entry does')
+          assert.deepEqual(entry.remotes, [{ type: 'streamable-http', url: 'https://sstim-mcp.netlify.app/mcp' }])
+          assert.ok(entry.description.length <= 100)
+          // The registry requires a publicly reachable remote; check the deployed one answers as this entry says.
+          const response = await fetch(entry.remotes[0].url, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream',
+              'user-agent': 'sstim-registry-check/1.0' },
+            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {
+              protocolVersion: '2025-11-25', capabilities: {},
+              clientInfo: { name: 'sstim-registry-check', version: '1.0' } } }),
+          })
+          const data = await response.json()
+          assert.equal(data.result?.serverInfo?.name, 'sstim-reference')
+          assert.equal(data.result?.serverInfo?.version, entry.version, 'the live endpoint reports another version')
+          NODE
+
       - name: Install official MCP publisher
         run: |
           curl -fLsS             "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz"             | tar -xz mcp-publisher
@@ -46,10 +86,10 @@ jobs:
           ./mcp-publisher --help >/dev/null
 
       - name: Validate MCP Registry entry
-        run: ./mcp-publisher validate packages/sstim-mcp/server.json
+        run: ./mcp-publisher validate "$ENTRY_FILE"
 
       - name: Authenticate as canonical GitHub repository via OIDC
         run: ./mcp-publisher login github-oidc
 
       - name: Publish metadata to official registry
-        run: ./mcp-publisher publish packages/sstim-mcp/server.json
+        run: ./mcp-publisher publish "$ENTRY_FILE"

@@ -2,7 +2,7 @@
 
 This standalone portable plugin is OpenAI's **With MCP** ZIP upload of SSTIM Reference. Its transport is the read-only HTTPS endpoint deployed from `services/sstim-mcp-remote/`.
 
-**Status:** published. Version 0.1.0 is in ChatGPT's plugin directory as SSTIM Reference (seen 2026-11-27). The upload is this directory without this README: `plugin.json`, `mcp.json`, `assets/` and `skills/`, byte for byte. The [submission record](../../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md#what-openai-holds-version-010) gives the uploaded archive's hash and how to rebuild it. The existing `plugins/chatgpt/` remains a local stdio package and is not overwritten.
+**Status:** published. Version 0.1.0 is in ChatGPT's plugin directory as SSTIM Reference (seen 2026-11-27). The upload is this directory without this README: `plugin.json`, `mcp.json`, `assets/` and `skills/`, byte for byte. The [submission record](../../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md#what-openai-holds-version-010) gives the uploaded archive's hash and how to rebuild it.
 
 ## Prerequisites
 

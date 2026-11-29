@@ -1,6 +1,6 @@
 # SSTIM agent plugins
 
-Five folders package the SSTIM reference for different AI hosts. Three start the
+Four folders package the SSTIM reference for different AI hosts. Two start the
 published [`@sstim/mcp`](../packages/sstim-mcp/) server locally over stdio. Two
 connect to the hosted, read-only endpoint `https://sstim-mcp.netlify.app/mcp`,
 whose source is [`services/sstim-mcp-remote/`](../services/sstim-mcp-remote/).
@@ -11,14 +11,20 @@ None of them can change canonical RDF.
 | [`chatgpt-remote/`](chatgpt-remote/) | ChatGPT (OpenAI "With MCP" plugin) | Hosted endpoint, four knowledge tools | ChatGPT's plugin directory, as SSTIM Reference | Published, plugin version 0.1.0 ([record](../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md)) |
 | [`claude/sstim-reference/`](claude/sstim-reference/) | Claude and Claude Code | Hosted endpoint, four knowledge tools | Anthropic's plugin directory; this repository's marketplace as `sstim-reference@sstim` | Directory: scan passed 19 November, waiting for an Anthropic reviewer ([record](../docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md)). Marketplace: installable |
 | [`claude-code/sstim/`](claude-code/sstim/) | Claude Code | `npx --yes @sstim/mcp@latest`, eight tools | This repository's marketplace as `sstim-sensory-reference@sstim` | Installable |
-| [`sstim/`](sstim/) | Agent Plugins 1.0 hosts, such as VS Code | `npx --yes @sstim/mcp@latest`, eight tools | Load the folder locally | Not listed anywhere |
-| [`chatgpt/`](chatgpt/) | ChatGPT desktop hosts that run local MCP servers | `npx --yes @sstim/mcp@latest`, eight tools | Load the folder locally | Not listed anywhere |
+| [`sstim/`](sstim/) | Agent Plugins 1.0 hosts: VS Code, Copilot CLI, the Copilot app | `npx --yes @sstim/mcp@latest`, eight tools | In VS Code, **Chat: Install Plugin from Source** with this folder's path in a copy of the repository | Installable; in no marketplace |
 
 The eight stdio tools are the four knowledge tools plus four proposal tools.
 The proposal tool that opens a GitHub issue refuses to run unless the operator
 enables it; see
 [`AGENT_PLUGINS_AND_CONTRIBUTIONS.md`](../docs/ecosystem/AGENT_PLUGINS_AND_CONTRIBUTIONS.md).
 The hosted endpoint has no proposal tools at all.
+
+There is no local ChatGPT plugin. ChatGPT's desktop app accepts plugins with a
+local MCP server only from approved partners, so ChatGPT users add SSTIM
+Reference from the plugin directory. A `chatgpt/` folder, identical to `sstim/`
+but for its name, was removed on 29 November 2026. Any other MCP client runs the
+local server without a plugin, from the copy-paste configurations in
+[`packages/sstim-mcp/README.md`](../packages/sstim-mcp/README.md#configure-your-software).
 
 ## Install from this repository
 
@@ -54,8 +60,8 @@ reaches them without a plugin change. The two remote folders follow whatever
 the hosted endpoint serves.
 
 The skill `sstim-sensory-reference` has three texts: one shared byte for byte by
-the three stdio folders, and one each for ChatGPT and Claude that describe the
-hosted endpoint. When the shared text changes, change all three copies.
+the two stdio folders, and one each for ChatGPT and Claude that describe the
+hosted endpoint. When the shared text changes, change both stdio copies.
 
 ## Checks
 
@@ -63,4 +69,4 @@ hosted endpoint. When the shared text changes, change all three copies.
 `claude plugin validate --strict` on the Claude plugin whenever it or the
 marketplace changes. [`sstim-mcp-remote.yml`](../.github/workflows/sstim-mcp-remote.yml)
 tests the hosted adapter whenever the adapter or `chatgpt-remote/` changes. No
-test or workflow reads the three stdio folders.
+test or workflow reads the two stdio folders.

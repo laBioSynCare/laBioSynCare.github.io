@@ -58,8 +58,13 @@ See [privacy](../../docs/ecosystem/SSTIM_MCP_PRIVACY.md), [terms](../../docs/eco
 The adapter imports `@sstim/mcp/client` from npm, so a new MCP release reaches it only when the pin moves:
 
 1. Wait until npm serves the new version (`npm view @sstim/mcp version`).
-2. Change the `@sstim/mcp` dependency in [`package.json`](package.json), `serverInfo.version` in [`netlify/functions/mcp.mjs`](netlify/functions/mcp.mjs), and the version named under **Source** above.
+2. Change the `@sstim/mcp` dependency in [`package.json`](package.json), `serverInfo.version` in [`netlify/functions/mcp.mjs`](netlify/functions/mcp.mjs), `version` in [`server.json`](server.json), and the version named under **Source** above.
 3. Run `npm install --ignore-scripts && npm test` here, then `make push` from the repository root. Netlify deploys `main` of `w3c-cg/sstim` by itself.
 4. Check the deployed endpoint: `node services/sstim-mcp-remote/verification/live-smoke.mjs` from the repository root, or `gh workflow run sstim-mcp-live-smoke.yml -R w3c-cg/sstim --ref main`.
+5. Publish the hosted registry entry: `gh workflow run publish-mcp-registry.yml -R w3c-cg/sstim --ref main -f entry=hosted`. It refuses to publish unless the live endpoint reports the entry's version.
+
+## MCP Registry entry
+
+The endpoint has its own entry in the official MCP Registry, `io.github.w3c-cg/sstim-reference` ([`server.json`](server.json)), separate from the stdio package's `io.github.w3c-cg/sstim`, so clients and catalogs that read the registry can offer it with nothing to install. The registry checks the `io.github.w3c-cg` namespace through the workflow's GitHub sign-in, not the URL.
 
 If the tools themselves change, the ChatGPT plugin needs a new upload; see [publishing a new version](../../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md#publishing-a-new-version).

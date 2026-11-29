@@ -6,7 +6,9 @@
 //
 //   v2/<UTC day>/<method>/<tool>/<outcome>/<client>/<country>/<speed>/<matches>/<term>/<random id>
 //
-//   method   initialize | tools-list | tools-call | other
+//   method   initialize | tools-list | tools-call, another MCP method from a
+//            fixed list with `/` written as `-` (resources-list, prompts-list,
+//            ping, ...), or other
 //   tool     one of the four tool names, `unknown`, or `-` for other methods
 //   outcome  ok | error
 //   client   the name the client software gives itself: MCP clientInfo.name on
@@ -40,6 +42,20 @@ export const ABOUT = {
   extendedBy: ADR + '0070-usage-counts-record-terms-matches-speed-and-country.md',
 }
 const METHODS = { initialize: 'initialize', 'tools/list': 'tools-list', 'tools/call': 'tools-call' }
+// Requests a client may send a server under the MCP specification. Only these
+// names are recorded; anything else is `other`, so a key never holds free text.
+const KNOWN_METHODS = new Set([
+  'ping', 'resources/list', 'resources/templates/list', 'resources/read',
+  'resources/subscribe', 'resources/unsubscribe', 'prompts/list', 'prompts/get',
+  'completion/complete', 'logging/setLevel', 'tasks/get', 'tasks/list',
+  'tasks/result', 'tasks/cancel',
+])
+
+/** The recorded name of a JSON-RPC method. */
+export function methodName(method) {
+  if (METHODS[method]) return METHODS[method]
+  return KNOWN_METHODS.has(method) ? method.replace(/\//g, '-').toLowerCase() : 'other'
+}
 const MAX_BODY = 1_048_576
 const MAX_PER_DAY = 50_000
 const MAX_TERM_SEGMENT = 300
@@ -138,7 +154,7 @@ export function usageEvents({ requestText, responseText, userAgent, country, ela
   const where = countryCode(country)
   const speed = speedBand(elapsedMs)
   return requests.map(m => {
-    const method = METHODS[m.method] ?? 'other'
+    const method = methodName(m.method)
     const tool = method !== 'tools-call' ? '-' : (TOOLS.has(m.params?.name) ? m.params.name : 'unknown')
     const response = responses.get(JSON.stringify(m.id))
     const outcome = response && !response.error && !response.result?.isError ? 'ok' : 'error'

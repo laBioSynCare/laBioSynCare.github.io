@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { createHandler } from '../netlify/functions/mcp.mjs'
 import usageDefault, { createUsageHandler, config as usageConfig } from '../netlify/functions/usage.mjs'
 import {
-  catalogTerm, clientName, countryCode, matchBand, parseUsageKey, speedBand,
+  catalogTerm, clientName, countryCode, matchBand, methodName, parseUsageKey, speedBand,
   summarize, usageKey, userAgentClient, utcDay,
 } from '../src/usage.mjs'
 
@@ -125,7 +125,26 @@ test('counts each request of a batch and no notification', async () => {
     { jsonrpc: '2.0', id: 'a', method: 'ping' },
     call('b', 'sstim_list_releases', {}),
   ], { 'user-agent': 'Claude-User' }))
-  assert.deepEqual(records(store), ['other - ok claude-user', 'tools-call sstim_list_releases ok claude-user'])
+  assert.deepEqual(records(store), ['ping - ok claude-user', 'tools-call sstim_list_releases ok claude-user'])
+})
+
+test('names MCP methods from a fixed list and nothing else', async () => {
+  const store = fakeStore()
+  const handler = createHandler({ usageStore: () => store, conceptClient: fakeClient })
+  for (const [id, method] of [[1, 'resources/list'], [2, 'prompts/list'], [3, 'resources/templates/list'],
+    [4, 'logging/setLevel'], [5, 'private/free text method']]) {
+    await handler(post({ jsonrpc: '2.0', id, method, params: {} }, { 'user-agent': 'openai-mcp/1.0.0' }))
+  }
+  assert.deepEqual(records(store), [
+    'logging-setlevel - error openai-mcp',
+    'other - error openai-mcp',
+    'prompts-list - error openai-mcp',
+    'resources-list - error openai-mcp',
+    'resources-templates-list - error openai-mcp',
+  ])
+  assert.ok(![...store.blobs.keys()].join('\n').includes('free text'))
+  assert.equal(methodName('tools/call'), 'tools-call')
+  assert.equal(methodName('notifications/initialized'), 'other')
 })
 
 test('a failing store never breaks a request, and outside Netlify nothing is counted', async () => {
