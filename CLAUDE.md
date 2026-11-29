@@ -124,9 +124,10 @@ end-to-end MCP smoke tests in [CI](https://github.com/w3c-cg/sstim/actions/runs/
 The OpenAI public plugin is published (version 0.1.0, seen 2026-11-27); the
 Claude plugin awaits Anthropic review. Both use this endpoint: four
 knowledge/feedback-link tools and **never** `sstim_submit_contribution`, no
-credentials, and no way to mutate canonical RDF. Since ADR 0069 the endpoint
-also stores aggregate usage counts (day, method, tool, outcome, client software
-name; never an IP address, user agent or tool input), public at `/usage`.
+credentials, and no way to mutate canonical RDF. Since ADRs 0069 and 0070 the
+endpoint also stores aggregate usage counts (day, method, tool, outcome, client
+software name, country, speed and match bands, and catalog term IDs read from
+responses; never an IP address, user agent or search text), public at `/usage`.
 Keep the local stdio plugin
 distinct, and do not change this boundary without review. See the
 [OpenAI](docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md) and

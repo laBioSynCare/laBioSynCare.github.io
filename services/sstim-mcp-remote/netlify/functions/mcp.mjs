@@ -78,7 +78,9 @@ function netlifyUsageStore() {
   }
 }
 
-export function createHandler({ usageStore = netlifyUsageStore, conceptClient = source } = {}) {
+export function createHandler({
+  usageStore = netlifyUsageStore, conceptClient = source, clock = () => performance.now(),
+} = {}) {
   return async function handler(request, context) {
     if (request.method !== 'POST') {
       return new Response('Use MCP Streamable HTTP POST', {
@@ -103,16 +105,24 @@ export function createHandler({ usageStore = netlifyUsageStore, conceptClient = 
     })
     let response
     let responseText = ''
+    let elapsedMs
     try {
       await server.connect(transport)
+      const started = clock()
       response = await transport.handleRequest(request)
+      elapsedMs = clock() - started
       responseText = await response.clone().text().catch(() => '')
     } finally {
       // Do not close before handleRequest finishes; transport owns response framing.
       await transport.close()
       await server.close()
     }
-    const events = usageEvents({ requestText, responseText, userAgent: request.headers.get('user-agent') })
+    // Netlify geolocates the connection; only the two-letter country is kept.
+    const events = usageEvents({
+      requestText, responseText, elapsedMs,
+      userAgent: request.headers.get('user-agent'),
+      country: context?.geo?.country?.code,
+    })
     const store = events.length ? usageStore() : null
     if (store) {
       const counted = recordUsage(store, events)

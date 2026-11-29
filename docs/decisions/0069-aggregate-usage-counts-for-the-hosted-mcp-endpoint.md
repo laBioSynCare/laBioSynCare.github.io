@@ -3,7 +3,9 @@
 **Status:** Accepted · 2026-11-29 · proposed and approved by the maintainer in
 session on 2026-11-29 ("we can add to the hosted endpoint to log the usage").
 Changes what [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md)
-stores, not what it exposes.
+stores, not what it exposes. Extended the same day by
+[ADR 0070](0070-usage-counts-record-terms-matches-speed-and-country.md), which
+adds term, match, speed and country fields.
 
 ## Context
 

@@ -12,7 +12,7 @@ A public, **read-only** Streamable HTTP MCP adapter for SSTIM's existing release
 
 ## Usage counts
 
-Since 29 November 2026 every JSON-RPC request is counted by UTC day, method, tool, outcome (`ok` or `error`) and the name the client software reports for itself ([ADR 0069](../../docs/decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md)). Nothing else is stored: no IP address, user agent string, tool input, result or identifier. The records are keys in the site's Netlify Blobs store `sstim-mcp-usage`, written by [`src/usage.mjs`](src/usage.mjs) after each response, and need no token.
+Since 29 November 2026 every JSON-RPC request is counted by UTC day, method, tool, outcome (`ok` or `error`) and the name the client software reports for itself ([ADR 0069](../../docs/decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md)), with the country Netlify geolocates the connection to, a response-time band, for searches a band of how many terms matched, and the SSTIM term a successful lookup, feedback link or search returned, as the catalog names it ([ADR 0070](../../docs/decisions/0070-usage-counts-record-terms-matches-speed-and-country.md)). Nothing else is stored: no IP address, user agent string, search text, other tool input or result, or identifier. The records are keys in the site's Netlify Blobs store `sstim-mcp-usage`, written by [`src/usage.mjs`](src/usage.mjs) after each response, and need no token.
 
 The daily totals are public:
 
@@ -20,7 +20,7 @@ The daily totals are public:
 curl -s "https://sstim-mcp.netlify.app/usage?days=30"   # 1 to 90 days
 ```
 
-Clients named `sstim-*` are SSTIM's own tests and live checks. The counts measure calls, not people, and include directory reviewers and scanners.
+Besides `byDay`, the read-out summarises the whole window one dimension at a time: `countries`, `speed`, `searchMatches`, `lookups`, `searchTopHits` and `feedbackTerms`. Clients named `sstim-*` are SSTIM's own tests and live checks; `byDay` includes them and the summaries leave them out. The counts measure calls, not people, and include directory reviewers and scanners. For ChatGPT and Claude the country is that of the provider's servers.
 
 ## Netlify deployment (live since 2026-11-17)
 
