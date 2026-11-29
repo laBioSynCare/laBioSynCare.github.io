@@ -20,7 +20,8 @@ themselves, their release history and the release procedure are in
 | [Glama connector](https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference) | The hosted endpoint, scored by Glama | Listed by Glama from the registry entry, 29 November 2026 | [below](#community-directory-publishing) |
 | [Glama server](https://glama.ai/mcp/servers/w3c-cg/sstim) | The stdio package | Listed 29 November 2026, submitted by the maintainer | [below](#community-directory-publishing) |
 | Awesome Remote MCP Servers | The hosted endpoint | Pull request [#6479](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479) open; its submission check passed | [below](#community-directory-publishing) |
-| Awesome MCP Servers, MCP.so | | Not yet listed | [below](#community-directory-publishing) |
+| Awesome MCP Servers | The stdio package | Pull request [#21156](https://github.com/punkpeye/awesome-mcp-servers/pull/21156) open | [below](#community-directory-publishing) |
+| MCP.so | | Not yet listed | [below](#community-directory-publishing) |
 
 ## npm and the official MCP Registry
 
@@ -158,12 +159,14 @@ the root README and [`packages/sstim-mcp/README.md`](../../packages/sstim-mcp/RE
 are the backlinks the awesome lists ask for. Glama's badge image answers HTTP
 200 even for a listing that does not exist, so check the page, not the badge.
 
-**Awesome Remote MCP Servers:** pull request
-[#6479](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479),
-opened 29 November 2026; its submission check passed.
+**Awesome lists, pull requests opened 29 November 2026:**
+[#6479](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479) in
+Awesome Remote MCP Servers (the hosted endpoint; its submission check passed)
+and [#21156](https://github.com/punkpeye/awesome-mcp-servers/pull/21156) in
+Awesome MCP Servers (the stdio package). The remote list requires a star from
+the account opening the pull request; `ttm` starred it.
 
-**Not yet listed:** Awesome MCP Servers, MCP.so and other community
-directories. Public registry publication does not itself prove a
+**Not yet listed:** MCP.so and other community directories. Public registry publication does not itself prove a
 separate directory entry exists. Do not mark them complete without a live
 listing or accepted pull request.
 
