@@ -106,7 +106,7 @@ describe('editor MCP configuration examples', () => {
     for (const config of [vscode.servers.sstim, cursor.mcpServers.sstim,
       gemini.mcpServers.sstim]) {
       expect(config.command).toBe('npx')
-      expect(config.args).toEqual(['--yes', '@sstim/mcp@0.3.1'])
+      expect(config.args).toEqual(['--yes', '@sstim/mcp@0.3.2'])
     }
   })
 
@@ -115,10 +115,10 @@ describe('editor MCP configuration examples', () => {
     const neovim = sample('neovim-codecompanion.lua')
     expect(codex).toContain('[mcp_servers.sstim]')
     expect(codex).toContain('command = "npx"')
-    expect(codex).toContain('args = ["--yes", "@sstim/mcp@0.3.1"]')
+    expect(codex).toContain('args = ["--yes", "@sstim/mcp@0.3.2"]')
     expect(neovim).toContain('require("codecompanion").setup')
     expect(neovim).toContain('default_servers = { "sstim" }')
-    expect(neovim).toContain('cmd = { "npx", "--yes", "@sstim/mcp@0.3.1" }')
+    expect(neovim).toContain('cmd = { "npx", "--yes", "@sstim/mcp@0.3.2" }')
   })
 })
 
@@ -169,6 +169,38 @@ describe('SSTIM MCP protocol dispatcher', () => {
     expect(bad.error.code).toBe(-32602)
     expect((await send(6, 'tools/call', { name: 'not_a_tool' })).error.code).toBe(-32602)
     expect((await send(7, 'server/discover')).error.code).toBe(-32601)
+  })
+  it('answers 2026-07-28 stateless requests with the fields that protocol requires', async () => {
+    const dispatch = makeDispatcher(mock, feedback)
+    const _meta = {
+      'io.modelcontextprotocol/protocolVersion': '2026-07-28',
+      'io.modelcontextprotocol/clientCapabilities': {},
+      'io.modelcontextprotocol/clientInfo': { name: 'test', version: '1' },
+    }
+    const send = (id, method, params = {}) => dispatch({ jsonrpc: '2.0', id, method, params: { ...params, _meta } })
+    const cacheable = (result) => {
+      expect(result.resultType).toBe('complete')
+      expect(Number.isFinite(result.ttlMs) && result.ttlMs >= 0).toBe(true)
+      expect(['public', 'private']).toContain(result.cacheScope)
+    }
+    // DiscoverResult and ListToolsResult are CacheableResults in 2026-07-28.
+    cacheable((await send(1, 'server/discover')).result)
+    const list = (await send(2, 'tools/list')).result
+    cacheable(list)
+    expect(list.tools).toHaveLength(8)
+    expect(list.tools.every(t => typeof t.name === 'string' && t.inputSchema?.type === 'object')).toBe(true)
+    const call = (await send(3, 'tools/call', { name: 'sstim_list_releases', arguments: {} })).result
+    expect(call.resultType).toBe('complete')
+    expect(Array.isArray(call.content)).toBe(true)
+    expect((await send(4, 'ping')).result.resultType).toBe('complete')
+    // Older initialize-based clients still get the 2025 result shape.
+    const legacy = makeDispatcher(mock, feedback)
+    await legacy({ jsonrpc: '2.0', id: 1, method: 'initialize',
+      params: { protocolVersion: '2025-11-25', clientInfo: { name: 'test', version: '1' }, capabilities: {} } })
+    await legacy({ jsonrpc: '2.0', method: 'notifications/initialized' })
+    const old = (await legacy({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).result
+    expect(old.ttlMs).toBeUndefined()
+    expect(old.resultType).toBeUndefined()
   })
   it('responds over actual newline-delimited stdio without diagnostic stdout', async () => {
     const child = spawn(process.execPath, [new URL('./server.mjs', import.meta.url).pathname], {

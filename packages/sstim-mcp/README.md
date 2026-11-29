@@ -32,20 +32,20 @@ Community Group work is not a W3C Recommendation or a W3C-endorsed product.
 
 ### Install from npm (published)
 
-**`@sstim/mcp@0.3.1` is published on npm.** It is listed as
+**`@sstim/mcp@0.3.2` is published on npm.** It is listed as
 `io.github.w3c-cg/sstim` in the official
 [MCP Registry](https://registry.modelcontextprotocol.io/), registered by
 [the canonical W3C Community Group repository via OIDC](https://github.com/w3c-cg/sstim/actions/workflows/publish-mcp-registry.yml).
 
 With Node.js 20+ and a compatible stdio MCP client, set **command** `npx`
-and **arguments** `["--yes", "@sstim/mcp@0.3.1"]`. The server needs no
+and **arguments** `["--yes", "@sstim/mcp@0.3.2"]`. The server needs no
 checkout or API token. For a smoke test, run it outside
 `packages/sstim-mcp/`: npm may resolve the local package there instead of
 the published executable.
 
 ```bash
 cd /tmp
-npx --yes @sstim/mcp@0.3.1
+npx --yes @sstim/mcp@0.3.2
 ```
 
 The command waits for protocol messages; silence is expected until the
@@ -161,7 +161,7 @@ Create or update `.vscode/mcp.json` in **your project** using the
     "sstim": {
       "type": "stdio",
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.3.1"]
+      "args": ["--yes", "@sstim/mcp@0.3.2"]
     }
   }
 }
@@ -185,7 +185,7 @@ project-scoped `.codex/config.toml`). Append the contents of
 ```toml
 [mcp_servers.sstim]
 command = "npx"
-args = ["--yes", "@sstim/mcp@0.3.1"]
+args = ["--yes", "@sstim/mcp@0.3.2"]
 ```
 
 Or configure the server via the Codex IDE extension:
@@ -200,7 +200,7 @@ Reference: [Codex MCP configuration](https://developers.openai.com/codex/mcp).
 Run in a terminal (using the same Claude Code installation as your extension):
 
 ```bash
-claude mcp add --transport stdio --scope user sstim -- npx --yes @sstim/mcp@0.3.1
+claude mcp add --transport stdio --scope user sstim -- npx --yes @sstim/mcp@0.3.2
 claude mcp get sstim
 ```
 
@@ -222,7 +222,7 @@ Add to your user `~/.gemini/settings.json` or project
   "mcpServers": {
     "sstim": {
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.3.1"]
+      "args": ["--yes", "@sstim/mcp@0.3.2"]
     }
   }
 }
@@ -232,7 +232,7 @@ See [`examples/gemini.settings.json`](examples/gemini.settings.json).
 Alternatively use:
 
 ```bash
-gemini mcp add -s user sstim npx --yes @sstim/mcp@0.3.1
+gemini mcp add -s user sstim npx --yes @sstim/mcp@0.3.2
 ```
 
 Open Gemini CLI and use **/mcp** to inspect connectivity and exposed tools.
@@ -252,7 +252,7 @@ with the contents of [`examples/cursor.mcp.json`](examples/cursor.mcp.json):
   "mcpServers": {
     "sstim": {
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.3.1"]
+      "args": ["--yes", "@sstim/mcp@0.3.2"]
     }
   }
 }
@@ -274,7 +274,7 @@ require("codecompanion").setup({
   mcp = {
     servers = {
       sstim = {
-        cmd = { "npx", "--yes", "@sstim/mcp@0.3.1" },
+        cmd = { "npx", "--yes", "@sstim/mcp@0.3.2" },
       },
     },
     opts = {
@@ -329,7 +329,10 @@ with every named editor release.
   usable without `initialize`, and every request carries
   `params._meta["io.modelcontextprotocol/protocolVersion"]` and
   `params._meta["io.modelcontextprotocol/clientCapabilities"]`.
-  Results declare `resultType: "complete"` and server identity metadata.
+  Results declare `resultType: "complete"` and server identity metadata,
+  and `tools/list` carries the `ttlMs` and `cacheScope` cache hints the
+  revision requires (added in 0.3.2; clients that validate rejected the
+  tool list without them).
 - **Older clients:** continue using the legacy `initialize` handshake and
   legacy response structure. Supporting this version remains important for
   real installed clients, including some Neovim plugins.
