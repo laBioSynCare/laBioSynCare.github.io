@@ -9,8 +9,8 @@ themselves, their release history and the release procedure are in
 
 | Channel | What users get | State, checked 27 November 2026 | Details |
 |---|---|---|---|
-| npm, [`@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) | Stdio server, eight tools | 0.3.1 is `latest` | [below](#npm-and-the-official-mcp-registry) |
-| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.3.1 is the latest version | [below](#npm-and-the-official-mcp-registry) |
+| npm, [`@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) | Stdio server, eight tools | 0.3.2 is `latest` | [below](#npm-and-the-official-mcp-registry) |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.3.2 is the latest version | [below](#npm-and-the-official-mcp-registry) |
 | Official MCP Registry, `io.github.w3c-cg/sstim-reference` | The hosted endpoint, nothing to install | Entry added 29 November 2026; published by the registry workflow with `-f entry=hosted` | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md#mcp-registry-entry) |
 | Hosted endpoint, `https://sstim-mcp.netlify.app/mcp` | Streamable HTTP, four knowledge tools, nothing to install, no account | Live, reports 0.3.1 | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md) |
 | ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | Published, plugin version 0.1.0 | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
@@ -25,7 +25,20 @@ themselves, their release history and the release procedure are in
 
 ## npm and the official MCP Registry
 
-**Verified publication state (27 November 2026):** `@sstim/mcp@0.3.1` is
+**Verified publication state (29 November 2026):** `@sstim/mcp@0.3.2` is
+`latest` on npm (uploaded 23:32 UTC), and `io.github.w3c-cg/sstim` 0.3.2 is the
+latest version in the **official MCP Registry**, published by
+[GitHub Actions run #46324021707](https://github.com/w3c-cg/sstim/actions/runs/46324021707). 0.3.2 fixes one protocol bug: under
+the 2026-07-28 revision a `tools/list` result must carry `ttlMs` and
+`cacheScope`, which the server sent only from `server/discover`, so Glama's
+Inspector, which validates results, rejected the tool list. Installed from npm
+into an empty directory, 0.3.2 answered `server/discover`, `tools/list` and
+`tools/call` in shapes that pass the official 2026-07-28 JSON schema, and an
+initialize-based client still got the 2025 shape. Like 0.3.0 and 0.3.1 it was
+published with the local token, so it carries no provenance attestation. The
+hosted adapter does not use the changed code and stays on 0.3.1.
+
+**Earlier verified state (27 November 2026):** `@sstim/mcp@0.3.1` is
 `latest` on npm, and `io.github.w3c-cg/sstim` 0.3.1 is the latest version in
 the **official MCP Registry**, published by
 [GitHub Actions run #45942968734](https://github.com/w3c-cg/sstim/actions/runs/45942968734).
@@ -68,7 +81,7 @@ publisher was still not configured. Before the next release, add it in the
 - **Canonical repository:** [w3c-cg/sstim](https://github.com/w3c-cg/sstim).
 - **Acknowledgement:** [BioSynCare](https://biosyncare.com), for contributions
   to and support of SSTIM's ecosystem.
-- **Published npm package:** [@sstim/mcp@0.3.1](https://www.npmjs.com/package/@sstim/mcp).
+- **Published npm package:** [@sstim/mcp@0.3.2](https://www.npmjs.com/package/@sstim/mcp).
 - **Official registry identity:** `io.github.w3c-cg/sstim`.
 - **Transport:** local stdio. The npm package and the registry entry carry no
   hosted connector; the separate hosted endpoint is listed
@@ -86,7 +99,7 @@ BioSynCare as the owner of the standard or the registry namespace.
 package's own source directory:
 
 ```bash
-npx --yes @sstim/mcp@0.3.1
+npx --yes @sstim/mcp@0.3.2
 ```
 
 The command is a stdio service and waits for client requests. To configure
@@ -98,7 +111,7 @@ VS Code/Copilot, set `.vscode/mcp.json`:
     "sstim": {
       "type": "stdio",
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.3.1"]
+      "args": ["--yes", "@sstim/mcp@0.3.2"]
     }
   }
 }
@@ -126,7 +139,7 @@ and provenance.
 > local stdio MCP with modern and legacy protocols.
 > Authored and stewarded by the SSTIM W3C Community Group. With thanks to
 > BioSynCare (https://biosyncare.com). Install with
-> `npx --yes @sstim/mcp@0.3.1`.
+> `npx --yes @sstim/mcp@0.3.2`.
 > Source: https://github.com/w3c-cg/sstim.
 
 **Suggested keywords:** sensory stimulation, neuroscience, auditory,
@@ -186,7 +199,7 @@ listing can only be checked in a browser.
    in through the site's GitHub login if requested.
 2. Supply `https://github.com/w3c-cg/sstim` as the source repository.
    For a monorepo, identify `packages/sstim-mcp/` and npm
-   `@sstim/mcp@0.3.1` if the submission UI provides these fields.
+   `@sstim/mcp@0.3.2` if the submission UI provides these fields.
 3. Use the title and description above. The root
    [`glama.json`](../../glama.json) authorizes GitHub user `ttm` to
    **claim/manage the listing**, not to replace the Community Group as
@@ -247,7 +260,7 @@ the repository's protected, manually triggered
 on `w3c-cg/sstim` main. It authenticates using GitHub Actions OIDC,
 without npm tokens or personal owner credentials. First synchronize
 the exact same commit to both SSTIM remotes using `make push`.
-The 0.3.1 registry publication has already succeeded; do **not**
+The 0.3.2 registry publication has already succeeded; do **not**
 rerun publishing merely to list the same artifact elsewhere. The whole release
 order, including the hosted adapter, is in
 [`packages/README.md`](../../packages/README.md#release).
