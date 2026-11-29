@@ -6,13 +6,21 @@ on:
       - '.github/workflows/sstim-mcp-live-smoke.yml'
       - 'services/sstim-mcp-remote/verification/live-smoke.mjs'
       - 'services/sstim-mcp-remote/public/.well-known/openai-apps-challenge'
+      - 'services/sstim-mcp-remote/netlify/functions/**'
+      - 'services/sstim-mcp-remote/src/**'
+  schedule:
+    # Daily, because the ChatGPT plugin depends on this endpoint between pushes too.
+    - cron: '23 6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   smoke:
+    # One check is enough; the legacy origin carries the same workflow file.
+    if: github.repository == 'w3c-cg/sstim'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    # The usage read-out check waits up to five minutes for a fresh deploy.
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v4

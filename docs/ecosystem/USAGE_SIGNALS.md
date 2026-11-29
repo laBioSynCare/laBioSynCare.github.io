@@ -91,8 +91,12 @@ is somebody else's work that SSTIM is now part of.
 An unreachable instrument is never evidence of absence (CLAUDE.md §3.6).
 
 - **BioPortal visits**: the analytics API needs a key, and was not read for this reading.
-- **Calls to the hosted MCP endpoint**: the endpoint keeps no counter; Netlify's
-  function logs are visible only in its dashboard.
+- **Who calls the hosted MCP endpoint**: never recorded. Since 29 November 2026
+  the endpoint counts calls by day, method, tool, outcome and client software
+  name at [`/usage`](https://sstim-mcp.netlify.app/usage)
+  ([ADR 0069](../decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md)).
+  Before that date it kept no counter, and Netlify's function logs reach back
+  only a day.
 - **Visits to the Pages sites and resolutions through w3id.org**: neither keeps
   logs we can read.
 - **Installs of the ChatGPT plugin**: only OpenAI's portal shows them. The Claude
@@ -111,6 +115,8 @@ curl -s "https://api.npmjs.org/downloads/range/last-month/@sstim/core"
 curl -s "https://api.npmjs.org/downloads/range/last-month/@sstim/mcp"
 # Dependents
 curl -s "https://api.deps.dev/v3alpha/systems/npm/packages/%40sstim%2Fcore/versions/0.2.1:dependents"
+# Hosted MCP endpoint, daily counts (clients named sstim-* are our own checks)
+curl -s "https://sstim-mcp.netlify.app/usage?days=30"
 # CDN fetches, then per ref: /packages/gh/w3c-cg/sstim@<ref>/files
 curl -s "https://data.jsdelivr.com/v1/stats/packages/gh/w3c-cg/sstim/versions?period=year"
 # Community Group participants

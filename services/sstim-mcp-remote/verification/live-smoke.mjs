@@ -5,10 +5,13 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
 const url = process.env.SSTIM_MCP_ENDPOINT || 'https://sstim-mcp.netlify.app/mcp'
+// The usage counts (ADR 0069) name a client by its User-Agent; sstim-* marks our own checks.
+const userAgent = 'sstim-live-smoke/1.0'
 const headers = {
   accept: 'application/json, text/event-stream',
   'content-type': 'application/json',
   'mcp-protocol-version': '2025-11-25',
+  'user-agent': userAgent,
 }
 async function invoke(method, params, id) {
   const response = await fetch(url, {
@@ -85,3 +88,17 @@ const noWrite = await rejected.json()
 assert.ok(noWrite.error || noWrite.result?.isError, 'Write tool should not be callable')
 console.log('SSTIM remote MCP live smoke PASS: HTTP, initialization, read-only inventory, API lookups, term provenance, feedback, and no-write boundary')
 console.log('Latest release:', releases.latestRelease, 'Concept:', first.curie || first.iri)
+
+// The public usage read-out (ADR 0069). Right after a push the new function may
+// still be deploying, so give it up to five minutes to answer.
+const usageUrl = new URL('/usage?days=2', url)
+let usage
+for (let attempt = 0; attempt < 30 && !usage; attempt++) {
+  const response = await fetch(usageUrl, { headers: { 'user-agent': userAgent }, signal: AbortSignal.timeout(20000) })
+  if (response.status === 200) usage = await response.json()
+  else await new Promise(resolve => setTimeout(resolve, 10000))
+}
+assert.ok(usage, 'Usage read-out did not answer HTTP 200 within five minutes: ' + usageUrl.href)
+assert.ok(Array.isArray(usage.byDay) && usage.totals && typeof usage.totals === 'object', 'Usage read-out has the wrong shape')
+assert.ok(usage.privacy && usage.decision, 'Usage read-out lost its privacy statement')
+console.log('SSTIM usage read-out PASS:', usageUrl.href, JSON.stringify(usage.totals))

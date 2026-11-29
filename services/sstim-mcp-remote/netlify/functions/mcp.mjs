@@ -2,7 +2,9 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 import { createConceptClient } from '@sstim/mcp/client'
+import { getStore } from '@netlify/blobs'
 import { z } from 'zod'
+import { STORE, recordUsage, usageEvents } from '../../src/usage.mjs'
 
 const serverInfo = { name: 'sstim-reference', version: '0.3.1' }
 const source = createConceptClient()
@@ -67,35 +69,62 @@ export function buildServer(client = source) {
   return server
 }
 
-export default async function handler(request) {
-  if (request.method !== 'POST') {
-    return new Response('Use MCP Streamable HTTP POST', {
-      status: 405, headers: { Allow: 'POST' },
-    })
-  }
-  // Block cross-origin browser requests; normal server-to-server clients have no Origin.
-  const origin = request.headers.get('origin')
-  if (origin && origin !== new URL(request.url).origin) {
-    return new Response('Origin not permitted', { status: 403 })
-  }
-  const declaredLength = Number(request.headers.get('content-length') ?? 0)
-  if (!Number.isFinite(declaredLength) || declaredLength < 0 || declaredLength > 1_048_576) {
-    return new Response('MCP request too large', { status: 413 })
-  }
-  const server = buildServer()
-  const transport = new WebStandardStreamableHTTPServerTransport({
-    sessionIdGenerator: undefined,
-    enableJsonResponse: true,
-  })
+// Aggregate usage counts only (ADR 0069); outside Netlify there is no store and nothing is counted.
+function netlifyUsageStore() {
   try {
-    await server.connect(transport)
-    return await transport.handleRequest(request)
-  } finally {
-    // Do not close before handleRequest finishes; transport owns response framing.
-    await transport.close()
-    await server.close()
+    return getStore({ name: STORE })
+  } catch {
+    return null
   }
 }
+
+export function createHandler({ usageStore = netlifyUsageStore, conceptClient = source } = {}) {
+  return async function handler(request, context) {
+    if (request.method !== 'POST') {
+      return new Response('Use MCP Streamable HTTP POST', {
+        status: 405, headers: { Allow: 'POST' },
+      })
+    }
+    // Block cross-origin browser requests; normal server-to-server clients have no Origin.
+    const origin = request.headers.get('origin')
+    if (origin && origin !== new URL(request.url).origin) {
+      return new Response('Origin not permitted', { status: 403 })
+    }
+    const declaredLength = Number(request.headers.get('content-length') ?? 0)
+    if (!Number.isFinite(declaredLength) || declaredLength < 0 || declaredLength > 1_048_576) {
+      return new Response('MCP request too large', { status: 413 })
+    }
+    // A copy for counting: the transport reads the original body.
+    const requestText = await request.clone().text().catch(() => '')
+    const server = buildServer(conceptClient)
+    const transport = new WebStandardStreamableHTTPServerTransport({
+      sessionIdGenerator: undefined,
+      enableJsonResponse: true,
+    })
+    let response
+    let responseText = ''
+    try {
+      await server.connect(transport)
+      response = await transport.handleRequest(request)
+      responseText = await response.clone().text().catch(() => '')
+    } finally {
+      // Do not close before handleRequest finishes; transport owns response framing.
+      await transport.close()
+      await server.close()
+    }
+    const events = usageEvents({ requestText, responseText, userAgent: request.headers.get('user-agent') })
+    const store = events.length ? usageStore() : null
+    if (store) {
+      const counted = recordUsage(store, events)
+      // Let the count finish after the response is sent where the platform allows it.
+      if (typeof context?.waitUntil === 'function') context.waitUntil(counted)
+      else await counted
+    }
+    return response
+  }
+}
+
+export default createHandler()
 
 export const config = {
   path: '/mcp',

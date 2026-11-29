@@ -8,10 +8,11 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test verification/remote-mcp.check.mjs"
+    "test": "node --test verification/remote-mcp.check.mjs verification/usage.check.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.0",
+    "@netlify/blobs": "^11.1.12",
     "@sstim/mcp": "0.3.1",
     "zod": "^3.25.0"
   }

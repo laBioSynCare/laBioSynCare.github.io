@@ -2,13 +2,25 @@
 
 A public, **read-only** Streamable HTTP MCP adapter for SSTIM's existing released Concept Reference API. This is an independently deployed service, **not** the SSTIM Workbench static site. The ontology, frozen releases, and GitHub Pages content remain the authority.
 
-**Source**: `@sstim/mcp/client` from the published `@sstim/mcp@0.3.1` package. **Runtime**: official MCP SDK in a stateless Netlify Function. No user accounts, database, credentials or submission tool.
+**Source**: `@sstim/mcp/client` from the published `@sstim/mcp@0.3.1` package. **Runtime**: official MCP SDK in a stateless Netlify Function. No user accounts, user database, credentials or submission tool; it keeps aggregate usage counts only ([ADR 0069](../../docs/decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md)).
 
 **Clients**: the SSTIM Reference plugins for [ChatGPT](../../plugins/chatgpt-remote/) (published in ChatGPT's plugin directory) and [Claude](../../plugins/claude/sstim-reference/) (waiting for Anthropic's review) use this endpoint, and any client that accepts a remote MCP server can add the URL directly. See [`plugins/`](../../plugins/README.md).
 
 ## Tools
 
 `sstim_list_releases`, `sstim_search_concepts`, `sstim_get_concept`, and `sstim_prepare_feedback`. All are read-only. The local stdio package retains additional contribution draft/read/submit tools, but `sstim_submit_contribution` is intentionally **not exposed** here. Use the human-reviewed [Contribution Bridge](https://w3c-cg.github.io/sstim/contribute/) instead.
+
+## Usage counts
+
+Since 29 November 2026 every JSON-RPC request is counted by UTC day, method, tool, outcome (`ok` or `error`) and the name the client software reports for itself ([ADR 0069](../../docs/decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md)). Nothing else is stored: no IP address, user agent string, tool input, result or identifier. The records are keys in the site's Netlify Blobs store `sstim-mcp-usage`, written by [`src/usage.mjs`](src/usage.mjs) after each response, and need no token.
+
+The daily totals are public:
+
+```sh
+curl -s "https://sstim-mcp.netlify.app/usage?days=30"   # 1 to 90 days
+```
+
+Clients named `sstim-*` are SSTIM's own tests and live checks. The counts measure calls, not people, and include directory reviewers and scanners.
 
 ## Netlify deployment (live since 2026-11-17)
 
@@ -28,14 +40,16 @@ Do not attempt to host this on GitHub Pages: the MCP endpoint needs server-side 
 cd services/sstim-mcp-remote
 npm install --ignore-scripts
 npm test
-npx netlify dev
+npx netlify dev --framework '#static' --dir public
 ```
 
-Use `npx @modelcontextprotocol/inspector` with Streamable HTTP at `http://localhost:8888/mcp`, or point a compatible MCP client directly to the public HTTPS URL after deployment. Validate `tools/list` and a release-pinned lookup. The separate GitHub Actions live smoke workflow also checks the deployed HTTPS endpoint end to end. It runs on dispatch or when its own files change, not after every deploy.
+The two flags stop `netlify dev` from asking which framework command to run. Locally, usage counts go to a sandbox store and `/usage` reads them back.
+
+Use `npx @modelcontextprotocol/inspector` with Streamable HTTP at `http://localhost:8888/mcp`, or point a compatible MCP client directly to the public HTTPS URL after deployment. Validate `tools/list` and a release-pinned lookup. The separate GitHub Actions live smoke workflow also checks the deployed HTTPS endpoint end to end, including `/usage`. It runs daily at 06:23 UTC, on dispatch, and when its own files or the functions change.
 
 ### Data and safety
 
-This endpoint reads public ontology metadata only. Search strings and term identifiers are sent to the hosting function and used to access the public GitHub Pages API; no user-submitted clinical or confidential data should be entered. The adapter has no storage code; hosting providers may retain operational request logs. Provider rate limiting is configured. Outputs are published reference records, not clinical advice or independent efficacy evidence.
+This endpoint reads public ontology metadata only. Search strings and term identifiers are sent to the hosting function and used to access the public GitHub Pages API; no user-submitted clinical or confidential data should be entered. The adapter stores only the aggregate usage counts described above; hosting providers may retain operational request logs. Provider rate limiting is configured. Outputs are published reference records, not clinical advice or independent efficacy evidence.
 
 See [privacy](../../docs/ecosystem/SSTIM_MCP_PRIVACY.md), [terms](../../docs/ecosystem/SSTIM_MCP_TERMS.md), and [OpenAI review prep](../../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md).
 
