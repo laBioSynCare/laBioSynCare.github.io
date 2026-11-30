@@ -142,6 +142,7 @@ of `static/favicon.svg` and `static/icons/`.
 
 - [`MCP_DISTRIBUTION.md`](ecosystem/MCP_DISTRIBUTION.md): every channel the MCP server reaches users through (npm, the official MCP Registry, the hosted endpoint, the ChatGPT and Claude plugin directories, community directories) with its state; attribution and verification.
 - [`AGENT_PLUGINS_AND_CONTRIBUTIONS.md`](ecosystem/AGENT_PLUGINS_AND_CONTRIBUTIONS.md): the plugin packages and the operator-gated GitHub proposal workflow.
+- [`MCP_TOOL_IDEAS.md`](ecosystem/MCP_TOOL_IDEAS.md): ideas for further MCP tools, starting with one that returns a Graph Navigator proposal link, and the boundaries any new tool has to respect.
 - [`OPENAI_PLUGIN_SUBMISSION.md`](ecosystem/OPENAI_PLUGIN_SUBMISSION.md) and [`ANTHROPIC_PLUGIN_SUBMISSION.md`](ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md): what each plugin directory holds, how it was submitted, and its review state.
 - [`SSTIM_MCP_PRIVACY.md`](ecosystem/SSTIM_MCP_PRIVACY.md) and [`SSTIM_MCP_TERMS.md`](ecosystem/SSTIM_MCP_TERMS.md): the privacy notice and terms that the hosted endpoint and the plugin listings link to.
 

@@ -2016,9 +2016,12 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       `plugins/claude/sstim-reference/` unchanged until then. (3) When mcprush
       emails its decision, delete `.well-known/mcprush.com-claim.txt`.
       (4) Glama lists both the server and the hosted connector; the two
-      Awesome list pull requests (#6479, #21156) await review; MCP.so is
-      still not submitted. (5) Done 2026-11-30: `@sstim/mcp@0.0.0-stage` is
-      deprecated, pointing to `@sstim/mcp@latest`.*
+      Awesome list pull requests (#6479, #21156) await review; MCP.so needs
+      the maintainer's two form submissions, whose values are in
+      `MCP_DISTRIBUTION.md`. (5) Done 2026-11-30: `@sstim/mcp@0.0.0-stage` is
+      deprecated, pointing to `@sstim/mcp@latest`. (6) Ideas for further
+      tools, starting with one that returns a `#draft=` proposal link, are in
+      [`MCP_TOOL_IDEAS.md`](docs/ecosystem/MCP_TOOL_IDEAS.md).*
 
 ---
 
