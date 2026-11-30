@@ -84,10 +84,12 @@ cannot be read from here, because `npm trust list` answers 403 to a token that
 bypasses 2FA. The same commit (`4e26a6f`) was then published with the
 maintainer's local granular token, as 0.2.0 was, and its tarball shasum
 (`97111d7d…`) matched the one CI had tested. 0.3.0 therefore carries no
-provenance attestation. 0.3.1 went out the same way, because the trusted
-publisher was still not configured. Before the next release, add it in the
-`@sstim/mcp` package settings on npmjs.com: GitHub Actions, organization
-`w3c-cg`, repository `sstim`, workflow `publish-mcp-npm.yml`.
+provenance attestation. 0.3.1 to 0.3.3 went out the same way, because the
+trusted publisher was still not configured. The maintainer added it on
+2026-11-30 (GitHub Actions, organization `w3c-cg`, repository `sstim`,
+workflow `publish-mcp-npm.yml`), so the next release goes through the
+workflow and is the first to carry provenance. The token cannot read the entry
+(`npm trust list` answers 403), so that release is the check.
 
 ## Project ownership and attribution
 

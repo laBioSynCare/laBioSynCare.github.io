@@ -2007,12 +2007,10 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
 
 - [ ] **MCP and package distribution: the open items** `P2`
       *State in [`MCP_DISTRIBUTION.md`](docs/ecosystem/MCP_DISTRIBUTION.md),
-      checked 2026-11-30. (1) Configure the trusted publishers the three
-      publish workflows need (`packages/README.md`, Release step 4): on
-      npmjs.com for `@sstim/mcp` (`publish-mcp-npm.yml`) and `@sstim/core`
-      (`publish-core-npm.yml`), on pypi.org for `sstim` (`publish-pypi.yml`,
-      environment `pypi`). Every upload so far came from a maintainer's
-      machine, so none carries provenance. (2) When Anthropic decides on the Claude plugin, update
+      checked 2026-11-30. (1) The trusted publishers for the three publish
+      workflows were added on 2026-11-30 (`packages/README.md`, Release step
+      4). The first release through each confirms its entry; until then no
+      upload carries provenance. (2) When Anthropic decides on the Claude plugin, update
       [`ANTHROPIC_PLUGIN_SUBMISSION.md`](docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md)
       and the last line of the plugin's README; leave
       `plugins/claude/sstim-reference/` unchanged until then. (3) When mcprush

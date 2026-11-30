@@ -100,7 +100,12 @@ step: no workflow publishes on push.
    the upload until its registry trusts it: on pypi.org, the `sstim` project's
    publisher (owner `w3c-cg`, repository `sstim`, workflow `publish-pypi.yml`,
    environment `pypi`); on npmjs.com, each package's (GitHub Actions, `w3c-cg`,
-   `sstim`, the workflow's file name). As of 2026-11-30 none is configured.
+   `sstim`, the workflow's file name). The maintainer added all three on
+   2026-11-30. No release has gone through them yet, and a maintainer's token
+   cannot read the entries (`npm trust list` answers 403), so the first
+   release through each workflow is what confirms it. Publish through the
+   workflows from now on: npm has begun restricting the 2FA-bypass tokens
+   every release so far used.
 5. **Push to both remotes** with `make push`, so the docs that name the new
    version go public with it.
 6. **MCP only, in this order.** Once npm serves the version, run

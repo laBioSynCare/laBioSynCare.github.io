@@ -90,10 +90,11 @@ tool.
 
 1. Verify source mock-backed tests, protocol dispatcher, security cases,
    static build, RDF CI and deployment tests on main.
-2. Done except trusted publication. @sstim/mcp@0.3.3 (2026-11-30) is on npm
-   and is the official registry's latest version, and a real install lists
-   eight tools. Like 0.3.0 to 0.3.2 it went out with the maintainer's token, because
-   the npm trusted publisher is still not configured (MCP_DISTRIBUTION.md).
+2. Done except a first release through trusted publishing. @sstim/mcp@0.3.3
+   (2026-11-30) is on npm and is the official registry's latest version, and a
+   real install lists eight tools. Like 0.3.0 to 0.3.2 it went out with the
+   maintainer's token; the npm trusted publisher was added the same day, so the
+   next release is the first through the workflow (MCP_DISTRIBUTION.md).
 3. Partly done. The ChatGPT plugin is published and the Claude plugin is
    waiting for Anthropic's review. Tests of the local folders in real Claude
    Code and VS Code/Copilot clients are still to be recorded.
