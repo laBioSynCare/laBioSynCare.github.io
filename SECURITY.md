@@ -131,7 +131,8 @@ Progress against these is tracked in
 `npm audit` and GitHub's Dependabot alerts are not empty. What they report, and
 why each is left, as measured on 2026-11-30 (`npm audit`: four high entries
 from Firebase, one high, one moderate and one low from SvelteKit; Dependabot:
-six open alerts):
+six open alerts on `w3c-cg/sstim` and eleven on the legacy origin, whose extra
+five concern the same packages):
 
 - **`@grpc/grpc-js` below 1.13.6** (high, four entries through `firebase`).
   `@firebase/firestore` pins `~1.9` in every Firebase release up to 13.2, so no
