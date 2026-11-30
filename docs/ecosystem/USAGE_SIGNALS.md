@@ -97,7 +97,10 @@ An unreachable instrument is never evidence of absence (CLAUDE.md §3.6).
   ([ADR 0069](../decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md)),
   with the country, speed and search match bands, and the catalog terms looked
   up ([ADR 0070](../decisions/0070-usage-counts-record-terms-matches-speed-and-country.md)).
-  For ChatGPT and Claude the country is the provider's, not the user's.
+  For ChatGPT and Claude the country is the provider's, not the user's. Its
+  `probablePeople` section separates software people use from the directory
+  crawlers that arrived with the registry entry
+  ([ADR 0071](../decisions/0071-usage-read-out-separates-probable-people.md)).
   Before that date it kept no counter, and Netlify's function logs reach back
   only a day.
 - **Visits to the Pages sites and resolutions through w3id.org**: neither keeps

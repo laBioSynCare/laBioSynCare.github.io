@@ -5,7 +5,9 @@
 and uses of SSTIM, location, how well it works", then "yes, 1 to 3"). Extends
 [ADR 0069](0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md) the same
 day: it adds fields to each record and summaries to `/usage`, and narrows what
-ADR 0069 said is never stored.
+ADR 0069 said is never stored. Extended on 2026-11-30 by
+[ADR 0071](0071-usage-read-out-separates-probable-people.md), which separates
+probable people from automated clients in the read-out.
 
 ## Context
 

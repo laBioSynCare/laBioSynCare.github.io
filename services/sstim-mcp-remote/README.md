@@ -22,7 +22,7 @@ The daily totals are public:
 curl -s "https://sstim-mcp.netlify.app/usage?days=30"   # 1 to 90 days
 ```
 
-Besides `byDay`, the read-out summarises the whole window one dimension at a time: `countries`, `speed`, `searchMatches`, `lookups`, `searchTopHits` and `feedbackTerms`. Clients named `sstim-*` are SSTIM's own tests and live checks; `byDay` includes them and the summaries leave them out. The counts measure calls, not people, and include directory reviewers and scanners. For ChatGPT and Claude the country is that of the provider's servers.
+Besides `byDay`, the read-out summarises the whole window one dimension at a time: `countries`, `speed`, `searchMatches`, `lookups`, `searchTopHits` and `feedbackTerms`. `probablePeople` repeats the totals and terms for calls from software people use interactively, so they stay visible among crawler traffic ([ADR 0071](../../docs/decisions/0071-usage-read-out-separates-probable-people.md)); the client list it matches is in [`src/usage.mjs`](src/usage.mjs). Clients named `sstim-*` are SSTIM's own tests and live checks; `byDay` includes them and the summaries leave them out. The counts measure calls, not people, and include directory reviewers and scanners. For ChatGPT and Claude the country is that of the provider's servers.
 
 ## Netlify deployment (live since 2026-11-17)
 

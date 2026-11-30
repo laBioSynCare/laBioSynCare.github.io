@@ -45,11 +45,39 @@ const METHODS = { initialize: 'initialize', 'tools/list': 'tools-list', 'tools/c
 // Requests a client may send a server under the MCP specification. Only these
 // names are recorded; anything else is `other`, so a key never holds free text.
 const KNOWN_METHODS = new Set([
-  'ping', 'resources/list', 'resources/templates/list', 'resources/read',
+  'server/discover', 'ping', 'resources/list', 'resources/templates/list', 'resources/read',
   'resources/subscribe', 'resources/unsubscribe', 'prompts/list', 'prompts/get',
   'completion/complete', 'logging/setLevel', 'tasks/get', 'tasks/list',
   'tasks/result', 'tasks/cancel',
 ])
+
+// Software people use interactively, by the client name it reports (ADR 0071). A curated
+// list: it misses tools it does not name, a bot can borrow a name, and it cannot tell a
+// person from an automated run of the same software. Anything else counts as automated.
+export const PEOPLE_CLIENTS = [
+  ['ChatGPT', /^openai-mcp$/],
+  ['Claude', /^claude-(ai|user|desktop)$/],
+  ['Claude Code', /^claude-code$/],
+  ['Cursor', /^cursor(-vscode)?$/],
+  ['VS Code', /^(visual-studio-code|vscode)(-[a-z0-9.-]+)?$/],
+  ['GitHub Copilot', /^(github-copilot|copilot)(-[a-z0-9.-]+)?$/],
+  ['Windsurf', /^windsurf(-[a-z0-9.-]+)?$/],
+  ['Zed', /^zed(-[a-z0-9.-]+)?$/],
+  ['Codex', /^codex(-mcp-client|-cli)?$/],
+  ['Gemini CLI', /^gemini-cli(-[a-z0-9.-]+)?$/],
+  ['Continue', /^continue(-client)?$/],
+  ['Cline', /^cline$/],
+  ['Goose', /^goose$/],
+  ['LibreChat', /^librechat$/],
+  ['LM Studio', /^lm-studio$/],
+  ['mcp-remote', /^mcp-remote$/],
+]
+
+/** ours (sstim-*), people (a PEOPLE_CLIENTS name) or automated. */
+export function clientKind(name) {
+  if (String(name).startsWith('sstim-')) return 'ours'
+  return PEOPLE_CLIENTS.some(([, pattern]) => pattern.test(name)) ? 'people' : 'automated'
+}
 
 /** The recorded name of a JSON-RPC method. */
 export function methodName(method) {
@@ -209,6 +237,11 @@ export async function summarize(store, { days = 30, today = utcDay() } = {}) {
   const byDay = []
   const countries = new Map(), speed = new Map(), searchMatches = new Map()
   const lookups = new Map(), searchTopHits = new Map(), feedbackTerms = new Map()
+  // Probable people (ADR 0071): window-level only, never crossed with country or day-by-term.
+  const people = {
+    clients: new Map(), totals: {}, perDay: new Map(), matches: new Map(),
+    lookups: new Map(), searchTopHits: new Map(), feedbackTerms: new Map(),
+  }
   dayList.forEach((day, i) => {
     const blobs = [...(listed[2 * i]?.blobs ?? []), ...(listed[2 * i + 1]?.blobs ?? [])]
     const counts = new Map()
@@ -225,6 +258,16 @@ export async function summarize(store, { days = 30, today = utcDay() } = {}) {
         if (e.tool === 'sstim_get_concept') tally(lookups, e.term)
         else if (e.tool === 'sstim_search_concepts') tally(searchTopHits, e.term)
         else if (e.tool === 'sstim_prepare_feedback') tally(feedbackTerms, e.term)
+      }
+      if (clientKind(e.client) !== 'people') continue
+      tally(people.clients, e.client)
+      tally(people.perDay, day)
+      people.totals[e.method] = (people.totals[e.method] ?? 0) + 1
+      if (e.matches !== '-') tally(people.matches, e.matches)
+      if (e.term !== '-') {
+        if (e.tool === 'sstim_get_concept') tally(people.lookups, e.term)
+        else if (e.tool === 'sstim_search_concepts') tally(people.searchTopHits, e.term)
+        else if (e.tool === 'sstim_prepare_feedback') tally(people.feedbackTerms, e.term)
       }
     }
     if (!counts.size) return
@@ -245,6 +288,20 @@ export async function summarize(store, { days = 30, today = utcDay() } = {}) {
     lookups: ranked(lookups, 'term', TOP_TERMS),
     searchTopHits: ranked(searchTopHits, 'term', TOP_TERMS),
     feedbackTerms: ranked(feedbackTerms, 'term', TOP_TERMS),
+    probablePeople: {
+      about: 'Calls from clients whose names match software people use interactively: ' +
+        PEOPLE_CLIENTS.map(([label]) => label).join(', ') + '. A curated list: it misses tools it does ' +
+        'not name, a bot can borrow a name, and it cannot tell a person from an automated run of the ' +
+        'same software. Window totals only, never crossed with country or with day and term.',
+      decision: ADR + '0071-usage-read-out-separates-probable-people.md',
+      clients: ranked(people.clients, 'client'),
+      totals: people.totals,
+      perDay: [...people.perDay].map(([day, n]) => ({ day, n })),
+      searchMatches: ranked(people.matches, 'band'),
+      lookups: ranked(people.lookups, 'term', TOP_TERMS),
+      searchTopHits: ranked(people.searchTopHits, 'term', TOP_TERMS),
+      feedbackTerms: ranked(people.feedbackTerms, 'term', TOP_TERMS),
+    },
     byDay,
   }
 }

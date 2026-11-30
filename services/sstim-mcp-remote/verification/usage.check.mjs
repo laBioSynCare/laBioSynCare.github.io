@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { createHandler } from '../netlify/functions/mcp.mjs'
 import usageDefault, { createUsageHandler, config as usageConfig } from '../netlify/functions/usage.mjs'
 import {
-  catalogTerm, clientName, countryCode, matchBand, methodName, parseUsageKey, speedBand,
+  catalogTerm, clientKind, clientName, countryCode, matchBand, methodName, parseUsageKey, speedBand,
   summarize, usageKey, userAgentClient, utcDay,
 } from '../src/usage.mjs'
 
@@ -144,7 +144,41 @@ test('names MCP methods from a fixed list and nothing else', async () => {
   ])
   assert.ok(![...store.blobs.keys()].join('\n').includes('free text'))
   assert.equal(methodName('tools/call'), 'tools-call')
+  assert.equal(methodName('server/discover'), 'server-discover')
   assert.equal(methodName('notifications/initialized'), 'other')
+})
+
+test('people-facing clients are told apart from our checks and from crawlers', () => {
+  for (const name of ['openai-mcp', 'claude-ai', 'claude-user', 'claude-code', 'cursor-vscode',
+    'visual-studio-code', 'github-copilot-chat', 'codex-mcp-client', 'gemini-cli-mcp-client', 'zed'])
+    assert.equal(clientKind(name), 'people', name)
+  for (const name of ['posthog-mcp-registry-probe', 'mcp4copilot-probe', 'node', 'curl', 'mozilla',
+    'python-requests', 'glama', 'claude-codex-bot', 'unknown'])
+    assert.equal(clientKind(name), 'automated', name)
+  assert.equal(clientKind('sstim-live-smoke'), 'ours')
+})
+
+test('the probable-people view keeps only people-facing calls and no countries', async () => {
+  const store = fakeStore()
+  const day = utcDay()
+  for (const [rest, id] of [
+    ['initialize/-/ok/openai-mcp/US/under-0.25s/-/-', 'a'],
+    ['tools-call/sstim_get_concept/ok/claude-code/IT/0.25-1s/-/sstim-v%3Aalpha', 'b'],
+    ['tools-call/sstim_search_concepts/ok/claude-code/IT/0.25-1s/0/-', 'c'],
+    ['initialize/-/ok/posthog-mcp-registry-probe/US/under-0.25s/-/-', 'd'],
+    ['tools-call/sstim_get_concept/ok/mcp4copilot-probe/DE/1-3s/-/sstim-v%3Agamma', 'e'],
+    ['tools-call/sstim_get_concept/ok/sstim-live-smoke/US/under-0.25s/-/sstim-v%3Abeta', 'f'],
+  ]) await store.set(`v2/${day}/${rest}/${id}`, '1')
+  const { probablePeople: p, lookups } = await summarize(store, { days: 1, today: day })
+  assert.deepEqual(p.clients, [{ client: 'claude-code', n: 2 }, { client: 'openai-mcp', n: 1 }])
+  assert.deepEqual(p.totals, { initialize: 1, 'tools-call': 2 })
+  assert.deepEqual(p.perDay, [{ day, n: 3 }])
+  assert.deepEqual(p.lookups, [{ term: 'sstim-v:alpha', n: 1 }])
+  assert.deepEqual(p.searchMatches, [{ band: '0', n: 1 }])
+  assert.equal(p.countries, undefined, 'people are never crossed with country')
+  assert.ok(p.about.includes('ChatGPT') && p.decision.includes('0071'))
+  // The window-wide summaries still cover every outside client, crawlers included.
+  assert.deepEqual(lookups, [{ term: 'sstim-v:alpha', n: 1 }, { term: 'sstim-v:gamma', n: 1 }])
 })
 
 test('a failing store never breaks a request, and outside Netlify nothing is counted', async () => {
