@@ -128,8 +128,10 @@ Progress against these is tracked in
 
 ## Dependency advisories
 
-`npm audit` is not empty. What it still reports, and why each is left, as
-measured on 2026-11-08:
+`npm audit` and GitHub's Dependabot alerts are not empty. What they report, and
+why each is left, as measured on 2026-11-30 (`npm audit`: four high entries
+from Firebase, one high, one moderate and one low from SvelteKit; Dependabot:
+six open alerts):
 
 - **`@grpc/grpc-js` below 1.13.6** (high, four entries through `firebase`).
   `@firebase/firestore` pins `~1.9` in every Firebase release up to 13.2, so no
@@ -139,13 +141,30 @@ measured on 2026-11-08:
   names. Its two advisories concern gRPC servers (`getAuthContext` and handler
   error messages), and Firestore is only ever a client. Revisit when a
   Firebase release depends on a fixed version.
-- **SvelteKit 2** (low, six entries: `cookie`, `deepmerge`, and two SvelteKit
-  advisories, one on enhanced form submission and one on a `cache-control`
-  header passed to `setHeaders` in a prerendered page). Cleared only by
-  SvelteKit 3, which needs Vite 8 and `@sveltejs/vite-plugin-svelte` 7. The
-  site is prerendered by `adapter-static` with no server route, no enhanced
-  form, no `setHeaders` call and no cookie API, and `deepmerge` only merges
-  the Svelte plugin's own options at build time.
+- **SvelteKit 2.70.3 and `adapter-static` 3.0.10** (`npm audit`: high on the
+  kit, moderate on the adapter, low on `cookie`; Dependabot: one high and four
+  medium, opened 14 to 16 November). The advisories concern remote functions
+  (a form-data DoS, `query.batch` collisions), `adapter-node` and `reroute`,
+  enhanced form submission, a `cache-control` header passed to `setHeaders` in
+  a prerendered page, route config `adapter-static` generates for Vercel, and
+  protocol-relative module imports during server-side route resolution. The
+  site is prerendered by `adapter-static` to GitHub Pages: no remote functions
+  (no `*.remote.*` file), no server route or server hook, no `reroute`, no
+  enhanced form, no `setHeaders` call, no cookie API and no Vercel deployment,
+  so none applies. Patch releases (kit 2.70.4, adapter-static 3.0.11) clear
+  several; take them with the next dependency refresh, which also needs the
+  flake's `npmDepsHash`. The rest need SvelteKit 3, which needs Vite 8 and
+  `@sveltejs/vite-plugin-svelte` 7.
+- **`zod` below 4.6.6** (high, Dependabot, in
+  `services/sstim-mcp-remote/package.json`): validating oversized constrained
+  collections can exhaust memory. The hosted endpoint's four tools take no
+  array or other collection, requests are capped at 1 MB, and the function is
+  rate-limited per IP. Moving the adapter to zod 4 (the MCP SDK accepts 3 and
+  4) changes the tool definitions clients receive: the keys come out in another
+  order and three input schemas lose `"additionalProperties": false`. The
+  published ChatGPT plugin and the Claude plugin under review were built
+  against the current definitions, so the upgrade waits for the next plugin
+  upload.
 
 The two critical advisories, both in the test runner, were cleared by moving to
 vitest 5, and the eight moderate ones in Comunica 3 by moving the SPARQL engine

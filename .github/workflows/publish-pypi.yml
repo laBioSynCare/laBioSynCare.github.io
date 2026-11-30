@@ -1,0 +1,104 @@
+name: Publish SSTIM Python client to PyPI
+
+# Explicit maintainer-controlled release; NEVER runs on ordinary pushes.
+# Configure the `sstim` Trusted Publisher on pypi.org before using: owner
+# w3c-cg, repository sstim, workflow publish-pypi.yml, environment pypi.
+# Does not publish from the legacy mirror. The build job runs in the flake's
+# shell, as `make sstim-package-build` does locally, so the pinned build
+# backend makes the files; only the upload job can request an OIDC token.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'w3c-cg/sstim' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.identity.outputs.version }}
+    steps:
+      - name: Check out canonical main
+        uses: actions/checkout@v6
+      - name: Check package identity and pending version
+        id: identity
+        run: |
+          python3 - <<'PY'
+          import os, re, tomllib
+          with open('packages/sstim/pyproject.toml', 'rb') as f:
+              project = tomllib.load(f)['project']
+          with open('packages/sstim/src/sstim/__init__.py', encoding='utf-8') as f:
+              init = f.read()
+          version = project['version']
+          assert project['name'] == 'sstim', project['name']
+          assert re.fullmatch(r'\d+\.\d+\.\d+', version), version
+          assert f'__version__ = "{version}"' in init, '__version__ differs from pyproject.toml'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'version={version}\n')
+          PY
+      - name: Check package is not already published
+        env:
+          VERSION: ${{ steps.identity.outputs.version }}
+        # The simple index is what pip reads, and it lists an upload at once.
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          version = os.environ['VERSION']
+          request = urllib.request.Request(
+              'https://pypi.org/simple/sstim/',
+              headers={'Accept': 'application/vnd.pypi.simple.v1+json'})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              versions = json.load(response)['versions']
+          if version in versions:
+              print(f'::error::Version {version} is already on PyPI; refusing to republish')
+              sys.exit(1)
+          print(f'{version} is new; PyPI has {", ".join(versions)}')
+          PY
+      - name: Install Nix
+        uses: cachix/install-nix-action@v30
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Test the package
+        run: nix develop --command make sstim-package
+      - name: Build wheel and sdist with the pinned backend
+        run: nix develop --command make sstim-package-build
+      - name: Check the distributions
+        env:
+          VERSION: ${{ steps.identity.outputs.version }}
+        run: |
+          shopt -s nullglob
+          files=(dist/python/*)
+          printf '%s\n' "${files[@]}"
+          if [ "${#files[@]}" -ne 2 ] \
+            || [ ! -f "dist/python/sstim-${VERSION}-py3-none-any.whl" ] \
+            || [ ! -f "dist/python/sstim-${VERSION}.tar.gz" ]; then
+            echo "::error::Expected exactly sstim-${VERSION}-py3-none-any.whl and sstim-${VERSION}.tar.gz"
+            exit 1
+          fi
+          nix develop --command twine check --strict dist/python/*
+      - name: Hand the tested files to the upload job
+        uses: actions/upload-artifact@v7
+        with:
+          name: sstim-python-dist
+          path: dist/python/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.repository == 'w3c-cg/sstim' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/sstim/${{ needs.build.outputs.version }}/
+    permissions:
+      id-token: write
+    steps:
+      - name: Fetch the tested files
+        uses: actions/download-artifact@v8
+        with:
+          name: sstim-python-dist
+          path: dist/
+      - name: Publish to PyPI through trusted OIDC, with attestations
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

@@ -132,3 +132,28 @@ gh search code '"w3id.org/sstim"' --limit 100 --json repository,path
 ```
 
 Add a dated section rather than editing this one, so the trend stays readable.
+
+## 6. The reading of 2026-11-30: the hosted MCP endpoint
+
+The hosted endpoint started counting its own use on 2026-11-29
+([ADR 0069](../decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md)
+to [ADR 0071](../decisions/0071-usage-read-out-separates-probable-people.md)),
+hours before it got its own MCP Registry entry,
+`io.github.w3c-cg/sstim-reference`. Read from `/usage` at 08:12 UTC on 30
+November, leaving out SSTIM's own checks:
+
+- **1,056 calls from 160 client names, almost all machines.** Directory
+  crawlers, indexers and health checks found the endpoint through the registry
+  within hours. The busiest prober made 219 calls on 30 November alone, and a
+  generic Python client another 217. Eight automated clients went beyond
+  listing the tools and called them, 38 times in all.
+- **14 calls from software people use** (`probablePeople`): ChatGPT's client
+  opened four sessions on 29 November, each listing the tools without calling
+  one, and Claude Code connected twice on 30 November. Neither ran a search or
+  a lookup.
+- **The countries are data centres** (United States 411, Germany 145, Finland
+  86 first), as expected for this traffic.
+
+A registry entry made the endpoint visible to machines at once; it has not yet
+brought measurable use by people. The next reading should say whether the
+`probablePeople` totals move, and which terms they look up.

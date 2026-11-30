@@ -34,7 +34,7 @@ registries show should catch up.
 | `@sstim/core` | 0.1.1 | 2026-09-18 | The installed `sstim` command ran nothing, because npm installs a bin as a symlink (`780fcda`) |
 | `@sstim/core` | 0.2.0 | 2026-09-28 | Session builder, also importable alone as `@sstim/core/session` |
 | `@sstim/core` | 0.2.1 | 2026-11-27 | As `sstim` 0.2.1 |
-| `@sstim/mcp` | 0.0.0-stage | 2026-10-10 | A placeholder that created the package name ("Temporary package placeholder for staged publishing"); not a release |
+| `@sstim/mcp` | 0.0.0-stage | 2026-10-10 | A placeholder that created the package name ("Temporary package placeholder for staged publishing"); not a release. Deprecated on 2026-11-30 with a message pointing to `@sstim/mcp@latest` |
 | `@sstim/mcp` | 0.2.0 | 2026-10-10 | First release, and the first MCP Registry entry |
 | `@sstim/mcp` | 0.3.0 | 2026-10-11 | The four proposal tools |
 | `@sstim/mcp` | 0.3.1 | 2026-11-27 | README only: it names the hosted endpoint and SSTIM 0.21.0 |
@@ -86,10 +86,21 @@ step: no workflow publishes on push.
    bin declared as `./server.mjs`, and only the dry run shows it.
 4. **Commit, then publish.** `twine upload dist/python/*`, and `npm publish`
    in `packages/sstim-js/` and `packages/sstim-mcp/` (both declare public
-   access). Every release so far used a maintainer's granular npm token. The
-   [npm workflow](../.github/workflows/publish-mcp-npm.yml) would publish
-   `@sstim/mcp` with provenance instead, but only once npm's trusted publisher
-   is configured, and it is not yet.
+   access). Every release so far was uploaded from a maintainer's machine, so
+   none carries provenance: PyPI lists no attestation for any `sstim` file,
+   and npm none for any version of either package. One workflow per package
+   publishes from `w3c-cg/sstim` main through trusted publishing instead, with
+   provenance, after running that package's tests and refusing a version the
+   registry already has:
+   [`publish-pypi.yml`](../.github/workflows/publish-pypi.yml) (built in the
+   flake's shell, as `make sstim-package-build` builds locally),
+   [`publish-core-npm.yml`](../.github/workflows/publish-core-npm.yml) and
+   [`publish-mcp-npm.yml`](../.github/workflows/publish-mcp-npm.yml). Start
+   one with `gh workflow run <file> -R w3c-cg/sstim --ref main`. Each fails at
+   the upload until its registry trusts it: on pypi.org, the `sstim` project's
+   publisher (owner `w3c-cg`, repository `sstim`, workflow `publish-pypi.yml`,
+   environment `pypi`); on npmjs.com, each package's (GitHub Actions, `w3c-cg`,
+   `sstim`, the workflow's file name). As of 2026-11-30 none is configured.
 5. **Push to both remotes** with `make push`, so the docs that name the new
    version go public with it.
 6. **MCP only, in this order.** Once npm serves the version, run

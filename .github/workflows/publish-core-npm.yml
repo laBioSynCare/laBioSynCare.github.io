@@ -1,0 +1,58 @@
+name: Publish SSTIM JavaScript client to npm
+
+# Explicit maintainer-controlled release; NEVER runs on ordinary pushes.
+# Configure @sstim/core Trusted Publisher for w3c-cg/sstim and this workflow
+# on npmjs.com before using. Does not publish from the legacy mirror.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'w3c-cg/sstim' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out canonical main
+        uses: actions/checkout@v6
+      - name: Install supported Node for npm Trusted Publishing
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Ensure npm supports OIDC
+        # The npm the MCP workflow pins: npm@latest became 12 on its own and
+        # changed `npm pack --json`.
+        run: npm install --global npm@11.21.0
+      - name: Check package identity and pending version
+        # Provenance is refused unless repository.url names this repository.
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import { readFileSync } from 'node:fs'
+          const p=JSON.parse(readFileSync('packages/sstim-js/package.json','utf8'))
+          assert.equal(p.name,'@sstim/core')
+          assert.equal(p.repository.url,'git+https://github.com/w3c-cg/sstim.git')
+          assert.equal(p.publishConfig.access,'public')
+          assert.ok(/^\d+\.\d+\.\d+$/.test(p.version))
+          NODE
+      - name: Install pinned repository dependencies
+        run: npm ci
+      - name: Test the client and its session builder
+        run: npm test -- --run packages/sstim-js
+      - name: Check package is not already published
+        working-directory: packages/sstim-js
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if npm view "@sstim/core@${version}" version --silent 2>/dev/null; then
+            echo "::error::Version ${version} is already on npm; refusing to republish"
+            exit 1
+          fi
+      - name: Publish public npm package through trusted OIDC
+        working-directory: packages/sstim-js
+        run: npm publish --access public
