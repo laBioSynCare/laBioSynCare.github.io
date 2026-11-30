@@ -283,7 +283,7 @@
           # Regenerate after any package-lock.json change:
           #   nix build 2>&1 | grep -A2 'specified:'
           # or: nix run nixpkgs#prefetch-npm-deps -- package-lock.json
-          npmDepsHash = "sha256-SRfDEUHCad/E2wPYaG09eRmjCPo9gJ1ClYpDvFck76I=";
+          npmDepsHash = "sha256-sNOmXvcjSe15boPQ0cDAAEaAuf3egqWQzh0e0t8SSYY=";
 
           nodejs = pkgs.nodejs_24;     # same major as the dev shell and CI
 

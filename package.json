@@ -15,8 +15,8 @@
   "dependencies": {
     "@comunica/query-sparql-rdfjs": "^5.4.1",
     "@picocss/pico": "^2.0.6",
-    "@sveltejs/adapter-static": "^3.0.10",
-    "@sveltejs/kit": "^2.57.1",
+    "@sveltejs/adapter-static": "^3.0.11",
+    "@sveltejs/kit": "^2.70.4",
     "cytoscape": "^3.30.0",
     "firebase": "^12.12.1",
     "n3": "^1.17.3",
