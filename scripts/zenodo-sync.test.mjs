@@ -12,6 +12,7 @@ import {
   derivedSubjectId,
   buildMetadata,
   changelogSection,
+  describe as describeRun,
   markdownToHtml,
   resolveSubject,
   resolveSubjects,
@@ -38,6 +39,40 @@ test('a mononym keeps its one name as the family name, with no empty given name'
     type: 'personal',
     family_name: 'Voltaire',
   })
+})
+
+test('an entry .zenodo.json marks as an organisation goes out whole, as one', () => {
+  // Zenodo files a name without a comma as a surname, so an organisation sent
+  // as a person reads as somebody called by its name. And an organisation's
+  // name may hold a comma that is not a family name's.
+  expect(asPerson({ name: 'Acme, Ltd', type: 'Sponsor', name_type: 'Organizational' })).toEqual({
+    person_or_org: { type: 'organizational', name: 'Acme, Ltd' },
+    role: { id: 'sponsor' },
+  })
+})
+
+test('a name type other than Personal or Organizational fails before anything is published', () => {
+  expect(asPerson({ name: 'Voltaire', name_type: 'Personal' }).person_or_org.type).toBe('personal')
+  expect(() => asPerson({ name: 'Acme', name_type: 'Organisational' })).toThrow(/name_type/)
+})
+
+test('every name without a comma in .zenodo.json says whether it is a person', () => {
+  // A single name is the ambiguous case: a person who goes by one name, or an
+  // organisation. Unmarked, it goes out as a person, so the file states which,
+  // or a sponsor could become somebody's surname without anyone noticing.
+  for (const entry of [...config.creators, ...(config.contributors ?? [])]) {
+    if (!entry.name.includes(',')) expect(entry, entry.name).toHaveProperty('name_type')
+  }
+})
+
+test('the dry run names an organisation as one', () => {
+  const metadata = {
+    title: 'T',
+    creators: [asPerson({ name: 'Fabbri, Renato' })],
+    contributors: [asPerson({ name: 'Acme', type: 'Sponsor', name_type: 'Organizational' })],
+    subjects: [],
+  }
+  expect(describeRun(metadata)).toContain('contributor Acme (organisation)  [sponsor]')
 })
 
 test('an unknown contributor role fails before anything is published', () => {

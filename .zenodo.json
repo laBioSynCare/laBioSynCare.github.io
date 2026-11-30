@@ -13,7 +13,7 @@
   "creators": [
     {
       "name": "Fabbri, Renato",
-      "affiliation": "IFSC-USP, ICMC-USP, BioSynCare.com",
+      "affiliation": "IFSC-USP, ICMC-USP, BioSynCare.com, Æterni Anima",
       "orcid": "0000-0002-9699-629X",
       "affiliations": [
         {
@@ -27,8 +27,18 @@
         },
         {
           "name": "BioSynCare.com"
+        },
+        {
+          "name": "Æterni Anima"
         }
       ]
+    }
+  ],
+  "contributors": [
+    {
+      "name": "BioSynCare",
+      "type": "Sponsor",
+      "name_type": "Organizational"
     }
   ],
   "keywords": [

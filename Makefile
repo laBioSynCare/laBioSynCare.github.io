@@ -825,13 +825,15 @@ zenodo-deposit:
 	node scripts/zenodo-deposit.mjs $(if $(VERSION),--version $(VERSION),) $(if $(PUBLISH),--publish,)
 
 ## Push .zenodo.json onto the already published record: title, description,
-## creators, free-text keywords, controlled-vocabulary subjects, related
+## creators and contributors (organisations as organisations), free-text
+## keywords, controlled-vocabulary subjects, related
 ## identifiers, the three licences, the software custom fields, and inclusion
 ## requests for the named communities. The DOI does not change and no new
 ## version appears. Dry run by default; pass PUBLISH=1 with ZENODO_TOKEN set to
 ## execute. Run it whenever .zenodo.json changes without a release (which is how
 ## the record went on saying "BSC Lab" after the rename) and after every
-## release, because a deposit cannot carry the licences or the custom fields.
+## release, because a deposit cannot carry the licences, the custom fields or
+## an organisation.
 zenodo-sync:
 	node scripts/zenodo-sync.mjs $(if $(RECORD),--record $(RECORD),) $(if $(PUBLISH),--publish,)
 

@@ -67,12 +67,58 @@ export function parentRecordId(voidTtl) {
  * one id, which is why a deposit alone leaves the record saying CC BY 4.0.
  * `scripts/zenodo-sync.mjs` sends both, and the deposit prints a reminder to
  * run it.
+ *
+ * Organisations among the creators and contributors stay out too. Zenodo
+ * records every name that arrives through the legacy schema as a person's: the
+ * legacy deserializer in zenodo-rdm (`PersonSchema` in
+ * site/zenodo_rdm/legacy/deserializers/metadata.py) fixes the type at
+ * "personal" whatever is sent, and files a name without a comma as a surname.
+ * A sponsor deposited that way would be published, and registered with
+ * DataCite, as a person called by the organisation's name. The deposit sends
+ * people only, and the sync adds each organisation as one.
  */
 export const NOT_LEGACY_METADATA = ['custom_fields', 'licenses']
+
+/**
+ * Whether a creator or contributor in `.zenodo.json` is a person or an
+ * organisation.
+ *
+ * The legacy schema has no field for this, so the file borrows DataCite's
+ * `nameType`: an entry with `"name_type": "Organizational"` is an organisation,
+ * and every other entry is a person. Nothing is inferred from the name, because
+ * a person may go by one name and an organisation's name may hold a comma. A
+ * value that is neither, such as "Organisational", stops the run rather than
+ * quietly making a person.
+ */
+export function nameType(entry) {
+  const type = (entry.name_type ?? 'Personal').toLowerCase()
+  if (type !== 'personal' && type !== 'organizational') {
+    throw new Error(
+      `.zenodo.json: ${entry.name} has name_type ${entry.name_type}; use Personal or Organizational`,
+    )
+  }
+  return type
+}
+
+/** The names of the organisations among the creators and contributors. */
+export const organisations = (zenodoJson) =>
+  [...(zenodoJson.creators ?? []), ...(zenodoJson.contributors ?? [])]
+    .filter((entry) => nameType(entry) === 'organizational')
+    .map((entry) => entry.name)
 
 export function depositMetadata({ zenodoJson, version, publicationDate }) {
   const metadata = { ...zenodoJson, version, publication_date: publicationDate }
   for (const key of NOT_LEGACY_METADATA) delete metadata[key]
+  for (const key of ['creators', 'contributors']) {
+    const people = (metadata[key] ?? [])
+      .filter((entry) => nameType(entry) === 'personal')
+      .map((entry) => Object.fromEntries(Object.entries(entry).filter(([field]) => field !== 'name_type')))
+    if (people.length) metadata[key] = people
+    else delete metadata[key]
+  }
+  if (!metadata.creators) {
+    throw new Error('zenodo-deposit: .zenodo.json names no creator the legacy schema can record')
+  }
   return { metadata }
 }
 
@@ -161,11 +207,19 @@ async function main() {
 
   if (!version) throw new Error('zenodo-deposit: pass --version, or set it in CITATION.cff')
 
+  // Built before anything touches the network, so a file the legacy schema
+  // cannot carry stops the run here, not after a draft exists.
+  const payload = depositMetadata({ zenodoJson, version, publicationDate })
+  const heldBack = organisations(zenodoJson)
+
   console.log(`zenodo-deposit: ${zenodoJson.title}`)
   console.log(`  version        ${version} (${publicationDate})`)
   console.log(`  builds on      ${parentDoi} (record ${parent})`)
   console.log(`  archive        ${archiveName(version)}`)
   console.log(`  supplement to  ${zenodoJson.related_identifiers?.find((r) => r.relation === 'isSupplementTo')?.identifier}`)
+  if (heldBack.length) {
+    console.log(`  held back      ${heldBack.join(', ')} (organisations; the sync adds them)`)
+  }
 
   const tagExists = (() => {
     try {
@@ -249,7 +303,7 @@ async function main() {
   await api(`/deposit/depositions/${draft.id}`, {
     token,
     method: 'PUT',
-    body: depositMetadata({ zenodoJson, version, publicationDate }),
+    body: payload,
   })
 
   const published = await api(`/deposit/depositions/${draft.id}/actions/publish`, {
@@ -266,6 +320,10 @@ async function main() {
   console.log('\n  Then `make zenodo-sync PUBLISH=1`. This deposit could not send the')
   console.log('  three-licence rights block or the software custom fields, so the record')
   console.log('  currently says CC BY 4.0 alone. The sync restores them.')
+  if (heldBack.length) {
+    console.log(`  It also adds ${heldBack.join(', ')}, which the deposit left out because`)
+    console.log('  the legacy schema would have recorded an organisation as a person.')
+  }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {

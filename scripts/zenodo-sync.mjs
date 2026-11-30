@@ -31,7 +31,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { parentRecordId } from './zenodo-deposit.mjs'
+import { nameType, parentRecordId } from './zenodo-deposit.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const API = 'https://zenodo.org/api'
@@ -75,11 +75,20 @@ const ROLE_IDS = new Set([
  * looking at it, and a name typed the other way round is silently recorded with
  * the given name as the surname. Splitting here means `.zenodo.json` is the only
  * place it can go wrong.
+ *
+ * An organisation is not split: it goes out as `{type: 'organizational', name}`.
+ * Which entries are organisations is for `.zenodo.json` to say (`nameType`), not
+ * for this code, which names none.
  */
 export function asPerson(entry, { defaultRole } = {}) {
-  const [family, given] = entry.name.split(/,(.*)/s).map((part) => part.trim())
-  const person = { type: 'personal', family_name: family }
-  if (given) person.given_name = given
+  let person
+  if (nameType(entry) === 'organizational') {
+    person = { type: 'organizational', name: entry.name }
+  } else {
+    const [family, given] = entry.name.split(/,(.*)/s).map((part) => part.trim())
+    person = { type: 'personal', family_name: family }
+    if (given) person.given_name = given
+  }
   if (entry.orcid) person.identifiers = [{ scheme: 'orcid', identifier: entry.orcid }]
 
   const out = { person_or_org: person }
@@ -416,8 +425,10 @@ export async function resolveSubjects(subjects = [], search = defaultSearch) {
 
 /** A readable rendering of what would be sent, and of what it replaces. */
 export function describe(metadata, { current, customFields } = {}) {
-  const named = (person) =>
-    `${person.person_or_org.family_name}, ${person.person_or_org.given_name ?? ''}`
+  const named = ({ person_or_org: who }) =>
+    who.type === 'organizational'
+      ? `${who.name} (organisation)`
+      : `${who.family_name}, ${who.given_name ?? ''}`
   const free = metadata.subjects.filter((s) => s.subject)
   const linked = metadata.subjects.filter((s) => s.id)
   const was = (label, before, after) =>

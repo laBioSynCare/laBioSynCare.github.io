@@ -82,8 +82,9 @@ export function buildCodemeta({ cff, voidTtl, links }) {
   const releaseVersion = voidTtl.match(/dcat:version\s+"([^"]+)"/)?.[1]
   const repository = externalLink(links, 'GITHUB_URL')
   const group = externalLink(links, 'W3C_GROUP_URL')
+  const sponsor = externalLink(links, 'BIOSYNCARE_URL')
 
-  const missing = Object.entries({ conceptDoi, versionDoi, releaseVersion, repository, group })
+  const missing = Object.entries({ conceptDoi, versionDoi, releaseVersion, repository, group, sponsor })
     .filter(([, value]) => !value)
     .map(([name]) => name)
   if (missing.length > 0) {
@@ -123,6 +124,14 @@ export function buildCodemeta({ cff, voidTtl, links }) {
       '@type': 'Organization',
       name: 'W3C Sensory Stimulation Vocabulary Community Group',
       url: group,
+    },
+    // BioSynCare supports SSTIM's development, and the Zenodo record names it as
+    // sponsor. A funder of the work, not its owner, its publisher or its
+    // reference implementation (CLAUDE.md §1, §11).
+    funder: {
+      '@type': 'Organization',
+      name: 'BioSynCare',
+      url: sponsor,
     },
     keywords: cffKeywords(cff),
     programmingLanguage: ['JavaScript', 'Svelte', 'Python'],

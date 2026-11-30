@@ -4,7 +4,13 @@ import { fileURLToPath } from 'node:url'
 
 import { expect, test } from 'vitest'
 
-import { archiveName, depositMetadata, parentRecordId, preflight } from './zenodo-deposit.mjs'
+import {
+  archiveName,
+  depositMetadata,
+  organisations,
+  parentRecordId,
+  preflight,
+} from './zenodo-deposit.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => readFileSync(resolve(ROOT, p), 'utf8')
@@ -68,4 +74,40 @@ test('the deposit payload drops the keys the legacy endpoint does not know', () 
   // The controlled-vocabulary subjects, by contrast, are legacy fields and must
   // survive: they are the part of the record that lives in no other file.
   expect(payload.metadata.subjects.length).toBe(zenodoJson.subjects.length)
+})
+
+test('an organisation never reaches the legacy deposit, which can only record people', () => {
+  // zenodo-rdm's legacy deserializer types every creator and contributor as
+  // "personal", so a sponsor sent through it would be published as a person.
+  // The sync adds it, as an organisation, after the deposit.
+  const zenodoJson = {
+    creators: [{ name: 'Fabbri, Renato', name_type: 'Personal' }],
+    contributors: [
+      { name: 'Doe, Jane', type: 'Other' },
+      { name: 'Acme', type: 'Sponsor', name_type: 'Organizational' },
+    ],
+  }
+  const { metadata } = depositMetadata({ zenodoJson, version: '9.9.9', publicationDate: '2026-01-01' })
+  expect(metadata.creators).toEqual([{ name: 'Fabbri, Renato' }])
+  expect(metadata.contributors).toEqual([{ name: 'Doe, Jane', type: 'Other' }])
+  expect(organisations(zenodoJson)).toEqual(['Acme'])
+
+  // With nobody left to list, the key goes rather than an empty list.
+  const sponsorOnly = { ...zenodoJson, contributors: [zenodoJson.contributors[1]] }
+  expect(depositMetadata({ zenodoJson: sponsorOnly, version: '9.9.9' }).metadata).not.toHaveProperty(
+    'contributors',
+  )
+})
+
+test('the real deposit payload names none of its organisations and carries no marker', () => {
+  const zenodoJson = JSON.parse(read('.zenodo.json'))
+  const { metadata } = depositMetadata({ zenodoJson, version: '9.9.9', publicationDate: '2026-01-01' })
+  const sent = [...metadata.creators, ...(metadata.contributors ?? [])]
+  for (const name of organisations(zenodoJson)) expect(sent.map((entry) => entry.name)).not.toContain(name)
+  for (const entry of sent) expect(entry).not.toHaveProperty('name_type')
+})
+
+test('a deposit that would name no creator stops before the network', () => {
+  const zenodoJson = { creators: [{ name: 'Acme', name_type: 'Organizational' }] }
+  expect(() => depositMetadata({ zenodoJson, version: '9.9.9' })).toThrow(/no creator/)
 })
