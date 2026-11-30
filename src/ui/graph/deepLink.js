@@ -316,4 +316,48 @@ export function neighbourhoodIds(elements, seeds, depth = 1, {
   return reached
 }
 
+// ── Room for edge labels in a fold ──────────────────────────────────────────
+// An edge's label sits midway along the edge, between the outlines of the two
+// nodes it joins. The force layout keeps no promise about that gap, and in a
+// small fold of large nodes it can come out shorter than the label, which the
+// nodes then cover ("elated" for "related"). Spreading the fold evenly about
+// its centre keeps its shape and gives each labelled edge its room.
+
+/** Width an edge label (9 px) takes per character, and its halo and margin. */
+export const EDGE_LABEL_CHAR_PX = 5.5
+export const EDGE_LABEL_ROOM_PX = 16
+
+/** Two nodes laid almost on top of each other must not blow the fold up. */
+export const MAX_LABEL_ROOM_SCALE = 4
+
+/**
+ * The factor, at least 1, to spread node positions by, about their centre,
+ * so that every labelled edge has room for its label between the outlines it
+ * joins. Scaling positions leaves node sizes and edge directions as they are,
+ * so each gap grows by exactly the factor's share of its edge.
+ *
+ * @param {Array<{ from: { x: number, y: number, halfWidth: number, halfHeight: number },
+ *                 to: { x: number, y: number, halfWidth: number, halfHeight: number },
+ *                 label?: string }>} edges positions and half sizes of the
+ *   two ends, and the label as drawn ('' when none is)
+ * @returns {number}
+ */
+export function labelRoomScale(edges) {
+  let scale = 1
+  for (const { from, to, label } of edges ?? []) {
+    if (!label) continue
+    const dx = to.x - from.x
+    const dy = to.y - from.y
+    const distance = Math.hypot(dx, dy)
+    if (!distance) continue
+    // From a node's centre to its outline along the edge, for its box.
+    const reach = ({ halfWidth, halfHeight }) => Math.min(
+      dx ? (halfWidth * distance) / Math.abs(dx) : Infinity,
+      dy ? (halfHeight * distance) / Math.abs(dy) : Infinity)
+    const needed = reach(from) + reach(to) + label.length * EDGE_LABEL_CHAR_PX + EDGE_LABEL_ROOM_PX
+    scale = Math.max(scale, needed / distance)
+  }
+  return Math.min(scale, MAX_LABEL_ROOM_SCALE)
+}
+
 export { FLASH_SAFE_MAX_HZ }

@@ -19,6 +19,10 @@ import {
   neighbourhoodIds,
   MAX_DEPTH,
   HUB_LIMIT,
+  labelRoomScale,
+  EDGE_LABEL_CHAR_PX,
+  EDGE_LABEL_ROOM_PX,
+  MAX_LABEL_ROOM_SCALE,
 } from './deepLink.js'
 import { PREFIXES, SSTIM } from '../../rdf/namespaces.js'
 
@@ -269,5 +273,39 @@ describe('neighbourhoodIds', () => {
 
   it('drops a seed the caller does not allow rather than forcing it in', () => {
     expect(neighbourhoodIds(elements, ['a'], 1, { nodeAllowed: (id) => id !== 'a' }).size).toBe(0)
+  })
+})
+
+describe('labelRoomScale', () => {
+  const box = (x, y, halfWidth = 30, halfHeight = 10) => ({ x, y, halfWidth, halfHeight })
+  const width = (label) => label.length * EDGE_LABEL_CHAR_PX + EDGE_LABEL_ROOM_PX
+
+  it('spreads a fold just enough for a label hidden between two close nodes', () => {
+    // Centres 100 apart, outlines 40 apart: "related" needs more than that.
+    const scale = labelRoomScale([{ from: box(0, 0), to: box(100, 0), label: 'related' }])
+    expect(scale).toBeCloseTo((30 + 30 + width('related')) / 100, 6)
+    // After spreading, the gap between the outlines holds the label exactly.
+    expect(100 * scale - 60).toBeCloseTo(width('related'), 6)
+  })
+
+  it('measures a vertical edge against the nodes\' heights', () => {
+    const scale = labelRoomScale([{ from: box(0, 0), to: box(0, 50), label: 'narrower' }])
+    expect(scale).toBeCloseTo((10 + 10 + width('narrower')) / 50, 6)
+  })
+
+  it('leaves a fold alone when every label already fits, or nothing is labelled', () => {
+    expect(labelRoomScale([{ from: box(0, 0), to: box(500, 0), label: 'related' }])).toBe(1)
+    expect(labelRoomScale([{ from: box(0, 0), to: box(40, 0), label: '' }])).toBe(1)
+    expect(labelRoomScale([])).toBe(1)
+  })
+
+  it('takes the edge that needs the most room, and never spreads without limit', () => {
+    const edges = [
+      { from: box(0, 0), to: box(100, 0), label: 'related' },
+      { from: box(0, 0), to: box(0, 100), label: 'characteristic delivery medium' },
+    ]
+    expect(labelRoomScale(edges)).toBeCloseTo((10 + 10 + width('characteristic delivery medium')) / 100, 6)
+    expect(labelRoomScale([{ from: box(0, 0), to: box(0.5, 0), label: 'related' }])).toBe(MAX_LABEL_ROOM_SCALE)
+    expect(labelRoomScale([{ from: box(3, 3), to: box(3, 3), label: 'related' }])).toBe(1)
   })
 })

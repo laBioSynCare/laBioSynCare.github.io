@@ -11,7 +11,7 @@
   import {
     parseViewParams, formatZoomParam, pulseSchedule, qualifyArrivalHash,
     focusOnArrival, focusParamFor, propertyEnds, propertyFocusPositions,
-    parseDepthParam, neighbourhoodIds, DEPTH_PARAM,
+    parseDepthParam, neighbourhoodIds, labelRoomScale, DEPTH_PARAM,
     MIN_ZOOM, MAX_ZOOM,
   } from './deepLink.js'
   import { readDraftLinkFrom, decodeDraftLink, draftFileText } from './draftLink.js'
@@ -1317,6 +1317,33 @@
     focusLayoutId = key
     focusLayoutDepth = focusDepth
     targets.layout({ ...COSE_OPTIONS, fit: false }).run()
+    spreadForEdgeLabels(targets)
+  }
+
+  // The force layout keeps no promise about the gap an edge's label sits in,
+  // so a fold of a few large nodes can hide its labels under them. The fold is
+  // spread evenly about its centre until each labelled edge has room
+  // (labelRoomScale in deepLink.js); the fit that follows absorbs the size.
+  function spreadForEdgeLabels(targets) {
+    const nodes = targets.nodes()
+    if (nodes.length < 2) return
+    const box = (node) => {
+      const { x, y } = node.position()
+      return { x, y, halfWidth: node.outerWidth() / 2, halfHeight: node.outerHeight() / 2 }
+    }
+    const scale = labelRoomScale(targets.edges().map((edge) => ({
+      from: box(edge.source()),
+      to: box(edge.target()),
+      label: edge.style('label'),
+    })))
+    if (scale <= 1) return
+    const bounds = nodes.boundingBox()
+    const midX = (bounds.x1 + bounds.x2) / 2
+    const midY = (bounds.y1 + bounds.y2) / 2
+    nodes.positions((node) => {
+      const { x, y } = node.position()
+      return { x: midX + (x - midX) * scale, y: midY + (y - midY) * scale }
+    })
   }
 
   // The proposal's fold: everything it introduces, and the context around it.
