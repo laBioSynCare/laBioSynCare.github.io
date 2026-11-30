@@ -129,10 +129,10 @@ Progress against these is tracked in
 ## Dependency advisories
 
 `npm audit` and GitHub's Dependabot alerts are not empty. What they report, and
-why each is left, as measured on 2026-11-30 (`npm audit`: four high entries
-from Firebase, one high, one moderate and one low from SvelteKit; Dependabot:
-six open alerts on `w3c-cg/sstim` and eleven on the legacy origin, whose extra
-five concern the same packages):
+why each is left, as measured on 2026-11-30 after the SvelteKit patch releases
+(`npm audit`: four high entries from Firebase, and one high and two low from
+SvelteKit; Dependabot: three open alerts on `w3c-cg/sstim` and eight on the
+legacy origin, whose extra five concern the same packages):
 
 - **`@grpc/grpc-js` below 1.13.6** (high, four entries through `firebase`).
   `@firebase/firestore` pins `~1.9` in every Firebase release up to 13.2, so no
@@ -142,19 +142,19 @@ five concern the same packages):
   names. Its two advisories concern gRPC servers (`getAuthContext` and handler
   error messages), and Firestore is only ever a client. Revisit when a
   Firebase release depends on a fixed version.
-- **SvelteKit 2.70.3 and `adapter-static` 3.0.10** (`npm audit`: high on the
-  kit, moderate on the adapter, low on `cookie`; Dependabot: one high and four
-  medium, opened 14 to 16 November). The advisories concern remote functions
-  (a form-data DoS, `query.batch` collisions), `adapter-node` and `reroute`,
-  enhanced form submission, a `cache-control` header passed to `setHeaders` in
-  a prerendered page, route config `adapter-static` generates for Vercel, and
-  protocol-relative module imports during server-side route resolution. The
-  site is prerendered by `adapter-static` to GitHub Pages: no remote functions
-  (no `*.remote.*` file), no server route or server hook, no `reroute`, no
-  enhanced form, no `setHeaders` call, no cookie API and no Vercel deployment,
-  so none applies. Patch releases (kit 2.70.4, adapter-static 3.0.11) clear
-  several; take them with the next dependency refresh, which also needs the
-  flake's `npmDepsHash`. The rest need SvelteKit 3, which needs Vite 8 and
+- **SvelteKit 2.70.4** (`npm audit`: high on the kit, and low on `cookie` and,
+  through the kit, on `adapter-static`; Dependabot on `w3c-cg/sstim`: one high
+  and one medium). The patch releases taken on 2026-11-30 (kit 2.70.3 to
+  2.70.4, `adapter-static` 3.0.10 to 3.0.11) closed three medium alerts:
+  `adapter-node` and `reroute`, protocol-relative module imports during
+  server-side route resolution, and the route config `adapter-static`
+  generates for Vercel. What remains concerns remote functions (a form-data
+  DoS, `query.batch` collisions), enhanced form submission, a `cache-control`
+  header passed to `setHeaders` in a prerendered page, and `cookie`. The site
+  is prerendered by `adapter-static` to GitHub Pages: no remote functions (no
+  `*.remote.*` file), no server route or server hook, no enhanced form, no
+  `setHeaders` call and no cookie API, so none applies. Clearing them needs
+  SvelteKit 3.1.1 or later, which needs Vite 8 and
   `@sveltejs/vite-plugin-svelte` 7.
 - **`zod` below 4.6.6** (high, Dependabot, in
   `services/sstim-mcp-remote/package.json`): validating oversized constrained
