@@ -9,7 +9,7 @@
 
 <https://w3id.org/sstim/implementation/bsclab> a sstim:SensoryStimulationImplementation, prov:SoftwareAgent ;
     rdfs:label "BSC Lab" ;
-    dct:description "Open research/reference implementation and knowledge platform for the BSC framework. Developed and maintained within the Æterni Anima initiative." ;
+    dct:description "Open research/reference implementation and knowledge platform for the BSC framework. Developed and maintained within the Æterni Anima group." ;
     dct:creator <https://orcid.org/0000-0002-9699-629X> ;
     dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
     dct:created "2026-06-17"^^xsd:date ;
@@ -24,7 +24,7 @@
     a sstim:SensoryStimulationImplementation, prov:SoftwareAgent,
         schema:SoftwareApplication ;
     rdfs:label "Patch Studio"@en ;
-    dct:description "The real-time multisensory authoring and preview component of BSC Lab; distinct from the SSTIM Patch Studio ontology module that describes its reproducible parameters. Developed and maintained within the Æterni Anima initiative."@en ;
+    dct:description "The real-time multisensory authoring and preview component of BSC Lab; distinct from the SSTIM Patch Studio ontology module that describes its reproducible parameters. Developed and maintained within the Æterni Anima group."@en ;
     dct:creator <https://orcid.org/0000-0002-9699-629X> ;
     dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
     dct:created "2026-07-17"^^xsd:date ;
@@ -37,7 +37,7 @@
 
 <https://w3id.org/sstim/implementation/biosyncare> a sstim:SensoryStimulationImplementation, prov:SoftwareAgent ;
     rdfs:label "BioSynCare" ;
-    dct:description "Commercial application implementation for the BSC framework; its curated catalog is private and is not loaded by BSC Lab. A product of the Æterni Anima initiative, which is responsible for it; there is no separate BioSynCare organization." ;
+    dct:description "Commercial application implementation for the BSC framework; its curated catalog is private and is not loaded by BSC Lab. A product of the Æterni Anima group, which is responsible for it; there is no separate BioSynCare organization." ;
     dct:creator <https://orcid.org/0000-0002-9699-629X> ;
     dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
     dct:created "2026-06-17"^^xsd:date ;
