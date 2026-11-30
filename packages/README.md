@@ -39,6 +39,7 @@ registries show should catch up.
 | `@sstim/mcp` | 0.3.0 | 2026-10-11 | The four proposal tools |
 | `@sstim/mcp` | 0.3.1 | 2026-11-27 | README only: it names the hosted endpoint and SSTIM 0.21.0 |
 | `@sstim/mcp` | 0.3.2 | 2026-11-29 | Under the 2026-07-28 protocol, `tools/list` carries the required `ttlMs` and `cacheScope`; Glama's Inspector rejected the tool list without them |
+| `@sstim/mcp` | 0.3.3 | 2026-11-30 | The 2025 path's `tools/list` carries the cache hints too: `mcp-proxy`, which Glama runs, relays a 2025 reply to 2026 clients |
 
 Dates are the registries' own upload times. The publications are recorded in
 more detail in [`ADOPTION.md`](../docs/ecosystem/ADOPTION.md) §3 C for the

@@ -111,10 +111,10 @@ export const MANUAL_CHAPTERS = [
     examples:[
       {title:'Install the MCP server in VS Code/Copilot',goal:'Make SSTIM terms available to your coding assistant with no SSTIM checkout.',
        steps:['Ensure Node.js 20+ and npx are installed.','Put the following JSON in your project’s .vscode/mcp.json, start the server from VS Code’s MCP command palette, then enable its tools in Copilot Agent.'],
-       language:'json',code:'{\n  "servers": {\n    "sstim": {\n      "type": "stdio",\n      "command": "npx",\n      "args": ["--yes", "@sstim/mcp@0.3.2"]\n    }\n  }\n}'},
+       language:'json',code:'{\n  "servers": {\n    "sstim": {\n      "type": "stdio",\n      "command": "npx",\n      "args": ["--yes", "@sstim/mcp@0.3.3"]\n    }\n  }\n}'},
       {title:'Install in Codex, Claude Code or Cursor',goal:'Reuse the same public package from another AI coding client.',
        steps:['For Codex (CLI and VS Code extension), append this to ~/.codex/config.toml.', 'Claude Code: use claude mcp add. Cursor: use .cursor/mcp.json with mcpServers instead of VS Code’s servers.'],
-       language:'toml',code:'[mcp_servers.sstim]\ncommand = "npx"\nargs = ["--yes", "@sstim/mcp@0.3.2"]',
+       language:'toml',code:'[mcp_servers.sstim]\ncommand = "npx"\nargs = ["--yes", "@sstim/mcp@0.3.3"]',
        links:[{label:'All client-specific configurations',href:'https://github.com/w3c-cg/sstim/tree/main/packages/sstim-mcp/examples'}]},
       {title:'Connect without installing anything',goal:'Use SSTIM from a client that accepts a remote MCP server, with no Node.js or local process.',
        steps:['Add the hosted, read-only endpoint https://sstim-mcp.netlify.app/mcp (Streamable HTTP). It offers the four knowledge tools and none of the proposal tools.', 'In ChatGPT, add SSTIM Reference from the plugin directory. In Claude, add the URL as a custom connector; in Claude Code, run the command below.'],
