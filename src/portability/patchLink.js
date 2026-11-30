@@ -24,6 +24,9 @@
 //    already hold to.
 
 import { assertPatchStudioPatch } from './patchModel.js'
+import {
+  canonical, deflate, fromBase64Url, inflateBounded, linkPayload, shortSum, toBase64Url,
+} from './linkCodec.js'
 
 /** Fragment key: `#patch=…`. */
 export const PATCH_LINK_PARAM = 'patch'
@@ -51,102 +54,11 @@ export const MAX_LINK_CHARS = 8000
  */
 export const MAX_DECODED_BYTES = 512 * 1024
 
-const COMPRESSION_FORMAT = 'deflate-raw'
-
-// ── encoding primitives ─────────────────────────────────────────────────────
-
-/** Stable stringify, so the checksum does not depend on key insertion order. */
-function canonical(value) {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null'
-  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`
-  const keys = Object.keys(value).sort()
-  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`
-}
-
-async function sha256Hex(text) {
-  const bytes = new TextEncoder().encode(text)
-  const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes)
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
-}
-
-/**
- * Short integrity tag over the canonical patch.
- *
- * Eight hex characters, not sixty-four: this detects the truncation and
- * paste-mangling a URL actually suffers, and it is not a security boundary —
- * the checksum travels beside the data it describes, so anyone who can alter
- * one can alter the other. Validation, not the checksum, is what makes a
- * received patch safe.
- */
-async function shortSum(patch) {
-  return (await sha256Hex(canonical(patch))).slice(0, 8)
-}
-
-/** base64url: URL-safe alphabet, no padding. */
-function toBase64Url(bytes) {
-  let binary = ''
-  for (const byte of bytes) binary += String.fromCharCode(byte)
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-}
-
-function fromBase64Url(text) {
-  const normalised = text.replace(/-/g, '+').replace(/_/g, '/')
-  const padded = normalised + '='.repeat((4 - (normalised.length % 4)) % 4)
-  const binary = atob(padded)
-  const bytes = new Uint8Array(binary.length)
-  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i)
-  return bytes
-}
-
-function assertCompressionAvailable() {
-  if (typeof CompressionStream !== 'function' || typeof DecompressionStream !== 'function') {
-    throw new Error('This browser cannot compress patch links. Use Download instead.')
-  }
-}
-
-async function deflate(text) {
-  assertCompressionAvailable()
-  const stream = new Blob([text]).stream().pipeThrough(new CompressionStream(COMPRESSION_FORMAT))
-  return new Uint8Array(await new Response(stream).arrayBuffer())
-}
-
-/**
- * Inflate with a hard output ceiling.
- *
- * Reads chunk by chunk and aborts the moment the running total exceeds the cap,
- * so a decompression bomb costs one chunk rather than the whole expansion.
- */
-async function inflateBounded(bytes, limit) {
-  assertCompressionAvailable()
-  const stream = new Blob([bytes]).stream()
-    .pipeThrough(new DecompressionStream(COMPRESSION_FORMAT))
-  const reader = stream.getReader()
-
-  const chunks = []
-  let total = 0
-  try {
-    for (;;) {
-      const { done, value } = await reader.read()
-      if (done) break
-      total += value.length
-      if (total > limit) {
-        await reader.cancel()
-        throw new Error('This link expands to more data than a patch may contain.')
-      }
-      chunks.push(value)
-    }
-  } finally {
-    reader.releaseLock?.()
-  }
-
-  const out = new Uint8Array(total)
-  let offset = 0
-  for (const chunk of chunks) {
-    out.set(chunk, offset)
-    offset += chunk.length
-  }
-  return new TextDecoder().decode(out)
-}
+// The encoding itself (canonical JSON, checksum, deflate, base64url and the
+// bounded inflate) lives in linkCodec.js, shared with the Graph Navigator's
+// proposal links. The wording a person reads stays here.
+const UNAVAILABLE = 'This browser cannot compress patch links. Use Download instead.'
+const TOO_LARGE = 'This link expands to more data than a patch may contain.'
 
 // ── the public surface ──────────────────────────────────────────────────────
 
@@ -166,7 +78,7 @@ export async function encodePatchLink(patchExport) {
 
   const patch = JSON.parse(JSON.stringify(patchExport))
   const envelope = { v: PATCH_LINK_VERSION, sum: await shortSum(patch), patch }
-  const compressed = await deflate(canonical(envelope))
+  const compressed = await deflate(canonical(envelope), UNAVAILABLE)
   const value = `${PATCH_LINK_VERSION}.${toBase64Url(compressed)}`
 
   if (value.length > MAX_LINK_CHARS) {
@@ -188,27 +100,22 @@ export async function encodePatchLink(patchExport) {
 export async function decodePatchLink(value) {
   if (typeof value !== 'string' || !value) throw new Error('This link carries no patch.')
 
-  const separator = value.indexOf('.')
-  if (separator === -1) throw new Error('This is not a patch link.')
-
-  const version = Number(value.slice(0, separator))
-  if (version !== PATCH_LINK_VERSION) {
-    throw new Error(
-      `This link was made by a newer version of SSTIM Workbench (format ${value.slice(0, separator)}).`,
-    )
-  }
-
-  // Refuse oversized input before decoding it. Cheap, and it means a hostile
-  // link cannot make us allocate merely by being long.
-  if (value.length > MAX_LINK_CHARS * 4) throw new Error('This patch link is too long to read.')
+  // Refuse oversized input before decoding it, so a hostile link cannot make
+  // us allocate merely by being long, and an unknown format before reading
+  // its payload.
+  const payload = linkPayload(value, {
+    version: PATCH_LINK_VERSION, maxChars: MAX_LINK_CHARS * 4, noun: 'patch',
+  })
 
   let envelope
   try {
-    envelope = JSON.parse(await inflateBounded(fromBase64Url(value.slice(separator + 1)), MAX_DECODED_BYTES))
+    envelope = JSON.parse(await inflateBounded(fromBase64Url(payload), {
+      limit: MAX_DECODED_BYTES, tooLarge: TOO_LARGE, unavailable: UNAVAILABLE,
+    }))
   } catch (error) {
     // Preserve the bomb-guard message; everything else is indistinguishable
     // corruption from the reader's point of view.
-    if (/expands to more data/.test(error.message)) throw error
+    if (error.message === TOO_LARGE) throw error
     throw new Error('This patch link is damaged or incomplete.')
   }
 

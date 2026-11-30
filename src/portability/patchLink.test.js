@@ -133,6 +133,11 @@ describe('input from outside is treated as hostile', () => {
     await expect(decodePatchLink('9.AAAA')).rejects.toThrow(/newer version/)
   })
 
+  it('refuses a long or strange link without repeating it back', async () => {
+    await expect(decodePatchLink(`${'7'.repeat(40_000)}.abc`)).rejects.toThrow(/^This patch link is too long to read\.$/)
+    await expect(decodePatchLink('<b>hi</b>.abc')).rejects.toThrow(/^This is not a patch link\.$/)
+  })
+
   it('rejects something that is not a link at all', async () => {
     await expect(decodePatchLink('not-a-link')).rejects.toThrow(/not a patch link/)
     await expect(decodePatchLink('')).rejects.toThrow(/carries no patch/)

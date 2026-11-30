@@ -7,7 +7,9 @@
   import { publicNameFor } from '../../rdf/annotations/annotationRdf.js'
   import { contributionRoute, normalizeSstimIri } from '../contribute/issueDraft.js'
 
-  const { target, between } = $props()
+  // `notes: false` renders only `between`: for an entry proposed in a link,
+  // which has no SSTIM identity yet to annotate or to suggest a correction to.
+  const { target, between, notes = true } = $props()
 
   let auth = $state(pendingState('anonymous'))
   let annotations = $state([])
@@ -190,14 +192,16 @@
 </script>
 
 <div class="annotations">
-  {#if target?.iri && normalizeSstimIri(target.iri)}
+  {#if notes && target?.iri && normalizeSstimIri(target.iri)}
     <p class="feedback-link">
       <a href={contributionRoute(target.iri, target.recordLabel ?? target.label)}>
         Suggest an improvement to this entry
       </a>
     </p>
   {/if}
-  {#if !auth.ready}
+  {#if !notes}
+    <!-- Nothing to annotate: see the `notes` prop. -->
+  {:else if !auth.ready}
     <p class="status"><small>Loading…</small></p>
   {:else}
     {#if !identityCapabilities().canSignIn}
@@ -263,7 +267,7 @@
     </div>
   {/if}
 
-  {#if annotations.length}
+  {#if notes && annotations.length}
     <ul class="notes-list">
       {#each annotations as annotation (annotation.id)}
         {@const isMine = isOwnAnnotation(annotation)}

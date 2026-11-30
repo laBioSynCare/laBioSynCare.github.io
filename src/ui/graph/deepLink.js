@@ -235,4 +235,85 @@ export function pulseDurationMs({ steady = false } = {}) {
   return steps[steps.length - 1].at
 }
 
+// ── Neighbourhood depth ─────────────────────────────────────────────────────
+// How far a folded view reaches. One hop is a node and what touches it. Two
+// adds what touches those, which is the context a reader needs to judge where
+// a proposed term sits: its parent's parent, the other members of its scheme.
+export const DEPTH_PARAM = 'depth'
+export const MAX_DEPTH = 2
+
+// Past the first hop, a node with more connections than this is shown but not
+// walked through. A class reached at hop one would otherwise bring every one
+// of its instances with it, and two hops from a protocol would be the catalog.
+export const HUB_LIMIT = 16
+
+/**
+ * The `?depth=` a link states, clamped to what the navigator draws, or null
+ * when it states none (or nothing usable). Separate from parseViewParams so
+ * that function's contract, which shared links already depend on, is unchanged.
+ * @param {string} search `window.location.search`
+ * @returns {number|null}
+ */
+export function parseDepthParam(search) {
+  const raw = new URLSearchParams(search ?? '').get(DEPTH_PARAM)
+  if (raw === null || raw.trim() === '') return null
+  const depth = Number(raw)
+  return Number.isInteger(depth) && depth >= 1 ? Math.min(depth, MAX_DEPTH) : null
+}
+
+/**
+ * The nodes within `depth` hops of `seeds`.
+ *
+ * Walks only the edges `edgeVisible` admits, between nodes `nodeAllowed`
+ * admits, so a fold never crosses a filter the reader set. At depth 1 with a
+ * single seed this is exactly the neighbourhood the focus button has always
+ * drawn. Seeds the caller does not allow are dropped rather than forced in.
+ *
+ * @param {Array<{ data?: object }>} elements graph elements
+ * @param {Iterable<string>} seeds node ids to start from
+ * @param {number} [depth]
+ * @param {{ edgeVisible?: (data: object) => boolean,
+ *           nodeAllowed?: (id: string) => boolean,
+ *           hubLimit?: number }} [options]
+ * @returns {Set<string>}
+ */
+export function neighbourhoodIds(elements, seeds, depth = 1, {
+  edgeVisible = () => true,
+  nodeAllowed = () => true,
+  hubLimit = HUB_LIMIT,
+} = {}) {
+  const adjacency = new Map()
+  const link = (from, to) => {
+    if (!adjacency.has(from)) adjacency.set(from, new Set())
+    adjacency.get(from).add(to)
+  }
+  for (const element of elements ?? []) {
+    const data = element?.data
+    if (!data?.source || !edgeVisible(data)) continue
+    if (!nodeAllowed(data.source) || !nodeAllowed(data.target)) continue
+    link(data.source, data.target)
+    link(data.target, data.source)
+  }
+
+  const reached = new Set([...(seeds ?? [])].filter((id) => nodeAllowed(id)))
+  let frontier = [...reached]
+  for (let hop = 1; hop <= depth && frontier.length; hop += 1) {
+    const next = []
+    for (const id of frontier) {
+      const around = adjacency.get(id)
+      if (!around) continue
+      // The seeds are walked from at hop one whatever their size: they are
+      // what the reader asked about. A hub met on the way is not.
+      if (hop > 1 && around.size > hubLimit) continue
+      for (const other of around) {
+        if (reached.has(other)) continue
+        reached.add(other)
+        next.push(other)
+      }
+    }
+    frontier = next
+  }
+  return reached
+}
+
 export { FLASH_SAFE_MAX_HZ }

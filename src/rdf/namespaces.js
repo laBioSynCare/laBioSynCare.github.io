@@ -37,6 +37,11 @@ export const BIOSYNCARE_IRI = namedNode('https://w3id.org/sstim/implementation/b
 export const BSCLAB_IRI = namedNode('https://w3id.org/sstim/implementation/bsclab')
 export const ECOSYSTEM_AGENTS_GRAPH_IRI = namedNode('https://w3id.org/sstim/graph/ecosystem-agents')
 export const ECOSYSTEM_FIXTURE_GRAPH_IRI = namedNode('https://w3id.org/sstim/graph/ecosystem-fixture')
+// The named graph a proposal carried in a Graph Navigator link is parsed into
+// (src/ui/graph/draftOverlay.js). A URN on purpose: a draft lives inside one
+// link and is never published, so its graph must not borrow a w3id name that
+// reads like a route or a release.
+export const DRAFT_GRAPH_IRI = namedNode('urn:x-sstim:workbench:draft')
 export const BSC_FRAMEWORK = ns('https://w3id.org/sstim/framework/bsc/')
 export const BSC_FRAMEWORK_TECHNIQUE = ns('https://w3id.org/sstim/framework/bsc/technique/')
 // The BSC framework's own vocabulary and shapes (ADR 0061): its catalog voice

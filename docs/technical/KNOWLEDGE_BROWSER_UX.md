@@ -75,8 +75,9 @@ are the choices a future change could quietly undo:
   without polluting the back stack. `/#term` still works via a forwarding shim
   on the entrance.
 - **A deep link carries its framing, and says where it landed.** The hash names
-  the node; `?zoom=` says how closely it is framed and `?focus=neighborhood`
-  whether the graph is folded to its 1-hop neighborhood. On arrival the node is
+  the node; `?zoom=` says how closely it is framed, `?focus=neighborhood`
+  whether the graph is folded to its neighborhood, and `?depth=2` how far that
+  fold reaches (one hop unless a link says two). On arrival the node is
   centred and blinks a halo four times, because in a canvas of hundreds a static
   selection ring reads as "something is selected", not "this one". Three
   constraints hold this together, in `src/ui/graph/deepLink.js`:
@@ -105,7 +106,10 @@ are the choices a future change could quietly undo:
   canvas of hundreds, so the fit framed them at a fifth of normal size. Entering
   focus now places the selected node at the centre and its neighbours in rings,
   a dozen in the first and eight more in each further one, grouped by kind; and
-  leaving it puts every node back where the full layout had it.
+  leaving it puts every node back where the full layout had it. Two hops, or a
+  fold around several nodes at once, do not sit on rings around one node, so
+  those are laid out by a force layout over the folded nodes alone, and leaving
+  restores the full layout in the same way.
 - **A property arrives as what it connects.** A property is drawn as edges, one
   from each class in its domain to each range, and every rule above was written
   for nodes. A link to one, from its w3id IRI or from a Patch Studio knob,
@@ -119,6 +123,34 @@ are the choices a future change could quietly undo:
   in `deepLink.js`). A term the loaded data defines but the graph does not draw,
   such as a property that leaves its domain and range to SHACL, is reported as
   exactly that, with its reference entry, rather than as a possible typo.
+- **A link can carry a proposal.** `/graph/#draft=1.<payload>` carries a
+  proposed change to SSTIM: a short header (`# title:`, `# why:`, `# select:`,
+  `# depth:`) and plain Turtle, deflated into the fragment, which browsers do
+  not send to servers ([ADR 0039](../decisions/0039-sharing-model-and-the-shared-backend-question.md),
+  Tier 1, applied to RDF). The navigator draws it beside SSTIM and never in it.
+  The Turtle is parsed into a store of its own, in the named graph
+  `urn:x-sstim:workbench:draft`, so neither SPARQL nor the default graph sees
+  it, and it is plain Turtle only, so it cannot name a graph of its own. It is
+  projected over the types, labels and schemes of the existing terms it
+  mentions. What it adds gets a dashed outline and a `+` before its label. An
+  existing entry it would change keeps SSTIM's own text, gets a double outline,
+  and lists the proposed statements apart. The relations it states are dashed
+  and labelled. All of it is drawn in the skin's `--app-proposal` colour, which
+  holds AA contrast as text in every skin. A banner gives the title, the reason
+  and a count, says the proposal is not part of SSTIM and was sent to no
+  server, folds the graph to one or two hops around what the proposal
+  introduces, shows its Turtle as text, and gives the file back. The input is
+  treated as hostile: a link is at most 8,000 characters when made and 32,000
+  when read, inflates to at most 256 KB, holds at most 4,000 statements, and is
+  checksummed. Only `http(s)` IRIs are drawn or linked, and a proposed entry's
+  IRI is shown as text, since it resolves nowhere yet. Make a link with
+  `node scripts/draft-link.mjs proposal.ttl`, which refuses a file the
+  navigator could not open or one too large for a link (attach that file
+  instead); `--page` points it at a local navigator. A link shows a proposal;
+  it does not submit one, which is what the
+  [contribution form](https://w3c-cg.github.io/sstim/contribute/) is for. The
+  format is `src/ui/graph/draftLink.js`, the drawing `draftOverlay.js`, and the
+  encoding `src/portability/linkCodec.js`, shared with patch links.
 - **The navigator fits a phone and a tablet.** The three panes (a 248px
   filter sidebar, the canvas, a 360px detail panel) had no narrow layout, so a
   tablet's canvas was 160px wide and a phone's had none at all. Below 1100px the
@@ -185,8 +217,12 @@ annotation author names.
 - Add a "show other nodes, transparent" mode so the focus dims the rest of the
   graph instead of hiding it (different visual idiom from the current fade-out
   + collapse, useful when you want to keep the global layout in view).
-- Variable hop depth (currently 1-hop only); allow 2 / 3 / 4 hops via a small
-  control next to the focus toggle.
+- A hop-depth control beside the focus toggle. A fold reaches one or two hops
+  (`?depth=`, `MAX_DEPTH` in `deepLink.js`), but the `1 hop | 2 hops` control
+  exists only in a proposal's banner. Three or more are not offered: past the
+  first hop a node with more than 16 connections (`HUB_LIMIT`) is shown but not
+  walked through, since a class met at hop one would otherwise bring every one
+  of its instances with it.
 
 ### Connections palette polish
 - Make the per-edge-kind pill / card colors track the left-rail edge layer
@@ -203,8 +239,9 @@ annotation author names.
 - **Path between two nodes.** Pin a "from" node, pick a "to" node, run BFS on
   the cy graph and highlight the shortest path. Useful for "how is X related
   to Y?".
-- **Multi-hop expand.** A small `+` on the focus button (or a separate `2-hop`
-  / `3-hop` chip) to widen the neighborhood depth.
+- **Multi-hop expand.** Two hops exist (`?depth=2`, and the control in a
+  proposal's banner); a control on the focus button itself is the open item
+  under the focus refinements above.
 
 ## Selection & Navigation
 
@@ -276,7 +313,7 @@ annotation author names.
 - **Reflect edge-layer toggles in the URL.** The selected node's IRI is in the
   hash, all four scope axes are in the query string (`?layer=`, `?module=`,
   `?view=`, `?hide=`, each omitted at its default), and the framing follows in
-  `?zoom=` / `?focus=`. The edge-layer checkboxes are the remaining piece of
+  `?zoom=` / `?focus=` / `?depth=`. The edge-layer checkboxes are the remaining piece of
   filter state that a shared link does not carry.
 - **Permalinks per node.** A "share" button next to "Copy IRI" that copies the
   full BSC Lab deep-link (`https://labiosyncare.github.io/#X`; `/graph#X` once

@@ -98,6 +98,14 @@ track counts and waits, because accepting replaces whatever the recipient had
 open. The fragment is cleared afterwards so a reload does not re-offer a patch
 they already decided about.
 
+**2026-11-30: the same tier carries RDF.** A Graph Navigator link,
+`/graph/#draft=…`, carries a proposed change to SSTIM as Turtle, drawn beside
+the authoritative graph and never added to it
+([KNOWLEDGE_BROWSER_UX.md](../technical/KNOWLEDGE_BROWSER_UX.md)). The encoding
+both links use, with the guards above, now lives in
+`src/portability/linkCodec.js`; `patchLink.js` keeps what is specific to a
+patch.
+
 **Tier 2 — File.** Already shipped: Patch Studio download/import, and the whole
 instance export. Email, repository, USB stick. No discovery, but functional today.
 

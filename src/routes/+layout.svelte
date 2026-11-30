@@ -83,7 +83,10 @@
      Text tokens (muted, accent and the status and lane colours) hold 4.5:1
      on bg, surface and surface-2 in every skin, the WCAG AA ratio for small
      text. --app-muted-2 does not, by design: it is for borders and other
-     non-text marks, and small text uses --app-muted. */
+     non-text marks, and small text uses --app-muted. --app-proposal marks
+     what a link proposes in the Graph Navigator, as text on accent-soft and
+     the canvas too, so it holds 4.5:1 there as well, and --app-on-proposal
+     holds 4.5:1 on it (src/ui/graph/proposalColour.test.js). */
   :global(:root),
   :global(:root[data-skin='paper']) {
     color-scheme: light;
@@ -101,6 +104,8 @@
     --app-accent: #3366a3;
     --app-accent-soft: #dce8f3;
     --app-on-accent: #ffffff;
+    --app-proposal: #ad1457;
+    --app-on-proposal: #ffffff;
     --app-dock-active: var(--app-accent);
     --app-control: #8a5a00;
     --app-audio: #3366a3;
@@ -127,6 +132,8 @@
     --app-accent: #3b9eff;
     --app-accent-soft: #0c2440;
     --app-on-accent: #080d12;
+    --app-proposal: #f48fb1;
+    --app-on-proposal: #080d12;
     --app-dock-active: var(--app-accent);
     --app-control: #e67e22;
     --app-audio: #3b9eff;
@@ -153,6 +160,8 @@
     --app-accent: #42d3c8;
     --app-accent-soft: #0b3637;
     --app-on-accent: #071013;
+    --app-proposal: #f48fb1;
+    --app-on-proposal: #071013;
     --app-dock-active: var(--app-accent);
     --app-control: #ffb15c;
     --app-audio: #4aa8ff;
@@ -179,6 +188,8 @@
     --app-accent: #ffad3b;
     --app-accent-soft: #3a250b;
     --app-on-accent: #100d0a;
+    --app-proposal: #f48fb1;
+    --app-on-proposal: #100d0a;
     --app-dock-active: var(--app-accent);
     --app-control: #ff8c3b;
     --app-audio: #55c7d6;
@@ -206,6 +217,8 @@
     --app-accent: #0a6cbf;
     --app-accent-soft: #d7ebfb;
     --app-on-accent: #ffffff;
+    --app-proposal: #ad1457;
+    --app-on-proposal: #ffffff;
     --app-dock-active: #07558f;
     --app-control: #a35800;
     --app-audio: #0a6cbf;

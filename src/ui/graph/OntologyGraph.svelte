@@ -1,5 +1,5 @@
 <script>
-  import { onMount, onDestroy, tick } from 'svelte'
+  import { onMount, onDestroy, tick, untrack } from 'svelte'
   import { replaceState } from '$app/navigation'
   import { DataFactory } from 'n3'
   import { applicationAsset, applicationRoute } from '../../config/applicationUrls.js'
@@ -11,8 +11,11 @@
   import {
     parseViewParams, formatZoomParam, pulseSchedule, qualifyArrivalHash,
     focusOnArrival, focusParamFor, propertyEnds, propertyFocusPositions,
+    parseDepthParam, neighbourhoodIds, DEPTH_PARAM,
     MIN_ZOOM, MAX_ZOOM,
   } from './deepLink.js'
+  import { readDraftLinkFrom, decodeDraftLink, draftFileText } from './draftLink.js'
+  import { overlayDraft } from './draftOverlay.js'
   import { isVisualStimulationOn, prefersReducedMotion } from '../safety/visualSafety.js'
   import { GRAPH_CONCERNS } from './concerns.js'
   import LoadingPanel from '../loading/LoadingPanel.svelte'
@@ -187,12 +190,19 @@
   // The framing half of the deep link — `?zoom=` and `?focus=neighborhood` —
   // parsed by deepLink.js, which owns that contract and its tests.
   const urlView = parseViewParams(typeof window === 'undefined' ? '' : window.location.search)
+  const urlDepth = parseDepthParam(typeof window === 'undefined' ? '' : window.location.search)
+  // A proposal carried in the link (`#draft=…`, draftLink.js) owns the
+  // fragment. It is read before anything else so the node-hash machinery below
+  // never mistakes it for an identifier, and the address keeps it untouched.
+  const draftParam = typeof window === 'undefined' ? null : readDraftLinkFrom(window.location.hash)
   // A namespace route's `?ns=` names the namespace a bare fragment belongs to
   // (deepLink.js); the address loses the parameter on mount.
   const arrival = typeof window === 'undefined'
     ? { hash: '', search: '' }
-    : qualifyArrivalHash(window.location.search, window.location.hash, PREFIXES)
-  const initialUrlHash = arrival.hash
+    : draftParam
+      ? { hash: window.location.hash, search: window.location.search }
+      : qualifyArrivalHash(window.location.search, window.location.hash, PREFIXES)
+  const initialUrlHash = draftParam ? '' : arrival.hash
 
   // Each axis is a Set. Within an axis the members union; across axes they
   // intersect. An empty module/concern/hiddenKinds axis imposes no constraint;
@@ -234,7 +244,24 @@
   // node's neighbourhood, once the graph has loaded (focusOnArrival in
   // deepLink.js).
   let neighborhoodFocus = $state(
-    urlView.neighborhoodFocus || (!initialUrlHash && graphSession.neighborhoodFocus))
+    !draftParam && (urlView.neighborhoodFocus || (!initialUrlHash && graphSession.neighborhoodFocus)))
+
+  // How many hops a folded view reaches (deepLink.js). A link may state it;
+  // a proposal may carry its own, which the link's overrides.
+  let focusDepth = $state(urlDepth ?? 1)
+
+  // ── A proposal carried in the link (draftLink.js, draftOverlay.js) ────────
+  // Drawn beside the authoritative graph, never merged into the store.
+  let draftView = $state(null)        // overlayDraft().info once the graph is built
+  let draftError = $state('')
+  let draftFocus = $state(false)      // folded to the proposal and its context
+  let draftDismissed = $state(false)
+  let showDraftSource = $state(false)
+  let draftDownloadUrl = $state('')
+  // False until the proposal has been laid out and framed. Before that the
+  // fold controls would act on a graph that is not drawn yet, and arrival
+  // would then overwrite what they set.
+  let draftArrived = $state(false)
   let connectionFilters = $state(new Set(graphSession.connectionFilters))
 
   // How to place nodes disconnected from the main cluster:
@@ -470,7 +497,7 @@
   function themeTokens() {
     const fallback = {
       accent: '#3b9eff', canvas: '#0b0b0c', text: '#d7e1ec',
-      muted: '#8292a7', font: 'Inter, system-ui, sans-serif', dark: true,
+      muted: '#8292a7', font: 'Inter, system-ui, sans-serif', dark: true, proposal: '#f48fb1',
     }
     if (typeof window === 'undefined' || !container) return fallback
     const cs = getComputedStyle(container)
@@ -482,6 +509,10 @@
       canvas,
       text: read('--app-text-strong', fallback.text),
       muted: read('--app-muted', fallback.muted),
+      // Everything a proposal in the link adds or would change
+      // (draftOverlay.js), and nothing else: the skin's --app-proposal, which
+      // holds AA contrast as text on the canvas (proposalColour.test.js).
+      proposal: read('--app-proposal', dark ? '#f48fb1' : '#ad1457'),
       font: read('--app-font-ui', fallback.font),
       dark,
       // Neutral grey for the type/instanceOf layer, inverted per skin so it
@@ -503,7 +534,9 @@
   // A record's label is written for the panel and can run past a hundred
   // characters; recordLabels.js gives it a short one for the canvas.
   function canvasLabel(ele) {
-    return ele.data('shortLabel') ?? ele.data('label') ?? ''
+    const label = ele.data('shortLabel') ?? ele.data('label') ?? ''
+    // A proposed entry says so in words too, not only by its outline's colour.
+    return ele.data('proposed') === 'new' ? `+ ${label}` : label
   }
 
   function styleSheet() {
@@ -589,6 +622,17 @@
       {
         selector: 'node[kind="ecosystemOrganization"]',
         style: { shape: 'barrel', 'font-weight': 700, 'border-width': 2 }
+      },
+      // A proposal carried in the link: dashed for what it adds, double for an
+      // existing entry it would change. Before :selected, so a selected
+      // proposal keeps its dashes under the selection colour.
+      {
+        selector: 'node[proposed = "new"]',
+        style: { 'border-width': 4, 'border-style': 'dashed', 'border-color': theme.proposal }
+      },
+      {
+        selector: 'node[proposed = "changed"]',
+        style: { 'border-width': 5, 'border-style': 'double', 'border-color': theme.proposal }
       },
       {
         selector: 'node:selected',
@@ -724,6 +768,20 @@
         selector: 'edge[kind="ecosystemRelationship"]',
         style: { 'line-color': COLORS.ecosystemRelationship, 'target-arrow-color': COLORS.ecosystemRelationship, 'label': 'data(label)', 'width': 2.5, 'opacity': 0.95 }
       },
+      // Last, so a proposed relation reads as proposed whatever its kind, and
+      // always carries its label: it is the thing the reader was sent to see.
+      {
+        selector: 'edge[proposed = "new"]',
+        style: {
+          'line-color': theme.proposal,
+          'target-arrow-color': theme.proposal,
+          'line-style': 'dashed',
+          'width': 3,
+          'opacity': 1,
+          'label': 'data(label)',
+          'color': theme.proposal,
+        }
+      },
     ]
   }
 
@@ -853,17 +911,20 @@
       }
     }
 
-    if (neighborhoodFocus && selected?.id && !selected.source && visibleNodeIds.has(selected.id)) {
-      const focused = new Set([selected.id])
-      for (const element of allElements) {
-        const data = element.data
-        if (!data?.source) continue
-        if (!edgeLayerVisible(data.kind)) continue
-        if (!visibleNodeIds.has(data.source) || !visibleNodeIds.has(data.target)) continue
-        if (data.source === selected.id) focused.add(data.target)
-        else if (data.target === selected.id) focused.add(data.source)
-      }
-      visibleNodeIds = focused
+    // Both folds walk the same way (deepLink.js neighbourhoodIds): visible edge
+    // layers only, never out of the scope the reader set. At one hop from one
+    // node it is the neighbourhood the focus button has always drawn.
+    const inScope = visibleNodeIds
+    const foldOptions = {
+      edgeVisible: (data) => edgeLayerVisible(data.kind),
+      nodeAllowed: (id) => inScope.has(id),
+    }
+    if (draftFocus && !neighborhoodFocus && draftView?.seeds?.size) {
+      // A proposal folds around everything it introduces at once.
+      const folded = neighbourhoodIds(allElements, draftView.seeds, focusDepth, foldOptions)
+      if (folded.size) visibleNodeIds = folded
+    } else if (neighborhoodFocus && selected?.id && !selected.source && visibleNodeIds.has(selected.id)) {
+      visibleNodeIds = neighbourhoodIds(allElements, [selected.id], focusDepth, foldOptions)
     } else if (neighborhoodFocus && selected?.source && edgeLayerVisible(selected.kind)) {
       // A property's neighbourhood is what it connects: the ends of every edge
       // drawn for it.
@@ -1231,6 +1292,7 @@
   // hundreds, and fitting them framed specks at a fifth of normal size. Where
   // they stood is kept, so leaving focus puts the full layout back as it was.
   let focusLayoutId = null
+  let focusLayoutDepth = 1
   let focusSavedPositions = null
 
   function restoreFocusLayout() {
@@ -1240,6 +1302,26 @@
     })
     focusSavedPositions = null
     focusLayoutId = null
+    focusLayoutDepth = 1
+  }
+
+  // Two hops, or several centres at once, do not sit on rings around one node.
+  // A force layout over just the folded set reads better, and at a few dozen
+  // nodes it is quick. Positions are saved first so leaving the fold puts the
+  // full layout back, exactly as the rings do.
+  function layoutFoldedSet(targets, key) {
+    if (!cy || !targets || (focusLayoutId === key && focusLayoutDepth === focusDepth)) return
+    restoreFocusLayout()
+    const nodes = targets.nodes()
+    focusSavedPositions = new Map(nodes.map((node) => [node.id(), { ...node.position() }]))
+    focusLayoutId = key
+    focusLayoutDepth = focusDepth
+    targets.layout({ ...COSE_OPTIONS, fit: false }).run()
+  }
+
+  // The proposal's fold: everything it introduces, and the context around it.
+  function layoutDraftFocus(targets) {
+    layoutFoldedSet(targets, 'draft')
   }
 
   // The first ring holds a dozen neighbours and each further ring eight more,
@@ -1254,7 +1336,12 @@
       return
     }
     const center = selected?.id
-    if (!cy || !center || !targets || focusLayoutId === center) return
+    if (!cy || !center || !targets) return
+    if (focusDepth > 1) {
+      layoutFoldedSet(targets, center)
+      return
+    }
+    if (focusLayoutId === center && focusLayoutDepth === 1) return
     restoreFocusLayout()
     const nodes = targets.nodes()
     focusSavedPositions = new Map(nodes.map((node) => [node.id(), { ...node.position() }]))
@@ -1364,6 +1451,18 @@
   function toggleNeighborhoodFocus() {
     if (!neighborhoodFocus && !selected) return
     neighborhoodFocus = !neighborhoodFocus
+    // Focusing one node is a request to leave the proposal's fold; the banner
+    // offers the way back.
+    if (neighborhoodFocus) draftFocus = false
+  }
+
+  function showProposal() {
+    neighborhoodFocus = false
+    draftFocus = true
+  }
+
+  function setFocusDepth(depth) {
+    focusDepth = depth
   }
 
   function toggleConnectionFilter(kind) {
@@ -1757,6 +1856,9 @@
   }
 
   function writeHashForSelected() {
+    // The fragment carries the proposal itself; a selection must not replace
+    // it, or the address the reader copies would lose what they were sent.
+    if (draftParam) return
     const target = hashForIri(selected?.iri)
     if (window.location.hash === target) return
     if (target === '' && !window.location.hash) return
@@ -1801,6 +1903,15 @@
   function writeViewToUrl() {
     if (!cy) return
     updateSearchParams((params) => {
+      if (focusDepth > 1) params.set(DEPTH_PARAM, String(focusDepth))
+      else params.delete(DEPTH_PARAM)
+      // A proposal arrives framed by its own fold, which zoom and focus cannot
+      // change, so the address stays the link as it was sent, plus its depth.
+      if (draftParam) {
+        params.delete('zoom')
+        params.delete('focus')
+        return
+      }
       params.set('zoom', formatZoomParam(cy.zoom()))
       const focus = selected ? focusParamFor(neighborhoodFocus) : null
       if (focus) params.set('focus', focus)
@@ -1820,6 +1931,12 @@
   function handleHashChange() {
     if (!cy || !allElements.length) return
     const hash = window.location.hash
+    // A different proposal is a different graph to build, not a node to find.
+    const pastedDraft = readDraftLinkFrom(hash)
+    if (pastedDraft) {
+      if (pastedDraft !== draftParam) window.location.reload()
+      return
+    }
     if (!hash) {
       if (selected) clearSelection()
       return
@@ -2076,8 +2193,30 @@
       return
     }
     if (neighborhoodFocus) layoutFocusedNeighborhood(targets)
-    else restoreFocusLayout()
+    // Leaving a node's focus for the proposal's: the effect below lays the
+    // proposal out, and restoring here could land after it and undo it.
+    else if (!untrack(() => draftFocus)) restoreFocusLayout()
     fitGraph(targets)
+  })
+
+  // The proposal's fold and the hop depth. Primed like the focus effect above:
+  // its first run is mount catching up, and mount frames the arrival itself.
+  let draftFitPrimed = false
+  $effect(() => {
+    if (!cy) return
+    draftFocus; focusDepth
+    if (!setupReady) return
+    untrack(() => {
+      const targets = applyGraphDisplay()
+      if (!draftFitPrimed) {
+        draftFitPrimed = true
+        return
+      }
+      if (draftFocus && !neighborhoodFocus) layoutDraftFocus(targets)
+      else if (neighborhoodFocus) layoutFocusedNeighborhood(targets)
+      else restoreFocusLayout()
+      fitGraph(targets)
+    })
   })
 
   // Selecting another node while focused moves the focus with it: the old
@@ -2146,7 +2285,9 @@
     if (!cy) return
     cy.resize()
     if (!setupReady || !window.matchMedia?.(NARROW).matches) return
-    if (neighborhoodFocus) fitGraph(null, { animate: false })
+    // A fold, a proposal's included, is read whole; anything else around the
+    // node the reader is looking at.
+    if (neighborhoodFocus || draftFocus) fitGraph(null, { animate: false })
     else if (selected && !selected.source) cy.center(cy.getElementById(selected.id))
   }
 
@@ -2200,8 +2341,18 @@
     }
     window.addEventListener('keydown', handleGraphKeydown)
     window.addEventListener('hashchange', handleHashChange)
+    // Read the proposal before building, so a damaged link is reported however
+    // the build goes. A failure here leaves the ordinary graph usable.
+    let draft = null
+    if (draftParam) {
+      try {
+        draft = await decodeDraftLink(draftParam)
+      } catch (e) {
+        draftError = e.message
+      }
+    }
     try {
-      const elements = await buildGraphElements(store, {
+      let elements = await buildGraphElements(store, {
         // Awaited by the builder, which is what turns sixteen microtask-only
         // `await`s into sixteen chances for the browser to paint the loader.
         onProgress: async ({ step, total, label }) => {
@@ -2209,6 +2360,25 @@
           await yieldToScheduler()
         },
       })
+      if (draft) {
+        try {
+          const overlay = await overlayDraft({
+            baseStore: store,
+            baseElements: elements,
+            draft,
+            build: (draftStore) => buildGraphElements(draftStore),
+          })
+          elements = overlay.elements
+          draftView = overlay.info
+          // Known now, so the banner's hop control is right while the graph
+          // is still being laid out.
+          focusDepth = urlDepth ?? draftView.depth ?? 1
+          draftDownloadUrl = URL.createObjectURL(
+            new Blob([draftFileText(draft)], { type: 'text/turtle' }))
+        } catch (e) {
+          draftError = e.message
+        }
+      }
       allElements = elements
 
       const cytoscape = (await import('cytoscape')).default
@@ -2288,7 +2458,15 @@
       // — with no selection there is no button to turn it off — and it would
       // then fire on the reader's first click.
       if (!deepLinkId && urlView.neighborhoodFocus) neighborhoodFocus = false
-      if (deepLinkId) {
+      if (draftView) {
+        // A proposal arrives folded around everything it introduces, with the
+        // context its sender chose, and its first new entry open in the panel.
+        for (const id of draftView.touched) widenScopeToShow(id)
+        draftFocus = true
+        if (draftView.primaryId) selectElementById(draftView.primaryId, { camera: false })
+        layoutDraftFocus(applyGraphDisplay({ animate: false }))
+        draftArrived = true
+      } else if (deepLinkId) {
         widenScopeToShow(deepLinkId)
         selectElementById(deepLinkId, { camera: false })
         // A link arrives folded to the node's neighbourhood unless it states
@@ -2331,10 +2509,18 @@
       // node and entering focus both schedule a re-fit, and the link's own
       // framing has to be what survives.
       await tick()
-      restoreInitialCamera({
-        id: deepLinkId ?? (selected && !selected.source ? selected.id : null),
-        deepLink: Boolean(deepLinkId),
-      })
+      if (draftView) {
+        // Frame the whole proposal, then point at what is new in it.
+        cy.stop(true, false)
+        fitGraph(null, { animate: false })
+        const marked = draftView.newIds.size ? draftView.newIds : draftView.changedIds
+        pulseElement(cy.nodes().filter((node) => marked.has(node.id())))
+      } else {
+        restoreInitialCamera({
+          id: deepLinkId ?? (selected && !selected.source ? selected.id : null),
+          deepLink: Boolean(deepLinkId),
+        })
+      }
     } catch (e) {
       error = e.message
       console.error(e)
@@ -2350,6 +2536,7 @@
     clearTimeout(iriCopyTimer)
     clearTimeout(zoomUrlTimer)
     for (const timer of pulseTimers) clearTimeout(timer)
+    if (draftDownloadUrl) URL.revokeObjectURL(draftDownloadUrl)
     unsubscribeSkin?.()
     resetGraphNavigation()
     canvasResizeObserver?.disconnect()
@@ -2372,7 +2559,7 @@
   // the zoom debounce — but it also moves the camera, so the debounced write
   // that follows will pick the zoom up on its own.
   $effect(() => {
-    neighborhoodFocus; selected
+    neighborhoodFocus; selected; focusDepth
     if (!setupReady) return
     writeViewToUrl()
   })
@@ -2612,7 +2799,64 @@
          spinner and then a highlighted node, with nothing anywhere saying an
          RDF identifier had resolved. This speaks from first paint, beside the
          loader, because that is when the question is live. -->
-    {#if arrivalIri && !arrivalDismissed}
+    {#if draftView && !draftDismissed}
+      <!-- A proposal carried in the link (draftLink.js). Everything it says is
+           text from the link, rendered as text; what it adds is drawn with the
+           proposal outline, and none of it is part of SSTIM. -->
+      <section class="draft-banner" aria-label="Proposal carried in this link">
+        <div class="draft-head">
+          <span class="draft-tag">Proposal</span>
+          <strong class="draft-title">{draftView.title || 'Untitled proposal'}</strong>
+          <button
+            type="button"
+            class="arrival-close"
+            aria-label="Hide the proposal summary"
+            onclick={() => { draftDismissed = true }}
+          >✕</button>
+        </div>
+        {#if draftView.why}
+          <!-- The sender's reason, in full on a wide screen; one tap away on a
+               phone, where in full it would leave the graph a sliver. -->
+          <p class="draft-why">{draftView.why}</p>
+          <details class="draft-why-narrow">
+            <summary>Why this is proposed</summary>
+            <p>{draftView.why}</p>
+          </details>
+        {/if}
+        <p class="draft-legend">
+          <span class="draft-swatch" aria-hidden="true"></span>
+          {draftView.newIds.size} new {draftView.newIds.size === 1 ? 'entry' : 'entries'}{#if draftView.changedIds.size}, {draftView.changedIds.size} existing {draftView.changedIds.size === 1 ? 'entry' : 'entries'} it would change{/if}.
+          Not part of SSTIM<span class="draft-legend-long">: this proposal came inside the link and was not sent to any server</span>.
+        </p>
+        <div class="draft-actions">
+          <div class="draft-depth" role="group" aria-label="How much context to show around the proposal">
+            <button type="button" class:active={focusDepth === 1} aria-pressed={focusDepth === 1} disabled={!draftArrived} onclick={() => setFocusDepth(1)}>1 hop</button>
+            <button type="button" class:active={focusDepth === 2} aria-pressed={focusDepth === 2} disabled={!draftArrived} onclick={() => setFocusDepth(2)}>2 hops</button>
+          </div>
+          <!-- Until arrival, the label the reader will meet: the proposal is
+               what the graph opens on. -->
+          {#if !draftArrived || (draftFocus && !neighborhoodFocus)}
+            <button type="button" class="draft-action" disabled={!draftArrived} onclick={() => { draftFocus = false }}>Show whole graph</button>
+          {:else}
+            <button type="button" class="draft-action" onclick={showProposal}>Back to the proposal</button>
+          {/if}
+          <button type="button" class="draft-action" aria-expanded={showDraftSource} onclick={() => { showDraftSource = !showDraftSource }}>
+            {showDraftSource ? 'Hide Turtle' : 'Show Turtle'}
+          </button>
+          {#if draftDownloadUrl}
+            <a class="draft-action draft-download" href={draftDownloadUrl} download="sstim-proposal.ttl">Download .ttl</a>
+          {/if}
+        </div>
+        {#if showDraftSource}
+          <pre class="draft-source">{draftView.turtle}</pre>
+        {/if}
+      </section>
+    {:else if draftError}
+      <div class="arrival missing" role="status">
+        <span class="arrival-tag">Proposal</span>
+        <span class="arrival-said">This link carries a proposal that could not be shown: {draftError}</span>
+      </div>
+    {:else if arrivalIri && !arrivalDismissed}
       <div class="arrival" class:missing={arrivalStatus === 'missing' && !arrivalUndrawn} role="status">
         <span class="arrival-tag">Resolved IRI</span>
         <code class="arrival-iri">{arrivalNodeIri || arrivalIri}</code>
@@ -2688,6 +2932,9 @@
           <section class="selection-panel">
             <header class="selection-header">
               <span class="kind-tag">{KIND_LABELS[selected.kind] ?? EDGE_KIND_LABELS[selected.kind] ?? selected.kind}</span>
+              {#if selected.proposed}
+                <span class="proposed-tag">{selected.proposed === 'new' ? 'Proposed' : 'Change proposed'}</span>
+              {/if}
               {#if selected.module}
                 <span class="module-tag" title="Declared by the {selected.module} module (ADR 0043)">{selected.module}</span>
               {/if}
@@ -2708,7 +2955,32 @@
               <p class="selection-subtitle">{selected.labelRest}</p>
             {/if}
 
-            <AnnotationPanel target={selected}>
+            {#if selected.proposed}
+              {@const statements = draftView?.statements.get(selected.iri ?? selected.id) ?? []}
+              <div class="proposal-notice">
+                <p>
+                  {#if selected.proposed === 'changed'}
+                    The link you followed proposes changes to this entry. Below is what SSTIM says today; the proposed statements are listed here.
+                  {:else if selected.source}
+                    This relation is proposed in the link you followed. It is not part of SSTIM.
+                  {:else}
+                    This entry is proposed in the link you followed. It is not part of SSTIM.
+                  {/if}
+                </p>
+                {#if statements.length}
+                  <details open={selected.proposed === 'changed'}>
+                    <summary>Proposed statements ({statements.length})</summary>
+                    <ul class="proposal-statements">
+                      {#each statements as statement}
+                        <li><code>{statement.predicate}</code> {statement.object}</li>
+                      {/each}
+                    </ul>
+                  </details>
+                {/if}
+              </div>
+            {/if}
+
+            <AnnotationPanel target={selected} notes={selected.proposed !== 'new'}>
               {#snippet between()}
                 {#if selected.definition}
                   <p class="description">{selected.definition}</p>
@@ -2735,7 +3007,9 @@
 
                 <dl class="meta">
                   {#if selected.iri}
-                    {@const docsUrl = docsUrlForIri(selected.iri)}
+                    <!-- A proposed identifier resolves nowhere yet, so it is
+                         shown as text and has no reference entry. -->
+                    {@const docsUrl = selected.proposed === 'new' ? null : docsUrlForIri(selected.iri)}
                     <!-- The copy control sits with the "IRI" label so the value
                          itself gets the full width of the card and truncates
                          with an ellipsis instead of wrapping or overflowing. -->
@@ -2758,7 +3032,11 @@
                         </button>
                       </dt>
                       <dd>
-                        <a href={selected.iri} target="_blank" rel="noreferrer" title={selected.iri}>{toCurie(selected.iri)}</a>
+                        {#if selected.proposed === 'new'}
+                          <span title={selected.iri}>{toCurie(selected.iri)}</span>
+                        {:else}
+                          <a href={selected.iri} target="_blank" rel="noreferrer" title={selected.iri}>{toCurie(selected.iri)}</a>
+                        {/if}
                       </dd>
                     </div>
                     {#if docsUrl}
@@ -2957,7 +3235,7 @@
                         class="focus-btn"
                         class:active={neighborhoodFocus}
                         onclick={toggleNeighborhoodFocus}
-                        title={neighborhoodFocus ? 'Show the full graph again' : 'Show only this node and its 1-hop neighbors'}
+                        title={neighborhoodFocus ? 'Show the full graph again' : `Show only this node and what is within ${focusDepth} ${focusDepth === 1 ? 'hop' : 'hops'} of it`}
                       >
                         {neighborhoodFocus ? 'Exit focus' : 'Focus neighborhood'}
                       </button>
@@ -3850,6 +4128,152 @@
     flex-shrink: 0;
   }
   .arrival-close:hover { opacity: 1; }
+
+  /* A proposal carried in the link. Everything here uses --app-proposal, the
+     colour the canvas draws proposals in, so the strip and the outlines it
+     explains read as one thing in every skin. */
+  .draft-banner {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.5rem 0.75rem 0.55rem;
+    border-bottom: var(--app-border-width) solid var(--app-border);
+    background: var(--app-accent-soft);
+    box-shadow: inset 0.25rem 0 0 var(--app-proposal);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+  .draft-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .draft-tag {
+    flex-shrink: 0;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 700;
+    color: var(--app-proposal);
+  }
+  .draft-title {
+    flex: 1;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+  .draft-why,
+  .draft-legend {
+    margin: 0;
+    max-width: 72ch;
+  }
+  .draft-legend { opacity: 0.8; }
+  .draft-swatch {
+    display: inline-block;
+    width: 1.1rem;
+    height: 0.7rem;
+    margin-right: 0.3rem;
+    border: 2px dashed var(--app-proposal);
+    border-radius: 0.2rem;
+    vertical-align: -0.05rem;
+  }
+  .draft-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  /* Pico styles every role="group" as a full-width bar with a bottom margin. */
+  .draft-depth {
+    display: inline-flex;
+    width: auto;
+    margin: 0;
+    border: var(--app-border-width) solid var(--app-border);
+    border-radius: 0.35rem;
+    overflow: hidden;
+  }
+  .draft-depth button,
+  .draft-action {
+    width: auto;
+    margin: 0;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+  .draft-depth button {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+  }
+  .draft-depth button.active {
+    background: var(--app-proposal);
+    color: var(--app-on-proposal);
+  }
+  .draft-action {
+    border: var(--app-border-width) solid var(--app-border);
+    border-radius: 0.35rem;
+    background: var(--app-surface);
+    color: inherit;
+    text-decoration: none;
+  }
+  .draft-source {
+    max-height: 14rem;
+    margin: 0.2rem 0 0;
+    padding: 0.5rem 0.6rem;
+    overflow: auto;
+    font-family: var(--app-font-mono);
+    font-size: 0.7rem;
+    line-height: 1.45;
+    white-space: pre;
+    background: var(--app-surface);
+    border: var(--app-border-width) solid var(--app-border);
+    border-radius: 0.35rem;
+  }
+
+  .draft-why-narrow { display: none; }
+  .draft-why-narrow summary { cursor: pointer; }
+  .draft-why-narrow p { margin: 0.25rem 0 0; }
+
+  @media (max-width: 760px) {
+    .draft-banner {
+      gap: 0.2rem;
+      padding: 0.4rem 0.6rem 0.45rem;
+      font-size: 0.74rem;
+    }
+    .draft-title { font-size: 0.82rem; }
+    .draft-why,
+    .draft-legend-long,
+    .draft-download { display: none; }
+    .draft-why-narrow { display: block; }
+  }
+
+  .proposed-tag {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    color: var(--app-on-proposal);
+    background: var(--app-proposal);
+    border-radius: 0.25rem;
+    padding: 0.05rem 0.35rem;
+  }
+  .proposal-notice {
+    margin: 0.2rem 0 0.8rem;
+    padding: 0.45rem 0.6rem;
+    border-left: 0.2rem solid var(--app-proposal);
+    background: var(--app-accent-soft);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  .proposal-notice p { margin: 0; }
+  .proposal-notice details { margin-top: 0.35rem; }
+  .proposal-notice summary { cursor: pointer; }
+  .proposal-statements {
+    margin: 0.3rem 0 0;
+    padding-left: 1rem;
+    font-size: 0.74rem;
+    overflow-wrap: anywhere;
+  }
+  .proposal-statements code { font-size: 0.7rem; }
 
   .meta-sep {
     opacity: 0.45;

@@ -15,6 +15,10 @@ import {
   qualifyArrivalHash,
   propertyEnds,
   propertyFocusPositions,
+  parseDepthParam,
+  neighbourhoodIds,
+  MAX_DEPTH,
+  HUB_LIMIT,
 } from './deepLink.js'
 import { PREFIXES, SSTIM } from '../../rdf/namespaces.js'
 
@@ -210,5 +214,60 @@ describe("a property's neighbourhood", () => {
 
   it('centres a lone class that the property links to itself', () => {
     expect(propertyFocusPositions(['a'], []).get('a')).toEqual({ x: 0, y: 0 })
+  })
+})
+
+describe('parseDepthParam', () => {
+  it('reads one or two hops and clamps anything deeper', () => {
+    expect(parseDepthParam('?depth=1')).toBe(1)
+    expect(parseDepthParam('?view=evidence&depth=2')).toBe(2)
+    expect(parseDepthParam('?depth=9')).toBe(MAX_DEPTH)
+  })
+
+  it('states nothing for an absent or unusable depth', () => {
+    for (const search of ['', '?zoom=2', '?depth=', '?depth=0', '?depth=-1', '?depth=1.5', '?depth=two']) {
+      expect(parseDepthParam(search), search).toBeNull()
+    }
+  })
+})
+
+describe('neighbourhoodIds', () => {
+  const node = (id) => ({ data: { id } })
+  const edge = (source, target, kind = 'subClassOf') =>
+    ({ data: { id: `${source}->${target}`, source, target, kind } })
+  // A chain a - b - c - d, and a hub h on b with more leaves than HUB_LIMIT.
+  const leaves = Array.from({ length: HUB_LIMIT + 4 }, (_, i) => `leaf${i}`)
+  const elements = [
+    ...['a', 'b', 'c', 'd', 'h', ...leaves].map(node),
+    edge('a', 'b'), edge('b', 'c'), edge('c', 'd'), edge('b', 'h'),
+    ...leaves.map((leaf) => edge('h', leaf, 'instanceOf')),
+  ]
+
+  it('at one hop from one node is that node and what touches it, as the focus button drew', () => {
+    expect(neighbourhoodIds(elements, ['b'], 1)).toEqual(new Set(['b', 'a', 'c', 'h']))
+  })
+
+  it('reaches a second hop but does not walk through a hub met on the way', () => {
+    expect(neighbourhoodIds(elements, ['b'], 2)).toEqual(new Set(['b', 'a', 'c', 'h', 'd']))
+    expect(neighbourhoodIds(elements, ['b'], 2, { hubLimit: 1000 }).size).toBe(5 + leaves.length)
+  })
+
+  it('always walks from a seed, even one that is a hub', () => {
+    expect(neighbourhoodIds(elements, ['h'], 1)).toEqual(new Set(['h', 'b', ...leaves]))
+  })
+
+  it('folds around several seeds at once', () => {
+    expect(neighbourhoodIds(elements, ['a', 'd'], 1)).toEqual(new Set(['a', 'b', 'd', 'c']))
+  })
+
+  it('never leaves the nodes and edge layers the caller allows', () => {
+    const notC = (id) => id !== 'c'
+    expect(neighbourhoodIds(elements, ['b'], 2, { nodeAllowed: notC })).toEqual(new Set(['b', 'a', 'h']))
+    const noInstances = (data) => data.kind !== 'instanceOf'
+    expect(neighbourhoodIds(elements, ['h'], 1, { edgeVisible: noInstances })).toEqual(new Set(['h', 'b']))
+  })
+
+  it('drops a seed the caller does not allow rather than forcing it in', () => {
+    expect(neighbourhoodIds(elements, ['a'], 1, { nodeAllowed: (id) => id !== 'a' }).size).toBe(0)
   })
 })
