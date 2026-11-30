@@ -8,7 +8,7 @@ import { createInterface } from 'node:readline'
 import { createConceptClient, DEFAULT_API_BASE } from './client.mjs'
 import { createContributionClient, KINDS } from './contribution.mjs'
 
-const info = { name: 'sstim-reference', version: '0.3.2' }
+const info = { name: 'sstim-reference', version: '0.3.3' }
 const MODERN = '2026-07-28'
 const legacyVersions = new Set(['2025-11-25', '2025-06-18', '2024-11-05'])
 const VERSION_META = 'io.modelcontextprotocol/protocolVersion'
@@ -232,7 +232,10 @@ export function makeDispatcher(referenceClient = client, contributionClient = co
     if (input.method === 'tools/list') {
       // In 2026-07-28 ListToolsResult is a CacheableResult: ttlMs and cacheScope are
       // required, and clients that validate (Glama's Inspector did) reject the list without them.
-      return reply(modern ? { tools, ttlMs: 0, cacheScope: 'public' } : { tools })
+      // Legacy replies carry them too: proxies such as mcp-proxy (which Glama runs) reach this
+      // server over the 2025 handshake by default and hand the result to 2026 clients as is.
+      // The 2025 schema allows extra result fields, so 2025 clients are unaffected.
+      return reply({ tools, ttlMs: 0, cacheScope: 'public' })
     }
     if (input.method === 'tools/call') {
       const name = params?.name

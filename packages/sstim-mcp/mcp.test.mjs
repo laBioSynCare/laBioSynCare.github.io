@@ -106,7 +106,7 @@ describe('editor MCP configuration examples', () => {
     for (const config of [vscode.servers.sstim, cursor.mcpServers.sstim,
       gemini.mcpServers.sstim]) {
       expect(config.command).toBe('npx')
-      expect(config.args).toEqual(['--yes', '@sstim/mcp@0.3.2'])
+      expect(config.args).toEqual(['--yes', '@sstim/mcp@0.3.3'])
     }
   })
 
@@ -115,10 +115,10 @@ describe('editor MCP configuration examples', () => {
     const neovim = sample('neovim-codecompanion.lua')
     expect(codex).toContain('[mcp_servers.sstim]')
     expect(codex).toContain('command = "npx"')
-    expect(codex).toContain('args = ["--yes", "@sstim/mcp@0.3.2"]')
+    expect(codex).toContain('args = ["--yes", "@sstim/mcp@0.3.3"]')
     expect(neovim).toContain('require("codecompanion").setup')
     expect(neovim).toContain('default_servers = { "sstim" }')
-    expect(neovim).toContain('cmd = { "npx", "--yes", "@sstim/mcp@0.3.2" }')
+    expect(neovim).toContain('cmd = { "npx", "--yes", "@sstim/mcp@0.3.3" }')
   })
 })
 
@@ -193,13 +193,17 @@ describe('SSTIM MCP protocol dispatcher', () => {
     expect(call.resultType).toBe('complete')
     expect(Array.isArray(call.content)).toBe(true)
     expect((await send(4, 'ping')).result.resultType).toBe('complete')
-    // Older initialize-based clients still get the 2025 result shape.
+    // Initialize-based clients get the 2025 shape plus the two cache hints, which the 2025
+    // schema allows: a proxy that reaches this server over the 2025 handshake (mcp-proxy's
+    // default, which Glama runs) passes the list to 2026 clients, and they require the hints.
     const legacy = makeDispatcher(mock, feedback)
     await legacy({ jsonrpc: '2.0', id: 1, method: 'initialize',
       params: { protocolVersion: '2025-11-25', clientInfo: { name: 'test', version: '1' }, capabilities: {} } })
     await legacy({ jsonrpc: '2.0', method: 'notifications/initialized' })
     const old = (await legacy({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).result
-    expect(old.ttlMs).toBeUndefined()
+    expect(old.tools).toHaveLength(8)
+    expect(old.ttlMs).toBe(0)
+    expect(old.cacheScope).toBe('public')
     expect(old.resultType).toBeUndefined()
   })
   it('responds over actual newline-delimited stdio without diagnostic stdout', async () => {
