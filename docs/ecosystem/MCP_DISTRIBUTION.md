@@ -21,7 +21,7 @@ themselves, their release history and the release procedure are in
 | [Glama server](https://glama.ai/mcp/servers/w3c-cg/sstim) | The stdio package | Listed 29 November 2026, submitted by the maintainer | [below](#community-directory-publishing) |
 | Awesome Remote MCP Servers | The hosted endpoint | Pull request [#6479](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479) open; its submission check passed | [below](#community-directory-publishing) |
 | Awesome MCP Servers | The stdio package | Pull request [#21156](https://github.com/punkpeye/awesome-mcp-servers/pull/21156) open | [below](#community-directory-publishing) |
-| MCP.so | The stdio package and the hosted endpoint, as two entries | Not yet listed (searched 30 November 2026); the two forms' values are ready | [below](#mcpso) |
+| MCP.so | | Not listed. It lists only for a $39 fee per entry (30 November 2026), and none was paid | [below](#mcpso) |
 
 ## npm and the official MCP Registry
 
@@ -261,11 +261,16 @@ Use the icons/category accepted by the upstream list at submission time.
 
 ### MCP.so
 
-Not listed on 30 November 2026: MCP.so's search finds nothing for `sstim` or
-"sensory stimulation", so it has not imported the official registry entries.
-It takes the two as separate submissions, each a two-field form on its site.
-Signing in may be required. The $39 paid listing, which publishes at once
-without review, is **not** needed.
+**Not listed, and a listing costs money.** MCP.so's search finds nothing for
+`sstim` or "sensory stimulation", so it has not imported the official registry
+entries. Signed in, its submit form offers one route: a one-time $39 fee per
+entry, "published immediately without review", with a badge, featured
+placement and a dofollow link. Neither the form nor MCP.so's GitHub repository
+(`chatmcp/mcpso`) documents a free route (checked 30 November 2026). Nothing
+has been paid for or submitted.
+
+If a listing is ever bought, the stdio package and the hosted endpoint are two
+entries, each a two-field form:
 
 - **The stdio package**, at [Submit Server](https://mcp.so/submit?type=server):
   Repository URL `https://github.com/w3c-cg/sstim`, Name
@@ -274,9 +279,9 @@ without review, is **not** needed.
   Remote endpoint URL `https://sstim-mcp.netlify.app/mcp`, Name
   `SSTIM Reference (hosted)`, the title of its registry entry.
 
-Neither form takes a description, so the listing text is MCP.so's own. Once
-the entries appear, read them against the standard description above, and
-correct any that calls the stdio server hosted or claims a clinical outcome.
+Neither form takes a description, so the listing text would be MCP.so's own.
+Read any entry against the standard description above, and correct one that
+calls the stdio server hosted or claims a clinical outcome.
 
 ### Other directories
 
