@@ -1,0 +1,30 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#alphaRhythm",
+  "curie": "sstim-v:alphaRhythm",
+  "kind": "concept",
+  "version": "9.9.8",
+  "deprecated": false,
+  "module": "vocab",
+  "sources": [
+    {
+      "module": "vocab",
+      "source": "ontology/9.9.8/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "alpha rhythm",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "The rhythm delimited by the alpha band.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [],
+  "label": "alpha rhythm",
+  "relationships": []
+}

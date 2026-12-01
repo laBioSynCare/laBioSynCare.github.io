@@ -1,0 +1,30 @@
+{
+  "iri": "https://w3id.org/sstim#SignalRendering",
+  "curie": "sstim:SignalRendering",
+  "kind": "class",
+  "version": "9.9.8",
+  "deprecated": false,
+  "module": "stimulus",
+  "sources": [
+    {
+      "module": "stimulus",
+      "source": "ontology/9.9.8/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "Signal Rendering",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "How one signal is made to reach the subject.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [],
+  "label": "Signal Rendering",
+  "relationships": []
+}

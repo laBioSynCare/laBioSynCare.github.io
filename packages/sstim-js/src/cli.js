@@ -5,20 +5,28 @@
 // the shortest path from "I have a Turtle file" to "I know whether it is right"
 // is two commands, one of which is `npm install`.
 
-import { realpathSync } from 'node:fs'
+import { readFileSync, realpathSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
+import { about } from './about.js'
 import { SstimError, cacheDir, resolveProfile } from './resolve.js'
+import { KINDS, explain, formatMatch, formatTerm, search } from './terms.js'
 import { validate } from './validate.js'
 
 const PROFILES = ['kernel', 'core', 'core-plus', 'full']
+const PACKAGE_VERSION = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 
-const USAGE = `sstim: validate sensory-stimulation descriptions against a published SSTIM profile.
+const USAGE = `sstim: find SSTIM terms, and validate sensory-stimulation descriptions against a
+published SSTIM profile.
 
+  sstim search QUERY       find terms by name, label or definition
+  sstim explain TERM       one term in full, by IRI, CURIE, label or notation
   sstim validate FILE...   check Turtle against a profile
   sstim profiles           list the profiles a release offers
   sstim modules            list what a profile pulls in, and from where
   sstim cache              print the local cache directory
+  sstim about              who is behind SSTIM, and how to cite it
 
 Options:
   --profile NAME   ${PROFILES.join(' | ')}  (default: core)
@@ -26,11 +34,17 @@ Options:
                    never the development line
   --manifest PATH  resolve from a local manifest.json instead of the network
   --offline        fail rather than fetch anything not already cached
+  --kind KIND      search only ${KINDS.join(' | ')}
+  --limit N        how many search results (default 10)
+  --deprecated     include deprecated terms in a search
 
 SSTIM is at https://w3id.org/sstim. This is a client for it.`
 
 function parseArgs (argv) {
-  const options = { profile: 'core', version: null, manifest: null, offline: false }
+  const options = {
+    profile: 'core', version: null, manifest: null, offline: false,
+    kind: null, limit: 10, deprecated: false
+  }
   const positional = []
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]
@@ -38,6 +52,9 @@ function parseArgs (argv) {
     else if (arg === '--profile') options.profile = argv[++i]
     else if (arg === '--version') options.version = argv[++i]
     else if (arg === '--manifest') options.manifest = argv[++i]
+    else if (arg === '--kind') options.kind = argv[++i]
+    else if (arg === '--limit') options.limit = Number(argv[++i])
+    else if (arg === '--deprecated') options.deprecated = true
     else if (arg === '-h' || arg === '--help') options.help = true
     else positional.push(arg)
   }
@@ -60,6 +77,35 @@ export async function main (argv = process.argv.slice(2)) {
   try {
     if (command === 'cache') {
       console.log(await cacheDir() ?? 'no filesystem: caching is disabled')
+      return 0
+    }
+
+    if (command === 'about') {
+      console.log(about(PACKAGE_VERSION))
+      return 0
+    }
+
+    if (command === 'search') {
+      const query = files.join(' ')
+      const matches = await search(query, {
+        release: options.version, kind: options.kind, limit: options.limit,
+        includeDeprecated: options.deprecated
+      })
+      if (matches.length === 0) {
+        console.error(`nothing in SSTIM matches ${JSON.stringify(query)}`)
+        return 1
+      }
+      console.log(`SSTIM ${matches[0].release}`)
+      for (const match of matches) console.log(`  ${formatMatch(match)}`)
+      return 0
+    }
+
+    if (command === 'explain') {
+      if (files.length === 0) {
+        console.error('sstim: explain needs a term, for example gamma-40')
+        return 2
+      }
+      console.log(formatTerm(await explain(files.join(' '), { release: options.version })))
       return 0
     }
 

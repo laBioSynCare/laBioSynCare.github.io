@@ -1,0 +1,42 @@
+{
+  "_comment": "Three stimulus descriptions, one per profile, built call for call by both clients. Each suite compares its sorted N-Triples with stimulus-parity-<profile>.nt, which proves the Python and JavaScript builders emit the same graph, and validates each at the profile it reports and not at the one below. Regenerate only from the Python client, and only when the builder's output is meant to change.",
+  "base": "https://example.org/stimuli/alpha-av/",
+  "descriptions": {
+    "core": {
+      "stimulus": {
+        "label": "Ten minutes of 10 Hz stimulation, delivered through sound and light",
+        "description": "Engine-independent description of what reaches the subject. It states no intended effect."
+      },
+      "signals": [{ "hz": 10 }],
+      "channels": [
+        { "label": "Audio channel, headphones", "signal": 0, "seconds": 600, "carrierHz": 200 },
+        { "label": "Visual channel, screen", "signal": 0, "seconds": 600 }
+      ]
+    },
+    "core-plus": {
+      "stimulus": { "label": "Ten minutes of 10 Hz stimulation, with the levels presented" },
+      "signals": [{ "hz": 10 }, { "hzMin": 8, "hzMax": 12.5, "label": "Band-limited noise" }],
+      "channels": [
+        { "label": "Audio channel, headphones", "signal": 0, "seconds": 600, "carrierHz": 200, "splDb": 60 },
+        { "label": "Visual channel, screen", "signal": 0, "seconds": 600, "luminance": 100 },
+        { "label": "Noise bed, speakers", "signal": 1, "seconds": 600, "splDb": 45.5 }
+      ]
+    },
+    "full": {
+      "stimulus": { "label": "Ten minutes of 10 Hz stimulation, in Full", "regime": "determinate" },
+      "signals": [{ "hz": 10, "shape": "sine" }],
+      "channels": [
+        {
+          "label": "Tone, headphones", "signal": 0, "seconds": 600, "carrierHz": 200, "splDb": 60,
+          "modality": "auditory", "medium": "air-conducted-sound", "placement": ["ear-left", "ear-right"],
+          "parameter": "amplitude", "mechanism": "amplitude-modulation"
+        },
+        {
+          "label": "Disc, screen", "signal": 0, "seconds": 600, "luminance": 100,
+          "modality": "visual", "medium": "visual-light", "placement": "eyes",
+          "parameter": "luminance", "mechanism": "direct-presentation"
+        }
+      ]
+    }
+  }
+}

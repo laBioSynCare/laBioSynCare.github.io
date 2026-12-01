@@ -1,0 +1,146 @@
+{
+  "model": "sstim-concept-reference-v1",
+  "release": "9.9.9",
+  "status": "released",
+  "manifest": "ontology/9.9.9/manifest.json",
+  "ontology": "https://w3id.org/sstim",
+  "count": 13,
+  "terms": [
+    {
+      "iri": "https://w3id.org/sstim/vocab#gamma40",
+      "curie": "sstim-v:gamma40",
+      "kind": "concept",
+      "label": "Gamma 40 Hz",
+      "module": "vocab",
+      "deprecated": false,
+      "definition": "A single-frequency target, 40 Hz exactly: a single frequency inside gamma.",
+      "path": "terms/e0d10fe8fd4725b77777a8c0c0866231180553bea062dd33e1633e7c2373aac4.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#gamma",
+      "curie": "sstim-v:gamma",
+      "kind": "concept",
+      "label": "Gamma",
+      "module": "vocab",
+      "deprecated": false,
+      "definition": "Rhythms from about 30 to 100 Hz.",
+      "path": "terms/36da7e8aff37b3500753a9c335434f7f1757648d1eb1ba6ec31605188c715130.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#techGamma40Auditory",
+      "curie": "sstim-v:techGamma40Auditory",
+      "kind": "concept",
+      "label": "40 Hz Auditory Gamma Stimulation",
+      "module": "vocab",
+      "deprecated": false,
+      "definition": "Auditory stimulation at 40 Hz.",
+      "path": "terms/8c15166ee1b7e652346ac6ad6d3335c5c95a21f4d0156c5ed8bd5eb2e8e80a5e.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim#SignalRendering",
+      "curie": "sstim:SignalRendering",
+      "kind": "class",
+      "label": "Signal Rendering",
+      "module": "stimulus",
+      "deprecated": false,
+      "definition": "How one signal is made to reach the subject.",
+      "path": "terms/5aedc572d8f6e510063467f41a18fcb2f27fd6879acc8c7a353c5b4c1b6b7f3a.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim#hzMin",
+      "curie": "sstim:hzMin",
+      "kind": "property",
+      "label": "hz min",
+      "module": "stimulus",
+      "deprecated": false,
+      "definition": "Lowest frequency of the extent, in Hz.",
+      "path": "terms/705d6a3c3a3124e406ecea4872946ebfbade07b42aee6515effe505e2a921db9.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#eventPlaybackStart",
+      "curie": "sstim-v:eventPlaybackStart",
+      "kind": "concept",
+      "label": "Playback start",
+      "module": "vocab",
+      "deprecated": false,
+      "definition": "The moment stimulus playback began.",
+      "path": "terms/97ee0f4ba7acf683a8cce51f40565fa9da3dc7c3424f2ea95c983d38882ff605.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#quietInterval",
+      "curie": "sstim-v:quietInterval",
+      "kind": "concept",
+      "label": "Quiet interval",
+      "module": "vocab",
+      "deprecated": false,
+      "definition": "A stretch with no stimulus.",
+      "alternativeLabels": [
+        {
+          "value": "silence",
+          "language": "en"
+        }
+      ],
+      "path": "terms/a853be028ab00ba2cf6c65c197fb8cac59a8f65ec47bb50a814ab44079347a85.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#alpha",
+      "curie": "sstim-v:alpha",
+      "kind": "concept",
+      "label": "Alpha",
+      "module": "vocab",
+      "deprecated": false,
+      "definition": "Rhythms from 8 to 12 Hz.",
+      "path": "terms/1bab3dfdc62d3108eeb0c9f3f6525df79a4d679d15e8125199e4f8eaae3a49c7.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#alpha10",
+      "curie": "sstim-v:alpha10",
+      "kind": "concept",
+      "label": "Alpha 10 Hz",
+      "module": "vocab",
+      "deprecated": false,
+      "definition": "A single-frequency target inside alpha.",
+      "path": "terms/460364e09ad84373142236cad06bb8009deb4f404af758fd9ef19be1831efade.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#alphaRhythm",
+      "curie": "sstim-v:alphaRhythm",
+      "kind": "concept",
+      "label": "alpha rhythm",
+      "module": "vocab",
+      "deprecated": false,
+      "definition": "The rhythm delimited by the alpha band.",
+      "path": "terms/909dca2831f248ebb2a740b57df5ad0dd3c70cf736c338eb1516774125a5cf47.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim#oldGammaTerm",
+      "curie": "sstim:oldGammaTerm",
+      "kind": "class",
+      "label": "Old gamma term",
+      "module": "stimulus",
+      "deprecated": true,
+      "definition": "Superseded by sstim-v:gamma.",
+      "path": "terms/56a375b4b589bc88646bd2a27afbea591bdd5095fe12a6b904918b8cf3483c1d.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#twinA",
+      "curie": "sstim-v:twinA",
+      "kind": "concept",
+      "label": "Twin",
+      "module": "vocab",
+      "deprecated": false,
+      "definition": "One of two terms sharing a label.",
+      "path": "terms/89c9ebe79331519975d6ec120ce91f2a430dde6fd5946fd5ad62d68df9faac1b.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#twinB",
+      "curie": "sstim-v:twinB",
+      "kind": "concept",
+      "label": "Twin",
+      "module": "vocab",
+      "deprecated": false,
+      "definition": "The other term sharing that label.",
+      "path": "terms/688a3cb80d3b3810defa177f81435bfb47348ac0666e48772700af8d4610a533.json"
+    }
+  ]
+}

@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sstim"
-version = "0.2.1"
-description = "Validate and write sensory-stimulation descriptions against a published SSTIM profile"
+version = "0.3.0"
+description = "Find SSTIM terms, and describe, validate and record sensory stimulation against a published SSTIM profile"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"

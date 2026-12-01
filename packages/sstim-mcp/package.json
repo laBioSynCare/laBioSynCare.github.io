@@ -1,6 +1,6 @@
 {
   "name": "@sstim/mcp",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "mcpName": "io.github.w3c-cg/sstim",
   "description": "SSTIM living reference MCP for the senses, stimuli, perception, research, technology and reviewed community proposals.",
   "keywords": [
@@ -65,5 +65,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "optionalDependencies": {
+    "@sstim/core": "^0.3.0"
   }
 }

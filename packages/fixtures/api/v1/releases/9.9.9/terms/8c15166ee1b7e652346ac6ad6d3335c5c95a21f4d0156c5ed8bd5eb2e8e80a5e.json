@@ -1,0 +1,30 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#techGamma40Auditory",
+  "curie": "sstim-v:techGamma40Auditory",
+  "kind": "concept",
+  "version": "9.9.9",
+  "deprecated": false,
+  "module": "vocab",
+  "sources": [
+    {
+      "module": "vocab",
+      "source": "ontology/9.9.9/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "40 Hz Auditory Gamma Stimulation",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "Auditory stimulation at 40 Hz.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [],
+  "label": "40 Hz Auditory Gamma Stimulation",
+  "relationships": []
+}

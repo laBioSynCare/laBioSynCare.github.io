@@ -1,7 +1,9 @@
 # sstim
 
-Validate sensory-stimulation descriptions against a published
-[SSTIM](https://w3id.org/sstim) profile.
+Find [SSTIM](https://w3id.org/sstim) terms, and describe, validate and record
+sensory stimulation against a published SSTIM profile.
+
+[![Open the cookbook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/w3c-cg/sstim/blob/main/examples/cookbook/sstim-cookbook.ipynb)
 
 SSTIM is an open standard for describing what a stimulus actually is: signals,
 channels, renderings, techniques, protocols, sessions, exposure and evidence.
@@ -103,6 +105,59 @@ reports = [sstim.validate(p, closure=closure) for p in paths]
 `manifest=` resolves from a local checkout or a frozen release directory
 instead, which needs no network at all.
 
+## Finding a term
+
+```bash
+sstim search "40 Hz"       # best match first
+sstim explain gamma-40     # one term in full, in every language it is labelled in
+```
+
+```
+SSTIM 0.21.0
+  sstim-v:techGamma40Auditory  40 Hz Auditory Gamma Stimulation  (concept)
+  sstim-v:gamma40  Gamma 40 Hz  (concept)
+  sstim-v:mechGamma40  Gamma-40 Neuroimmune Modulation  (concept)
+```
+
+Search reads the Concept Reference API every release publishes, and ranks a term
+whose name or label matches your words above one whose definition only mentions
+them. The JavaScript client and the MCP server rank the same way, so a query has
+one answer in all three. `explain` takes an IRI, a CURIE, a label or a notation.
+A release's catalogue never changes once published, so it is cached like
+profile files.
+
+```python
+for match in sstim.search("40 Hz", limit=5):
+    print(match.curie, match.iri)
+
+term = sstim.explain("gamma-40")
+term.labels["pt"], term.notations, term.relationships
+```
+
+## Describing a stimulus
+
+`sstim.Stimulus` writes what a stimulus is, with no clock and no run: what a
+methods section, an app's catalogue or a dataset's sidecar needs. It tells you
+the smallest profile the description needs, and validates against that one.
+
+```python
+stimulus = sstim.Stimulus(
+    "https://example.org/stimuli/alpha-av/",      # your namespace
+    label="Ten minutes of 10 Hz stimulation through sound and light",
+)
+alpha = stimulus.signal(hz=10)
+stimulus.channel("Audio channel, headphones", signal=alpha, seconds=600, carrier_hz=200)
+stimulus.channel("Visual channel, screen", signal=alpha, seconds=600)
+stimulus.profile                  # 'core'
+stimulus.write("alpha-av.ttl")    # validates first; writes nothing if it fails
+```
+
+A channel's `spl_db` or `luminance` moves the description to Core Plus. A
+signal's `shape`, and a channel's `modality`, `medium`, `placement`,
+`parameter` and `mechanism`, move it to Full, which states them on every
+channel. Like the session builder, it refuses at the call anything the model
+would reject, with the reason, and the JavaScript client emits the same triples.
+
 ## Writing a session
 
 `sstim.Session` records one stimulation block from any tool that has a clock:
@@ -142,9 +197,12 @@ reviews, and SSTIM does not perform them.
 
 - [Adopting SSTIM](https://github.com/w3c-cg/sstim/blob/main/docs/ADOPTING_SSTIM.md),
   the half-hour on-ramp
-- [Starter examples](https://github.com/w3c-cg/sstim/tree/main/examples)
+- [Starter examples](https://github.com/w3c-cg/sstim/tree/main/examples), and the
+  [cookbook](https://github.com/w3c-cg/sstim/tree/main/examples/cookbook): recipes in
+  Python and JavaScript, and a notebook that runs in Colab
 - [The ontology](https://w3id.org/sstim) and its
   [term index](https://github.com/w3c-cg/sstim/blob/main/docs/ontology/TERM_INDEX.md)
+- `sstim about`: who is behind SSTIM, and how to cite it
 
 SSTIM is developed through the
 [W3C Sensory Stimulation Vocabulary Community Group](https://www.w3.org/community/sstim/);

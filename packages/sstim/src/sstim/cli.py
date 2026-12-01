@@ -11,7 +11,9 @@ import argparse
 import sys
 
 from . import __version__
+from ._about import about
 from ._resolve import SstimError, cache_dir, resolve_profile
+from ._terms import KINDS, explain, search
 from ._validate import validate
 
 PROFILES = ("kernel", "core", "core-plus", "full")
@@ -36,8 +38,8 @@ def _shared(parser: argparse.ArgumentParser) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="sstim",
-        description="Validate sensory-stimulation descriptions against a "
-                    "published SSTIM profile.",
+        description="Find SSTIM terms, and validate sensory-stimulation "
+                    "descriptions against a published SSTIM profile.",
         epilog="SSTIM is at https://w3id.org/sstim. This is a client for it.",
     )
     parser.add_argument("-V", "--package-version", action="version",
@@ -64,6 +66,31 @@ def build_parser() -> argparse.ArgumentParser:
     _shared(modules)
 
     sub.add_parser("cache", help="print the local cache directory")
+
+    find = sub.add_parser(
+        "search", help="find SSTIM terms by name, label or definition",
+        description="Search a release's terms, best match first. The same query "
+                    "against the same release gives the same answer as the "
+                    "JavaScript client and the MCP server.",
+    )
+    find.add_argument("query", help='what to look for, for example "40 Hz"')
+    find.add_argument("--kind", choices=KINDS, help="only classes, properties or concepts")
+    find.add_argument("--limit", type=int, default=10, help="how many results (default 10)")
+    find.add_argument("--deprecated", action="store_true", help="include deprecated terms")
+    find.add_argument("--version", dest="release", metavar="X.Y.Z",
+                      help="search this release; default is the newest")
+
+    show = sub.add_parser(
+        "explain", help="show one term in full",
+        description="Labels in every language, notation, definition, scope note "
+                    "and relationships of one term, named by IRI, CURIE, exact "
+                    "label or notation.",
+    )
+    show.add_argument("term", help='for example "gamma-40" or "sstim-v:gamma40"')
+    show.add_argument("--version", dest="release", metavar="X.Y.Z",
+                      help="read this release; default is the newest")
+
+    sub.add_parser("about", help="who is behind SSTIM, and how to cite it")
     return parser
 
 
@@ -73,6 +100,25 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "cache":
             print(cache_dir())
+            return 0
+
+        if args.command == "about":
+            print(about(__version__))
+            return 0
+
+        if args.command == "search":
+            matches = search(args.query, release=args.release, kind=args.kind,
+                             limit=args.limit, include_deprecated=args.deprecated)
+            if not matches:
+                print(f"nothing in SSTIM matches {args.query!r}", file=sys.stderr)
+                return 1
+            print(f"SSTIM {matches[0].release}")
+            for match in matches:
+                print(f"  {match}")
+            return 0
+
+        if args.command == "explain":
+            print(explain(args.term, release=args.release))
             return 0
 
         if args.command == "profiles":

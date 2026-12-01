@@ -1,0 +1,67 @@
+{
+  "_comment": "Expected search rankings over packages/fixtures/api/v1 (release 9.9.9), shared by the Python client, the JavaScript client and the MCP server. Regenerate only from the Python client: python packages/sstim/tests/test_terms.py --regenerate",
+  "release": "9.9.9",
+  "cases": [
+    {
+      "query": "gamma",
+      "expected": [
+        "sstim-v:gamma",
+        "sstim-v:gamma40",
+        "sstim-v:techGamma40Auditory"
+      ]
+    },
+    {
+      "query": "gamma",
+      "includeDeprecated": true,
+      "expected": [
+        "sstim-v:gamma",
+        "sstim-v:gamma40",
+        "sstim-v:techGamma40Auditory",
+        "sstim:oldGammaTerm"
+      ]
+    },
+    {
+      "query": "40 hz",
+      "expected": [
+        "sstim-v:techGamma40Auditory",
+        "sstim-v:gamma40"
+      ]
+    },
+    {
+      "query": "alpha",
+      "expected": [
+        "sstim-v:alpha",
+        "sstim-v:alpha10",
+        "sstim-v:alphaRhythm"
+      ]
+    },
+    {
+      "query": "silence",
+      "expected": [
+        "sstim-v:quietInterval"
+      ]
+    },
+    {
+      "query": "signal",
+      "kind": "class",
+      "expected": [
+        "sstim:SignalRendering"
+      ]
+    },
+    {
+      "query": "frequency",
+      "expected": [
+        "sstim-v:alpha10",
+        "sstim-v:gamma40",
+        "sstim:hzMin"
+      ]
+    },
+    {
+      "query": "twin",
+      "expected": [
+        "sstim-v:twinA",
+        "sstim-v:twinB"
+      ]
+    }
+  ]
+}

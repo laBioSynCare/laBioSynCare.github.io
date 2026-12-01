@@ -1,0 +1,30 @@
+{
+  "iri": "https://w3id.org/sstim#oldGammaTerm",
+  "curie": "sstim:oldGammaTerm",
+  "kind": "class",
+  "version": "9.9.8",
+  "deprecated": true,
+  "module": "stimulus",
+  "sources": [
+    {
+      "module": "stimulus",
+      "source": "ontology/9.9.8/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "Old gamma term",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "Superseded by sstim-v:gamma.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [],
+  "label": "Old gamma term",
+  "relationships": []
+}

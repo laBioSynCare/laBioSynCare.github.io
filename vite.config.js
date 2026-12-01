@@ -88,8 +88,13 @@ export default defineConfig({
     // examples/tools/jspsych-assr.js imports the builder the way an adopter
     // would, by its published name. The suite runs it against this checkout's
     // source, so the example is tested before it is published, not after.
+    // The bare '@sstim/core' comes last: an alias matches its subpaths too, so
+    // it must not see '@sstim/core/session' first. @sstim/mcp loads it for
+    // sstim_validate.
     alias: {
       '@sstim/core/session': fileURLToPath(new URL('./packages/sstim-js/src/session.js', import.meta.url)),
+      '@sstim/core/terms': fileURLToPath(new URL('./packages/sstim-js/src/terms.js', import.meta.url)),
+      '@sstim/core': fileURLToPath(new URL('./packages/sstim-js/src/index.js', import.meta.url)),
     },
   },
 })

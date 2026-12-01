@@ -1,0 +1,34 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#alpha",
+  "curie": "sstim-v:alpha",
+  "kind": "concept",
+  "version": "9.9.9",
+  "deprecated": false,
+  "module": "vocab",
+  "sources": [
+    {
+      "module": "vocab",
+      "source": "ontology/9.9.9/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "Alpha",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "Rhythms from 8 to 12 Hz.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [
+    {
+      "value": "alpha"
+    }
+  ],
+  "label": "Alpha",
+  "relationships": []
+}

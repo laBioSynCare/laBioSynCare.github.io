@@ -1,0 +1,30 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#quietInterval",
+  "curie": "sstim-v:quietInterval",
+  "kind": "concept",
+  "version": "9.9.9",
+  "deprecated": false,
+  "module": "vocab",
+  "sources": [
+    {
+      "module": "vocab",
+      "source": "ontology/9.9.9/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "Quiet interval",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "A stretch with no stimulus.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [],
+  "label": "Quiet interval",
+  "relationships": []
+}

@@ -65,6 +65,21 @@ function parse (turtle) {
   return new Parser().parse(turtle)
 }
 
+/**
+ * Turtle text as quads, never as a path. validate() reads a string with no
+ * newline as a file name, which is right for a command line and wrong for text
+ * that arrives from elsewhere: a caller relaying untrusted input passes it
+ * through this first, so no input can make validate() open a local file.
+ */
+export function parseTurtle (turtle) {
+  if (typeof turtle !== 'string') throw new SstimError('expected Turtle text')
+  try {
+    return parse(turtle)
+  } catch (error) {
+    throw new SstimError(`not valid Turtle: ${error.message}`)
+  }
+}
+
 async function asQuads (data) {
   if (typeof data === 'string' && (data.includes('\n') || data.trimStart().startsWith('@prefix'))) {
     return { quads: parse(data), source: '<string>' }

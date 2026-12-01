@@ -1,0 +1,30 @@
+{
+  "iri": "https://w3id.org/sstim#hzMin",
+  "curie": "sstim:hzMin",
+  "kind": "property",
+  "version": "9.9.8",
+  "deprecated": false,
+  "module": "stimulus",
+  "sources": [
+    {
+      "module": "stimulus",
+      "source": "ontology/9.9.8/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "hz min",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "Lowest frequency of the extent, in Hz.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [],
+  "label": "hz min",
+  "relationships": []
+}

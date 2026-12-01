@@ -1,0 +1,30 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#twinB",
+  "curie": "sstim-v:twinB",
+  "kind": "concept",
+  "version": "9.9.9",
+  "deprecated": false,
+  "module": "vocab",
+  "sources": [
+    {
+      "module": "vocab",
+      "source": "ontology/9.9.9/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "Twin",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "The other term sharing that label.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [],
+  "label": "Twin",
+  "relationships": []
+}

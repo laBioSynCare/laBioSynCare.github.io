@@ -1,7 +1,7 @@
 # @sstim/core
 
-Validate sensory-stimulation descriptions against a published
-[SSTIM](https://w3id.org/sstim) profile.
+Find [SSTIM](https://w3id.org/sstim) terms, and describe, validate and record
+sensory stimulation against a published SSTIM profile.
 
 SSTIM is an open standard for describing what a stimulus actually is: signals,
 channels, renderings, techniques, protocols, sessions, exposure and evidence.
@@ -114,6 +114,56 @@ It runs in the browser too: pass Turtle text rather than a path, and caching is
 skipped where there is no filesystem. `manifest` resolves from a local checkout
 or a frozen release directory instead, which needs no network at all.
 
+When the text comes from elsewhere (a form, a model, a request), pass
+`parseTurtle(text)` instead of the string: `validate()` reads a string with no
+newline as a file name, and `parseTurtle` never does.
+
+## Finding a term
+
+```bash
+npx sstim search "40 Hz"       # best match first
+npx sstim explain gamma-40     # one term in full, in every language it is labelled in
+```
+
+Search reads the Concept Reference API every release publishes, and ranks a term
+whose name or label matches your words above one whose definition only mentions
+them. The Python client and the MCP server rank the same way, so a query has one
+answer in all three. `explain` takes an IRI, a CURIE, a label or a notation.
+
+```js
+import { explain, search } from '@sstim/core/terms'   // browser-safe, needs only fetch
+
+for (const match of await search('40 Hz', { limit: 5 })) console.log(match.curie, match.iri)
+const term = await explain('gamma-40')
+term.labels.pt, term.notations, term.relationships
+```
+
+## Describing a stimulus
+
+`Stimulus` writes what a stimulus is, with no clock and no run: what a methods
+section, an app's catalogue or a dataset's sidecar needs. It tells you the
+smallest profile the description needs, and validates against that one.
+
+```js
+import { Stimulus } from '@sstim/core/session'   // browser-safe, depends only on n3
+
+const stimulus = new Stimulus('https://example.org/stimuli/alpha-av/', {
+  label: 'Ten minutes of 10 Hz stimulation through sound and light'
+})
+const alpha = stimulus.signal({ hz: 10 })
+stimulus.channel('Audio channel, headphones', { signal: alpha, seconds: 600, carrierHz: 200 })
+stimulus.channel('Visual channel, screen', { signal: alpha, seconds: 600 })
+stimulus.profile          // 'core'
+const turtle = stimulus.toTurtle()
+```
+
+A channel's `splDb` or `luminance` moves the description to Core Plus. A
+signal's `shape`, and a channel's `modality`, `medium`, `placement`,
+`parameter` and `mechanism`, move it to Full, which states them on every
+channel. In Node, `await stimulus.write('alpha-av.ttl')` validates against that
+profile first and writes nothing if it fails. The Python client emits the same
+triples, which shared golden files in both test suites prove.
+
 ## Writing a session
 
 `Session` records one stimulation block from any tool that has a clock. It
@@ -156,10 +206,13 @@ reviews, and SSTIM does not perform them.
 
 - [Adopting SSTIM](https://github.com/w3c-cg/sstim/blob/main/docs/ADOPTING_SSTIM.md),
   the half-hour on-ramp
-- [Starter examples](https://github.com/w3c-cg/sstim/tree/main/examples)
+- [Starter examples](https://github.com/w3c-cg/sstim/tree/main/examples), and the
+  [cookbook](https://github.com/w3c-cg/sstim/tree/main/examples/cookbook): recipes in
+  JavaScript and Python
 - [`sstim` on PyPI](https://pypi.org/project/sstim/), the Python client, which
   has no SPARQL-constraint limitation
 - [The ontology](https://w3id.org/sstim)
+- `npx sstim about`: who is behind SSTIM, and how to cite it
 
 SSTIM is developed through the
 [W3C Sensory Stimulation Vocabulary Community Group](https://www.w3.org/community/sstim/);

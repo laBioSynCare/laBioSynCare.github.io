@@ -1,0 +1,34 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#eventPlaybackStart",
+  "curie": "sstim-v:eventPlaybackStart",
+  "kind": "concept",
+  "version": "9.9.8",
+  "deprecated": false,
+  "module": "vocab",
+  "sources": [
+    {
+      "module": "vocab",
+      "source": "ontology/9.9.8/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "Playback start",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "The moment stimulus playback began.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [
+    {
+      "value": "playback-start"
+    }
+  ],
+  "label": "Playback start",
+  "relationships": []
+}

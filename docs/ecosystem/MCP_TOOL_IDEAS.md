@@ -1,11 +1,14 @@
 # Ideas for the SSTIM MCP tools
 
 **Status:** ideas, not commitments, collected on 2026-11-30. Maintainer: Renato
-Fabbri. None of them is built. An idea moves into code only by a decision
+Fabbri. Ideas 3 and 5 are built, in the stdio package only, from `@sstim/mcp`
+0.4.0: the maintainer asked for them on 2026-12-01, and since neither changes
+the hosted tool list (point 2), the plugins are unaffected and no boundary below
+moved. The others are not built. An idea moves into code only by a decision
 recorded with the change, in an ADR when it touches one of the boundaries below.
 
 What exists is listed in the [package README](../../packages/sstim-mcp/README.md#tools):
-eight tools in the stdio package `@sstim/mcp`, four of them also on the hosted
+ten tools in the stdio package `@sstim/mcp`, four of them also on the hosted
 endpoint ([its README](../../services/sstim-mcp-remote/README.md#tools)). Both
 servers offer tools only. Neither answers MCP resource or prompt requests, and
 no tool declares an output schema.
@@ -76,6 +79,11 @@ term's neighbourhood, gives the assistant something to hand over.
 
 ### 3. Validate a description: `sstim_validate`
 
+**Built in `@sstim/mcp` 0.4.0, stdio only.** It wraps `@sstim/core`, declared
+as an optional dependency so an offline or minimal install still runs the other
+tools, and parses its input as Turtle first: `validate()` reads a newline-free
+string as a file name, which a tool relaying a model's text must never allow.
+
 Checks a small Turtle description against a profile (`core`, `core-plus`,
 `full`) and returns the SHACL report. Today the package README says the tools
 do not validate and points to the clients.
@@ -102,6 +110,10 @@ Full profile accepts, through the session builder both clients already have
 - **Cost.** The builder exists. The tool is a thin wrapper plus input checks.
 
 ### 5. Compare a term across releases: `sstim_compare_releases`
+
+**Built in `@sstim/mcp` 0.4.0, stdio only**, through the shared client
+(`compareConcept`), so the hosted endpoint can offer it with the next plugin
+upload without new code.
 
 Returns what changed for one term between two releases: definition, labels,
 relations, and any deprecation with its replacement.

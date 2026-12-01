@@ -1,0 +1,21 @@
+{
+  "model": "sstim-concept-reference-discovery-v1",
+  "latestRelease": "9.9.9",
+  "catalog": "releases/9.9.9/index.json",
+  "releases": [
+    {
+      "version": "9.9.8",
+      "count": 12,
+      "path": "releases/9.9.8/index.json"
+    },
+    {
+      "version": "9.9.9",
+      "count": 13,
+      "path": "releases/9.9.9/index.json"
+    }
+  ],
+  "schema": "https://github.com/w3c-cg/sstim/blob/main/docs/technical/CONCEPT_REFERENCE_API.md",
+  "limitations": [
+    "A test fixture shaped like the published API; not SSTIM."
+  ]
+}

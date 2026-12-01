@@ -1,0 +1,41 @@
+<https://example.org/stimuli/alpha-av/channel-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim/exposure#StimulusChannel> .
+<https://example.org/stimuli/alpha-av/channel-1> <http://www.w3.org/2000/01/rdf-schema#label> "Tone, headphones" .
+<https://example.org/stimuli/alpha-av/channel-1> <https://w3id.org/sstim#channelDurationSeconds> "600.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/channel-1> <https://w3id.org/sstim#hasSignalRendering> <https://example.org/stimuli/alpha-av/rendering-1> .
+<https://example.org/stimuli/alpha-av/channel-1> <https://w3id.org/sstim#soundPressureLevelDb> "60.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/channel-1> <https://w3id.org/sstim/exposure#deliveryMedium> <https://w3id.org/sstim/exposure#mediumAirConductedSound> .
+<https://example.org/stimuli/alpha-av/channel-1> <https://w3id.org/sstim/exposure#hasBodyPlacement> <https://w3id.org/sstim/exposure#placementEarLeft> .
+<https://example.org/stimuli/alpha-av/channel-1> <https://w3id.org/sstim/exposure#hasBodyPlacement> <https://w3id.org/sstim/exposure#placementEarRight> .
+<https://example.org/stimuli/alpha-av/channel-1> <https://w3id.org/sstim/exposure#perceivedModality> <https://w3id.org/sstim/exposure#modalityAuditory> .
+<https://example.org/stimuli/alpha-av/channel-2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim/exposure#StimulusChannel> .
+<https://example.org/stimuli/alpha-av/channel-2> <http://www.w3.org/2000/01/rdf-schema#label> "Disc, screen" .
+<https://example.org/stimuli/alpha-av/channel-2> <https://w3id.org/sstim#channelDurationSeconds> "600.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/channel-2> <https://w3id.org/sstim#hasSignalRendering> <https://example.org/stimuli/alpha-av/rendering-2> .
+<https://example.org/stimuli/alpha-av/channel-2> <https://w3id.org/sstim#luminanceCdM2> "100.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/channel-2> <https://w3id.org/sstim/exposure#deliveryMedium> <https://w3id.org/sstim/exposure#mediumVisualLight> .
+<https://example.org/stimuli/alpha-av/channel-2> <https://w3id.org/sstim/exposure#hasBodyPlacement> <https://w3id.org/sstim/exposure#placementEyes> .
+<https://example.org/stimuli/alpha-av/channel-2> <https://w3id.org/sstim/exposure#perceivedModality> <https://w3id.org/sstim/exposure#modalityVisual> .
+<https://example.org/stimuli/alpha-av/rendering-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim#SignalRendering> .
+<https://example.org/stimuli/alpha-av/rendering-1> <http://www.w3.org/2000/01/rdf-schema#label> "Tone, headphones: amplitude-modulation onto amplitude" .
+<https://example.org/stimuli/alpha-av/rendering-1> <https://w3id.org/sstim#hasRenderingMechanism> <https://w3id.org/sstim/vocab#mechanismAmplitudeModulation> .
+<https://example.org/stimuli/alpha-av/rendering-1> <https://w3id.org/sstim#hasRenderingPresence> <https://w3id.org/sstim/vocab#presencePhysical> .
+<https://example.org/stimuli/alpha-av/rendering-1> <https://w3id.org/sstim#renderingCarrierHz> "200.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/rendering-1> <https://w3id.org/sstim#rendersOntoParameter> <https://w3id.org/sstim/vocab#paramAmplitude> .
+<https://example.org/stimuli/alpha-av/rendering-1> <https://w3id.org/sstim#rendersSignal> <https://example.org/stimuli/alpha-av/signal-1> .
+<https://example.org/stimuli/alpha-av/rendering-2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim#SignalRendering> .
+<https://example.org/stimuli/alpha-av/rendering-2> <http://www.w3.org/2000/01/rdf-schema#label> "Disc, screen: direct-presentation onto luminance" .
+<https://example.org/stimuli/alpha-av/rendering-2> <https://w3id.org/sstim#hasRenderingMechanism> <https://w3id.org/sstim/vocab#mechanismDirectPresentation> .
+<https://example.org/stimuli/alpha-av/rendering-2> <https://w3id.org/sstim#hasRenderingPresence> <https://w3id.org/sstim/vocab#presencePhysical> .
+<https://example.org/stimuli/alpha-av/rendering-2> <https://w3id.org/sstim#rendersOntoParameter> <https://w3id.org/sstim/vocab#paramLuminance> .
+<https://example.org/stimuli/alpha-av/rendering-2> <https://w3id.org/sstim#rendersSignal> <https://example.org/stimuli/alpha-av/signal-1> .
+<https://example.org/stimuli/alpha-av/signal-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim#StimulationSignal> .
+<https://example.org/stimuli/alpha-av/signal-1> <http://www.w3.org/2000/01/rdf-schema#label> "10 Hz sine" .
+<https://example.org/stimuli/alpha-av/signal-1> <https://w3id.org/sstim#hasSignalShape> <https://w3id.org/sstim/vocab#shapeSine> .
+<https://example.org/stimuli/alpha-av/signal-1> <https://w3id.org/sstim#hzMax> "10.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/signal-1> <https://w3id.org/sstim#hzMin> "10.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/stimulus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim#StimulusSpecification> .
+<https://example.org/stimuli/alpha-av/stimulus> <http://www.w3.org/2000/01/rdf-schema#label> "Ten minutes of 10 Hz stimulation, in Full" .
+<https://example.org/stimuli/alpha-av/stimulus> <https://w3id.org/sstim#hasSignal> <https://example.org/stimuli/alpha-av/signal-1> .
+<https://example.org/stimuli/alpha-av/stimulus> <https://w3id.org/sstim#hasStimulusChannel> <https://example.org/stimuli/alpha-av/channel-1> .
+<https://example.org/stimuli/alpha-av/stimulus> <https://w3id.org/sstim#hasStimulusChannel> <https://example.org/stimuli/alpha-av/channel-2> .
+<https://example.org/stimuli/alpha-av/stimulus> <https://w3id.org/sstim#stimulusRegime> "determinate" .

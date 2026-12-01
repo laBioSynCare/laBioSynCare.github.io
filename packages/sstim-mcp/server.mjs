@@ -8,7 +8,7 @@ import { createInterface } from 'node:readline'
 import { createConceptClient, DEFAULT_API_BASE } from './client.mjs'
 import { createContributionClient, KINDS } from './contribution.mjs'
 
-const info = { name: 'sstim-reference', version: '0.3.3' }
+const info = { name: 'sstim-reference', version: '0.4.0' }
 const MODERN = '2026-07-28'
 const legacyVersions = new Set(['2025-11-25', '2025-06-18', '2024-11-05'])
 const VERSION_META = 'io.modelcontextprotocol/protocolVersion'
@@ -30,6 +30,71 @@ const contributionProperties = {
   release: { type:'string', description:'Optional frozen SSTIM ontology release x.y.z' },
 }
 const contributions = createContributionClient()
+const PROFILES = ['kernel', 'core', 'core-plus', 'full']
+const MAX_TURTLE_BYTES = 500_000
+
+/**
+ * Validation through @sstim/core, an optional dependency: npm installs it by
+ * default, and a server installed without it still runs every other tool and
+ * says how to add it. The text is parsed to quads before validation, so no
+ * input can make the validator read a local file.
+ */
+export function createValidatorClient({ load = () => import('@sstim/core') } = {}) {
+  return {
+    async validate({ turtle, profile = 'core', release } = {}) {
+      if (typeof turtle !== 'string' || !turtle.trim()) throw new Error('turtle must be non-empty Turtle text')
+      if (Buffer.byteLength(turtle, 'utf8') > MAX_TURTLE_BYTES) throw new Error('turtle exceeds 500 KB')
+      if (!PROFILES.includes(profile)) throw new Error('Unknown profile: ' + profile)
+      if (release !== undefined && !/^\d+\.\d+\.\d+$/.test(release)) throw new Error('release must be X.Y.Z')
+      let core
+      try {
+        core = await load()
+      } catch {
+        throw new Error('sstim_validate needs @sstim/core, an optional dependency of this server that is not ' +
+          'installed here. Install it beside @sstim/mcp, or start the server with ' +
+          '"npx -y -p @sstim/core -p @sstim/mcp sstim-mcp".')
+      }
+      const report = await core.validate(core.parseTurtle(turtle), { profile, version: release ?? null })
+      const first = items => items.slice(0, 50).map(String)
+      return {
+        ok: report.ok,
+        profile: report.profile,
+        release: report.version,
+        versionIri: report.versionIri,
+        conforms: report.conforms,
+        violations: first(report.violations),
+        outsideProfile: first(report.undefined),
+        mintedUnderSstim: first(report.minted),
+        partial: report.partial,
+        ...(report.partial ? {
+          note: report.unevaluated + ' SHACL-SPARQL constraint(s) were not evaluated here; ' +
+            'the Python client (pip install sstim) evaluates them.',
+        } : {}),
+      }
+    },
+  }
+}
+const validator = createValidatorClient()
+
+/** What `sstim-mcp --about` prints: the Community Group first, the sponsor last. */
+export function about() {
+  return [
+    '@sstim/mcp ' + info.version + ': the MCP server for SSTIM, the Sensory Stimulation Vocabulary.',
+    '',
+    'SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community',
+    'Group (https://www.w3.org/community/sstim/). Community Group work is not a W3C',
+    'Recommendation.',
+    '',
+    '  Namespace   https://w3id.org/sstim',
+    '  Cite        https://doi.org/10.5281/zenodo.21286974 (all releases)',
+    '  Source      https://github.com/w3c-cg/sstim',
+    '  Licences    Apache-2.0 for this server; SSTIM itself is CC BY 4.0',
+    '',
+    'Development of SSTIM and SSTIM Workbench is supported by BioSynCare',
+    '(https://biosyncare.com); this implies no W3C endorsement of BioSynCare.',
+  ].join('\n')
+}
+
 const tools = [
   {
     name: 'sstim_list_releases',
@@ -75,6 +140,32 @@ const tools = [
     },
   },
   {
+    name: 'sstim_validate',
+    description: 'Check an SSTIM description, given as Turtle, against a published profile: SHACL conformance to its shapes, every SSTIM term inside that profile, and nothing minted under the SSTIM namespace. Reports what fails and why; it does not assess any scientific claim. Full-profile results are partial here, because SHACL-SPARQL constraints are not evaluated.',
+    inputSchema: {
+      type: 'object', additionalProperties: false,
+      properties: {
+        turtle: { type: 'string', description: 'The description to check, as Turtle text (up to 500 KB)' },
+        profile: { type: 'string', enum: PROFILES, default: 'core' },
+        release: { type: 'string', description: 'Frozen release, for example 0.21.0; defaults to latest' },
+      },
+      required: ['turtle'],
+    },
+  },
+  {
+    name: 'sstim_compare_releases',
+    description: 'Compare one SSTIM term between two frozen releases and report what changed: labels, definitions, notations, relationships and deprecation. Read-only.',
+    inputSchema: {
+      type: 'object', additionalProperties: false,
+      properties: {
+        identifier: { type: 'string', description: 'Exact term IRI or CURIE, e.g. sstim-v:gamma40' },
+        from: { type: 'string', description: 'The earlier frozen release, for example 0.20.0' },
+        to: { type: 'string', description: 'The later frozen release; defaults to latest' },
+      },
+      required: ['identifier', 'from'],
+    },
+  },
+  {
     name:'sstim_draft_contribution',
     description:'Draft a source-conscious proposal about stimuli, sensory perception, music/sound-based interventions, technology or the SSTIM reference. Never submits or validates claims.',
     inputSchema:{type:'object',additionalProperties:false,properties:contributionProperties,
@@ -115,6 +206,8 @@ const commands = {
   sstim_search_concepts: (args, c) => c.searchConcepts(args),
   sstim_get_concept: (args, c) => c.getConcept(args),
   sstim_prepare_feedback: (args, c) => c.prepareFeedback(args),
+  sstim_validate: (args, c, g, v) => v.validate(args),
+  sstim_compare_releases: (args, c) => c.compareConcept(args),
   sstim_draft_contribution: (args, c, g) => g.draftContribution(args),
   sstim_list_contributions: (args, c, g) => g.listContributions(args),
   sstim_get_contribution: (args, c, g) => g.getContribution(args),
@@ -145,7 +238,8 @@ function validArguments(tool, args) {
  * legacy requests establish a process-scoped session with initialize.
  * Canonical SSTIM data remains read-only. Proposal submissions go only to GitHub Issues.
  */
-export function makeDispatcher(referenceClient = client, contributionClient = contributions) {
+export function makeDispatcher(referenceClient = client, contributionClient = contributions,
+  validatorClient = validator) {
   let ready = false
   let initialized = false
 
@@ -217,7 +311,7 @@ export function makeDispatcher(referenceClient = client, contributionClient = co
       return reply({
         supportedVersions: [MODERN],
         capabilities: { tools: { listChanged: false } },
-        instructions: 'Use search to find exact SSTIM IRIs, then get a release-pinned term with source provenance. Proposal tools can draft and read issues. Submission requires operator authorization and GitHub Issues write credentials; never modifies canonical reference.',
+        instructions: 'Use search to find exact SSTIM IRIs, then get a release-pinned term with source provenance. Validate checks a Turtle description against a profile, and compare reports how a term changed between releases. Proposal tools can draft and read issues. Submission requires operator authorization and GitHub Issues write credentials; never modifies canonical reference.',
         ttlMs: 0,
         cacheScope: 'public',
       })
@@ -244,7 +338,7 @@ export function makeDispatcher(referenceClient = client, contributionClient = co
       const args = params?.arguments ?? {}
       if (!validArguments(tool, args)) return fail(-32602, 'Invalid MCP tool arguments')
       try {
-        const data = await commands[name](args, referenceClient, contributionClient)
+        const data = await commands[name](args, referenceClient, contributionClient, validatorClient)
         return reply({
           content: [{ type: 'text', text: JSON.stringify(data) }],
           structuredContent: data,
@@ -290,5 +384,9 @@ export function serveStdio({ input = process.stdin, output = process.stdout } = 
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  serveStdio()
+  // Asked for by a person at a terminal, never during MCP use: stdout is the
+  // protocol channel once the server runs.
+  if (process.argv.includes('--version')) console.log(info.version)
+  else if (process.argv.includes('--about')) console.log(about())
+  else serveStdio()
 }

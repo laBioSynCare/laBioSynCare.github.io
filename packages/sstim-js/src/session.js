@@ -641,3 +641,262 @@ export class Session {
     return offset
   }
 }
+
+// ── a stimulus without a session ─────────────────────────────────────────
+
+/** The five facts the Full profile states about a channel. */
+const FULL_FACTS = ['modality', 'medium', 'placement', 'parameter', 'mechanism']
+
+/**
+ * A stimulus specification: what reaches the subject, engine-independent.
+ *
+ *     const stimulus = new Stimulus('https://example.org/stimuli/alpha-av/', {
+ *       label: 'Ten minutes of 10 Hz stimulation through sound and light'
+ *     })
+ *     const alpha = stimulus.signal({ hz: 10 })
+ *     stimulus.channel('Audio channel, headphones', { signal: alpha, seconds: 600, carrierHz: 200 })
+ *     stimulus.channel('Visual channel, screen', { signal: alpha, seconds: 600 })
+ *     stimulus.profile          // 'core': the smallest profile that holds it
+ *
+ * A Session records one run against a clock; this says what the stimulus is,
+ * with neither. The output grows with what you state, and so does the profile
+ * it needs: rates, durations and carriers are Core; `splDb` and `luminance`
+ * (cd/m2) are Core Plus; a signal's shape and a channel's modality, medium,
+ * placement, parameter and mechanism are Full, stated together on every
+ * channel. It emits the same triples as the Python client's sstim.Stimulus.
+ */
+export class Stimulus {
+  constructor (base, { label, regime = 'determinate', description = null } = {}) {
+    if (typeof base !== 'string' || !/^https?:\/\//.test(base)) {
+      throw new SstimError(`base must be an http(s) IRI in your own namespace, got ${base}`)
+    }
+    if (base.startsWith(TERM_NAMESPACE)) {
+      throw new SstimError(`base ${base} is under ${TERM_NAMESPACE}, which only SSTIM mints in. ` +
+                           'Use your own namespace for your records.')
+    }
+    if (!base.endsWith('/') && !base.endsWith('#')) {
+      throw new SstimError(`base must end with '/' or '#' so records can be minted under it, got ${base}`)
+    }
+    if (typeof label !== 'string' || !label.trim()) throw new SstimError('label must be a non-empty string')
+    if (!REGIMES.includes(regime)) {
+      throw new SstimError(`regime ${JSON.stringify(regime)} is not one of: ${REGIMES.join(', ')}`)
+    }
+    if (description != null && (typeof description !== 'string' || !description.trim())) {
+      throw new SstimError('description, when given, must be a non-empty string')
+    }
+    this._base = base
+    this._label = label
+    this._regime = regime
+    this._description = description
+    this._signals = []
+    this._channels = []
+  }
+
+  /** Declare a signal: a point rate with `hz`, or a range with `hzMin` and `hzMax`. */
+  signal ({ hz = null, hzMin = null, hzMax = null, shape = null, label = null } = {}) {
+    if (shape != null) {
+      controlled('shape', shape, 'shape')
+      if (shape === 'sampled') {
+        throw new SstimError('a sampled signal must name the material it was sampled from, ' +
+                             'which this builder cannot yet record')
+      }
+    }
+    let low, high
+    if (hz != null) {
+      if (hzMin != null || hzMax != null) {
+        throw new SstimError('pass hz for a point signal, or hzMin and hzMax for a range, not both')
+      }
+      low = high = number(hz, 'hz')
+    } else if (hzMin != null && hzMax != null) {
+      low = number(hzMin, 'hzMin')
+      high = number(hzMax, 'hzMax')
+    } else {
+      throw new SstimError('a signal needs its frequency: hz, or hzMin and hzMax')
+    }
+    if (low < 0 || low > high) {
+      throw new SstimError(`frequency extent must satisfy 0 <= hzMin <= hzMax, got ${low} and ${high}`)
+    }
+    if (label != null && (typeof label !== 'string' || !label.trim())) {
+      throw new SstimError('a signal label, when given, must be a non-empty string')
+    }
+    const rate = low === high ? `${rateLabel(low)} Hz` : `${rateLabel(low)} to ${rateLabel(high)} Hz`
+    const signal = new Signal(this._signals.length + 1, low, high, shape,
+      label || (shape ? `${rate} ${shape}` : `${rate} signal`))
+    this._signals.push(signal)
+    return signal
+  }
+
+  /**
+   * Declare a channel that renders `signal` to the subject. `seconds` is how
+   * long it presents it, `carrierHz` the tone or wave it is rendered onto: 10 Hz
+   * amplitude modulation of a 200 Hz tone is `hz: 10` on the signal and
+   * `carrierHz: 200` here.
+   */
+  channel (label, {
+    signal, seconds = null, carrierHz = null, splDb = null, luminance = null,
+    modality = null, medium = null, placement = null, parameter = null, mechanism = null
+  } = {}) {
+    if (typeof label !== 'string' || !label.trim()) throw new SstimError('a channel needs a non-empty label')
+    if (!(signal instanceof Signal) || !this._signals.includes(signal)) {
+      throw new SstimError("signal must be one returned by this stimulus's signal()")
+    }
+    let duration = null
+    if (seconds != null) {
+      duration = number(seconds, 'seconds')
+      if (duration <= 0) {
+        throw new SstimError('seconds is how long the channel presents the signal, so it must be positive')
+      }
+    }
+    const facts = { modality, medium, placement, parameter, mechanism }
+    let full = null
+    if (FULL_FACTS.some(name => facts[name] != null)) {
+      const missing = FULL_FACTS.filter(name => facts[name] == null)
+      if (missing.length > 0) {
+        throw new SstimError('the Full profile describes a channel by all five facts: modality, medium, ' +
+                             `placement, parameter and mechanism; this channel lacks ${missing.join(', ')}`)
+      }
+      controlled('perceived', modality, 'modality')
+      controlled('parameter', parameter, 'parameter')
+      controlled('mechanism', mechanism, 'mechanism')
+      full = {
+        modality,
+        media: several('medium', medium, 'medium'),
+        placements: several('placement', placement, 'placement'),
+        parameter,
+        mechanism
+      }
+    }
+    let carrier = null
+    if (carrierHz != null) {
+      if (mechanism === 'direct-presentation') {
+        throw new SstimError('a directly presented rendering has no carrier: the signal ' +
+                             'reaches the subject as itself')
+      }
+      carrier = number(carrierHz, 'carrierHz')
+      if (carrier <= 0) throw new SstimError('carrierHz must be positive')
+    }
+    const spl = splDb == null ? null : number(splDb, 'splDb')
+    let level = null
+    if (luminance != null) {
+      level = number(luminance, 'luminance')
+      if (level < 0) throw new SstimError('luminance is in cd/m2 and cannot be negative')
+    }
+    this._channels.push({ label, signal, seconds: duration, carrier, spl, luminance: level, full })
+  }
+
+  /** The smallest SSTIM profile that holds every term this description uses. */
+  get profile () {
+    if (this._signals.some(s => s.shape) || this._channels.some(c => c.full)) return 'full'
+    if (this._channels.some(c => c.spl !== null || c.luminance !== null)) return 'core-plus'
+    return 'core'
+  }
+
+  /** The description as quads. Structurally checked, not SHACL-validated. */
+  quads () {
+    if (this._channels.length === 0) {
+      throw new SstimError('describe at least one channel: a stimulus that reaches nobody describes nothing')
+    }
+    if (this.profile === 'full') {
+      const unshaped = this._signals.filter(s => !s.shape).map(s => s.label)
+      const partial = this._channels.filter(c => !c.full).map(c => c.label)
+      if (unshaped.length || partial.length) {
+        const reasons = []
+        if (unshaped.length) reasons.push(`signals without a shape: ${unshaped.join(', ')}`)
+        if (partial.length) reasons.push(`channels without the five Full facts: ${partial.join(', ')}`)
+        throw new SstimError('this description uses Full terms, and Full states them throughout; ' +
+                             reasons.join('; '))
+      }
+    }
+    const store = new Store()
+    const node = (name) => namedNode(this._base + name)
+    const add = (s, p, o) => store.addQuad(s, namedNode(p), o)
+    const type = (s, o) => add(s, RDF + 'type', namedNode(o))
+
+    const stimulus = node('stimulus')
+    type(stimulus, SSTIM + 'StimulusSpecification')
+    add(stimulus, RDFS + 'label', literal(this._label))
+    if (this._description) add(stimulus, DCT + 'description', literal(this._description))
+    add(stimulus, SSTIM + 'stimulusRegime', literal(this._regime))
+    for (const signal of this._signals) {
+      const sig = node(`signal-${signal.index}`)
+      add(stimulus, SSTIM + 'hasSignal', sig)
+      type(sig, SSTIM + 'StimulationSignal')
+      add(sig, RDFS + 'label', literal(signal.label))
+      if (signal.shape) add(sig, SSTIM + 'hasSignalShape', controlled('shape', signal.shape, 'shape'))
+      add(sig, SSTIM + 'hzMin', decimal(signal.hzMin))
+      add(sig, SSTIM + 'hzMax', decimal(signal.hzMax))
+    }
+    this._channels.forEach((channel, i) => {
+      const chan = node(`channel-${i + 1}`)
+      const rendering = node(`rendering-${i + 1}`)
+      const { signal, full } = channel
+      add(stimulus, SSTIM + 'hasStimulusChannel', chan)
+      type(chan, SSTIM_EX + 'StimulusChannel')
+      add(chan, RDFS + 'label', literal(channel.label))
+      if (channel.seconds !== null) add(chan, SSTIM + 'channelDurationSeconds', decimal(channel.seconds))
+      if (channel.spl !== null) add(chan, SSTIM + 'soundPressureLevelDb', decimal(channel.spl))
+      if (channel.luminance !== null) add(chan, SSTIM + 'luminanceCdM2', decimal(channel.luminance))
+      if (full) {
+        add(chan, SSTIM_EX + 'perceivedModality', controlled('perceived', full.modality, 'modality'))
+        for (const medium of full.media) add(chan, SSTIM_EX + 'deliveryMedium', controlled('medium', medium, 'medium'))
+        for (const placement of full.placements) {
+          add(chan, SSTIM_EX + 'hasBodyPlacement', controlled('placement', placement, 'placement'))
+        }
+        if (full.media.some(m => OPTICAL_RADIATION.has(m))) {
+          add(chan, SSTIM_EX + 'hasComfortBoundary', namedNode(SSTIM_EX + 'boundaryOpticalRadiation'))
+        }
+      }
+      add(chan, SSTIM + 'hasSignalRendering', rendering)
+      type(rendering, SSTIM + 'SignalRendering')
+      let text
+      if (full) {
+        text = `${channel.label}: ${full.mechanism} onto ${full.parameter}`
+      } else {
+        text = `${channel.label}: ${signal.label}`
+        if (channel.carrier !== null) text += ` on a ${rateLabel(channel.carrier)} Hz carrier`
+      }
+      add(rendering, RDFS + 'label', literal(text))
+      add(rendering, SSTIM + 'rendersSignal', node(`signal-${signal.index}`))
+      if (full) {
+        add(rendering, SSTIM + 'rendersOntoParameter', controlled('parameter', full.parameter, 'parameter'))
+        add(rendering, SSTIM + 'hasRenderingMechanism', controlled('mechanism', full.mechanism, 'mechanism'))
+        add(rendering, SSTIM + 'hasRenderingPresence', namedNode(
+          SSTIM_V + (PERCEPTUAL_MECHANISMS.has(full.mechanism) ? 'presencePerceptual' : 'presencePhysical')))
+      }
+      if (channel.carrier !== null) add(rendering, SSTIM + 'renderingCarrierHz', decimal(channel.carrier))
+    })
+    return store.getQuads(null, null, null, null)
+  }
+
+  /** The description as Turtle. Validate before publishing it. */
+  toTurtle () {
+    const writer = new Writer({
+      prefixes: {
+        '': this._base, sstim: SSTIM, 'sstim-v': SSTIM_V, 'sstim-ex': SSTIM_EX,
+        dct: DCT, rdfs: RDFS, xsd: XSD
+      }
+    })
+    writer.addQuads(this.quads())
+    let text
+    writer.end((error, result) => {
+      if (error) throw error
+      text = result
+    })
+    return text
+  }
+
+  /** Validate against `profile`, by default the smallest one that holds this description. */
+  async validate ({ profile = null, ...resolve } = {}) {
+    const { validate } = await import('./validate.js')
+    return validate(this.quads(), { profile: profile ?? this.profile, ...resolve })
+  }
+
+  /** Validate, then write Turtle to `path` (Node only). Writes nothing if it fails. */
+  async write (path, { profile = null, ...resolve } = {}) {
+    const report = await this.validate({ profile, ...resolve })
+    if (!report.ok) throw new SstimError(`not written: the description does not validate\n${report}`)
+    const { writeFile } = await import('node:fs/promises')
+    await writeFile(path, this.toTurtle(), 'utf8')
+    return report
+  }
+}

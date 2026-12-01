@@ -1,0 +1,41 @@
+<https://example.org/stimuli/alpha-av/channel-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim/exposure#StimulusChannel> .
+<https://example.org/stimuli/alpha-av/channel-1> <http://www.w3.org/2000/01/rdf-schema#label> "Audio channel, headphones" .
+<https://example.org/stimuli/alpha-av/channel-1> <https://w3id.org/sstim#channelDurationSeconds> "600.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/channel-1> <https://w3id.org/sstim#hasSignalRendering> <https://example.org/stimuli/alpha-av/rendering-1> .
+<https://example.org/stimuli/alpha-av/channel-1> <https://w3id.org/sstim#soundPressureLevelDb> "60.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/channel-2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim/exposure#StimulusChannel> .
+<https://example.org/stimuli/alpha-av/channel-2> <http://www.w3.org/2000/01/rdf-schema#label> "Visual channel, screen" .
+<https://example.org/stimuli/alpha-av/channel-2> <https://w3id.org/sstim#channelDurationSeconds> "600.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/channel-2> <https://w3id.org/sstim#hasSignalRendering> <https://example.org/stimuli/alpha-av/rendering-2> .
+<https://example.org/stimuli/alpha-av/channel-2> <https://w3id.org/sstim#luminanceCdM2> "100.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/channel-3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim/exposure#StimulusChannel> .
+<https://example.org/stimuli/alpha-av/channel-3> <http://www.w3.org/2000/01/rdf-schema#label> "Noise bed, speakers" .
+<https://example.org/stimuli/alpha-av/channel-3> <https://w3id.org/sstim#channelDurationSeconds> "600.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/channel-3> <https://w3id.org/sstim#hasSignalRendering> <https://example.org/stimuli/alpha-av/rendering-3> .
+<https://example.org/stimuli/alpha-av/channel-3> <https://w3id.org/sstim#soundPressureLevelDb> "45.5"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/rendering-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim#SignalRendering> .
+<https://example.org/stimuli/alpha-av/rendering-1> <http://www.w3.org/2000/01/rdf-schema#label> "Audio channel, headphones: 10 Hz signal on a 200 Hz carrier" .
+<https://example.org/stimuli/alpha-av/rendering-1> <https://w3id.org/sstim#renderingCarrierHz> "200.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/rendering-1> <https://w3id.org/sstim#rendersSignal> <https://example.org/stimuli/alpha-av/signal-1> .
+<https://example.org/stimuli/alpha-av/rendering-2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim#SignalRendering> .
+<https://example.org/stimuli/alpha-av/rendering-2> <http://www.w3.org/2000/01/rdf-schema#label> "Visual channel, screen: 10 Hz signal" .
+<https://example.org/stimuli/alpha-av/rendering-2> <https://w3id.org/sstim#rendersSignal> <https://example.org/stimuli/alpha-av/signal-1> .
+<https://example.org/stimuli/alpha-av/rendering-3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim#SignalRendering> .
+<https://example.org/stimuli/alpha-av/rendering-3> <http://www.w3.org/2000/01/rdf-schema#label> "Noise bed, speakers: Band-limited noise" .
+<https://example.org/stimuli/alpha-av/rendering-3> <https://w3id.org/sstim#rendersSignal> <https://example.org/stimuli/alpha-av/signal-2> .
+<https://example.org/stimuli/alpha-av/signal-1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim#StimulationSignal> .
+<https://example.org/stimuli/alpha-av/signal-1> <http://www.w3.org/2000/01/rdf-schema#label> "10 Hz signal" .
+<https://example.org/stimuli/alpha-av/signal-1> <https://w3id.org/sstim#hzMax> "10.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/signal-1> <https://w3id.org/sstim#hzMin> "10.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/signal-2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim#StimulationSignal> .
+<https://example.org/stimuli/alpha-av/signal-2> <http://www.w3.org/2000/01/rdf-schema#label> "Band-limited noise" .
+<https://example.org/stimuli/alpha-av/signal-2> <https://w3id.org/sstim#hzMax> "12.5"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/signal-2> <https://w3id.org/sstim#hzMin> "8.0"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<https://example.org/stimuli/alpha-av/stimulus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/sstim#StimulusSpecification> .
+<https://example.org/stimuli/alpha-av/stimulus> <http://www.w3.org/2000/01/rdf-schema#label> "Ten minutes of 10 Hz stimulation, with the levels presented" .
+<https://example.org/stimuli/alpha-av/stimulus> <https://w3id.org/sstim#hasSignal> <https://example.org/stimuli/alpha-av/signal-1> .
+<https://example.org/stimuli/alpha-av/stimulus> <https://w3id.org/sstim#hasSignal> <https://example.org/stimuli/alpha-av/signal-2> .
+<https://example.org/stimuli/alpha-av/stimulus> <https://w3id.org/sstim#hasStimulusChannel> <https://example.org/stimuli/alpha-av/channel-1> .
+<https://example.org/stimuli/alpha-av/stimulus> <https://w3id.org/sstim#hasStimulusChannel> <https://example.org/stimuli/alpha-av/channel-2> .
+<https://example.org/stimuli/alpha-av/stimulus> <https://w3id.org/sstim#hasStimulusChannel> <https://example.org/stimuli/alpha-av/channel-3> .
+<https://example.org/stimuli/alpha-av/stimulus> <https://w3id.org/sstim#stimulusRegime> "determinate" .

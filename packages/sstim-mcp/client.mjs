@@ -132,9 +132,14 @@ export function createConceptClient({
       else if (fields.at(-1).includes(q)) score = 1
       if (score) hits.push({ score, entry })
     }
+    // Ties break on the lowercased label, then the label, then the IRI, by code
+    // point: the order the Python client and @sstim/core compute, so the same
+    // query against the same release ranks alike in all three.
+    const byCodePoint = (x, y) => (x < y ? -1 : x > y ? 1 : 0)
     hits.sort((a, b) => b.score - a.score ||
-      a.entry.label.localeCompare(b.entry.label, 'en') ||
-      a.entry.iri.localeCompare(b.entry.iri, 'en'))
+      byCodePoint(a.entry.label.toLowerCase(), b.entry.label.toLowerCase()) ||
+      byCodePoint(a.entry.label, b.entry.label) ||
+      byCodePoint(a.entry.iri, b.entry.iri))
     return {
       release: data.release, query: q, totalMatches: hits.length,
       results: hits.slice(0, limit).map(({ entry }) => ({
@@ -167,6 +172,54 @@ export function createConceptClient({
     }
   }
 
+  /**
+   * One term in two frozen releases, and what changed between them. A term
+   * missing from one side is reported as added or removed rather than as an
+   * error, since that is the answer to the question.
+   */
+  async function compareConcept({ identifier, from, to } = {}) {
+    const available = await discovery()
+    const older = requiredText(from, 'from', 30)
+    const newer = to === undefined ? available.latestRelease : requiredText(to, 'to', 30)
+    for (const version of [older, newer]) {
+      if (!VERSION.test(version) || !available.releases.some(x => x.version === version)) {
+        throw new Error('Unsupported SSTIM release: ' + version)
+      }
+    }
+    const read = async release => {
+      try {
+        return (await getConcept({ identifier, release })).term
+      } catch (error) {
+        if (String(error.message).startsWith('Concept not found')) return null
+        throw error
+      }
+    }
+    const [before, after] = await Promise.all([read(older), read(newer)])
+    if (!before && !after) {
+      throw new Error('Concept not found in either release: use an exact IRI or CURIE from search results')
+    }
+    const changes = {}
+    if (before && after) {
+      const ignored = new Set(['version', 'sources'])
+      const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])].sort()
+      for (const key of keys) {
+        if (ignored.has(key)) continue
+        const was = before[key] ?? null
+        const now = after[key] ?? null
+        if (JSON.stringify(was) !== JSON.stringify(now)) changes[key] = { before: was, after: now }
+      }
+    }
+    return {
+      iri: (after ?? before).iri,
+      curie: (after ?? before).curie,
+      from: older,
+      to: newer,
+      status: !before ? 'added' : !after ? 'absent' : Object.keys(changes).length ? 'changed' : 'unchanged',
+      changes,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+    }
+  }
+
   async function prepareFeedback({ identifier, release } = {}) {
     let term
     if (identifier !== undefined) {
@@ -184,5 +237,5 @@ export function createConceptClient({
     }
   }
 
-  return { listReleases, searchConcepts, getConcept, prepareFeedback }
+  return { listReleases, searchConcepts, getConcept, compareConcept, prepareFeedback }
 }

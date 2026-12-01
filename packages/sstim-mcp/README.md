@@ -32,20 +32,20 @@ Community Group work is not a W3C Recommendation or a W3C-endorsed product.
 
 ### Install from npm (published)
 
-**`@sstim/mcp@0.3.3` is published on npm.** It is listed as
+**`@sstim/mcp@0.4.0` is published on npm.** It is listed as
 `io.github.w3c-cg/sstim` in the official
 [MCP Registry](https://registry.modelcontextprotocol.io/), registered by
 [the canonical W3C Community Group repository via OIDC](https://github.com/w3c-cg/sstim/actions/workflows/publish-mcp-registry.yml).
 
 With Node.js 20+ and a compatible stdio MCP client, set **command** `npx`
-and **arguments** `["--yes", "@sstim/mcp@0.3.3"]`. The server needs no
+and **arguments** `["--yes", "@sstim/mcp@0.4.0"]`. The server needs no
 checkout or API token. For a smoke test, run it outside
 `packages/sstim-mcp/`: npm may resolve the local package there instead of
 the published executable.
 
 ```bash
 cd /tmp
-npx --yes @sstim/mcp@0.3.3
+npx --yes @sstim/mcp@0.4.0
 ```
 
 The command waits for protocol messages; silence is expected until the
@@ -88,19 +88,21 @@ ordinary reasoning and project access with *read-only released SSTIM data*:
 |---|---|---|
 | Code/data schema alignment | "Inspect my session JSON and map frequency, technique, channels and session fields to SSTIM" | Canonical term IRIs and module/release provenance; **not** an automatically validated mapping |
 | Research terminology review | "Compare meanings of binaural and isochronous techniques without conflating stimulation with EEG bands" | Definitions and related concept links |
-| Version migration | "Retrieve this exact IRI in 0.20.0 and 0.21.0; report asserted differences" | Version-pinned details, deprecation and mappings |
+| Version migration | "Retrieve this exact IRI in 0.20.0 and 0.21.0; report asserted differences" | `sstim_compare_releases`: what changed, field by field |
+| Check what it wrote | "Write this stimulus as SSTIM Turtle and check it against the Core profile" | `sstim_validate`: conformance, terms outside the profile, minted IRIs |
 | Cross-ontology interoperability | "List external alignments for this term, including the precise SKOS relation" | Mapped external IRIs and relation strengths |
 | Codebase audit | "Find fields in my code matching published SSTIM properties; flag unknown ones" | Stable identifiers; human review of inferred matches |
 | Write scientific documentation | "Explain these terms with source references; distinguish evidence from labels" | Released definitions, source module and hashes |
 | Correct the standard | "Find this term or gap and prepare a link for me to submit a correction" | A user-reviewed Contribution Bridge link, **not a submission** |
 | Repeatable research | "Use only release 0.21.0 for all SSTIM terms cited in this protocol" | Release-qualified records for reproducibility |
 
-These MCP tools do **not** perform automatic SHACL validation,
-execute a stimulation protocol, diagnose anything, or modify the ontology.
-Use [Python sstim](https://pypi.org/project/sstim/) or
-[JavaScript @sstim/core](https://www.npmjs.com/package/@sstim/core)
-for data validation, and use the Workbench to explore or author reference
-patches.
+Since 0.4.0, `sstim_validate` checks Turtle against a published profile
+through [@sstim/core](https://www.npmjs.com/package/@sstim/core), an optional
+dependency npm installs by default. Its Full-profile results are partial,
+because SHACL-SPARQL constraints are not evaluated in JavaScript; the
+[Python sstim](https://pypi.org/project/sstim/) client evaluates them. The
+tools do **not** execute a stimulation protocol, diagnose anything, or modify
+the ontology. Use the Workbench to explore or author reference patches.
 
 ## Contribution workflow (since 0.3.0)
 
@@ -134,6 +136,8 @@ contributor-supplied and must be independently assessed.
 | `sstim_search_concepts` | Search terms by IRI/CURIE, labels, alternatives or definition |
 | `sstim_get_concept` | Retrieve exact term, definitions, declared relationships, source provenance |
 | `sstim_prepare_feedback` | User-facing Contribution Bridge link; nothing is submitted |
+| `sstim_validate` | Check Turtle against a profile: conformance, terms outside it, IRIs minted under SSTIM (since 0.4.0) |
+| `sstim_compare_releases` | One term in two frozen releases, and what changed (since 0.4.0) |
 | `sstim_draft_contribution` | Structured, unreviewed proposal text; nothing is submitted |
 | `sstim_list_contributions` | Recent public contribution issues and their GitHub state |
 | `sstim_get_contribution` | One public contribution issue, its unverified text and state |
@@ -143,7 +147,12 @@ Every tool except `sstim_submit_contribution` is **read-only**, and that one is
 disabled unless the operator opts in as described above. The feedback tool
 generates only a link with the selected public concept ID and label, without
 copying conversation text. The user reviews any issue and decides whether to
-publish it. No tool writes to the SSTIM ontology.
+publish it. No tool writes to the SSTIM ontology. `sstim_validate` parses what
+it is given as Turtle before validating, so no input can make it read a local
+file.
+
+`npx @sstim/mcp --about` prints who is behind SSTIM and how to cite it, and
+`--version` the server's version; neither starts the server.
 
 ## Configure your software
 
@@ -161,7 +170,7 @@ Create or update `.vscode/mcp.json` in **your project** using the
     "sstim": {
       "type": "stdio",
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.3.3"]
+      "args": ["--yes", "@sstim/mcp@0.4.0"]
     }
   }
 }
@@ -185,7 +194,7 @@ project-scoped `.codex/config.toml`). Append the contents of
 ```toml
 [mcp_servers.sstim]
 command = "npx"
-args = ["--yes", "@sstim/mcp@0.3.3"]
+args = ["--yes", "@sstim/mcp@0.4.0"]
 ```
 
 Or configure the server via the Codex IDE extension:
@@ -200,7 +209,7 @@ Reference: [Codex MCP configuration](https://developers.openai.com/codex/mcp).
 Run in a terminal (using the same Claude Code installation as your extension):
 
 ```bash
-claude mcp add --transport stdio --scope user sstim -- npx --yes @sstim/mcp@0.3.3
+claude mcp add --transport stdio --scope user sstim -- npx --yes @sstim/mcp@0.4.0
 claude mcp get sstim
 ```
 
@@ -222,7 +231,7 @@ Add to your user `~/.gemini/settings.json` or project
   "mcpServers": {
     "sstim": {
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.3.3"]
+      "args": ["--yes", "@sstim/mcp@0.4.0"]
     }
   }
 }
@@ -232,7 +241,7 @@ See [`examples/gemini.settings.json`](examples/gemini.settings.json).
 Alternatively use:
 
 ```bash
-gemini mcp add -s user sstim npx --yes @sstim/mcp@0.3.3
+gemini mcp add -s user sstim npx --yes @sstim/mcp@0.4.0
 ```
 
 Open Gemini CLI and use **/mcp** to inspect connectivity and exposed tools.
@@ -252,7 +261,7 @@ with the contents of [`examples/cursor.mcp.json`](examples/cursor.mcp.json):
   "mcpServers": {
     "sstim": {
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.3.3"]
+      "args": ["--yes", "@sstim/mcp@0.4.0"]
     }
   }
 }
@@ -274,7 +283,7 @@ require("codecompanion").setup({
   mcp = {
     servers = {
       sstim = {
-        cmd = { "npx", "--yes", "@sstim/mcp@0.3.3" },
+        cmd = { "npx", "--yes", "@sstim/mcp@0.4.0" },
       },
     },
     opts = {

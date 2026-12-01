@@ -97,7 +97,7 @@ workflow and is the first to carry provenance. The token cannot read the entry
 - **Canonical repository:** [w3c-cg/sstim](https://github.com/w3c-cg/sstim).
 - **Acknowledgement:** [BioSynCare](https://biosyncare.com), for contributions
   to and support of SSTIM's ecosystem.
-- **Published npm package:** [@sstim/mcp@0.3.3](https://www.npmjs.com/package/@sstim/mcp).
+- **Published npm package:** [@sstim/mcp@0.4.0](https://www.npmjs.com/package/@sstim/mcp).
 - **Official registry identity:** `io.github.w3c-cg/sstim`.
 - **Transport:** local stdio. The npm package and the registry entry carry no
   hosted connector; the separate hosted endpoint is listed
@@ -115,7 +115,7 @@ BioSynCare as the owner of the standard or the registry namespace.
 package's own source directory:
 
 ```bash
-npx --yes @sstim/mcp@0.3.3
+npx --yes @sstim/mcp@0.4.0
 ```
 
 The command is a stdio service and waits for client requests. To configure
@@ -127,7 +127,7 @@ VS Code/Copilot, set `.vscode/mcp.json`:
     "sstim": {
       "type": "stdio",
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.3.3"]
+      "args": ["--yes", "@sstim/mcp@0.4.0"]
     }
   }
 }
@@ -155,7 +155,7 @@ and provenance.
 > local stdio MCP with modern and legacy protocols.
 > Authored and stewarded by the SSTIM W3C Community Group. With thanks to
 > BioSynCare (https://biosyncare.com). Install with
-> `npx --yes @sstim/mcp@0.3.3`.
+> `npx --yes @sstim/mcp@0.4.0`.
 > Source: https://github.com/w3c-cg/sstim.
 
 **Suggested keywords:** sensory stimulation, neuroscience, auditory,
@@ -215,7 +215,7 @@ listing can only be checked in a browser.
    in through the site's GitHub login if requested.
 2. Supply `https://github.com/w3c-cg/sstim` as the source repository.
    For a monorepo, identify `packages/sstim-mcp/` and npm
-   `@sstim/mcp@0.3.3` if the submission UI provides these fields.
+   `@sstim/mcp@0.4.0` if the submission UI provides these fields.
 3. Use the title and description above. The root
    [`glama.json`](../../glama.json) authorizes GitHub user `ttm` to
    **claim/manage the listing**, not to replace the Community Group as

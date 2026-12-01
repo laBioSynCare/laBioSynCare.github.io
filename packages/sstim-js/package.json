@@ -1,7 +1,7 @@
 {
   "name": "@sstim/core",
-  "version": "0.2.1",
-  "description": "Validate and write sensory-stimulation descriptions against a published SSTIM profile",
+  "version": "0.3.0",
+  "description": "Find SSTIM terms, and describe, validate and record sensory stimulation against a published SSTIM profile",
   "keywords": [
     "sstim",
     "ontology",
@@ -30,7 +30,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.js",
-    "./session": "./src/session.js"
+    "./session": "./src/session.js",
+    "./terms": "./src/terms.js"
   },
   "bin": {
     "sstim": "src/cli.js"
