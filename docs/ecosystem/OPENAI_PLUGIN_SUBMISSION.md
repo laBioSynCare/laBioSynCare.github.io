@@ -25,6 +25,15 @@ exactly as the Claude plugin's reviewer scanned it.
   reads: OpenAI's plugin guidelines ask descriptions to describe functionality
   without promotion, and SSTIM keeps sponsor credit out of model context.
 
+The portal's only finding on the 0.2.0 draft, informational, asked for the
+privacy policy to be checked against the guidelines. Guideline 4.1 asks a
+policy for the categories of personal data, purposes, categories of
+recipients, retention timelines and user controls; the
+[privacy notice](SSTIM_MCP_PRIVACY.md) named the usage counts but not their
+purpose, retention, recipients or controls, and was revised on 1 December 2026
+to state all five, and that through a client on the user's own computer the
+IP address and country are the user's.
+
 [`scripts/chatgpt-plugin.test.mjs`](../../scripts/chatgpt-plugin.test.mjs)
 checks the package before any upload: every tool the skill or a review case
 names is one the hosted server registers, the skill's template validates at
