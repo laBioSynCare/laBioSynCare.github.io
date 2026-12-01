@@ -21,13 +21,19 @@ folder as it is now: `.claude-plugin/plugin.json` (`sstim-reference` 0.1.0),
 `.mcp.json` (the hosted endpoint), `README.md`, `assets/icon-192.png` and
 `skills/sstim-sensory-reference/SKILL.md`. Checked 27 November 2026.
 
-Leave the folder unchanged until the review ends: if it changes, the reviewer
-may see a version that did not pass the scan. After the decision, update this
-record and the plugin README's last line, which calls the plugin a
-directory-submission candidate, and add the BioSynCare credit sentence the
-other READMEs carry. That sentence was added to this README by mistake on
-2026-12-01 (`27ca41f`) and removed the same day, so the folder's contents again
-match `6814a3c`, the version scanned.
+Leave the folder unchanged until the review ends. The portal checks `main`
+about every six hours ("Scheduled check only"), registers a changed folder as
+a new version and scans it, and a publish request stays pinned to the version
+it was made for; nothing goes live without an Anthropic reviewer. On 2026-12-01
+the BioSynCare credit sentence added to this README (`27ca41f`) was picked up
+that way: the portal scanned the folder at `c61e543` (scan passed, about
+17:00 UTC), and the publish request now waits on `v0.1.0 · c61e543`. The
+sentence was taken out again that evening (`62a8934`) on the mistaken belief
+that the review still covered `6814a3c`, then put back, so the folder on
+`main` is byte-identical to the version under review and no further version
+is registered. Seen at 21:05 UTC: in review, nothing live. After the decision,
+update this record and the README's last line, which calls the plugin a
+directory-submission candidate.
 
 To repeat the check:
 

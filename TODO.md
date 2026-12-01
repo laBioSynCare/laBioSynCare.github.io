@@ -2011,8 +2011,8 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       PyPI's publish workflow, and `@sstim/core@0.3.0` and `@sstim/mcp@0.4.0`
       through npm's, all with provenance. The npm trusted publishers allow
       staging only, so each npm release ends with `npm stage approve <id>` and
-      the maintainer's 2FA (`packages/README.md`, Release step 4). (2) When Anthropic decides on the Claude plugin, add the BioSynCare
-      credit sentence to its README (held back during the review), and update
+      the maintainer's 2FA (`packages/README.md`, Release step 4). (2) When Anthropic decides on the Claude plugin (the version under
+      review, `v0.1.0 · c61e543`, already carries the BioSynCare credit), update
       [`ANTHROPIC_PLUGIN_SUBMISSION.md`](docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md)
       and the last line of the plugin's README; leave
       `plugins/claude/sstim-reference/` unchanged until then. (3) When mcprush
