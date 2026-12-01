@@ -9,8 +9,8 @@ themselves, their release history and the release procedure are in
 
 | Channel | What users get | State, checked 27 November 2026 | Details |
 |---|---|---|---|
-| npm, [`@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) | Stdio server, eight tools | 0.3.3 is `latest` | [below](#npm-and-the-official-mcp-registry) |
-| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.3.3 is the latest version | [below](#npm-and-the-official-mcp-registry) |
+| npm, [`@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) | Stdio server, ten tools | 0.4.0 is `latest` (1 December 2026) | [below](#npm-and-the-official-mcp-registry) |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.4.0 is the latest version (1 December 2026) | [below](#npm-and-the-official-mcp-registry) |
 | Official MCP Registry, `io.github.w3c-cg/sstim-reference` | The hosted endpoint, nothing to install | Entry added 29 November 2026; published by the registry workflow with `-f entry=hosted` | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md#mcp-registry-entry) |
 | Hosted endpoint, `https://sstim-mcp.netlify.app/mcp` | Streamable HTTP, four knowledge tools, nothing to install, no account | Live, reports 0.3.1 | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md) |
 | ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | Published, plugin version 0.1.0 | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
@@ -25,7 +25,24 @@ themselves, their release history and the release procedure are in
 
 ## npm and the official MCP Registry
 
-**Verified publication state (30 November 2026):** `@sstim/mcp@0.3.3` is
+**Verified publication state (1 December 2026):** `@sstim/mcp@0.4.0` is
+`latest` on npm (19:24:09 UTC), and `io.github.w3c-cg/sstim` 0.4.0 is the latest
+version in the **official MCP Registry** (19:25:30 UTC), published by
+[GitHub Actions run #46726109490](https://github.com/w3c-cg/sstim/actions/runs/46726109490).
+It adds `sstim_validate` and `sstim_compare_releases`, ten tools in all, and
+`--about` and `--version`. It is the first release through the
+[npm workflow](../../.github/workflows/publish-mcp-npm.yml) and the first with
+a provenance attestation: the workflow staged it
+([run #46724525920](https://github.com/w3c-cg/sstim/actions/runs/46724525920))
+and the maintainer approved it with 2FA, because the trusted publisher allows
+`npm stage publish` and not `npm publish` (below). Installed from npm into an
+empty directory, it pulls `@sstim/core` 0.3.0 as its optional dependency, lists
+ten tools, validates a Core description against 0.21.0, and reports the change
+to `sstim-v:gamma40`'s definition between 0.20.0 and 0.21.0; every file in the
+tarball matches `packages/sstim-mcp/`. The hosted adapter stays on 0.3.1, so
+the plugins keep the four tools they were built against.
+
+**Earlier verified state (30 November 2026):** `@sstim/mcp@0.3.3` is
 `latest` on npm (uploaded 07:35 UTC), and `io.github.w3c-cg/sstim` 0.3.3 is the
 latest version in the **official MCP Registry**, published by
 [GitHub Actions run #46374979355](https://github.com/w3c-cg/sstim/actions/runs/46374979355). 0.3.2 did not fix Glama's sandbox:
@@ -90,6 +107,15 @@ trusted publisher was still not configured. The maintainer added it on
 workflow `publish-mcp-npm.yml`), so the next release goes through the
 workflow and is the first to carry provenance. The token cannot read the entry
 (`npm trust list` answers 403), so that release is the check.
+
+The check came on 2026-12-01, with `@sstim/core` 0.3.0 first: the OIDC exchange
+succeeded and the upload was refused with "403 OIDC permission denied for this
+action". A trusted publisher allows `npm publish` only if it was chosen when
+the entry was made; since 2026-09-03 the default is `npm stage publish` alone.
+Both npm workflows therefore stage the version (`f113c0f`), and
+`npm stage approve <id>`, which asks for the maintainer's 2FA code, publishes
+it. An entry recreated with `npm publish` allowed would make the approval
+unnecessary; an entry cannot be edited, only revoked and made again.
 
 ## Project ownership and attribution
 
@@ -304,7 +330,7 @@ the repository's protected, manually triggered
 on `w3c-cg/sstim` main. It authenticates using GitHub Actions OIDC,
 without npm tokens or personal owner credentials. First synchronize
 the exact same commit to both SSTIM remotes using `make push`.
-The 0.3.3 registry publication has already succeeded; do **not**
+The 0.4.0 registry publication has already succeeded; do **not**
 rerun publishing merely to list the same artifact elsewhere. The whole release
 order, including the hosted adapter, is in
 [`packages/README.md`](../../packages/README.md#release).

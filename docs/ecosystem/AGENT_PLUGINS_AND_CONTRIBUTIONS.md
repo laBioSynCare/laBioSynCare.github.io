@@ -1,6 +1,6 @@
 # SSTIM Agent Plugins and GitHub-backed MCP proposals
 
-Status (2026-11-30): @sstim/mcp@0.3.3 is on npm and in the official MCP Registry. A public read-only remote MCP is deployed at https://sstim-mcp.netlify.app/mcp. The OpenAI plugin is published: version 0.1.0 appears in ChatGPT's plugin directory. The Claude remote plugin passed Anthropic's scan and is waiting for an Anthropic reviewer, so it is not yet published. Details are in the [OpenAI](OPENAI_PLUGIN_SUBMISSION.md) and [Anthropic](ANTHROPIC_PLUGIN_SUBMISSION.md) submission records.
+Status (2026-12-01): @sstim/mcp@0.4.0 is on npm and in the official MCP Registry. A public read-only remote MCP is deployed at https://sstim-mcp.netlify.app/mcp. The OpenAI plugin is published: version 0.1.0 appears in ChatGPT's plugin directory. The Claude remote plugin passed Anthropic's scan and is waiting for an Anthropic reviewer, so it is not yet published. Details are in the [OpenAI](OPENAI_PLUGIN_SUBMISSION.md) and [Anthropic](ANTHROPIC_PLUGIN_SUBMISSION.md) submission records.
 
 ## Scope and value
 
@@ -31,9 +31,9 @@ one's host, MCP transport, distribution channel and current state.
   hosted endpoint's four read-only tools plus a research skill. No GitHub
   writes. This is the ChatGPT route for web and mobile.
 
-The two local folders run npx --yes @sstim/mcp@latest, which resolves 0.3.3
-since 2026-11-30 (0.3.2 from 2026-11-29, 0.3.1 from 2026-11-27 and 0.3.0 from
-2026-10-11, all with the same eight tools).
+The two local folders run npx --yes @sstim/mcp@latest, which resolves 0.4.0
+since 2026-12-01, with ten tools (0.3.3 from 2026-11-30, 0.3.2 from 2026-11-29,
+0.3.1 from 2026-11-27 and 0.3.0 from 2026-10-11, all with the same eight).
 Submission stays disabled unless the operator opts in, as described below.
 The two public folders use https://sstim-mcp.netlify.app/mcp, which has no
 proposal tools.
@@ -90,11 +90,10 @@ tool.
 
 1. Verify source mock-backed tests, protocol dispatcher, security cases,
    static build, RDF CI and deployment tests on main.
-2. Done except a first release through trusted publishing. @sstim/mcp@0.3.3
-   (2026-11-30) is on npm and is the official registry's latest version, and a
-   real install lists eight tools. Like 0.3.0 to 0.3.2 it went out with the
-   maintainer's token; the npm trusted publisher was added the same day, so the
-   next release is the first through the workflow (MCP_DISTRIBUTION.md).
+2. Done. @sstim/mcp@0.4.0 (2026-12-01) is on npm and is the official
+   registry's latest version, and a real install lists ten tools. It is the
+   first release through the workflow, with provenance: the workflow stages
+   the version and the maintainer approves it with 2FA (MCP_DISTRIBUTION.md).
 3. Partly done. The ChatGPT plugin is published and the Claude plugin is
    waiting for Anthropic's review. Tests of the local folders in real Claude
    Code and VS Code/Copilot clients are still to be recorded.

@@ -34,16 +34,19 @@ registries show should catch up.
 | `sstim` | 0.1.0 | 2026-09-18 | First release |
 | `sstim` | 0.2.0 | 2026-09-28 | Session builder ([ADR 0058](../docs/decisions/0058-session-builder-in-the-clients.md)) |
 | `sstim` | 0.2.1 | 2026-11-27 | The session builder accepts the `ear-one` placement; README written for SSTIM 0.21.0 |
+| `sstim` | 0.3.0 | 2026-12-01 | `search` and `explain` (with `--json`), the `Stimulus` builder, `sstim about`. The first through trusted publishing, with attestations |
 | `@sstim/core` | 0.1.0 | 2026-09-18 | First release |
 | `@sstim/core` | 0.1.1 | 2026-09-18 | The installed `sstim` command ran nothing, because npm installs a bin as a symlink (`780fcda`) |
 | `@sstim/core` | 0.2.0 | 2026-09-28 | Session builder, also importable alone as `@sstim/core/session` |
 | `@sstim/core` | 0.2.1 | 2026-11-27 | As `sstim` 0.2.1 |
+| `@sstim/core` | 0.3.0 | 2026-12-01 | As `sstim` 0.3.0, and `parseTurtle`. The first with provenance: staged by its workflow, approved by the maintainer |
 | `@sstim/mcp` | 0.0.0-stage | 2026-10-10 | A placeholder that created the package name ("Temporary package placeholder for staged publishing"); not a release. Deprecated on 2026-11-30 with a message pointing to `@sstim/mcp@latest` |
 | `@sstim/mcp` | 0.2.0 | 2026-10-10 | First release, and the first MCP Registry entry |
 | `@sstim/mcp` | 0.3.0 | 2026-10-11 | The four proposal tools |
 | `@sstim/mcp` | 0.3.1 | 2026-11-27 | README only: it names the hosted endpoint and SSTIM 0.21.0 |
 | `@sstim/mcp` | 0.3.2 | 2026-11-29 | Under the 2026-07-28 protocol, `tools/list` carries the required `ttlMs` and `cacheScope`; Glama's Inspector rejected the tool list without them |
 | `@sstim/mcp` | 0.3.3 | 2026-11-30 | The 2025 path's `tools/list` carries the cache hints too: `mcp-proxy`, which Glama runs, relays a 2025 reply to 2026 clients |
+| `@sstim/mcp` | 0.4.0 | 2026-12-01 | `sstim_validate` and `sstim_compare_releases` (stdio only, ten tools), `--about` and `--version`. The first with provenance, as `@sstim/core` 0.3.0 |
 
 Dates are the registries' own upload times. The publications are recorded in
 more detail in [`ADOPTION.md`](../docs/ecosystem/ADOPTION.md) §3 C for the
@@ -88,31 +91,34 @@ step: no workflow publishes on push.
    check it with `twine check dist/python/*`. In each npm folder, run
    `npm publish --dry-run` and read every warning: npm 11.21 silently drops a
    bin declared as `./server.mjs`, and only the dry run shows it.
-4. **Commit, then publish.** `twine upload dist/python/*`, and `npm publish`
-   in `packages/sstim-js/` and `packages/sstim-mcp/` (both declare public
-   access). Every release so far was uploaded from a maintainer's machine, so
-   none carries provenance: PyPI lists no attestation for any `sstim` file,
-   and npm none for any version of either package. One workflow per package
-   publishes from `w3c-cg/sstim` main through trusted publishing instead, with
+4. **Commit, then publish through the workflows.** One workflow per package
+   releases from `w3c-cg/sstim` main through trusted publishing, with
    provenance, after running that package's tests and refusing a version the
    registry already has:
    [`publish-pypi.yml`](../.github/workflows/publish-pypi.yml) (built in the
    flake's shell, as `make sstim-package-build` builds locally),
    [`publish-core-npm.yml`](../.github/workflows/publish-core-npm.yml) and
    [`publish-mcp-npm.yml`](../.github/workflows/publish-mcp-npm.yml). Start
-   one with `gh workflow run <file> -R w3c-cg/sstim --ref main`. Each fails at
-   the upload until its registry trusts it: on pypi.org, the `sstim` project's
-   publisher (owner `w3c-cg`, repository `sstim`, workflow `publish-pypi.yml`,
-   environment `pypi`); on npmjs.com, each package's (GitHub Actions, `w3c-cg`,
-   `sstim`, the workflow's file name). The maintainer added all three on
-   2026-11-30. No release has gone through them yet, and a maintainer's token
-   cannot read the entries (`npm trust list` answers 403), so the first
-   release through each workflow is what confirms it. Publish through the
-   workflows from now on: npm has begun restricting the 2FA-bypass tokens
-   every release so far used.
+   one with `gh workflow run <file> -R w3c-cg/sstim --ref main`. Each registry
+   trusts its workflow through a publisher entry the maintainer added on
+   2026-11-30: on pypi.org the `sstim` project's (owner `w3c-cg`, repository
+   `sstim`, workflow `publish-pypi.yml`, environment `pypi`), on npmjs.com each
+   package's (GitHub Actions, `w3c-cg`, `sstim`, the workflow's file name).
+   PyPI publishes directly. The npm entries allow `npm stage publish` and not
+   `npm publish`, npm's default for an entry created after 2026-09-03: a plain
+   publish was refused with "403 OIDC permission denied for this action". So
+   the npm workflows stage the version, and the run's summary gives the
+   command that publishes it, `npm stage approve <id>`, which asks for the
+   maintainer's 2FA code (`npm stage list <package>` finds the id too). The
+   entries cannot be read with a token (`npm trust` needs an account with 2FA
+   and refuses bypass tokens), so this was learnt from the refusal. `sstim`
+   0.3.0, `@sstim/core` 0.3.0 and `@sstim/mcp` 0.4.0, on 2026-12-01, were the
+   first releases through the workflows; every earlier one was uploaded from a
+   maintainer's machine with a token and carries no provenance.
 5. **Push to both remotes** with `make push`, so the docs that name the new
    version go public with it.
-6. **MCP only, in this order.** Once npm serves the version, run
+6. **MCP only, in this order.** Once npm serves the version (for a staged
+   one, after the approval), run
    `gh workflow run publish-mcp-registry.yml -R w3c-cg/sstim --ref main`: the
    registry checks npm for the package and its `mcpName`. Then move the hosted
    adapter to the new version, as its

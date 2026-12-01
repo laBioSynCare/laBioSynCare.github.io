@@ -35,7 +35,8 @@ no tool declares an output schema.
    ([USAGE_SIGNALS.md](USAGE_SIGNALS.md) §6), the software people use had listed
    the tools and called none.
 5. **The stdio package is released through trusted publishing**
-   (`publish-mcp-npm.yml`), which the next release exercises for the first time
+   (`publish-mcp-npm.yml`), first used for 0.4.0 on 2026-12-01: the workflow
+   stages the version and the maintainer approves it with 2FA
    ([packages/README.md](../../packages/README.md#release)).
 
 ## Ideas

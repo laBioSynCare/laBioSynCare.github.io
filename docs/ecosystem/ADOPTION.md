@@ -254,6 +254,30 @@ constraints) in JavaScript. npm now answers "being processed" after a publish:
 it stamped `@sstim/core` 0.2.1 at 04:55:52 UTC and served it seconds later.
 The jsPsych example's esm.sh address answers for 0.2.1.
 
+**`sstim` 0.3.0, `@sstim/core` 0.3.0 and `@sstim/mcp` 0.4.0 published
+2026-12-01**, on Renato's instruction: term search and explanation in both
+clients (by IRI, CURIE, label, notation or alternative label, with `--json`
+output that is byte-identical between the two command lines), a `Stimulus`
+builder that reports the smallest profile a description needs, the cookbook
+and its Colab notebook, and the stdio MCP tools `sstim_validate` and
+`sstim_compare_releases`. They are the first releases through the
+trusted-publishing workflows and the first with provenance. PyPI took both
+files at 16:54 UTC with attestations. npm refused a plain publish from its
+workflow ("403 OIDC permission denied for this action"), because its trusted
+publishers allow staging only, npm's default since 2026-09-03; the workflows
+now stage (`f113c0f`), Renato approved both versions with 2FA, and npm
+stamped `@sstim/core` 0.3.0 at 19:23:44 and `@sstim/mcp` 0.4.0 at 19:24:09 UTC,
+each with SLSA provenance. The MCP Registry made 0.4.0 its latest
+`io.github.w3c-cg/sstim` version at 19:25:30. Verified from the registries
+into empty directories: every published file is byte-identical to this
+repository's; `sstim` from PyPI searches, explains and validates the starter
+files against 0.21.0; `@sstim/mcp` alone pulls `@sstim/core` 0.3.0 as its
+optional dependency, lists ten tools, validates a Core description, and
+reports that `sstim-v:gamma40`'s definition changed between 0.20.0 and 0.21.0.
+On this machine, Python 3.14 from python.org reached the API only with a CA
+bundle (`SSL_CERT_FILE` from `certifi`), the interpreter's known gap rather
+than the package's.
+
 ### D. An exporter for a tool researchers already run
 
 [ADR 0041](../decisions/0041-stimulus-description-layers-and-the-canonical-schema-gap.md)
