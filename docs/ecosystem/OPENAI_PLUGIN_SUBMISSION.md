@@ -7,6 +7,19 @@ ChatGPT's plugin directory finds it (search "sstim"; publisher Renato Fabbri,
 "Sensory science reference"). Both were seen from the publisher's own accounts;
 visibility to other accounts was not checked separately.
 
+**Version 0.1.1, prepared 1 December 2026, is not yet uploaded.** It changes
+`plugin.json` only: the long description adds that SSTIM is developed through
+the W3C Community Group and that BioSynCare supports its development (the
+standard credit sentence, after the group and with its no-endorsement clause),
+and the release notes say so. The tools, the endpoint and the other three
+files are unchanged, so the hosted server stays exactly as the Claude
+plugin's reviewer scanned it. The credit stays out of the skill and the tool
+descriptions, which the model reads: OpenAI's plugin guidelines ask
+descriptions to describe functionality without promotion, and SSTIM keeps
+sponsor credit out of model context. The rebuilt archive is 4,112 bytes, sha256
+`e2c800eb5eaa466d92214be596a289f6e30b2b0df5ef00567fb784430aaaf4f7`; zip
+timestamps vary between builds, so compare the four files, not that hash.
+
 ## What OpenAI holds (version 0.1.0)
 
 The live listing was uploaded on 17 November 2026 as
@@ -14,8 +27,9 @@ The live listing was uploaded on 17 November 2026 as
 `39e94c0255a665bce6029b7f62854976b46a5e0614821e2f8fc9b6a73f357284`), built at
 22:18 UTC from commit `360c57a`. It holds four files, `plugin.json`, `mcp.json`,
 `assets/icon.svg` and `skills/sstim-sensory-reference/SKILL.md`, and each is
-byte-identical to its copy in [`plugins/chatgpt-remote/`](../../plugins/chatgpt-remote/);
-only that directory's README is left out. Until 2026-11-27 the repository's
+byte-identical to its copy in [`plugins/chatgpt-remote/`](../../plugins/chatgpt-remote/),
+except `plugin.json` since 0.1.1 was prepared there (above); only that
+directory's README is left out. Until 2026-11-27 the repository's
 icon kept the Workbench icon's generator comment where the upload has a
 one-line attribution; the drawing was always the same.
 
@@ -66,7 +80,7 @@ Netlify Free project `sstim-mcp` (site ID `b5681e47-3190-4366-8815-504899d12108`
   - `sstim_get_concept`: reads exact public term record; no mutation; public HTTPS API accessed.
   - `sstim_prepare_feedback`: constructs a local link for user review; never submits; reference may require a public term lookup.
 - Confirm no user authentication, GitHub write token, or contribution submission tool is enabled.
-- Listing name **SSTIM Reference**. Short description **Sensory science reference**. Long description: *Explore SSTIM's published sensory-stimulation concepts, find exact IRIs and source definitions, compare frozen releases, and prepare a feedback link for human review. The server reads public semantic data and never modifies SSTIM.*
+- Listing name **SSTIM Reference**. Short description **Sensory science reference**. Long description (0.1.1): *Explore SSTIM's published sensory-stimulation concepts, find exact IRIs and source definitions, compare frozen releases, and prepare a feedback link for human review. The server reads public semantic data and never modifies SSTIM. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group; Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.*
 - Official homepage: `https://w3c-cg.github.io/sstim/`; support: `https://github.com/w3c-cg/sstim/issues`; privacy: `https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_PRIVACY.md`; terms: `https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_TERMS.md`. Choose category offered by the portal that best matches education/research. Review final publisher attribution before submission.
 - The plugin ZIP already contains `skills/sstim-sensory-reference/SKILL.md`, the adopted SVG icon, all four listing URLs, release notes and **exactly five positive plus three negative structured test cases** in `plugin.json`. Check the portal's imported fields and add a real review video URL as required. Do not use Skills only to submit a bundled remote MCP server.
 

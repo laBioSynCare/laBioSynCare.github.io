@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sstim-reference",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reference for sensory stimulation terminology, definitions, provenance and versioned ontology concepts.",
   "author": {
     "name": "SSTIM W3C Community Group",
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "SSTIM Reference",
         "shortDescription": "Sensory science reference",
-        "longDescription": "Explore SSTIM's published sensory-stimulation concepts, find exact IRIs and source definitions, compare frozen releases, and prepare a feedback link for human review. The server reads public semantic data and never modifies SSTIM.",
+        "longDescription": "Explore SSTIM's published sensory-stimulation concepts, find exact IRIs and source definitions, compare frozen releases, and prepare a feedback link for human review. The server reads public semantic data and never modifies SSTIM. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group; Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.",
         "developerName": "Renato Fabbri",
         "category": "Education & Research",
         "capabilities": [
@@ -95,7 +95,7 @@
         }
       },
       "publication": {
-        "release_notes": "Initial public read-only SSTIM MCP plugin: four versioned concept and feedback-link tools backed by the official released Concept Reference API; no user sign-in or write access."
+        "release_notes": "The listing now names the W3C Community Group that develops SSTIM, and BioSynCare, which supports its development. The server and its four read-only tools are unchanged: versioned concept and feedback-link tools backed by the released Concept Reference API, with no user sign-in or write access."
       }
     }
   }
