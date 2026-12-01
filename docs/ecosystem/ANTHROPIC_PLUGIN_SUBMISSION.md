@@ -24,7 +24,10 @@ folder as it is now: `.claude-plugin/plugin.json` (`sstim-reference` 0.1.0),
 Leave the folder unchanged until the review ends: if it changes, the reviewer
 may see a version that did not pass the scan. After the decision, update this
 record and the plugin README's last line, which calls the plugin a
-directory-submission candidate.
+directory-submission candidate, and add the BioSynCare credit sentence the
+other READMEs carry. That sentence was added to this README by mistake on
+2026-12-01 (`27ca41f`) and removed the same day, so the folder's contents again
+match `6814a3c`, the version scanned.
 
 To repeat the check:
 
