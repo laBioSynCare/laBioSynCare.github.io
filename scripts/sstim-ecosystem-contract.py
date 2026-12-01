@@ -932,29 +932,38 @@ def check_real_w3id_routes(artifact: Graph, label: str) -> list[str]:
     # rewrite reverted them; this expectation was not updated with them, which
     # made every subsequent ledger publish fail closed. The same happened again
     # when the 2026-08-27 production cutover (perma-id/w3id.org#6609) moved the
-    # browser target to the W3C-CG project site and this host stayed behind.
+    # browser target to the W3C-CG project site and this host stayed behind,
+    # and a third time when a00a9a8 (2026-11-13) replaced the 406 fallbacks
+    # with the browser defaults live w3id serves. check_real_artifact_guard now
+    # holds the committed staging file to this expectation on every run, so the
+    # next drift fails `make validate` instead of a publish.
     # Keep the local name as $2 so the rule set stays fixed while the record
     # set varies.
-    expected_directives = (
-        HTML_ACCEPT,
+    agent_page = (
         r"RewriteRule ^(specialist|organization)/((?!synthetic-)[A-Za-z0-9._~-]+)/?$ "
-        f"{ECOSYSTEM_BROWSER}#sstim-$1:$2 [R=303,L,NE]",
-        HTML_ACCEPT,
+        f"{ECOSYSTEM_BROWSER}#sstim-$1:$2 [R=303,L,NE]"
+    )
+    record_page = (
         r"RewriteRule ^ecosystem-record/(relationship|activity|role)/"
         r"((?!synthetic-)[A-Za-z0-9._~-]+)/?$ "
-        f"{ECOSYSTEM_BROWSER}#sstim-ecosystem-record:$1/$2 [R=303,L,NE]",
+        f"{ECOSYSTEM_BROWSER}#sstim-ecosystem-record:$1/$2 [R=303,L,NE]"
+    )
+    expected_directives = (
+        HTML_ACCEPT,
+        agent_page,
+        HTML_ACCEPT,
+        record_page,
         EMPTY_ACCEPT,
         TURTLE_ACCEPT,
         r"RewriteRule ^(specialist|organization)/(?!synthetic-)[A-Za-z0-9._~-]+/?$ "
         f"{ECOSYSTEM_PUBLIC_DUMP} [R=303,L]",
-        r"RewriteRule ^(specialist|organization)/(?!synthetic-)[A-Za-z0-9._~-]+/?$ "
-        "- [R=406,L]",
+        # Any other offer falls back to the same browser page, not a 406.
+        agent_page,
         EMPTY_ACCEPT,
         TURTLE_ACCEPT,
         r"RewriteRule ^ecosystem-record/(relationship|activity|role)/"
         rf"(?!synthetic-)[A-Za-z0-9._~-]+/?$ {ECOSYSTEM_PUBLIC_DUMP} [R=303,L]",
-        r"RewriteRule ^ecosystem-record/(relationship|activity|role)/"
-        r"(?!synthetic-)[A-Za-z0-9._~-]+/?$ - [R=406,L]",
+        record_page,
     )
     require(
         directives == expected_directives,
@@ -1016,6 +1025,19 @@ def check_real_artifact_guard() -> list[str]:
             for issue in route_guard_errors
         ),
         "real artifact guard did not reject a subject outside the live route grammar",
+        errors,
+    )
+    # The probe's own unroutable subject must be its only route problem. Any
+    # other is the committed staging file drifting from the canonical rules,
+    # which fixture runs used to ignore and only a real publish discovered.
+    drift = [
+        issue for issue in route_guard_errors
+        if "not covered by the ecosystem namespace routes" not in issue
+    ]
+    require(
+        not drift,
+        "the staged w3id file no longer matches the live ecosystem route expectation: "
+        + "; ".join(drift),
         errors,
     )
     return errors
