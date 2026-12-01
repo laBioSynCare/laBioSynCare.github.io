@@ -13,4 +13,4 @@ This standalone portable plugin is OpenAI's **With MCP** ZIP upload of SSTIM Ref
 
 See [submission checklist](../../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md). Use the OpenAI **With MCP** path with the HTTPS endpoint; do not submit the local stdio JSON as a public web/mobile MCP plugin.
 
-Project and stewardship: [SSTIM W3C Community Group](https://www.w3.org/community/sstim/). BioSynCare is a contributor/supporter, not the standards authority.
+Project and stewardship: [SSTIM W3C Community Group](https://www.w3.org/community/sstim/). [BioSynCare](https://biosyncare.com) supports the development of SSTIM and SSTIM Workbench and contributes to SSTIM; it is not the standards authority.

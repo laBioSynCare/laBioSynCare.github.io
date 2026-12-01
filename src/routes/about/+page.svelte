@@ -397,6 +397,9 @@
       public reference data retain CC BY 4.0. W3C Community Group contribution terms are
       recorded separately in <a href={ghBlob('LICENSE.md')} rel="external">LICENSE.md</a> and do not retroactively relicense history. Initial technical baseline by Renato Fabbri
       (<a href="https://orcid.org/0000-0002-9699-629X" rel="external">ORCID 0000-0002-9699-629X</a>).
+      W3C hosts the Community Group and its repository. Development of SSTIM and SSTIM Workbench
+      is supported by <a href={BIOSYNCARE_URL} rel="external">BioSynCare</a>; this implies no W3C
+      endorsement of BioSynCare.
     </p>
   </footer>
 </main>

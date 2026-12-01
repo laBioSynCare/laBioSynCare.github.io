@@ -33,6 +33,7 @@ Homepage = "https://w3id.org/sstim"
 Documentation = "https://github.com/w3c-cg/sstim/blob/main/docs/ADOPTING_SSTIM.md"
 Source = "https://github.com/w3c-cg/sstim"
 Issues = "https://github.com/w3c-cg/sstim/issues"
+"Supported by BioSynCare" = "https://biosyncare.com"
 
 [project.scripts]
 sstim = "sstim.cli:main"

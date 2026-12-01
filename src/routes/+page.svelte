@@ -363,6 +363,9 @@
       <a href={W3C_GROUP_URL} rel="external">W3C Sensory Stimulation Vocabulary Community Group</a>.
       The group is open and independent; its work is not a W3C Recommendation.
       SSTIM Workbench is non-normative reference software.
+      Development of SSTIM and SSTIM Workbench is supported by
+      <a href={BIOSYNCARE_URL} rel="external">BioSynCare</a>; this implies no W3C endorsement of
+      BioSynCare.
     </p>
     <nav aria-label="Institutional and reference links">
       <a href={doiUrl(CONCEPT_DOI)} rel="external">All-version DOI</a>

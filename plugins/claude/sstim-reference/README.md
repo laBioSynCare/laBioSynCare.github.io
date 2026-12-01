@@ -41,6 +41,6 @@ The server is read-only and does not maintain a user database or store conversat
 
 ## Attribution and maintenance
 
-SSTIM is developed through the [SSTIM W3C Community Group](https://www.w3.org/community/sstim/); the plugin does not claim W3C Recommendation status or W3C endorsement. Source: [w3c-cg/sstim](https://github.com/w3c-cg/sstim). Issues and support: [GitHub Issues](https://github.com/w3c-cg/sstim/issues). Usage terms: [SSTIM MCP Terms](https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_TERMS.md).
+SSTIM is developed through the [SSTIM W3C Community Group](https://www.w3.org/community/sstim/); the plugin does not claim W3C Recommendation status or W3C endorsement. Development of SSTIM and SSTIM Workbench is supported by [BioSynCare](https://biosyncare.com); this implies no W3C endorsement of BioSynCare. Source: [w3c-cg/sstim](https://github.com/w3c-cg/sstim). Issues and support: [GitHub Issues](https://github.com/w3c-cg/sstim/issues). Usage terms: [SSTIM MCP Terms](https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_TERMS.md).
 
 This plugin is a **directory-submission candidate**, not an Anthropic-approved or listed plugin until published.

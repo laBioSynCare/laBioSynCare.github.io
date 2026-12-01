@@ -49,8 +49,9 @@ export const ARCHITECTURE_ENTITIES = [
     mark: 'biosyncare',
     body:
       'A separate application with its own private code, catalog, and data. BioSynCare ' +
-      'adopts and contributes to SSTIM, participates in the SSTIM ecosystem, and has an ' +
-      'application-centered ecosystem that overlaps with it.',
+      'adopts and contributes to SSTIM, supports the development of SSTIM and SSTIM ' +
+      'Workbench, participates in the SSTIM ecosystem, and has an application-centered ' +
+      'ecosystem that overlaps with it.',
   },
 ]
 
@@ -121,11 +122,12 @@ export const DIRECTORY_ENTRIES = [
     id: 'biosyncare',
     name: 'BioSynCare',
     kind: 'Commercial sensory-stimulation application',
-    relationships: ['adopts', 'contributes'],
+    relationships: ['adopts', 'contributes', 'supports'],
     reviewStatus: 'reviewed',
     summary:
-      'A separate closed-source application whose use of and contribution to SSTIM places it ' +
-      'in the SSTIM ecosystem. Its private application code, catalog, and user data remain ' +
-      'outside SSTIM Workbench.',
+      'A separate closed-source application whose use of, contribution to, and support for ' +
+      'SSTIM place it in the SSTIM ecosystem. It supports the development of SSTIM and SSTIM ' +
+      'Workbench. Its private application code, catalog, and user data remain outside SSTIM ' +
+      'Workbench.',
   },
 ]

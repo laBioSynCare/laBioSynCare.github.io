@@ -68,6 +68,14 @@ test('robots.txt says where the sitemap is, and admits when it is inert', () => 
   expect(mounted).toContain('origin root')
 })
 
+test('llms.txt credits the sponsor after the Community Group, never before it', () => {
+  const args = { siteRoot: 'https://w3c-cg.github.io/sstim', repository: 'https://github.com/w3c-cg/sstim', facts: FACTS }
+  const llms = buildLlmsIndex({ ...args, sponsor: 'https://biosyncare.com/' })
+  expect(llms).toContain('supported by BioSynCare (https://biosyncare.com/); this implies no W3C endorsement')
+  expect(llms.indexOf('Vocabulary Community Group')).toBeLessThan(llms.indexOf('BioSynCare'))
+  expect(buildLlmsIndex(args)).not.toContain('BioSynCare')
+})
+
 test('llms.txt resolves site links against the mount and repository links against the repository', () => {
   const llms = buildLlmsIndex({
     siteRoot: 'https://w3c-cg.github.io/sstim',

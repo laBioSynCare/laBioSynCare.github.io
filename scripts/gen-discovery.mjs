@@ -203,7 +203,7 @@ export const LLMS_FULL_DOCUMENTS = [
   'CITATION.cff',
 ]
 
-export function buildLlmsIndex({ siteRoot, repository, facts }) {
+export function buildLlmsIndex({ siteRoot, repository, facts, sponsor }) {
   const target = ({ site, repo }) =>
     site ? `${siteRoot}${site}` : `${repository}/blob/main/${repo}`
 
@@ -223,6 +223,11 @@ export function buildLlmsIndex({ siteRoot, repository, facts }) {
     `Stimulation Vocabulary Community Group. Community Group work is not a W3C ` +
     `Recommendation and is not W3C-endorsed technology.\n` +
     `\n` +
+    // The sponsor follows the Community Group, never precedes it.
+    (sponsor
+      ? `Development of SSTIM and SSTIM Workbench is supported by BioSynCare (${sponsor}); ` +
+        `this implies no W3C endorsement of BioSynCare.\n\n`
+      : '') +
     `Persistent namespace: https://w3id.org/sstim (registered and live). ` +
     `Development line ${facts.developmentVersion}; latest citable release ${facts.releaseVersion}, ` +
     `DOI ${facts.versionDoi}; all-version concept DOI ${facts.conceptDoi}. ` +
@@ -273,9 +278,9 @@ function main() {
     manifest: JSON.parse(read('static/ontology/manifest.json')),
     voidTtl: read('static/ontology/void.ttl'),
   })
-  const repository = read('src/ui/externalLinks.js').match(
-    /^export const GITHUB_URL = '([^']+)'/m,
-  )?.[1]
+  const links = read('src/ui/externalLinks.js')
+  const repository = links.match(/^export const GITHUB_URL = '([^']+)'/m)?.[1]
+  const sponsor = links.match(/^export const BIOSYNCARE_URL = '([^']+)'/m)?.[1]
 
   if (!origin) {
     console.log(
@@ -292,7 +297,7 @@ function main() {
   const written = {
     'robots.txt': buildRobots({ siteRoot, base }),
     'sitemap.xml': buildSitemap({ siteRoot, pages }),
-    'llms.txt': buildLlmsIndex({ siteRoot, repository, facts }),
+    'llms.txt': buildLlmsIndex({ siteRoot, repository, facts, sponsor }),
     'llms-full.txt': buildLlmsFull({ documents }),
   }
   for (const [name, content] of Object.entries(written)) {

@@ -6,6 +6,8 @@ A public, **read-only** Streamable HTTP MCP adapter for SSTIM's existing release
 
 **Source**: `@sstim/mcp/client` from the published `@sstim/mcp@0.3.1` package. **Runtime**: official MCP SDK in a stateless Netlify Function. No user accounts, user database, credentials or submission tool; it keeps aggregate usage counts only ([ADR 0069](../../docs/decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md)).
 
+**Stewardship**: developed through the [SSTIM W3C Community Group](https://www.w3.org/community/sstim/); Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by [BioSynCare](https://biosyncare.com); this implies no W3C endorsement of BioSynCare.
+
 **Clients**: the SSTIM Reference plugins for [ChatGPT](../../plugins/chatgpt-remote/) (published in ChatGPT's plugin directory) and [Claude](../../plugins/claude/sstim-reference/) (waiting for Anthropic's review) use this endpoint, and any client that accepts a remote MCP server can add the URL directly. See [`plugins/`](../../plugins/README.md).
 
 ## Tools

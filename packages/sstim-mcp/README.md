@@ -24,9 +24,9 @@ No tool changes canonical RDF or accepts scientific assertions as established.
 [SSTIM W3C Community Group](https://www.w3.org/community/sstim/).
 The canonical source is [w3c-cg/sstim](https://github.com/w3c-cg/sstim).
 
-**Acknowledgement:** [BioSynCare](https://biosyncare.com), for its
-contributions to and support of SSTIM's wider ecosystem. BioSynCare is not
-the authority behind the open SSTIM vocabulary.
+**Acknowledgement:** [BioSynCare](https://biosyncare.com), which supports the
+development of SSTIM and SSTIM Workbench and contributes to SSTIM's wider
+ecosystem. BioSynCare is not the authority behind the open SSTIM vocabulary.
 
 Community Group work is not a W3C Recommendation or a W3C-endorsed product.
 

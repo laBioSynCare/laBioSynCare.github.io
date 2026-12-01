@@ -20,6 +20,12 @@
   },
   "bugs": "https://github.com/w3c-cg/sstim/issues",
   "author": "Renato Fabbri",
+  "contributors": [
+    {
+      "name": "BioSynCare",
+      "url": "https://biosyncare.com"
+    }
+  ],
   "license": "Apache-2.0",
   "type": "module",
   "exports": {

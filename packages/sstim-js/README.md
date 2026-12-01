@@ -161,4 +161,10 @@ reviews, and SSTIM does not perform them.
   has no SPARQL-constraint limitation
 - [The ontology](https://w3id.org/sstim)
 
+SSTIM is developed through the
+[W3C Sensory Stimulation Vocabulary Community Group](https://www.w3.org/community/sstim/);
+Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench
+is supported by [BioSynCare](https://biosyncare.com); this implies no W3C endorsement of
+BioSynCare.
+
 Apache-2.0. SSTIM itself is CC BY 4.0.
