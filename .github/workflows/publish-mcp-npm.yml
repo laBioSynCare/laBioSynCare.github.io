@@ -2,7 +2,8 @@ name: Publish SSTIM MCP to npm
 
 # Explicit maintainer-controlled release; NEVER runs on ordinary pushes.
 # Configure @sstim/mcp Trusted Publisher for w3c-cg/sstim and this workflow
-# on npmjs.com before using. Does not publish from the legacy mirror.
+# on npmjs.com before using. Does not publish from the legacy mirror. It
+# stages the version: `npm stage approve <id>` (2FA) makes it public.
 on:
   workflow_dispatch:
 
@@ -54,6 +55,23 @@ jobs:
             echo "::error::Version ${version} is already on npm; refusing to republish"
             exit 1
           fi
-      - name: Publish public npm package through trusted OIDC
+      - name: Stage the version through trusted OIDC
+        # The trusted publisher allows `npm stage publish` and not `npm publish`,
+        # npm's default for one created after 2026-09-03: on 2026-12-01 a plain
+        # publish was refused with "403 OIDC permission denied for this action".
+        # The staged version stays private until a maintainer runs
+        # `npm stage approve <id>`, which asks for 2FA.
         working-directory: packages/sstim-mcp
-        run: npm publish --access public
+        run: |
+          set -o pipefail
+          npm stage publish --access public | tee "$RUNNER_TEMP/staged.txt"
+          id=$(grep -oE 'staged with id [0-9a-f-]+' "$RUNNER_TEMP/staged.txt" | awk '{print $4}')
+          {
+            echo "### @sstim/mcp staged"
+            echo
+            if [ -n "$id" ]; then
+              echo "Publish it with \`npm stage approve $id\`, which asks for your 2FA code."
+            else
+              echo "Find its id with \`npm stage list @sstim/mcp\`, then run \`npm stage approve <id>\`."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
