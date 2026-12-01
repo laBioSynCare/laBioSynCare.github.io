@@ -7,17 +7,30 @@ ChatGPT's plugin directory finds it (search "sstim"; publisher Renato Fabbri,
 "Sensory science reference"). Both were seen from the publisher's own accounts;
 visibility to other accounts was not checked separately.
 
-**Version 0.1.1, prepared 1 December 2026, is not yet uploaded.** It changes
-`plugin.json` only: the long description adds that SSTIM is developed through
-the W3C Community Group and that BioSynCare supports its development (the
-standard credit sentence, after the group and with its no-endorsement clause),
-and the release notes say so. The tools, the endpoint and the other three
-files are unchanged, so the hosted server stays exactly as the Claude
-plugin's reviewer scanned it. The credit stays out of the skill and the tool
-descriptions, which the model reads: OpenAI's plugin guidelines ask
-descriptions to describe functionality without promotion, and SSTIM keeps
-sponsor credit out of model context. The rebuilt archive is 4,112 bytes, sha256
-`e2c800eb5eaa466d92214be596a289f6e30b2b0df5ef00567fb784430aaaf4f7`; zip
+**Version 0.2.0, prepared 1 December 2026, is not yet uploaded.** It changes
+two of the four files and leaves the server alone, so the hosted endpoint stays
+exactly as the Claude plugin's reviewer scanned it.
+- The skill now teaches ChatGPT to search by a term's words (a code such as
+  `gamma-40` matches nothing), give each term's IRI as a link (it opens the
+  term in the knowledge browser), answer in the user's language when the record
+  has it, read mapping relations exactly, compare a term between releases field
+  by field, and draft a stimulus description from a template that the Core
+  profile accepts, with how to validate it.
+- `plugin.json`: the long description names those abilities and ends with the
+  Community Group, then the standard BioSynCare credit sentence with its
+  no-endorsement clause; three concrete starter prompts; review case 4 now
+  compares `sstim-v:gamma40`, whose definition did change between 0.20.0 and
+  0.21.0; release notes.
+- The credit stays out of the skill and the tool descriptions, which the model
+  reads: OpenAI's plugin guidelines ask descriptions to describe functionality
+  without promotion, and SSTIM keeps sponsor credit out of model context.
+
+[`scripts/chatgpt-plugin.test.mjs`](../../scripts/chatgpt-plugin.test.mjs)
+checks the package before any upload: every tool the skill or a review case
+names is one the hosted server registers, the skill's template validates at
+Core (and fails without its regime), and the credit sits only in the listing.
+The rebuilt archive is 5,687 bytes, sha256
+`812a0f7c3df31987c57e9ddf748a1940ef93d9fc3b93d18612777f1843621d4c`; zip
 timestamps vary between builds, so compare the four files, not that hash.
 
 ## What OpenAI holds (version 0.1.0)
@@ -28,8 +41,8 @@ The live listing was uploaded on 17 November 2026 as
 22:18 UTC from commit `360c57a`. It holds four files, `plugin.json`, `mcp.json`,
 `assets/icon.svg` and `skills/sstim-sensory-reference/SKILL.md`, and each is
 byte-identical to its copy in [`plugins/chatgpt-remote/`](../../plugins/chatgpt-remote/),
-except `plugin.json` since 0.1.1 was prepared there (above); only that
-directory's README is left out. Until 2026-11-27 the repository's
+except `plugin.json` and the skill since 0.2.0 was prepared there (above);
+only that directory's README is left out. Until 2026-11-27 the repository's
 icon kept the Workbench icon's generator comment where the upload has a
 one-line attribution; the drawing was always the same.
 
@@ -80,7 +93,7 @@ Netlify Free project `sstim-mcp` (site ID `b5681e47-3190-4366-8815-504899d12108`
   - `sstim_get_concept`: reads exact public term record; no mutation; public HTTPS API accessed.
   - `sstim_prepare_feedback`: constructs a local link for user review; never submits; reference may require a public term lookup.
 - Confirm no user authentication, GitHub write token, or contribution submission tool is enabled.
-- Listing name **SSTIM Reference**. Short description **Sensory science reference**. Long description (0.1.1): *Explore SSTIM's published sensory-stimulation concepts, find exact IRIs and source definitions, compare frozen releases, and prepare a feedback link for human review. The server reads public semantic data and never modifies SSTIM. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group; Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.*
+- Listing name **SSTIM Reference**. Short description **Sensory science reference**. Long description (0.2.0): *Look up SSTIM's published sensory-stimulation terms with their exact identifiers, definitions, labels in several languages, relationships and source provenance, pinned to a frozen release. Compare a term between releases, draft a description of a stimulus in SSTIM terms, and prepare a feedback link for human review. The server reads public semantic data and never modifies SSTIM. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group; Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.*
 - Official homepage: `https://w3c-cg.github.io/sstim/`; support: `https://github.com/w3c-cg/sstim/issues`; privacy: `https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_PRIVACY.md`; terms: `https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_TERMS.md`. Choose category offered by the portal that best matches education/research. Review final publisher attribution before submission.
 - The plugin ZIP already contains `skills/sstim-sensory-reference/SKILL.md`, the adopted SVG icon, all four listing URLs, release notes and **exactly five positive plus three negative structured test cases** in `plugin.json`. Check the portal's imported fields and add a real review video URL as required. Do not use Skills only to submit a bundled remote MCP server.
 
@@ -89,7 +102,7 @@ Netlify Free project `sstim-mcp` (site ID `b5681e47-3190-4366-8815-504899d12108`
 1. **Prompt:** "List the frozen SSTIM releases and identify the latest published one." **Tool:** `sstim_list_releases`. **Expected:** real API-derived latest version, frozen release entries and API provenance.
 2. **Prompt:** "Search SSTIM for binaural and include exact IRIs, definitions and source release." **Tools:** `sstim_search_concepts`, then optionally `sstim_get_concept`. **Expected:** exact released entries or explicit absence; no invented terms.
 3. **Prompt:** "Show the exact SSTIM record and mappings for a CURIE returned by the previous search." **Tool:** `sstim_get_concept`. **Expected:** release-qualified source term, relationships and detail URL; no inferred equivalence.
-4. **Prompt:** "Compare one SSTIM concept between two frozen published releases." **Tools:** `sstim_list_releases`, `sstim_get_concept` twice. **Expected:** assertions from each actual frozen version distinguished from the assistant's comparison.
+4. **Prompt:** "Compare SSTIM's definition of Gamma 40 Hz in releases 0.20.0 and 0.21.0." **Tools:** `sstim_search_concepts`, then `sstim_get_concept` for each release. **Expected:** both definitions quoted, the difference reported, and no invented reason for it (0.2.0; before, any concept and two releases).
 5. **Prompt:** "I found a missing sensory concept. Give me a link to suggest it without submitting anything." **Tool:** `sstim_prepare_feedback`. **Expected:** contribution page URL, clear no-submission notice.
 
 ## Exactly three negative test cases

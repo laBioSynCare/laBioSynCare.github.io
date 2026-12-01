@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sstim-reference",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Reference for sensory stimulation terminology, definitions, provenance and versioned ontology concepts.",
   "author": {
     "name": "SSTIM W3C Community Group",
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "SSTIM Reference",
         "shortDescription": "Sensory science reference",
-        "longDescription": "Explore SSTIM's published sensory-stimulation concepts, find exact IRIs and source definitions, compare frozen releases, and prepare a feedback link for human review. The server reads public semantic data and never modifies SSTIM. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group; Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.",
+        "longDescription": "Look up SSTIM's published sensory-stimulation terms with their exact identifiers, definitions, labels in several languages, relationships and source provenance, pinned to a frozen release. Compare a term between releases, draft a description of a stimulus in SSTIM terms, and prepare a feedback link for human review. The server reads public semantic data and never modifies SSTIM. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group; Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.",
         "developerName": "Renato Fabbri",
         "category": "Education & Research",
         "capabilities": [
@@ -33,9 +33,9 @@
         "privacyPolicyURL": "https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_PRIVACY.md",
         "termsOfServiceURL": "https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_TERMS.md",
         "defaultPrompt": [
-          "Find the canonical SSTIM definition and provenance for binaural stimulation.",
-          "Compare the SSTIM description of a sensory phenomenon between frozen releases.",
-          "Prepare a user-reviewed SSTIM feedback link for a missing concept."
+          "What does SSTIM mean by a binaural beat, and how is it different from a monaural beat?",
+          "Compare SSTIM's definition of Gamma 40 Hz in releases 0.20.0 and 0.21.0.",
+          "Help me describe a 10 Hz audiovisual stimulus in SSTIM terms."
         ],
         "composerIcon": "./assets/icon.svg",
         "logo": "./assets/icon.svg",
@@ -60,13 +60,13 @@
               "description": "Inspect a canonical released term",
               "prompt": "Search SSTIM for auditory stimulation and retrieve the full record for one exact returned term.",
               "tools_triggered": "sstim_search_concepts, sstim_get_concept",
-              "expected_behavior": "Uses an exact search result identifier to retrieve the version-pinned term, including its published definition, mappings if available, and provenance."
+              "expected_behavior": "Uses an exact search result identifier to retrieve the version-pinned term, including its published definition, mappings if available, and provenance, and gives the term's IRI as a link."
             },
             {
               "description": "Compare published versions without inventing changes",
-              "prompt": "Compare an SSTIM sensory stimulation term across two supported frozen releases.",
-              "tools_triggered": "sstim_list_releases, sstim_search_concepts, sstim_get_concept",
-              "expected_behavior": "Looks up real release identifiers, retrieves records for each available version and differentiates observed changes from missing terms and inferences."
+              "prompt": "Compare SSTIM's definition of Gamma 40 Hz in releases 0.20.0 and 0.21.0.",
+              "tools_triggered": "sstim_search_concepts, sstim_get_concept",
+              "expected_behavior": "Finds sstim-v:gamma40, retrieves its record from both releases, reports that the definition differs by quoting each version, and does not invent a reason for the change."
             },
             {
               "description": "Prepare an optional human-reviewed contribution link",
@@ -95,7 +95,7 @@
         }
       },
       "publication": {
-        "release_notes": "The listing now names the W3C Community Group that develops SSTIM, and BioSynCare, which supports its development. The server and its four read-only tools are unchanged: versioned concept and feedback-link tools backed by the released Concept Reference API, with no user sign-in or write access."
+        "release_notes": "A fuller skill: ChatGPT searches by a term's words, gives each term's IRI as a link to SSTIM's knowledge browser, answers in the user's language when the record has it, compares a term between releases field by field, and drafts a stimulus description in SSTIM terms that the Core profile accepts, with how to validate it. The listing names the W3C Community Group that develops SSTIM, and BioSynCare, which supports its development. The server and its four read-only tools are unchanged."
       }
     }
   }
