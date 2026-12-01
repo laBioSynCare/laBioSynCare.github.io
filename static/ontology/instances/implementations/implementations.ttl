@@ -13,7 +13,7 @@
     dct:creator <https://orcid.org/0000-0002-9699-629X> ;
     dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
     dct:created "2026-06-17"^^xsd:date ;
-    dct:modified "2026-07-20"^^xsd:date ;
+    dct:modified "2026-11-30"^^xsd:date ;
     dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dct:hasPart <https://w3id.org/sstim/implementation/bsclab/component/patch-studio> ;
     sstim:implementsFramework <https://w3id.org/sstim/framework/bsc> ;
@@ -28,7 +28,7 @@
     dct:creator <https://orcid.org/0000-0002-9699-629X> ;
     dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
     dct:created "2026-07-17"^^xsd:date ;
-    dct:modified "2026-07-20"^^xsd:date ;
+    dct:modified "2026-11-30"^^xsd:date ;
     dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dct:isPartOf <https://w3id.org/sstim/implementation/bsclab> ;
     sstim:implementsFramework <https://w3id.org/sstim/framework/bsc> ;
@@ -41,5 +41,5 @@
     dct:creator <https://orcid.org/0000-0002-9699-629X> ;
     dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
     dct:created "2026-06-17"^^xsd:date ;
-    dct:modified "2026-07-20"^^xsd:date ;
+    dct:modified "2026-11-30"^^xsd:date ;
     sstim:implementsFramework <https://w3id.org/sstim/framework/bsc> .
