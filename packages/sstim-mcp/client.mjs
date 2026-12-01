@@ -111,7 +111,9 @@ export function createConceptClient({
   async function searchConcepts({
     query, release, kind, limit = 10, includeDeprecated = false,
   } = {}) {
-    const q = requiredText(query, 'query', 160).toLocaleLowerCase()
+    // toLowerCase, not toLocaleLowerCase: a Turkish locale would lower 'I' to
+    // a dotless i, and the ranking must not depend on the machine it runs on.
+    const q = requiredText(query, 'query', 160).toLowerCase()
     if (q.length < 2) throw new Error('query must contain at least two characters')
     if (kind !== undefined && !KINDS.has(kind)) throw new Error('Invalid term kind')
     if (!Number.isInteger(limit) || limit < 1 || limit > 20) {
@@ -124,11 +126,11 @@ export function createConceptClient({
       if (!includeDeprecated && entry.deprecated) continue
       const names = [entry.curie, entry.label, entry.iri,
         ...(entry.alternativeLabels ?? []).map(x => x.value)]
-      const fields = [...names, entry.definition ?? ''].map(x => String(x).toLocaleLowerCase())
+      const fields = [...names, entry.definition ?? ''].map(x => String(x).toLowerCase())
       let score = 0
       if (fields.some(x => x === q)) score = 4
       else if (fields.some(x => x.startsWith(q))) score = 3
-      else if (names.some(x => String(x).toLocaleLowerCase().includes(q))) score = 2
+      else if (names.some(x => String(x).toLowerCase().includes(q))) score = 2
       else if (fields.at(-1).includes(q)) score = 1
       if (score) hits.push({ score, entry })
     }
@@ -186,6 +188,14 @@ export function createConceptClient({
         throw new Error('Unsupported SSTIM release: ' + version)
       }
     }
+    // Added and removed read forwards in time, so the pair must too.
+    const order = (a, b) => {
+      const [x, y] = [a, b].map(v => v.split('.').map(Number))
+      return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]
+    }
+    if (order(older, newer) > 0) {
+      throw new Error('from must be the earlier release: ' + older + ' is later than ' + newer)
+    }
     const read = async release => {
       try {
         return (await getConcept({ identifier, release })).term
@@ -214,7 +224,7 @@ export function createConceptClient({
       curie: (after ?? before).curie,
       from: older,
       to: newer,
-      status: !before ? 'added' : !after ? 'absent' : Object.keys(changes).length ? 'changed' : 'unchanged',
+      status: !before ? 'added' : !after ? 'removed' : Object.keys(changes).length ? 'changed' : 'unchanged',
       changes,
       license: 'https://creativecommons.org/licenses/by/4.0/',
     }

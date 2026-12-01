@@ -5,9 +5,9 @@
 export const CONCEPT_DOI = '10.5281/zenodo.21286974'
 
 /** The project, how to cite it, and who supports it. */
-export function about (version, what = 'the JavaScript client for SSTIM') {
+export function about (version) {
   return [
-    `@sstim/core ${version}: ${what}, the Sensory Stimulation Vocabulary.`,
+    `@sstim/core ${version}: the JavaScript client for SSTIM, the Sensory Stimulation Vocabulary.`,
     '',
     'SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community',
     'Group (https://www.w3.org/community/sstim/). Community Group work is not a W3C',

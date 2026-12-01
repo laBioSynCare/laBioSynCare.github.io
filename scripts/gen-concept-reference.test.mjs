@@ -18,6 +18,7 @@ const vocab = [
   '@prefix sstim-v: <https://w3id.org/sstim/vocab#> .',
   '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .',
   'sstim-v:alpha a skos:Concept ; skos:prefLabel "Alpha"@en, "Alfa"@pt ;',
+  ' skos:notation "alpha" ;',
   ' skos:definition "Interval."@en ; skos:broader sstim-v:all .',
 ].join('\n')
 const alignment = [
@@ -51,6 +52,14 @@ describe('SSTIM static Concept Reference API', () => {
     expect(alpha.sources.map(x => x.module)).toEqual(['vocab', 'alignments'])
     expect(details.find(x => x.curie === 'sstim:Old').deprecated).toBe(true)
     expect(details.find(x => x.curie === 'sstim:relatedTo').kind).toBe('property')
+  })
+  it('lists notations in the catalogue, so a client can resolve one without reading records', () => {
+    const { files, manifest } = fixture()
+    const { index, details } = buildReference(manifest, new Map(Object.entries(files)))
+    const alpha = index.find(x => x.curie === 'sstim-v:alpha')
+    expect(alpha.notations).toEqual([{ value: 'alpha' }])
+    expect(alpha.notations).toEqual(details.find(x => x.curie === 'sstim-v:alpha').notations)
+    expect(index.find(x => x.curie === 'sstim:Stimulation')).not.toHaveProperty('notations')
   })
   it('rejects unreleased input and tampered frozen modules', () => {
     const { files, manifest } = fixture()

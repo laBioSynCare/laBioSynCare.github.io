@@ -294,12 +294,14 @@ def _label(number: float) -> str:
 
 @dataclass(frozen=True)
 class Signal:
-    """A modality-free signal. Pass it to `Session.channel` to render it."""
+    """A modality-free signal. Pass it to the `channel` of the `Session` or
+    `Stimulus` that returned it. A session's signal always has a shape; a
+    stimulus's has one only when its description is Full."""
 
     index: int
     hz_min: float
     hz_max: float
-    shape: str
+    shape: str | None
     label: str
 
 

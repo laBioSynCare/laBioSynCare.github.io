@@ -10,8 +10,12 @@ the version it serves was published.
 | [`sstim-js/`](sstim-js/) | [`@sstim/core`](https://www.npmjs.com/package/@sstim/core) on npm | The same API in JavaScript. Full-profile results are `PARTIAL`, because `rdf-validate-shacl` cannot evaluate `sh:sparql` |
 | [`sstim-mcp/`](sstim-mcp/) | [`@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) on npm, and `io.github.w3c-cg/sstim` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim) | Stdio MCP server: six read-only tools (four knowledge tools, validation and release comparison) and four proposal tools, whose public submission stays off unless the operator enables it |
 
-[`fixtures/`](fixtures/) holds the golden session files both clients are tested
-against; it is not published. Two things outside this directory are built on
+[`fixtures/`](fixtures/) holds what the clients are tested against, and is not
+published: golden session and stimulus files, the expected search rankings and
+`--json` output, and a miniature Concept Reference API that
+[`make_api_fixture.py`](fixtures/make_api_fixture.py) writes. The Python client
+writes the golden files and the JavaScript client and MCP server match them,
+which is what proves the three agree. Two things outside this directory are built on
 `@sstim/mcp` and released on their own: the hosted endpoint in
 [`services/sstim-mcp-remote/`](../services/sstim-mcp-remote/) and the agent
 plugins in [`plugins/`](../plugins/README.md). Every channel through which the

@@ -37,13 +37,15 @@ Options:
   --kind KIND      search only ${KINDS.join(' | ')}
   --limit N        how many search results (default 10)
   --deprecated     include deprecated terms in a search
+  --json           print search results or a term as JSON, as the Python client does
+  -V               print this package's version
 
 SSTIM is at https://w3id.org/sstim. This is a client for it.`
 
 function parseArgs (argv) {
   const options = {
     profile: 'core', version: null, manifest: null, offline: false,
-    kind: null, limit: 10, deprecated: false
+    kind: null, limit: 10, deprecated: false, json: false
   }
   const positional = []
   for (let i = 0; i < argv.length; i++) {
@@ -55,6 +57,8 @@ function parseArgs (argv) {
     else if (arg === '--kind') options.kind = argv[++i]
     else if (arg === '--limit') options.limit = Number(argv[++i])
     else if (arg === '--deprecated') options.deprecated = true
+    else if (arg === '--json') options.json = true
+    else if (arg === '-V' || arg === '--package-version') options.packageVersion = true
     else if (arg === '-h' || arg === '--help') options.help = true
     else positional.push(arg)
   }
@@ -65,6 +69,10 @@ export async function main (argv = process.argv.slice(2)) {
   const { options, positional } = parseArgs(argv)
   const [command, ...files] = positional
 
+  if (options.packageVersion) {
+    console.log(`@sstim/core ${PACKAGE_VERSION}`)
+    return 0
+  }
   if (options.help || !command) {
     console.log(USAGE)
     return command ? 0 : 1
@@ -86,17 +94,22 @@ export async function main (argv = process.argv.slice(2)) {
     }
 
     if (command === 'search') {
+      // Words need no quotes: `sstim search 40 Hz` searches "40 Hz".
       const query = files.join(' ')
       const matches = await search(query, {
         release: options.version, kind: options.kind, limit: options.limit,
         includeDeprecated: options.deprecated
       })
+      if (options.json) {
+        console.log(JSON.stringify(matches, null, 2))
+      } else if (matches.length) {
+        console.log(`SSTIM ${matches[0].release}`)
+        for (const match of matches) console.log(`  ${formatMatch(match)}`)
+      }
       if (matches.length === 0) {
         console.error(`nothing in SSTIM matches ${JSON.stringify(query)}`)
         return 1
       }
-      console.log(`SSTIM ${matches[0].release}`)
-      for (const match of matches) console.log(`  ${formatMatch(match)}`)
       return 0
     }
 
@@ -105,7 +118,8 @@ export async function main (argv = process.argv.slice(2)) {
         console.error('sstim: explain needs a term, for example gamma-40')
         return 2
       }
-      console.log(formatTerm(await explain(files.join(' '), { release: options.version })))
+      const term = await explain(files.join(' '), { release: options.version })
+      console.log(options.json ? JSON.stringify(term, null, 2) : formatTerm(term))
       return 0
     }
 

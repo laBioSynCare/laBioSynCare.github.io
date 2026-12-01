@@ -205,6 +205,9 @@ export function buildReference(manifest, moduleTexts) {
     iri: d.iri, curie: d.curie, kind: d.kind, label: d.label,
     module: d.module, deprecated: d.deprecated,
     ...(d.alternativeLabels ? { alternativeLabels: d.alternativeLabels } : {}),
+    // A notation ('gamma-40') is how presets and code name a concept, and a
+    // client resolving one would otherwise read every record to find it.
+    ...(d.notations ? { notations: d.notations } : {}),
     ...(d.definitions?.length ? { definition: d.definitions[0].value } : {}),
     path: 'terms/' + sha256(d.iri) + '.json',
   }))

@@ -37,7 +37,7 @@ This is **client-side search**, not a server search API. The static host does no
 ## Data contracts
 
 - Discovery: `model`, `latestRelease`, `catalog`, `releases`, `schema` and stated limitations.
-- Released catalog: `model`, `release`, `status`, `manifest`, `ontology`, `count` and indexed `terms`. Index entries include exact IRI, CURIE, type (`class`, `property`, `concept`), preferred label, module, deprecation status, optional definition and alternative labels, and the detail path.
+- Released catalog: `model`, `release`, `status`, `manifest`, `ontology`, `count` and indexed `terms`. Index entries include exact IRI, CURIE, type (`class`, `property`, `concept`), preferred label, module, deprecation status, optional definition, alternative labels and notations, and the detail path. Notations (`skos:notation`, such as `gamma-40`) are in the index since 2026-12-01, in the same form as the record, so a client can resolve one without reading every record; an index built before then has none.
 - Individual record: those identities plus multilingual literal values (retaining language and datatype), asserted relations, mappings, and `sources` with module ID, frozen module relative path, source graph IRI, and frozen manifest SHA-256.
 
 Definitions and relationships reproduce source assertions. External SKOS mappings do **not** indicate clinical evidence or universal synonymy. No inferences or AI-authored facts are added. Mapping predicates remain distinct (`exactMatch`, `closeMatch`, `broadMatch`, etc.).

@@ -10,6 +10,10 @@ server uses, so the same query against the same release gives the same answer
 in Python, in JavaScript and to an AI assistant. A release's catalogue and
 records never change once published, so they are cached like profile files and
 a second run needs no network.
+
+`Match.as_dict()` and `Term.as_dict()` give the same fields, under the same
+names, as the JavaScript client's results, which is what `sstim search --json`
+and `sstim explain --json` print in both.
 """
 
 from __future__ import annotations
@@ -27,14 +31,17 @@ KINDS = ("class", "property", "concept")
 _VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 _TERM_PATH = re.compile(r"^terms/[a-f0-9]{64}\.json$")
 _LANGUAGES = ("en", "it", "pt", "es")
-# Display only: relationships print as CURIEs where SSTIM's prefixes apply.
+# Display only: relationships print as CURIEs where SSTIM's prefixes apply,
+# the prefixes the API itself writes CURIEs with.
 _PREFIXES = (
-    ("sstim-v:", "https://w3id.org/sstim/vocab#"),
+    ("sstim-eco:", "https://w3id.org/sstim/ecosystem#"),
     ("sstim-ex:", "https://w3id.org/sstim/exposure#"),
-    ("sstim-sh:", "https://w3id.org/sstim/shapes#"),
+    ("sstim-v:", "https://w3id.org/sstim/vocab#"),
     ("sstim:", "https://w3id.org/sstim#"),
     ("skos:", "http://www.w3.org/2004/02/skos/core#"),
 )
+# How many records the fallback notation lookup reads at most.
+_NOTATION_READS = 12
 
 
 def _compact(iri: str) -> str:
@@ -61,6 +68,14 @@ class Match:
         flag = ", deprecated" if self.deprecated else ""
         return f"{self.curie}  {self.label}  ({self.kind}{flag})"
 
+    def as_dict(self) -> dict:
+        """The result as plain data, keyed as the JavaScript client's."""
+        return {
+            "iri": self.iri, "curie": self.curie, "label": self.label, "kind": self.kind,
+            "module": self.module, "deprecated": self.deprecated, "release": self.release,
+            "definition": self.definition,
+        }
+
 
 @dataclass(frozen=True)
 class Term:
@@ -86,6 +101,17 @@ class Term:
     @property
     def definition(self) -> str | None:
         return self.definitions.get("en") or next(iter(self.definitions.values()), None)
+
+    def as_dict(self) -> dict:
+        """The term as plain data, keyed as the JavaScript client's."""
+        return {
+            "iri": self.iri, "curie": self.curie, "kind": self.kind, "module": self.module,
+            "release": self.release, "deprecated": self.deprecated,
+            "label": self.label, "definition": self.definition,
+            "labels": dict(self.labels), "definitions": dict(self.definitions),
+            "scopeNotes": dict(self.scope_notes), "notations": list(self.notations),
+            "relationships": [{"relation": relation, "iri": iri} for relation, iri in self.relationships],
+        }
 
     def __str__(self) -> str:
         lines = [f"{self.curie}  {self.label}", f"  {self.iri}"]
@@ -242,16 +268,41 @@ def _record(base: str, release: str, entry: dict, *, offline: bool) -> dict:
     return record
 
 
+def _named(values, lowered: str) -> bool:
+    return any(lowered == str(v.get("value", "")).lower() for v in values or [])
+
+
+def _by_notation(base: str, release: str, entries: list, lowered: str, *, offline: bool) -> list:
+    """The terms carrying a notation. The catalogue lists notations since
+    2026-12-01; one built before lists none, and then the records are read of
+    the few terms whose local name holds every word of the notation."""
+    if any("notations" in e for e in entries):
+        return [e for e in entries if _named(e.get("notations"), lowered)]
+    words = [w for w in re.split(r"[^0-9a-z]+", lowered) if w]
+    if not words:
+        return []
+    exact = _squash(lowered)
+    candidates = [e for e in entries if all(w in _squash(_localname(e["iri"])) for w in words)]
+    candidates.sort(key=lambda e: (_squash(_localname(e["iri"])) != exact, len(_localname(e["iri"]))))
+    return [e for e in candidates[:_NOTATION_READS]
+            if _named(_record(base, release, e, offline=offline).get("notations"), lowered)]
+
+
 def explain(term: str, *, release: str | None = None, api: str = API, offline: bool = False) -> Term:
-    """One term in full, found by IRI, CURIE, exact label or notation.
+    """One term in full, found by IRI, CURIE, label, notation or alternative label.
 
     `explain("gamma-40")`, `explain("sstim-v:gamma40")` and
-    `explain("Gamma 40 Hz")` name the same concept. A name that fits several
-    terms, or none, raises SstimError with the closest matches.
+    `explain("Gamma 40 Hz")` name the same concept. A name is tried as an IRI
+    or CURIE, then as the label a term is shown by, then as a notation, then as
+    an alternative label, and the first that fits wins: "SMR" is the band whose
+    label it is, not the rhythm that lists it as an alternative. A name that
+    fits several terms raises SstimError naming them; one that fits none, the
+    closest matches.
     """
     if not isinstance(term, str) or not term.strip() or len(term) > 1024:
         raise SstimError("term must be a non-empty IRI, CURIE, label or notation")
     wanted = term.strip()
+    lowered = wanted.lower()
     base = _api(api)
     data = _catalog(release, api=api, offline=offline)
     release = data["release"]
@@ -259,28 +310,23 @@ def explain(term: str, *, release: str | None = None, api: str = API, offline: b
 
     found = [e for e in entries if wanted in (e.get("iri"), e.get("curie"))]
     if not found:
-        lowered = wanted.lower()
-        found = [e for e in entries if lowered == str(e.get("label", "")).lower()
-                 or any(lowered == str(alt.get("value", "")).lower()
-                        for alt in e.get("alternativeLabels") or [])]
+        found = [e for e in entries if lowered == str(e.get("label", "")).lower()]
     if not found:
-        # A notation ("gamma-40") lives in the term record, not the catalogue.
-        # Only the few terms whose local name could carry it are read.
-        squashed = _squash(wanted)
-        candidates = [e for e in entries if squashed and squashed in _squash(_localname(e["iri"]))][:12]
-        for entry in candidates:
-            record = _record(base, release, entry, offline=offline)
-            if any(n.get("value", "").lower() == wanted.lower() for n in record.get("notations") or []):
-                found.append(entry)
-    if len(found) != 1:
-        nearby = ", ".join(m.curie for m in search(wanted, release=release, api=api, offline=offline, limit=5)) \
-            if len(wanted) >= 2 else ""
-        what = "several terms" if found else "no term"
-        raise SstimError(
-            f"{what} in SSTIM {release} answer to {wanted!r}"
-            + (f"; closest: {nearby}" if nearby else "")
-            + ". Use an exact IRI or CURIE."
-        )
+        found = _by_notation(base, release, entries, lowered, offline=offline)
+    if not found:
+        found = [e for e in entries if _named(e.get("alternativeLabels"), lowered)]
+    if len(found) > 1:
+        names = ", ".join(e["curie"] for e in found)
+        raise SstimError(f"several terms in SSTIM {release} answer to {wanted!r}: {names}. "
+                         "Use an exact IRI or CURIE.")
+    if not found:
+        nearby = ""
+        if 2 <= len(wanted) <= 160:
+            nearby = ", ".join(m.curie for m in search(wanted, release=release, api=api,
+                                                         offline=offline, limit=5))
+        raise SstimError(f"no term in SSTIM {release} answers to {wanted!r}"
+                         + (f"; closest: {nearby}" if nearby else "")
+                         + ". Use an exact IRI or CURIE.")
 
     record = _record(base, release, found[0], offline=offline)
 

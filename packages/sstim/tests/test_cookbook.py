@@ -2,13 +2,15 @@
 
 Offline: the recipes take the same options the library does, so the terms
 recipe reads the fixture API and the others validate against the frozen
-manifest in this checkout. A recipe that stops working fails here before an
-adopter copies it.
+manifest in this checkout. The notebook's cells run one after another, as in
+Colab, with the same two substitutions. A recipe or cell that stops working
+fails here before an adopter copies it.
 """
 
 from __future__ import annotations
 
 import contextlib
+import functools
 import io
 import json
 import os
@@ -16,6 +18,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "packages" / "sstim" / "src"))
@@ -25,6 +28,8 @@ sys.path.insert(0, str(COOKBOOK / "python"))
 import describe_stimulus  # noqa: E402
 import find_terms  # noqa: E402
 import gamma_40_full  # noqa: E402
+import sstim  # noqa: E402
+from sstim import _validate  # noqa: E402
 
 MANIFEST = ROOT / "static" / "ontology" / "0.21.0" / "manifest.json"
 API = (ROOT / "packages" / "fixtures" / "api" / "v1").as_uri() + "/"
@@ -65,26 +70,36 @@ class RecipeTest(unittest.TestCase):
 
 
 class NotebookTest(unittest.TestCase):
-    def test_every_code_cell_compiles_and_uses_the_public_api(self):
+    def test_every_code_cell_runs_in_order(self):
         notebook = json.loads((COOKBOOK / "sstim-cookbook.ipynb").read_text(encoding="utf-8"))
         self.assertEqual(notebook["nbformat"], 4)
         sources = ["".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code"]
-        for source in sources:
-            # Notebook magics such as %pip are not Python.
-            body = "\n".join(line for line in source.splitlines() if not line.lstrip().startswith("%"))
-            compile(body, "<cell>", "exec")
         text = "\n".join(sources)
-        for name in ("search", "explain", "Stimulus", "about"):
-            self.assertTrue(hasattr(sstim_module(), name))
+        for name in ("search", "explain", "Stimulus", "Session", "about"):
             self.assertIn(f"sstim.{name}", text)
+
+        cells: dict = {}
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as cache, \
+                mock.patch.dict(os.environ, {"XDG_CACHE_HOME": cache}), \
+                mock.patch.object(sstim, "search", functools.partial(sstim.search, api=API)), \
+                mock.patch.object(sstim, "explain", functools.partial(sstim.explain, api=API)), \
+                mock.patch.object(_validate, "validate", functools.partial(_validate.validate, manifest=MANIFEST)), \
+                contextlib.redirect_stdout(out):
+            for index, source in enumerate(sources):
+                # Notebook magics such as %pip are not Python.
+                body = "\n".join(line for line in source.splitlines() if not line.lstrip().startswith("%"))
+                exec(compile(body, f"<cell {index}>", "exec"), cells)
+        printed = out.getvalue()
+        self.assertIn("sstim-v:gamma40  Gamma 40 Hz", printed)
+        # Three validations, of a Core, a Full and a session description.
+        self.assertEqual(printed.count("ok     SHACL conformance"), 3)
+        self.assertNotIn("FAILED", printed)
+
+    def test_the_closing_credit_names_the_community_group_first(self):
+        notebook = json.loads((COOKBOOK / "sstim-cookbook.ipynb").read_text(encoding="utf-8"))
         last = "".join(notebook["cells"][-1]["source"])
         self.assertLess(last.index("Community Group"), last.index("BioSynCare"))
-
-
-def sstim_module():
-    import sstim
-
-    return sstim
 
 
 if __name__ == "__main__":

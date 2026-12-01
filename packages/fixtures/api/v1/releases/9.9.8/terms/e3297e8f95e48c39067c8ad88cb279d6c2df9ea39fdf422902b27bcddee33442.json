@@ -1,0 +1,40 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#smrOscillation",
+  "curie": "sstim-v:smrOscillation",
+  "kind": "concept",
+  "version": "9.9.8",
+  "deprecated": false,
+  "module": "vocab",
+  "sources": [
+    {
+      "module": "vocab",
+      "source": "ontology/9.9.8/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "Sensorimotor rhythm",
+      "language": "en"
+    }
+  ],
+  "alternativeLabels": [
+    {
+      "value": "mu rhythm",
+      "language": "en"
+    },
+    {
+      "value": "SMR",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "The rhythm the SMR band delimits.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [],
+  "label": "Sensorimotor rhythm",
+  "relationships": []
+}

@@ -121,14 +121,19 @@ newline as a file name, and `parseTurtle` never does.
 ## Finding a term
 
 ```bash
-npx sstim search "40 Hz"       # best match first
-npx sstim explain gamma-40     # one term in full, in every language it is labelled in
+npx sstim search 40 Hz              # best match first; no quotes needed
+npx sstim explain gamma-40          # one term in full, in every language it is labelled in
+npx sstim explain gamma-40 --json   # the same, for a script
 ```
 
 Search reads the Concept Reference API every release publishes, and ranks a term
 whose name or label matches your words above one whose definition only mentions
 them. The Python client and the MCP server rank the same way, so a query has one
-answer in all three. `explain` takes an IRI, a CURIE, a label or a notation.
+answer in all three. `explain` takes an IRI, a CURIE, a label, a notation or an
+alternative label, tried in that order, so `SMR` is the band it labels and not
+the rhythm that lists it as an alternative; a name that fits several terms is
+refused with their CURIEs. `--json` prints the same fields, byte for byte, as the
+Python client's command.
 
 ```js
 import { explain, search } from '@sstim/core/terms'   // browser-safe, needs only fetch

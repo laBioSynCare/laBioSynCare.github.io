@@ -1,0 +1,34 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#techAmplitudeModulation",
+  "curie": "sstim-v:techAmplitudeModulation",
+  "kind": "concept",
+  "version": "9.9.9",
+  "deprecated": false,
+  "module": "vocab",
+  "sources": [
+    {
+      "module": "vocab",
+      "source": "ontology/9.9.9/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "Amplitude Modulation",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "A technique that varies a carrier's amplitude at the rate.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [
+    {
+      "value": "amplitude-modulation"
+    }
+  ],
+  "label": "Amplitude Modulation",
+  "relationships": []
+}

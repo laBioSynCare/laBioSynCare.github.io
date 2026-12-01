@@ -137,7 +137,7 @@ contributor-supplied and must be independently assessed.
 | `sstim_get_concept` | Retrieve exact term, definitions, declared relationships, source provenance |
 | `sstim_prepare_feedback` | User-facing Contribution Bridge link; nothing is submitted |
 | `sstim_validate` | Check Turtle against a profile: conformance, terms outside it, IRIs minted under SSTIM (since 0.4.0) |
-| `sstim_compare_releases` | One term in two frozen releases, and what changed (since 0.4.0) |
+| `sstim_compare_releases` | One term in an earlier and a later frozen release: added, removed, unchanged, or changed with each field before and after (since 0.4.0) |
 | `sstim_draft_contribution` | Structured, unreviewed proposal text; nothing is submitted |
 | `sstim_list_contributions` | Recent public contribution issues and their GitHub state |
 | `sstim_get_contribution` | One public contribution issue, its unverified text and state |

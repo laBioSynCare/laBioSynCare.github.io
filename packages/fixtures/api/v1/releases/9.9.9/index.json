@@ -4,7 +4,7 @@
   "status": "released",
   "manifest": "ontology/9.9.9/manifest.json",
   "ontology": "https://w3id.org/sstim",
-  "count": 13,
+  "count": 18,
   "terms": [
     {
       "iri": "https://w3id.org/sstim/vocab#gamma40",
@@ -13,6 +13,11 @@
       "label": "Gamma 40 Hz",
       "module": "vocab",
       "deprecated": false,
+      "notations": [
+        {
+          "value": "gamma-40"
+        }
+      ],
       "definition": "A single-frequency target, 40 Hz exactly: a single frequency inside gamma.",
       "path": "terms/e0d10fe8fd4725b77777a8c0c0866231180553bea062dd33e1633e7c2373aac4.json"
     },
@@ -23,6 +28,11 @@
       "label": "Gamma",
       "module": "vocab",
       "deprecated": false,
+      "notations": [
+        {
+          "value": "gamma"
+        }
+      ],
       "definition": "Rhythms from about 30 to 100 Hz.",
       "path": "terms/36da7e8aff37b3500753a9c335434f7f1757648d1eb1ba6ec31605188c715130.json"
     },
@@ -63,6 +73,11 @@
       "label": "Playback start",
       "module": "vocab",
       "deprecated": false,
+      "notations": [
+        {
+          "value": "playback-start"
+        }
+      ],
       "definition": "The moment stimulus playback began.",
       "path": "terms/97ee0f4ba7acf683a8cce51f40565fa9da3dc7c3424f2ea95c983d38882ff605.json"
     },
@@ -73,13 +88,13 @@
       "label": "Quiet interval",
       "module": "vocab",
       "deprecated": false,
-      "definition": "A stretch with no stimulus.",
       "alternativeLabels": [
         {
           "value": "silence",
           "language": "en"
         }
       ],
+      "definition": "A stretch with no stimulus.",
       "path": "terms/a853be028ab00ba2cf6c65c197fb8cac59a8f65ec47bb50a814ab44079347a85.json"
     },
     {
@@ -89,6 +104,11 @@
       "label": "Alpha",
       "module": "vocab",
       "deprecated": false,
+      "notations": [
+        {
+          "value": "alpha"
+        }
+      ],
       "definition": "Rhythms from 8 to 12 Hz.",
       "path": "terms/1bab3dfdc62d3108eeb0c9f3f6525df79a4d679d15e8125199e4f8eaae3a49c7.json"
     },
@@ -99,6 +119,11 @@
       "label": "Alpha 10 Hz",
       "module": "vocab",
       "deprecated": false,
+      "notations": [
+        {
+          "value": "alpha-10"
+        }
+      ],
       "definition": "A single-frequency target inside alpha.",
       "path": "terms/460364e09ad84373142236cad06bb8009deb4f404af758fd9ef19be1831efade.json"
     },
@@ -141,6 +166,86 @@
       "deprecated": false,
       "definition": "The other term sharing that label.",
       "path": "terms/688a3cb80d3b3810defa177f81435bfb47348ac0666e48772700af8d4610a533.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#smr",
+      "curie": "sstim-v:smr",
+      "kind": "concept",
+      "label": "SMR",
+      "module": "vocab",
+      "deprecated": false,
+      "notations": [
+        {
+          "value": "smr"
+        }
+      ],
+      "definition": "Rhythms from 12 to 15 Hz over the sensorimotor cortex.",
+      "path": "terms/d2a5f50a4d682a8e5547d31e7f48a9801d4fe8ea1c7d58fe9bf24cdea750a55f.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#smrOscillation",
+      "curie": "sstim-v:smrOscillation",
+      "kind": "concept",
+      "label": "Sensorimotor rhythm",
+      "module": "vocab",
+      "deprecated": false,
+      "alternativeLabels": [
+        {
+          "value": "mu rhythm",
+          "language": "en"
+        },
+        {
+          "value": "SMR",
+          "language": "en"
+        }
+      ],
+      "definition": "The rhythm the SMR band delimits.",
+      "path": "terms/e3297e8f95e48c39067c8ad88cb279d6c2df9ea39fdf422902b27bcddee33442.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#techAmplitudeModulation",
+      "curie": "sstim-v:techAmplitudeModulation",
+      "kind": "concept",
+      "label": "Amplitude Modulation",
+      "module": "vocab",
+      "deprecated": false,
+      "notations": [
+        {
+          "value": "amplitude-modulation"
+        }
+      ],
+      "definition": "A technique that varies a carrier's amplitude at the rate.",
+      "path": "terms/83a35c3f215de8115a18d0e829569ecc2c0a3fbbc388638ec9cfbf89875c2a56.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#mechanismAmplitudeModulation",
+      "curie": "sstim-v:mechanismAmplitudeModulation",
+      "kind": "concept",
+      "label": "Amplitude modulation",
+      "module": "vocab",
+      "deprecated": false,
+      "notations": [
+        {
+          "value": "amplitude-modulation"
+        }
+      ],
+      "definition": "A rendering mechanism that varies a carrier's amplitude.",
+      "path": "terms/1d8854a5e20a39702b7be6fa38e103a38de7114de91b3fac86330eed7780c178.json"
+    },
+    {
+      "iri": "https://w3id.org/sstim/vocab#designRandomizedControlledTrial",
+      "curie": "sstim-v:designRandomizedControlledTrial",
+      "kind": "concept",
+      "label": "Randomized controlled trial",
+      "module": "vocab",
+      "deprecated": false,
+      "notations": [
+        {
+          "value": "rct"
+        }
+      ],
+      "definition": "A study design that assigns participants at random.",
+      "path": "terms/16ce75aa35a0823f4630d8f3c1732dab3ff98e30edf8255159158e8d5bc3b696.json"
     }
   ]
 }

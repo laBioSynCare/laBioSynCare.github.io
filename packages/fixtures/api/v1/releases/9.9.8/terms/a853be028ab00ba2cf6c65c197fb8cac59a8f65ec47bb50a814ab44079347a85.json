@@ -17,6 +17,12 @@
       "language": "en"
     }
   ],
+  "alternativeLabels": [
+    {
+      "value": "silence",
+      "language": "en"
+    }
+  ],
   "definitions": [
     {
       "value": "A stretch with no stimulus.",

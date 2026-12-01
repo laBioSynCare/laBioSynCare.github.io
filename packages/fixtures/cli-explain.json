@@ -1,0 +1,35 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#gamma40",
+  "curie": "sstim-v:gamma40",
+  "kind": "concept",
+  "module": "vocab",
+  "release": "9.9.9",
+  "deprecated": false,
+  "label": "Gamma 40 Hz",
+  "definition": "A single-frequency target, 40 Hz exactly: a single frequency inside gamma.",
+  "labels": {
+    "en": "Gamma 40 Hz",
+    "it": "Gamma 40 Hz",
+    "pt": "Gama 40 Hz",
+    "es": "Gamma 40 Hz"
+  },
+  "definitions": {
+    "en": "A single-frequency target, 40 Hz exactly: a single frequency inside gamma."
+  },
+  "scopeNotes": {
+    "en": "The specific 40 Hz target."
+  },
+  "notations": [
+    "gamma-40"
+  ],
+  "relationships": [
+    {
+      "relation": "broader",
+      "iri": "https://w3id.org/sstim/vocab#gamma"
+    },
+    {
+      "relation": "inScheme",
+      "iri": "https://w3id.org/sstim/vocab#FrequencyBandScheme"
+    }
+  ]
+}

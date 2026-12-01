@@ -5,12 +5,12 @@
   "releases": [
     {
       "version": "9.9.8",
-      "count": 12,
+      "count": 18,
       "path": "releases/9.9.8/index.json"
     },
     {
       "version": "9.9.9",
-      "count": 13,
+      "count": 18,
       "path": "releases/9.9.9/index.json"
     }
   ],

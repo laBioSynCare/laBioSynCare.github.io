@@ -7,9 +7,11 @@ rendered onto which parameter.
 
 It describes the stimulus and nothing else. Whether 40 Hz stimulation does
 anything is a separate claim with its own evidence, which SSTIM records apart.
-A 40 Hz flicker is also far above the 3 Hz general-safe ceiling of WCAG 2.3.1:
-describing it is what a description standard is for, and delivering it is a
-different decision (docs/technical/PHOTOSENSITIVITY_SAFETY.md).
+A 40 Hz flicker also flashes far more often than the three times a second that
+WCAG 2.3.1 allows, unless it stays below that criterion's general and red flash
+thresholds. Describing it is what a description standard is for; delivering it
+is a different decision:
+https://github.com/w3c-cg/sstim/blob/main/docs/technical/PHOTOSENSITIVITY_SAFETY.md
 """
 
 import sstim

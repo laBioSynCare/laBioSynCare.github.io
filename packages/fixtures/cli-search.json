@@ -1,0 +1,22 @@
+[
+  {
+    "iri": "https://w3id.org/sstim/vocab#techGamma40Auditory",
+    "curie": "sstim-v:techGamma40Auditory",
+    "label": "40 Hz Auditory Gamma Stimulation",
+    "kind": "concept",
+    "module": "vocab",
+    "deprecated": false,
+    "release": "9.9.9",
+    "definition": "Auditory stimulation at 40 Hz."
+  },
+  {
+    "iri": "https://w3id.org/sstim/vocab#gamma40",
+    "curie": "sstim-v:gamma40",
+    "label": "Gamma 40 Hz",
+    "kind": "concept",
+    "module": "vocab",
+    "deprecated": false,
+    "release": "9.9.9",
+    "definition": "A single-frequency target, 40 Hz exactly: a single frequency inside gamma."
+  }
+]

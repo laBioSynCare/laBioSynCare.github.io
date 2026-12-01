@@ -9,7 +9,10 @@
 // record per term. A search runs here, against the catalogue, with the scoring
 // the MCP server uses and the Python client's tie-break, so the same query
 // against the same release gives the same answer in all three. Browser-safe:
-// it needs only fetch, and caches in memory.
+// it needs only fetch, and caches in memory. Results are plain objects with the
+// fields, and the names, of the Python client's Match.as_dict() and
+// Term.as_dict(), which is what `sstim search --json` and `sstim explain
+// --json` print in both.
 
 import { SstimError } from './resolve.js'
 
@@ -18,13 +21,17 @@ export const KINDS = ['class', 'property', 'concept']
 const VERSION = /^\d+\.\d+\.\d+$/
 const TERM_PATH = /^terms\/[a-f0-9]{64}\.json$/
 const LANGUAGES = ['en', 'it', 'pt', 'es']
+// Display only: relationships print as CURIEs where SSTIM's prefixes apply,
+// the prefixes the API itself writes CURIEs with.
 const PREFIXES = [
-  ['sstim-v:', 'https://w3id.org/sstim/vocab#'],
+  ['sstim-eco:', 'https://w3id.org/sstim/ecosystem#'],
   ['sstim-ex:', 'https://w3id.org/sstim/exposure#'],
-  ['sstim-sh:', 'https://w3id.org/sstim/shapes#'],
+  ['sstim-v:', 'https://w3id.org/sstim/vocab#'],
   ['sstim:', 'https://w3id.org/sstim#'],
   ['skos:', 'http://www.w3.org/2004/02/skos/core#']
 ]
+// How many records the fallback notation lookup reads at most.
+const NOTATION_READS = 12
 
 const cache = new Map()
 
@@ -159,45 +166,61 @@ async function record (base, release, entry, fetchImpl) {
   return data
 }
 
+const named = (values, lowered) => (values ?? []).some(v => String(v.value ?? '').toLowerCase() === lowered)
+
 /**
- * One term in full, found by IRI, CURIE, exact label or notation:
+ * The terms carrying a notation. The catalogue lists notations since
+ * 2026-12-01; one built before lists none, and then the records are read of the
+ * few terms whose local name holds every word of the notation.
+ */
+async function byNotation (base, release, entries, lowered, fetchImpl) {
+  if (entries.some(e => 'notations' in e)) return entries.filter(e => named(e.notations, lowered))
+  const words = lowered.split(/[^0-9a-z]+/).filter(Boolean)
+  if (words.length === 0) return []
+  const exact = squash(lowered)
+  const candidates = entries.filter(e => words.every(w => squash(localName(e.iri)).includes(w)))
+    .sort((a, b) => (squash(localName(a.iri)) === exact ? 0 : 1) - (squash(localName(b.iri)) === exact ? 0 : 1) ||
+      localName(a.iri).length - localName(b.iri).length)
+  const found = []
+  for (const entry of candidates.slice(0, NOTATION_READS)) {
+    if (named((await record(base, release, entry, fetchImpl)).notations, lowered)) found.push(entry)
+  }
+  return found
+}
+
+/**
+ * One term in full, found by IRI, CURIE, label, notation or alternative label:
  * explain('gamma-40'), explain('sstim-v:gamma40') and explain('Gamma 40 Hz')
- * name the same concept. A name that fits several terms, or none, throws
- * SstimError with the closest matches.
+ * name the same concept. A name is tried as an IRI or CURIE, then as the label
+ * a term is shown by, then as a notation, then as an alternative label, and the
+ * first that fits wins: 'SMR' is the band whose label it is, not the rhythm
+ * that lists it as an alternative. A name that fits several terms throws
+ * SstimError naming them; one that fits none, the closest matches.
  */
 export async function explain (term, { release = null, api = API, fetch: fetchImpl = globalThis.fetch } = {}) {
   if (typeof term !== 'string' || !term.trim() || term.length > 1024) {
     throw new SstimError('term must be a non-empty IRI, CURIE, label or notation')
   }
   const wanted = term.trim()
+  const lowered = wanted.toLowerCase()
   const base = apiBase(api)
   const data = await catalog(release, base, fetchImpl)
   const entries = data.terms
 
   let found = entries.filter(e => e.iri === wanted || e.curie === wanted)
-  if (found.length === 0) {
-    const lowered = wanted.toLowerCase()
-    found = entries.filter(e => String(e.label ?? '').toLowerCase() === lowered ||
-      (e.alternativeLabels ?? []).some(alt => String(alt.value ?? '').toLowerCase() === lowered))
+  if (found.length === 0) found = entries.filter(e => String(e.label ?? '').toLowerCase() === lowered)
+  if (found.length === 0) found = await byNotation(base, data.release, entries, lowered, fetchImpl)
+  if (found.length === 0) found = entries.filter(e => named(e.alternativeLabels, lowered))
+  if (found.length > 1) {
+    throw new SstimError(`several terms in SSTIM ${data.release} answer to ${JSON.stringify(wanted)}: ` +
+      `${found.map(e => e.curie).join(', ')}. Use an exact IRI or CURIE.`)
   }
   if (found.length === 0) {
-    // A notation ('gamma-40') lives in the term record, not the catalogue.
-    // Only the few terms whose local name could carry it are read.
-    const squashed = squash(wanted)
-    const candidates = squashed ? entries.filter(e => squash(localName(e.iri)).includes(squashed)).slice(0, 12) : []
-    for (const entry of candidates) {
-      const full = await record(base, data.release, entry, fetchImpl)
-      if ((full.notations ?? []).some(n => String(n.value ?? '').toLowerCase() === wanted.toLowerCase())) {
-        found.push(entry)
-      }
-    }
-  }
-  if (found.length !== 1) {
-    const nearby = wanted.length >= 2
+    const nearby = wanted.length >= 2 && wanted.length <= 160
       ? (await search(wanted, { release: data.release, api, fetch: fetchImpl, limit: 5 })).map(m => m.curie).join(', ')
       : ''
-    throw new SstimError(`${found.length ? 'several terms' : 'no term'} in SSTIM ${data.release} answer to ` +
-      `${JSON.stringify(wanted)}${nearby ? `; closest: ${nearby}` : ''}. Use an exact IRI or CURIE.`)
+    throw new SstimError(`no term in SSTIM ${data.release} answers to ${JSON.stringify(wanted)}` +
+      `${nearby ? `; closest: ${nearby}` : ''}. Use an exact IRI or CURIE.`)
   }
 
   const full = await record(base, data.release, found[0], fetchImpl)

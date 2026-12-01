@@ -274,10 +274,20 @@ describe('sstim_compare_releases', () => {
     expect(added.status).toBe('added')
     const same = await c.compareConcept({ identifier: 'sstim-v:gamma', from: '9.9.8' })
     expect(same).toMatchObject({ status: 'unchanged', changes: {} })
+    const removed = await c.compareConcept({ identifier: 'sstim-v:draftConcept', from: '9.9.8' })
+    expect(removed).toMatchObject({ status: 'removed', iri: 'https://w3id.org/sstim/vocab#draftConcept' })
     await expect(c.compareConcept({ identifier: 'sstim-v:nothing', from: '9.9.8' }))
       .rejects.toThrow('either release')
     await expect(c.compareConcept({ identifier: 'sstim-v:gamma', from: '1.0.0' }))
       .rejects.toThrow('Unsupported SSTIM release')
+  })
+
+  it('reads forwards in time: a reversed pair is refused, not reported backwards', async () => {
+    const c = fixtureClient()
+    await expect(c.compareConcept({ identifier: 'sstim-v:techGamma40Auditory', from: '9.9.9', to: '9.9.8' }))
+      .rejects.toThrow('from must be the earlier release')
+    expect((await c.compareConcept({ identifier: 'sstim-v:gamma', from: '9.9.9', to: '9.9.9' })).status)
+      .toBe('unchanged')
   })
 })
 

@@ -125,9 +125,8 @@ export const DIRECTORY_ENTRIES = [
     relationships: ['adopts', 'contributes', 'supports'],
     reviewStatus: 'reviewed',
     summary:
-      'A separate closed-source application whose use of, contribution to, and support for ' +
-      'SSTIM place it in the SSTIM ecosystem. It supports the development of SSTIM and SSTIM ' +
-      'Workbench. Its private application code, catalog, and user data remain outside SSTIM ' +
-      'Workbench.',
+      'A separate closed-source application in the SSTIM ecosystem: it adopts SSTIM, ' +
+      'contributes to it, and supports the development of SSTIM and SSTIM Workbench. Its ' +
+      'private application code, catalog, and user data remain outside SSTIM Workbench.',
   },
 ]

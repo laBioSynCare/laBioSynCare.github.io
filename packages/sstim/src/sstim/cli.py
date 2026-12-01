@@ -8,6 +8,7 @@ is two commands, one of which is `pip install`.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 
 from . import __version__
@@ -73,12 +74,14 @@ def build_parser() -> argparse.ArgumentParser:
                     "against the same release gives the same answer as the "
                     "JavaScript client and the MCP server.",
     )
-    find.add_argument("query", help='what to look for, for example "40 Hz"')
+    find.add_argument("query", nargs="+", help="what to look for, for example 40 Hz")
     find.add_argument("--kind", choices=KINDS, help="only classes, properties or concepts")
     find.add_argument("--limit", type=int, default=10, help="how many results (default 10)")
     find.add_argument("--deprecated", action="store_true", help="include deprecated terms")
     find.add_argument("--version", dest="release", metavar="X.Y.Z",
                       help="search this release; default is the newest")
+    find.add_argument("--json", action="store_true",
+                      help="print the results as JSON, as the JavaScript client does")
 
     show = sub.add_parser(
         "explain", help="show one term in full",
@@ -86,12 +89,19 @@ def build_parser() -> argparse.ArgumentParser:
                     "and relationships of one term, named by IRI, CURIE, exact "
                     "label or notation.",
     )
-    show.add_argument("term", help='for example "gamma-40" or "sstim-v:gamma40"')
+    show.add_argument("term", nargs="+", help="for example gamma-40 or sstim-v:gamma40")
     show.add_argument("--version", dest="release", metavar="X.Y.Z",
                       help="read this release; default is the newest")
+    show.add_argument("--json", action="store_true",
+                      help="print the term as JSON, as the JavaScript client does")
 
     sub.add_parser("about", help="who is behind SSTIM, and how to cite it")
     return parser
+
+
+def _json(data) -> str:
+    # The JavaScript client's JSON.stringify(data, null, 2), byte for byte.
+    return json.dumps(data, ensure_ascii=False, indent=2)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -107,18 +117,24 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         if args.command == "search":
-            matches = search(args.query, release=args.release, kind=args.kind,
+            # Words need no quotes: `sstim search 40 Hz` searches "40 Hz".
+            query = " ".join(args.query)
+            matches = search(query, release=args.release, kind=args.kind,
                              limit=args.limit, include_deprecated=args.deprecated)
+            if args.json:
+                print(_json([match.as_dict() for match in matches]))
+            elif matches:
+                print(f"SSTIM {matches[0].release}")
+                for match in matches:
+                    print(f"  {match}")
             if not matches:
-                print(f"nothing in SSTIM matches {args.query!r}", file=sys.stderr)
+                print(f"nothing in SSTIM matches {query!r}", file=sys.stderr)
                 return 1
-            print(f"SSTIM {matches[0].release}")
-            for match in matches:
-                print(f"  {match}")
             return 0
 
         if args.command == "explain":
-            print(explain(args.term, release=args.release))
+            term = explain(" ".join(args.term), release=args.release)
+            print(_json(term.as_dict()) if args.json else term)
             return 0
 
         if args.command == "profiles":

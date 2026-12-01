@@ -1,0 +1,34 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#mechanismAmplitudeModulation",
+  "curie": "sstim-v:mechanismAmplitudeModulation",
+  "kind": "concept",
+  "version": "9.9.9",
+  "deprecated": false,
+  "module": "vocab",
+  "sources": [
+    {
+      "module": "vocab",
+      "source": "ontology/9.9.9/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "Amplitude modulation",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "A rendering mechanism that varies a carrier's amplitude.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [
+    {
+      "value": "amplitude-modulation"
+    }
+  ],
+  "label": "Amplitude modulation",
+  "relationships": []
+}

@@ -1,0 +1,34 @@
+{
+  "iri": "https://w3id.org/sstim/vocab#smr",
+  "curie": "sstim-v:smr",
+  "kind": "concept",
+  "version": "9.9.9",
+  "deprecated": false,
+  "module": "vocab",
+  "sources": [
+    {
+      "module": "vocab",
+      "source": "ontology/9.9.9/fixture.ttl"
+    }
+  ],
+  "labels": [
+    {
+      "value": "SMR",
+      "language": "en"
+    }
+  ],
+  "definitions": [
+    {
+      "value": "Rhythms from 12 to 15 Hz over the sensorimotor cortex.",
+      "language": "en"
+    }
+  ],
+  "scopeNotes": [],
+  "notations": [
+    {
+      "value": "smr"
+    }
+  ],
+  "label": "SMR",
+  "relationships": []
+}

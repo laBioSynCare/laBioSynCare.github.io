@@ -108,8 +108,9 @@ instead, which needs no network at all.
 ## Finding a term
 
 ```bash
-sstim search "40 Hz"       # best match first
-sstim explain gamma-40     # one term in full, in every language it is labelled in
+sstim search 40 Hz              # best match first; no quotes needed
+sstim explain gamma-40          # one term in full, in every language it is labelled in
+sstim explain gamma-40 --json   # the same, for a script
 ```
 
 ```
@@ -122,9 +123,12 @@ SSTIM 0.21.0
 Search reads the Concept Reference API every release publishes, and ranks a term
 whose name or label matches your words above one whose definition only mentions
 them. The JavaScript client and the MCP server rank the same way, so a query has
-one answer in all three. `explain` takes an IRI, a CURIE, a label or a notation.
-A release's catalogue never changes once published, so it is cached like
-profile files.
+one answer in all three. `explain` takes an IRI, a CURIE, a label, a notation or
+an alternative label, tried in that order, so `SMR` is the band it labels and
+not the rhythm that lists it as an alternative; a name that fits several terms
+is refused with their CURIEs. `--json` prints the same fields, byte for byte, as
+the JavaScript client's command. A release's catalogue never changes once
+published, so it is cached like profile files.
 
 ```python
 for match in sstim.search("40 Hz", limit=5):
@@ -132,6 +136,7 @@ for match in sstim.search("40 Hz", limit=5):
 
 term = sstim.explain("gamma-40")
 term.labels["pt"], term.notations, term.relationships
+term.as_dict()      # plain data, keyed as in JavaScript
 ```
 
 ## Describing a stimulus
