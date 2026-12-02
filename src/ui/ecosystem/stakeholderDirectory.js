@@ -6,7 +6,8 @@
 // source, and nothing else: not that anyone was contacted, agreed, endorsed
 // SSTIM, or conforms to it. Only public professional facts belong here; no
 // contact details. Every URL was fetched and its page checked on
-// DIRECTORY_REVIEWED.
+// DIRECTORY_REVIEWED, except where an entry added or changed later carries a
+// comment saying when its own was.
 //
 // The qualified, retractable record of an agent lives in the external live
 // store (ADR 0031). `agent` names the path an entry would have there, and the
@@ -841,6 +842,8 @@ export const STAKEHOLDERS = [
     modalities: ['visual'],
     review: 'candidate',
     era: 'active',
+    // Changed 2026-10-28 (76af918): the bare domain timed out on 2026-10-23,
+    // and www.sltbr.org answered that day and on 2026-10-28.
     url: 'https://www.sltbr.org/',
     summary: 'Scientific society for research on light treatment and biological rhythms.',
   },
@@ -953,6 +956,17 @@ export const STAKEHOLDERS = [
     era: 'active',
     url: 'https://psychtoolbox.org',
     summary: 'Open-source toolbox for precise visual and auditory stimulus presentation in MATLAB and Octave.',
+  },
+  {
+    id: 'ttm-music',
+    name: 'music (Python library)',
+    kind: 'project',
+    modalities: ['auditory'],
+    review: 'candidate',
+    era: 'active',
+    // Added 2026-12-02, when this page was fetched and checked.
+    url: 'https://ttm.github.io/music/sstim.html',
+    summary: 'Open-source Python sound-synthesis library, developed by Renato Fabbri and contributors, that renders auditory stimulation patterns and reads and writes SSTIM stimulus descriptions. Fabbri also maintains SSTIM.',
   },
   {
     id: 'sbagen',
