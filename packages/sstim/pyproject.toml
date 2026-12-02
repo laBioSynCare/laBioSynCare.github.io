@@ -40,3 +40,8 @@ sstim = "sstim.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/sstim"]
+
+# Repository integration tests require the frozen ontology tree. In particular,
+# the pinned CC BY 4.0 framework context is not part of this Apache-2.0 client.
+[tool.hatch.build.targets.sdist]
+exclude = ["/tests"]

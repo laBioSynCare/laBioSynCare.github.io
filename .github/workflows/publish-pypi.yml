@@ -77,6 +77,23 @@ jobs:
             echo "::error::Expected exactly sstim-${VERSION}-py3-none-any.whl and sstim-${VERSION}.tar.gz"
             exit 1
           fi
+          python3 - <<'PY'
+          import os, tarfile, zipfile
+          from pathlib import PurePosixPath
+
+          stem = 'dist/python/sstim-' + os.environ['VERSION']
+          with tarfile.open(stem + '.tar.gz', 'r:gz') as archive:
+              names = [PurePosixPath(name).parts for name in archive.getnames()]
+              if any('tests' in parts[1:] for parts in names):
+                  raise SystemExit('Repository-only tests leaked into the source distribution')
+              if not any(parts[-4:] == ('src', 'sstim', 'shapes', 'implementation-identity.ttl')
+                         for parts in names):
+                  raise SystemExit('Supplemental implementation identity shape missing from the source distribution')
+          with zipfile.ZipFile(stem + '-py3-none-any.whl') as archive:
+              if 'sstim/shapes/implementation-identity.ttl' not in archive.namelist():
+                  raise SystemExit('Supplemental implementation identity shape missing from the wheel')
+          print('Distribution boundary and bundled shape checks passed.')
+          PY
           nix develop --command twine check --strict dist/python/*
       - name: Hand the tested files to the upload job
         uses: actions/upload-artifact@v7

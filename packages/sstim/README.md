@@ -230,3 +230,8 @@ is supported by [BioSynCare](https://biosyncare.com); this implies no W3C endors
 BioSynCare.
 
 Apache-2.0. SSTIM itself is CC BY 4.0.
+
+
+### Distribution boundary
+
+The Python wheel and source distribution contain the client and its bundled supplemental identity shape. Repository integration tests depend on the frozen ontology tree and are run with `make sstim-package` from a checkout. They are excluded from the PyPI source distribution, including the separately licensed public framework-context fixtures.
