@@ -49,6 +49,47 @@ describe('curated SPARQL example contract', () => {
     }, 30_000)
   }
 
+  it('joins framework and parent names while retaining implementations without website metadata', async () => {
+    const example = EXAMPLE_QUERIES.find(item => item.id === 'catalog-implementations')
+    const implementations = await parseIntoStore(`
+      @prefix sstim: <https://w3id.org/sstim#> .
+      @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+      @prefix dct: <http://purl.org/dc/terms/> .
+      @prefix schema: <https://schema.org/> .
+      @prefix ex: <https://example.org/> .
+      ex:parent a sstim:SensoryStimulationImplementation ;
+        rdfs:label "Fixture parent" ;
+        sstim:implementsFramework ex:framework ;
+        schema:url <https://example.org/product> .
+      ex:component a sstim:SensoryStimulationImplementation ;
+        rdfs:label "Fixture component" ;
+        sstim:implementsFramework ex:framework ;
+        dct:isPartOf ex:parent .
+      ex:unlabelled-framework-product a sstim:SensoryStimulationImplementation ;
+        rdfs:label "Fixture without framework label" ;
+        sstim:implementsFramework ex:unknown-framework .
+    `, 'text/turtle', 'https://w3id.org/sstim/graph/implementations')
+    const frameworks = await parseIntoStore(`
+      @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+      <https://example.org/framework> rdfs:label "Fixture framework"@en .
+    `, 'text/turtle', 'https://w3id.org/sstim/graph/frameworks')
+    const result = await selectLimited(mergeStores(implementations, frameworks), example.sparql, 100, { timeoutMs: 20_000 })
+    expect(result.truncated).toBe(false)
+    expect(result.columns).toEqual(['implementation', 'label', 'frameworkLabel', 'componentOf', 'website'])
+    expect(result.rows).toHaveLength(3)
+    const rows = new Map(result.rows.map(row => [row.implementation.value, row]))
+    const parent = rows.get('https://example.org/parent')
+    expect(parent.frameworkLabel.value).toBe('Fixture framework')
+    expect(parent.componentOf).toBeUndefined()
+    expect(parent.website.value).toBe('https://example.org/product')
+    const component = rows.get('https://example.org/component')
+    expect(component.frameworkLabel.value).toBe('Fixture framework')
+    expect(component.componentOf.value).toBe('Fixture parent')
+    expect(component.website).toBeUndefined()
+    expect(rows.get('https://example.org/unlabelled-framework-product').frameworkLabel.value)
+      .toBe('https://example.org/unknown-framework')
+  }, 30_000)
+
   for (const example of liveExamples) {
     it(`executes live example “${example.title}” against the synthetic ecosystem contract`, async () => {
       // The real projection is intentionally mutable and is never copied into
