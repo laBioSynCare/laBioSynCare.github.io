@@ -95,6 +95,7 @@ annotations lives here.
 | [0069](0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md) | Aggregate usage counts for the hosted MCP endpoint: day, method, tool, outcome and client software name, public at `/usage`; nothing about people | Accepted |
 | [0070](0070-usage-counts-record-terms-matches-speed-and-country.md) | Usage counts also record the catalog term returned, search match bands, speed bands and country, with one-dimension summaries; search text deferred | Accepted |
 | [0071](0071-usage-read-out-separates-probable-people.md) | The usage read-out names `server/discover` and separates probable people (software people use interactively) from automated clients | Accepted |
+| [0072](0072-scoped-positive-delivery-status.md) | Scoped positive delivery status for implementation capability discovery | Proposed |
 
 ## ADR lifecycle and revision policy
 
