@@ -169,8 +169,17 @@ legacy origin, whose extra five concern the same packages):
 
 The two critical advisories, both in the test runner, were cleared by moving to
 vitest 5, and the eight moderate ones in Comunica 3 by moving the SPARQL engine
-to Comunica 5 (2026-11-01). Reaching a deployed instance through one of the
-above would be in scope below.
+to Comunica 5 (2026-11-01). Five `websocket-driver` advisories (one critical,
+four high), published on 2026-12-01 and 2026-12-02, were cleared on 2026-12-02
+by moving it from 0.7.5 to 0.8.3 inside the range `faye-websocket` 0.11.4
+declares (`>=0.5.1`), a lockfile change only; Firebase 13.4.0, the latest,
+still pins `faye-websocket` 0.11.4 through `@firebase/database` 1.1.6. It came
+in through `firebase`, `@firebase/database` and `faye-websocket`, the Realtime
+Database's Node transport. The app imports only `firebase/app` and
+`firebase/firestore`, and the built site holds none of that code, only the
+package's name in Firebase's version registry, so no deployed instance was
+exposed. Reaching a deployed instance through one of the above would be in
+scope below.
 
 ## Scope
 
