@@ -70,7 +70,7 @@ describe how BSC Lab produces the targets rather than how the redirects behave.
 |---|---|---|
 | `/sstim` | RDF: generated Full namespace catalogue `sstim-namespace.{ttl,jsonld,rdf}` for dereferencing `sstim:` hash terms; HTML: human documentation | Live |
 | `/sstim/kernel` | Exact small Kernel distribution `sstim-core.{ttl,jsonld,rdf}` | Live |
-| `/sstim/exposure` | RDF: generated Stimulus + Exposure catalogue `sstim-exposure-namespace.{ttl,jsonld,rdf}`, preserving dereference of the moved `exposure#StimulusChannel` term. HTML: Exposure namespace page at `/namespace/exposure/`, forwarding term fragments to the knowledge browser | RDF live; new HTML page deployed on both origins 2026-11-12; HTML redirect awaits merge of [#7165](https://github.com/perma-id/w3id.org/pull/7165) |
+| `/sstim/exposure` | RDF: generated Stimulus + Exposure catalogue `sstim-exposure-namespace.{ttl,jsonld,rdf}`, preserving dereference of the moved `exposure#StimulusChannel` term. HTML: Exposure namespace page at `/namespace/exposure/`, forwarding term fragments to the knowledge browser | Live; the HTML redirect since [#7165](https://github.com/perma-id/w3id.org/pull/7165) merged on 2026-11-17 (measured 2026-12-02) |
 | `/sstim/module/exposure` | Exact Exposure semantic module `sstim-exposure.{ttl,jsonld,rdf}` | Live |
 | `/sstim/{vocab,shapes,alignments,patch-studio,ecosystem}` | Previously published module distributions | Live |
 | `/sstim/{stimulus,core-shapes,common,technique,configuration,session,evidence,neuromodulation,neuromodulation-evidence,evidence-exposure,technique-exposure}` | Manifest-owned modules | Live |
@@ -78,17 +78,17 @@ describe how BSC Lab produces the targets rather than how the redirects behave.
 | `/sstim/context.jsonld` | SSTIM's JSON-LD context. The live context, the one decided exception to ADR 0060: terms are deprecated, never deleted, so it grows rather than changes | Live since [#6827](https://github.com/perma-id/w3id.org/pull/6827) merged on 2026-10-09 |
 | `/sstim/manifest-schema/1` | Version 1 JSON Schema, with identity `https://w3id.org/sstim/manifest-schema/1` | Live |
 | `/sstim/profile/{kernel,core,core-plus,full}` | OWL entry points with W3C PROF metadata for manifest and applicable-shape discovery | Live |
-| `/sstim/ecosystem/biosyncare` | The BioSynCare Ecosystem programme catalog record. Distinct from `/sstim/ecosystem` (the OWL module, matched exactly) and `/sstim/ecosystem-record/...` (live records) | Staged locally |
-| `/sstim/framework/bsc` | BSC framework catalog record | Staged locally |
+| `/sstim/ecosystem/biosyncare` | The BioSynCare Ecosystem programme catalog record. Distinct from `/sstim/ecosystem` (the OWL module, matched exactly) and `/sstim/ecosystem-record/...` (live records). RDF: its instance file, in Turtle or JSON-LD | Live (measured 2026-12-02); JSON-LD awaits [#7386](https://github.com/perma-id/w3id.org/pull/7386) |
+| `/sstim/framework/bsc` | BSC framework catalog record. RDF: its instance file, in Turtle or JSON-LD | Live (measured 2026-12-02); JSON-LD awaits [#7386](https://github.com/perma-id/w3id.org/pull/7386) |
 | `/sstim/framework/bsc/vocab` | The BSC framework's own vocabulary, which no SSTIM release carries (ADR 0061). RDF: Turtle only. HTML: the knowledge browser with `?ns=bsc-v`, so a term fragment selects the `bsc-v:` term, not the SSTIM term of the same local name it replaced | Live since [#6827](https://github.com/perma-id/w3id.org/pull/6827) merged on 2026-10-09 |
 | `/sstim/framework/bsc/shapes` | The BSC framework's catalog shapes, Turtle for every client | Live since [#6827](https://github.com/perma-id/w3id.org/pull/6827) merged on 2026-10-09 |
-| `/sstim/implementation/{bsclab,biosyncare}` | Application catalog records | Staged locally |
-| `/sstim/implementation/bsclab/component/patch-studio` | Patch Studio software-component catalog record | Staged locally |
-| `/sstim/implementation/bsclab/{preset,protocol,experiment}/{name}` | Committed BSC Lab presets, protocols and experiments, one Turtle file each (ADR 0065). HTML deep-links to the record's graph node; RDF returns the record's own file | Patterns staged locally; the five presets live by exact name (measured 2026-10-14) |
-| `/sstim/implementation/bsclab/evidence/{path}` | Committed evidence records, nested paths included. HTML deep-links to the record's graph node; RDF returns its generated record document | Staged locally |
-| `/sstim/ref/{KEY}` | Committed bibliographic references. HTML deep-links to the record's graph node; RDF returns its generated record document | Pattern staged locally; eleven keys live by exact name, answering `references.ttl` (measured 2026-10-14) |
-| `/sstim/specialist/{id}` and `/sstim/organization/{id}` namespaces (`synthetic-*` excluded) | Mutable live-only ecosystem projection | Staged locally |
-| `/sstim/ecosystem-record/{relationship,activity,role}/{id}` namespaces (`synthetic-*` excluded) | Mutable live-only ecosystem projection | Staged locally |
+| `/sstim/implementation/{bsclab,biosyncare}` | Application catalog records. RDF: their instance file, in Turtle or JSON-LD | Live (measured 2026-12-02); JSON-LD awaits [#7386](https://github.com/perma-id/w3id.org/pull/7386) |
+| `/sstim/implementation/bsclab/component/patch-studio` | Patch Studio software-component catalog record. RDF: its instance file, in Turtle or JSON-LD | Live (measured 2026-12-02); JSON-LD awaits [#7386](https://github.com/perma-id/w3id.org/pull/7386) |
+| `/sstim/implementation/bsclab/{preset,protocol,experiment}/{name}` | Committed BSC Lab presets, protocols and experiments, one Turtle file each (ADR 0065). HTML deep-links to the record's graph node; RDF returns the record's own file, in Turtle or JSON-LD | Live (measured 2026-12-02); JSON-LD awaits [#7386](https://github.com/perma-id/w3id.org/pull/7386) |
+| `/sstim/implementation/bsclab/evidence/{path}` | Committed evidence records, nested paths included. HTML deep-links to the record's graph node; RDF returns its generated record document, in Turtle or JSON-LD | Live (measured 2026-12-02); JSON-LD awaits [#7386](https://github.com/perma-id/w3id.org/pull/7386) |
+| `/sstim/ref/{KEY}` | Committed bibliographic references. HTML deep-links to the record's graph node; RDF returns its generated record document, in Turtle or JSON-LD | Live (measured 2026-12-02); JSON-LD awaits [#7386](https://github.com/perma-id/w3id.org/pull/7386) |
+| `/sstim/specialist/{id}` and `/sstim/organization/{id}` namespaces (`synthetic-*` excluded) | Mutable live-only ecosystem projection | Live (measured 2026-12-02) |
+| `/sstim/ecosystem-record/{relationship,activity,role}/{id}` namespaces (`synthetic-*` excluded) | Mutable live-only ecosystem projection | Live (measured 2026-12-02) |
 | `/sstim/void` | VoID + DCAT dataset description (Turtle only) | Live |
 | `/sstim/{major.minor.patch}` and `/sstim/{major.minor.patch}/{file.ttl}` | Versioned immutable snapshot root and Turtle files. The version IRI also negotiates: JSON-LD and RDF/XML of the release's version document, and an HTML page for a browser; any other request gets Turtle | Files live; negotiation live since [#6827](https://github.com/perma-id/w3id.org/pull/6827) merged on 2026-10-09 |
 | `/sstim/{major.minor.patch}/manifest` | The manifest frozen with a modular release | Generated only for snapshots containing `manifest.json`; absent from `0.12.0` and earlier |
@@ -169,9 +169,10 @@ matrix and `Vary: Accept` can only be checked once the registry rules are
 merged, since w3id.org performs the negotiation; that verification belongs to
 the merge, not to this repository.
 
-Audited static catalog routes send RDF clients to the owning Turtle instance
-file. Committed public records (presets, protocols, experiments, evidence
-records and references) are routed by one pattern per family
+Audited static catalog routes send RDF clients to the owning instance file,
+in Turtle or JSON-LD as negotiated below. Committed public records (presets,
+protocols, experiments, evidence records and references) are routed by one
+pattern per family
 ([ADR 0065](../../../decisions/0065-committed-records-resolve-by-family-pattern.md)),
 so adding a record needs no registry change. An RDF client receives a document
 describing that record alone: its own committed file, or, for families whose
@@ -181,7 +182,14 @@ nothing publishes and ends at a `404` from GitHub Pages; no target is ever an
 aggregate file that would appear to describe a record it does not contain, and
 a path outside a family's grammar stays a `404` here.
 `scripts/check-w3id-record-routes.mjs` executes the rules against every
-committed record in `make w3id-routes`. General live ecosystem namespace rules
+committed record in `make w3id-routes`. Catalog and record routes negotiate in
+this order: HTML, Turtle when the client names it, JSON-LD
+(`application/ld+json`), then Turtle again for `*/*` or no `Accept`, and
+finally the record's browser node. The JSON-LD is the copy
+`make export-records` writes beside every instance file and record document at
+deploy, compacted with `context.jsonld` and naming it by its persistent IRI. A
+client that names Turtle still gets Turtle, so RDFLib, which lists every format
+it parses when given none, is unaffected. General live ecosystem namespace rules
 send RDF clients to the mutable, live-only `current.ttl` projection. Current
 synthetic contract subjects reserve
 a `synthetic-*` slug rejected by those rules and are available only through the

@@ -71,9 +71,11 @@ test('every production target belongs to an explicit reviewed category', () => {
   // families by pattern (ADR 0065), one more graph, Turtle and 406 rule each.
   // On 2026-11-13 the nineteen 406 rules became twenty-seven browser-default
   // redirects, preserving the different destinations in combined path groups.
+  // +12 on 2026-12-02: the three record families and the three catalog groups
+  // each gained an explicit Turtle and a JSON-LD rule, all ontology targets.
   expect(ruleCounts(productionRules)).toEqual({
-    total: 110,
-    ontology: 61,
+    total: 122,
+    ontology: 73,
     graph: 36,
     application: 10,
     external: 2,
@@ -131,8 +133,10 @@ test('all expanded ontology targets preserve their publication-relative path', (
   // not expanded here. 132 with the live JSON-LD context. 126 since 2026-10-14:
   // the five preset files and references.ttl left the set, because the record
   // patterns that replaced their exact rules route records added later and are
-  // proved by executing them instead (ADR 0065).
-  expect(production).toHaveLength(126)
+  // proved by executing them instead (ADR 0065). 129 since 2026-12-02: the
+  // JSON-LD copies of the programme, framework and implementations files. The
+  // record families' JSON-LD is reached by their patterns, so it is not here.
+  expect(production).toHaveLength(129)
   expect(staged.map((target) => target.slice(STAGED_TARGETS.ontology.length)))
     .toEqual(production.map((target) => target.slice(PRODUCTION_TARGETS.ontology.length)))
   expect(staged.every((target) => target.startsWith(STAGED_TARGETS.ontology))).toBe(true)

@@ -1525,8 +1525,15 @@ def check_exact_w3id_route_block(
     block_name: str,
     expected_routes: dict[str, str],
     expected_html_routes: dict[str, str],
+    *,
+    json_ld: bool = False,
 ) -> None:
-    """Assert exact HTML/Turtle/browser-fallback directives for a route block."""
+    """Assert exact HTML/Turtle/browser-fallback directives for a route block.
+
+    With `json_ld`, each Turtle document also answers application/ld+json with
+    the copy `make export-records` writes beside it, and an explicit Turtle
+    rule leads, so a client listing Turtle among other types still gets it.
+    """
     start = f"# BEGIN audited {block_name} routes"
     end = f"# END audited {block_name} routes"
     if w3id_text.count(start) != 1 or w3id_text.count(end) != 1:
@@ -1551,6 +1558,16 @@ def check_exact_w3id_route_block(
         routes_by_target.setdefault(target, []).append(route)
     for target, routes in routes_by_target.items():
         pattern = f"^({'|'.join(routes)})/?$"
+        if json_ld:
+            json_ld_target = target.removesuffix(".ttl") + ".jsonld"
+            expected_directives.extend(
+                (
+                    EXPLICIT_TURTLE_ACCEPT,
+                    f"RewriteRule {pattern} {target} [R=303,L]",
+                    JSON_LD_ACCEPT,
+                    f"RewriteRule {pattern} {json_ld_target} [R=303,L]",
+                )
+            )
         expected_directives.extend(
             (
                 EMPTY_ACCEPT,
@@ -1573,7 +1590,7 @@ def check_exact_w3id_route_block(
 
 
 check_exact_w3id_route_block(
-    "BSC catalog", CATALOG_PUBLIC_ROUTES, CATALOG_HTML_ROUTES
+    "BSC catalog", CATALOG_PUBLIC_ROUTES, CATALOG_HTML_ROUTES, json_ld=True
 )
 check_exact_w3id_route_block(
     "BSC technique", TECHNIQUE_PUBLIC_ROUTES, TECHNIQUE_HTML_ROUTES

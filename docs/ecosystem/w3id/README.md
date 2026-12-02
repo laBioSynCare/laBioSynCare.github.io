@@ -145,9 +145,20 @@ destination. Its revised rules pass the upstream checker without errors or
 warnings and a 1,260-request Apache matrix. Supported format destinations,
 wildcard/no-Accept Turtle defaults and closed-path 404s are preserved; an
 unsupported or refused-only offer now receives an informational redirect.
-The live rules change after upstream merge and deployment. The
+It merged on 2026-11-17; on 2026-12-02 `Accept: text/html` on
+`/sstim/exposure` answered `303` to `/namespace/exposure/` and the upstream
+`ids/sstim/.htaccess` was byte-identical to the mirror here. The
 [submitted PR description](EXPOSURE_NAMESPACE_PR.md) records the scope and
 verification results.
+
+**JSON-LD for the catalog and record routes, submitted 2026-12-02** as
+[perma-id/w3id.org#7386](https://github.com/perma-id/w3id.org/pull/7386),
+after all 169 targets answered `application/ld+json` on both publication
+origins. It adds twelve rules, an explicit Turtle rule and a JSON-LD rule ahead
+of each group's Turtle default, and passed the upstream checker and a
+4,092-request Apache matrix. Until it merges, a JSON-LD request to those
+identifiers gets what it got before: the browser node, or Turtle when the
+header also accepts `*/*`.
 
 `/sstim/alignments` is unchanged by this PR. It identifies a mapping-axiom
 module, not a separate hash namespace. Its HTML branch reaches the Full

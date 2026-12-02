@@ -460,7 +460,7 @@ test('every committed record resolves by its family pattern (ADR 0065)', () => {
       .toBe(logicalApplicationPath(sourceUrl).replace(/^\/ontology\//, ''))
     expect(go(path, '').doc).toBe(logicalApplicationPath(sourceUrl).replace(/^\/ontology\//, ''))
     expect(go(path, 'application/ld+json').doc)
-      .toBe(`https://w3c-cg.github.io/sstim/graph/#${toCurie(iri)}`)
+      .toBe(logicalApplicationPath(sourceUrl).replace(/^\/ontology\//, '').replace(/\.ttl$/, '.jsonld'))
   }
   for (const { iri } of references) {
     const path = sstimPath(iri)
@@ -494,6 +494,42 @@ test('every committed record resolves by its family pattern (ADR 0065)', () => {
   expect(entityHashRules).toHaveLength(6)
   for (const rule of entityHashRules) {
     expect(rule.flags, `${rule.pattern} must preserve its literal # fragment`).toContain('NE')
+  }
+})
+
+test('records and the catalog negotiate JSON-LD, after an explicit Turtle request', () => {
+  // The JSON-LD is the copy `make export-records` writes beside each Turtle
+  // document at deploy. mod_rewrite cannot rank by q, so an explicit Turtle
+  // request leads the JSON-LD rule, as on the ontology routes since
+  // 2026-10-07, and the browser rule stays first on these routes, as it was.
+  const jena = 'text/turtle,application/n-triples;q=0.9,application/ld+json;q=0.8,application/rdf+xml;q=0.7'
+  const rdflibJsonLd = 'application/ld+json, application/json;q=0.9, */*;q=0.1'
+  const cases = [
+    ['ecosystem/biosyncare', 'instances/programmes/biosyncare-ecosystem'],
+    ['framework/bsc', 'instances/frameworks/bsc'],
+    ['implementation/bsclab', 'instances/implementations/implementations'],
+    ['implementation/biosyncare', 'instances/implementations/implementations'],
+    ['implementation/bsclab/component/patch-studio', 'instances/implementations/implementations'],
+    ['implementation/bsclab/preset/heal-theta-breathing-seed', 'instances/presets/heal-theta-breathing-seed'],
+    ['implementation/bsclab/protocol/chan-2022-40hz-audiovisual-daily-home-use',
+      'instances/protocols/chan-2022-40hz-audiovisual-daily-home-use'],
+    ['implementation/bsclab/experiment/color-field-blink', 'instances/experiments/color-field-blink'],
+    ['implementation/bsclab/evidence/alpha-attention-memory/revision/1/scope',
+      'records/implementation/bsclab/evidence/alpha-attention-memory/revision/1/scope'],
+    ['ref/IACCARINO_2016', 'records/ref/IACCARINO_2016'],
+  ]
+  for (const [path, document] of cases) {
+    const browser = go(path, BROWSER).doc
+    expect(browser, path).toMatch(/\/graph\/#/)
+    for (const accept of ['application/ld+json', rdflibJsonLd, 'text/turtle;q=0, application/ld+json']) {
+      expect(go(path, accept), `${path} ${accept}`).toEqual({ status: 303, doc: `${document}.jsonld` })
+    }
+    for (const accept of ['text/turtle', 'text/turtle, application/ld+json', jena,
+      'application/ld+json, text/turtle;q=0.1', '', '*/*']) {
+      expect(go(path, accept), `${path} ${accept}`).toEqual({ status: 303, doc: `${document}.ttl` })
+    }
+    expect(go(path, 'text/html, application/ld+json').doc, path).toBe(browser)
+    expect(go(path, 'application/ld+json;q=0').doc, path).toBe(browser)
   }
 })
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""export-records.py — write a JSON-LD copy beside every published record
+"""export-records.py: write a JSON-LD copy beside every published record
 document, so a record identifier can negotiate application/ld+json.
 
     python3 scripts/export-records.py [ontology_dir]

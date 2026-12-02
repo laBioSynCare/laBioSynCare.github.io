@@ -78,11 +78,41 @@ describe('one record', () => {
     const identifier = 'https://w3id.org/sstim/ref/IACCARINO_2016'
     const problems = recordProblems(identifier, { rules, documents: new Map() })
     expect(problems).toContain(
-      `${identifier}: fallback Accept "application/ld+json" gets 303 https://w3c-cg.github.io/sstim/, ` +
+      `${identifier}: fallback Accept "application/n-triples" gets 303 https://w3c-cg.github.io/sstim/, ` +
       'not its graph node https://w3c-cg.github.io/sstim/graph/#sstim-ref:IACCARINO_2016',
     )
-    expect(problems.some(problem => problem.includes('fallback Accept "application/n-triples"'))).toBe(true)
+    expect(problems.some(problem => problem.includes('fallback Accept "application/ld+json;q=0"'))).toBe(true)
     expect(problems.some(problem => problem.includes('text/html;q=0'))).toBe(true)
+  })
+
+  test('reports a record that does not negotiate JSON-LD', () => {
+    const rules = parseRules(htaccess).filter(rule => !rule.target.endsWith('.jsonld'))
+    const identifier = 'https://w3id.org/sstim/ref/IACCARINO_2016'
+    const problems = recordProblems(identifier, { rules, documents: new Map() })
+    expect(problems).toContain(
+      `${identifier}: Accept "application/ld+json" gets 303 ` +
+      'https://w3c-cg.github.io/sstim/graph/#sstim-ref:IACCARINO_2016, ' +
+      'not https://w3c-cg.github.io/sstim/ontology/records/ref/IACCARINO_2016.jsonld',
+    )
+    expect(problems).toContain(
+      `${identifier}: Accept "application/ld+json, application/json;q=0.9, */*;q=0.1" gets 303 ` +
+      'https://w3c-cg.github.io/sstim/ontology/records/ref/IACCARINO_2016.ttl, ' +
+      'not https://w3c-cg.github.io/sstim/ontology/records/ref/IACCARINO_2016.jsonld',
+    )
+  })
+
+  test('reports a JSON-LD rule that shadows an explicit Turtle request', () => {
+    // Without the explicit Turtle rule, RDFLib's default header, which lists
+    // Turtle and JSON-LD both, would be handed JSON-LD.
+    const rules = parseRules(htaccess).filter(rule => !(rule.target.endsWith('.ttl') &&
+      rule.conds.length === 1 && !rule.conds[0].pattern.includes('\\*/\\*')))
+    const identifier = 'https://w3id.org/sstim/ref/IACCARINO_2016'
+    const problems = recordProblems(identifier, { rules, documents: new Map() })
+    expect(problems).toContain(
+      `${identifier}: Accept "text/turtle, application/ld+json" gets 303 ` +
+      'https://w3c-cg.github.io/sstim/ontology/records/ref/IACCARINO_2016.jsonld, ' +
+      'not https://w3c-cg.github.io/sstim/ontology/records/ref/IACCARINO_2016.ttl',
+    )
   })
 
   test('is unpublished when its record document is missing', () => {

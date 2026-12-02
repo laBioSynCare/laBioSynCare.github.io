@@ -11,7 +11,8 @@
 //
 // A target is publishable when it is a committed file under static/ontology/, a
 // manifest-declared export serialization, a manifest-declared namespace
-// document, or generated reference documentation.
+// document, generated reference documentation, or the JSON-LD copy of a
+// committed instance file.
 
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -132,6 +133,17 @@ export function isDerivedReleaseArtifact(relative, ontologyRoot = ontologyDir) {
   return ['', `${stem}.jsonld`, `${stem}.rdf`].includes(release[2])
 }
 
+// `make export-records` writes the JSON-LD of every instance file beside it at
+// deploy (scripts/export-records.py), so such a copy is publishable exactly
+// when its Turtle is committed. The record documents under records/ get one
+// too, but only the record patterns reach them, and those are proved by
+// check-w3id-record-routes.mjs.
+export function isInstanceJsonLd(relative, ontologyRoot = ontologyDir) {
+  if (!relative.startsWith('instances/') || !relative.endsWith('.jsonld')) return false
+  const turtle = join(ontologyRoot, relative.replace(/\.jsonld$/, '.ttl'))
+  return existsSync(turtle) && statSync(turtle).isFile()
+}
+
 export function unpublishableTargets({ htaccess, manifest, ontologyRoot = ontologyDir }) {
   const generated = publishableArtifacts(manifest)
   const newestRelease = releaseDirectories(ontologyRoot)[0] ?? null
@@ -156,11 +168,12 @@ export function unpublishableTargets({ htaccess, manifest, ontologyRoot = ontolo
     if (generated.has(relative.split('/').pop()) && relative.startsWith(`${newestRelease}/`)) continue
     if (generated.has(relative)) continue
     if (isDerivedReleaseArtifact(relative, ontologyRoot)) continue
+    if (isInstanceJsonLd(relative, ontologyRoot)) continue
     const committed = join(ontologyRoot, relative)
     if (existsSync(committed) && statSync(committed).isFile()) continue
     problems.push(
       `${target} is neither a committed static/ontology file nor a ` +
-      'manifest-declared export or namespace document',
+      'manifest-declared export or namespace document, nor the JSON-LD of a committed instance file',
     )
   }
   return problems.sort()

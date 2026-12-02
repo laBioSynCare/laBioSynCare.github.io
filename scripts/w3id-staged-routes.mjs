@@ -84,9 +84,17 @@ export const PINNED_ROOT_ONTOLOGY = 'https://labiosyncare.github.io/ontology/'
 // existing browser destination for each path. Splitting shared path groups
 // requires twenty-seven redirects: total 102 -> 110, ontology 56 -> 61,
 // graph 18 -> 36, application 6 -> 10 and statusOnly 19 -> 0.
+//
+// 2026-12-02, committed records negotiate JSON-LD: the three record families
+// and the three catalog groups (programme, framework, implementations) each
+// gain an explicit Turtle rule and a JSON-LD rule ahead of their Turtle
+// default, as the ontology routes did on 2026-10-07. The JSON-LD is the copy
+// `make export-records` writes beside each Turtle document. Total 110 -> 122,
+// ontology 61 -> 73. A client the routes served before gets what it got,
+// except one that asks for JSON-LD and not for Turtle.
 export const EXPECTED_RULE_COUNTS = Object.freeze({
-  total: 110,
-  ontology: 61,
+  total: 122,
+  ontology: 73,
   pinnedOntology: 1,
   graph: 36,
   application: 10,
@@ -207,8 +215,21 @@ export const STAGED_REQUEST_MATRIX = Object.freeze([
     accept: 'text/turtle',
     status: 303,
   },
+  {
+    label: 'programme JSON-LD',
+    path: 'ecosystem/biosyncare',
+    accept: 'application/ld+json',
+    status: 303,
+  },
   { label: 'framework Graph deep link', path: 'framework/bsc', accept: BROWSER_ACCEPT, status: 303 },
   { label: 'framework Turtle', path: 'framework/bsc', accept: 'text/turtle', status: 303 },
+  { label: 'framework JSON-LD', path: 'framework/bsc', accept: 'application/ld+json', status: 303 },
+  {
+    label: 'implementation JSON-LD',
+    path: 'implementation/biosyncare',
+    accept: 'application/ld+json',
+    status: 303,
+  },
   {
     label: 'Patch Studio implementation deep link',
     path: 'implementation/bsclab/component/patch-studio',
@@ -228,14 +249,27 @@ export const STAGED_REQUEST_MATRIX = Object.freeze([
     status: 303,
   },
   {
-    label: 'preset unsupported',
+    label: 'preset JSON-LD',
     path: 'implementation/bsclab/preset/heal-theta-breathing-seed',
     accept: 'application/ld+json',
+    status: 303,
+  },
+  {
+    label: 'preset Turtle listed with JSON-LD',
+    path: 'implementation/bsclab/preset/heal-theta-breathing-seed',
+    accept: 'text/turtle, application/ld+json',
+    status: 303,
+  },
+  {
+    label: 'preset unsupported',
+    path: 'implementation/bsclab/preset/heal-theta-breathing-seed',
+    accept: 'application/n-triples',
     status: 303,
   },
   { label: 'reference Graph deep link', path: 'ref/INGENDOH_2023', accept: BROWSER_ACCEPT, status: 303 },
   { label: 'reference Turtle', path: 'ref/INGENDOH_2023', accept: '', status: 303 },
   { label: 'reference record document', path: 'ref/IACCARINO_2016', accept: 'text/turtle', status: 303 },
+  { label: 'reference record document JSON-LD', path: 'ref/IACCARINO_2016', accept: 'application/ld+json', status: 303 },
   {
     label: 'protocol Graph deep link',
     path: 'implementation/bsclab/protocol/chan-2022-40hz-audiovisual-daily-home-use',
@@ -255,9 +289,21 @@ export const STAGED_REQUEST_MATRIX = Object.freeze([
     status: 303,
   },
   {
+    label: 'protocol JSON-LD for a JSON-LD client',
+    path: 'implementation/bsclab/protocol/chan-2022-40hz-audiovisual-daily-home-use',
+    accept: 'application/ld+json, application/json;q=0.9, */*;q=0.1',
+    status: 303,
+  },
+  {
     label: 'nested evidence record document',
     path: 'implementation/bsclab/evidence/alpha-attention-memory/revision/1/scope',
     accept: 'text/turtle',
+    status: 303,
+  },
+  {
+    label: 'nested evidence record document JSON-LD',
+    path: 'implementation/bsclab/evidence/alpha-attention-memory/revision/1/scope',
+    accept: 'application/ld+json',
     status: 303,
   },
   {
@@ -270,6 +316,13 @@ export const STAGED_REQUEST_MATRIX = Object.freeze([
     label: 'unknown record delegates 404 to Pages',
     path: 'implementation/bsclab/preset/not-a-committed-record',
     accept: 'text/turtle',
+    status: 303,
+    targetStatus: 404,
+  },
+  {
+    label: 'unknown record JSON-LD delegates 404 to Pages',
+    path: 'ref/NOT_A_COMMITTED_RECORD',
+    accept: 'application/ld+json',
     status: 303,
     targetStatus: 404,
   },

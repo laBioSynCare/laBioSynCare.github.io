@@ -3,7 +3,10 @@
 **Status:** Accepted · 2026-10-14 · decided under the maintainer's delegation
 in session ("ok, do it all"), with permission to edit any file in the
 repository. The rules take effect when the maintainer's pull request against
-`perma-id/w3id.org` merges.
+`perma-id/w3id.org` merges. Amended 2026-12-02: the same routes negotiate
+JSON-LD once
+[perma-id/w3id.org#7386](https://github.com/perma-id/w3id.org/pull/7386)
+merges ([below](#amendment-2026-12-02-json-ld)).
 
 ## Context
 
@@ -101,6 +104,29 @@ identifier.
 `docs/ecosystem/w3id/sstim/.htaccess`. The targets are deployed first, so the
 pull request merges onto documents that exist. Until it merges these
 identifiers still answer 404, exactly as measured above.
+
+## Amendment 2026-12-02: JSON-LD
+
+Every RDF target in the table above has a JSON-LD copy, and so do the
+framework, programme and implementation catalog records. `make export-records`
+(`scripts/export-records.py`) writes it at deploy beside every Turtle instance
+file and record document: compacted with `context.jsonld`, naming it as
+`https://w3id.org/sstim/context.jsonld`, verified isomorphic to its Turtle with
+every literal in the lexical form its Turtle states, and never committed, like
+the record documents. The routes send `application/ld+json` to it. An explicit
+Turtle rule comes first, so a client that names Turtle among other types still
+gets Turtle, and the browser rule stays ahead of both. Before this, a client
+that asked for JSON-LD alone was sent to the record's browser node, which is
+what w3id.org answers until the registry change merges. The record-route proof
+now requires both representations of every committed record.
+
+This was kept when [w3c-cg/sstim#14](https://github.com/w3c-cg/sstim/pull/14)
+was closed. That pull request proposed a JSON catalog of the committed
+implementations in a model of its own; content negotiation gives JSON clients
+the same records with no new model and no new contract. The order of work is
+the one above: all 169 documents were deployed and measured on both
+publication origins before the registry change was proposed, as
+[perma-id/w3id.org#7386](https://github.com/perma-id/w3id.org/pull/7386).
 
 ## Alternatives considered
 

@@ -1287,7 +1287,7 @@ indexed, examiner-searchable records.
       not drawable nodes. `scripts/fix-widoco-links.mjs` already post-processes
       WIDOCO output and is where the `id` aliases belong; pyLODE needs the
       equivalent. This is the real fix for the shape namespaces.*
-- [ ] Serve committed records as JSON-LD by content negotiation `P2`
+- [~] Serve committed records as JSON-LD by content negotiation `P2`
       *Kept when [w3c-cg/sstim#14](https://github.com/w3c-cg/sstim/pull/14)
       was closed on 2026-12-02. That PR proposed a JSON catalog of the committed
       implementations in a model of its own: it had no consumer, it added a
@@ -1322,13 +1322,35 @@ indexed, examiner-searchable records.
             normalization was turned off) and builds byte for byte the same.
             Cross-checked once with N3.js and `jsonld-streaming-parser`: all
             169 isomorphic to their Turtle.*
-      - [ ] 2. Deploy, and measure every new target live.
-      - [ ] 3. Add the `application/ld+json` branches to
+      - [x] 2. Deploy, and measure every new target live.
+            *Done 2026-12-02, after the deploys of `0383ff2` (legacy origin)
+            and `33f0c33` (w3c-cg): on both origins all 169 answer `200` as
+            `application/ld+json`, name the context and describe their
+            record, and an unknown record's `.jsonld` is a 404. RDFLib, fetching
+            the context through w3id.org, read a reference, an evidence record
+            and `implementations.jsonld` from the live site as graphs
+            isomorphic to their live Turtle.*
+      - [x] 3. Add the `application/ld+json` branches to
             `docs/ecosystem/w3id/sstim/.htaccess`, `scripts/w3id-negotiation.mjs`
             and the record-route checks.
-      - [ ] 4. Submit the perma-id/w3id.org PR on its current template, on the
+            *Done 2026-12-02: twelve rules, an explicit Turtle rule then a
+            JSON-LD rule ahead of each of the six groups' Turtle default, so a
+            client naming Turtle still gets it. The negotiation model needed
+            no change, since it executes the rules; its tests gained the
+            JSON-LD cases. `check-w3id-record-routes.mjs` requires a JSON-LD
+            document for every record, and the quality audit's exact catalog
+            block expects the two new directives. On the system Apache, 4,092
+            requests agree with the model, and the only changed answers are
+            JSON-LD requests.*
+      - [x] 4. Submit the perma-id/w3id.org PR on its current template, on the
             maintainer's go-ahead.
-      - [ ] 5. Amend ADR 0065, whose table gives RDF clients Turtle only.
+            *Submitted 2026-12-02 as
+            [perma-id/w3id.org#7386](https://github.com/perma-id/w3id.org/pull/7386),
+            on the maintainer's "can you do it all?"; upstream checker clean.
+            When it merges, re-measure the JSON-LD answers at w3id.org and
+            update the status rows in `docs/ecosystem/w3id/sstim/README.md`.*
+      - [x] 5. Amend ADR 0065, whose table gives RDF clients Turtle only.
+            *Done 2026-12-02: "Amendment 2026-12-02: JSON-LD".*
 - [~] Register `sstim:` and scoped prefixes such as `bsc-fw:`,
       `bsclab-preset:`, and public-safe implementation prefixes at
       https://prefix.cc `P1`

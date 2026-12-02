@@ -8,8 +8,10 @@
 //
 //   - a browser is sent to that record's node in the knowledge browser;
 //   - an RDF client is sent to a document that exists and describes the record,
-//     its own committed file or its generated record document; an unserved or
-//     refused-only Accept header falls back to the record's browser node;
+//     its own committed file or its generated record document, or to the
+//     JSON-LD copy beside it when it asks for JSON-LD and not for Turtle; an
+//     unserved or refused-only Accept header falls back to the record's
+//     browser node;
 //   - a name that is no committed record ends at a target nothing publishes,
 //     so a route never lands on a file that seems to describe it, and a path
 //     outside a family's grammar stays a 404 here;
@@ -39,8 +41,13 @@ import {
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ONTOLOGY = join(ROOT, 'static', 'ontology')
-const RDF_ACCEPTS = ['text/turtle', '', '*/*']
-const RECORD_FALLBACK_ACCEPTS = ['application/ld+json', ...FALLBACK_ACCEPTS]
+// Turtle is the source format, so a client listing it among others gets it,
+// as RDFLib does when it is given no format.
+const RDF_ACCEPTS = ['text/turtle', '', '*/*', 'text/turtle, application/ld+json']
+// What JSON-LD clients send: bare, and as RDFLib asks for format="json-ld".
+const JSON_LD_ACCEPTS = ['application/ld+json', 'application/ld+json, application/json;q=0.9, */*;q=0.1']
+const RECORD_FALLBACK_ACCEPTS = FALLBACK_ACCEPTS
+const jsonLdOf = path => path.replace(/\.ttl$/, '.jsonld')
 
 // Identifiers the committed RDF mentions that deliberately resolve nowhere.
 // Each entry is a decision; an identifier that matches none of them fails.
@@ -110,10 +117,16 @@ export function recordInventory({ root = ROOT, sources = committedInstanceSource
   return [...records.values()].sort((a, b) => a.identifier.localeCompare(b.identifier))
 }
 
-/** Is `target` something the build publishes? A committed file or a record document. */
+/**
+ * Is `target` something the build publishes? A committed file, a record
+ * document, or the JSON-LD that `make export-records` writes beside either.
+ */
 function isPublished(target, { root, documents }) {
   if (!target?.startsWith(PRODUCTION_TARGETS.ontology)) return false
   const path = target.slice(PRODUCTION_TARGETS.ontology.length)
+  if (path.endsWith('.jsonld')) {
+    return isPublished(target.replace(/\.jsonld$/, '.ttl'), { root, documents })
+  }
   if (documents.has(path)) return true
   const committed = join(root, 'static', 'ontology', path)
   return existsSync(committed) && statSync(committed).isFile()
@@ -139,6 +152,12 @@ export function recordProblems(identifier, { rules, documents, root = ROOT }) {
     const rdf = resolveRoute(path, accept, rules)
     if (rdf.status !== 303 || rdf.location !== document) {
       problems.push(`${identifier}: Accept "${accept}" gets ${rdf.status} ${rdf.location ?? ''}, not ${document}`)
+    }
+  }
+  for (const accept of JSON_LD_ACCEPTS) {
+    const jsonLd = resolveRoute(path, accept, rules)
+    if (jsonLd.status !== 303 || jsonLd.location !== jsonLdOf(document)) {
+      problems.push(`${identifier}: Accept "${accept}" gets ${jsonLd.status} ${jsonLd.location ?? ''}, not ${jsonLdOf(document)}`)
     }
   }
   for (const accept of RECORD_FALLBACK_ACCEPTS) {
@@ -228,7 +247,7 @@ export function checkRecordRoutes({ rules = loadRules(), root = ROOT } = {}) {
   for (const { identifier } of records) problems.push(...recordProblems(identifier, { rules, documents, root }))
 
   for (const [family, path] of Object.entries(ABSENT_RECORDS)) {
-    for (const accept of [...RDF_ACCEPTS, BROWSER_ACCEPT, ...RECORD_FALLBACK_ACCEPTS]) {
+    for (const accept of [...RDF_ACCEPTS, ...JSON_LD_ACCEPTS, BROWSER_ACCEPT, ...RECORD_FALLBACK_ACCEPTS]) {
       const { status, location } = resolveRoute(path, accept, rules)
       if (status < 400 && isPublished(location, { root, documents })) {
         problems.push(`${family}: ${path} names no record but reaches the published ${location}`)
@@ -236,7 +255,7 @@ export function checkRecordRoutes({ rules = loadRules(), root = ROOT } = {}) {
     }
   }
   for (const path of CLOSED_PATHS) {
-    for (const accept of [...RDF_ACCEPTS, BROWSER_ACCEPT, ...RECORD_FALLBACK_ACCEPTS]) {
+    for (const accept of [...RDF_ACCEPTS, ...JSON_LD_ACCEPTS, BROWSER_ACCEPT, ...RECORD_FALLBACK_ACCEPTS]) {
       const { status } = resolveRoute(path, accept, rules)
       if (status !== 404) problems.push(`${path} is outside every record grammar but answers ${status}`)
     }
