@@ -1287,6 +1287,41 @@ indexed, examiner-searchable records.
       not drawable nodes. `scripts/fix-widoco-links.mjs` already post-processes
       WIDOCO output and is where the `id` aliases belong; pyLODE needs the
       equivalent. This is the real fix for the shape namespaces.*
+- [ ] Serve committed records as JSON-LD by content negotiation `P2`
+      *Kept when [w3c-cg/sstim#14](https://github.com/w3c-cg/sstim/pull/14)
+      was closed on 2026-12-02. That PR proposed a JSON catalog of the committed
+      implementations in a model of its own: it had no consumer, it added a
+      public contract beside the frozen API, and its three records all belong
+      to the maintainer's group. Content negotiation gives JSON clients the same
+      records with no new model and no new contract. No consumer has asked for
+      it either, hence `P2`.*
+
+      *Measured 2026-12-02 with `curl`: the ontology routes negotiate JSON-LD
+      (`/ontology/sstim-core.jsonld` answers `application/ld+json`), and no
+      record route does. `Accept: application/ld+json` on a framework,
+      programme, implementation, preset or reference IRI falls back to the
+      graph page, and `/ontology/instances/implementations/implementations.jsonld`
+      is a 404. The scope is every committed record that resolves to Turtle
+      today: the five families of
+      [ADR 0065](docs/decisions/0065-committed-records-resolve-by-family-pattern.md)
+      and the individually routed framework, programme and implementation
+      records, never one family alone. JSON-LD only. The order is normative,
+      as for the namespace work above: the w3id change comes after its targets
+      are live.*
+
+      - [ ] 1. Generate each record document's JSON-LD beside its Turtle at
+            build time, compacted with the published `context.jsonld`,
+            verified isomorphic and never committed.
+            `scripts/export-ontology.py` does this for the modules and skips
+            instances on purpose; `make context-roundtrip` already round-trips
+            every committed instance file through that context.
+      - [ ] 2. Deploy, and measure every new target live.
+      - [ ] 3. Add the `application/ld+json` branches to
+            `docs/ecosystem/w3id/sstim/.htaccess`, `scripts/w3id-negotiation.mjs`
+            and the record-route checks.
+      - [ ] 4. Submit the perma-id/w3id.org PR on its current template, on the
+            maintainer's go-ahead.
+      - [ ] 5. Amend ADR 0065, whose table gives RDF clients Turtle only.
 - [~] Register `sstim:` and scoped prefixes such as `bsc-fw:`,
       `bsclab-preset:`, and public-safe implementation prefixes at
       https://prefix.cc `P1`
