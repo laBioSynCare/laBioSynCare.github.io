@@ -90,6 +90,43 @@ describe('curated SPARQL example contract', () => {
       .toBe('https://example.org/unknown-framework')
   }, 30_000)
 
+  it('keeps an implementation whose parent or framework is labelled only in another language', async () => {
+    // Both name lookups are OPTIONALs whose FILTER here rejects every label.
+    // Comunica 3.3 dropped the whole row in that case (GB-10); the description
+    // promises an IRI instead, so a product named only in Portuguese, say,
+    // must not vanish from the list.
+    const example = EXAMPLE_QUERIES.find(item => item.id === 'catalog-implementations')
+    const implementations = await parseIntoStore(`
+      @prefix sstim: <https://w3id.org/sstim#> .
+      @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+      @prefix dct: <http://purl.org/dc/terms/> .
+      @prefix ex: <https://example.org/> .
+      ex:pt-parent a sstim:SensoryStimulationImplementation ;
+        rdfs:label "Produto de teste"@pt ;
+        sstim:implementsFramework ex:framework .
+      ex:component a sstim:SensoryStimulationImplementation ;
+        rdfs:label "Fixture component" ;
+        sstim:implementsFramework ex:framework ;
+        dct:isPartOf ex:pt-parent .
+      ex:pt-framework-product a sstim:SensoryStimulationImplementation ;
+        rdfs:label "Fixture with a Portuguese-only framework label" ;
+        sstim:implementsFramework ex:pt-framework .
+    `, 'text/turtle', 'https://w3id.org/sstim/graph/implementations')
+    const frameworks = await parseIntoStore(`
+      @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+      <https://example.org/framework> rdfs:label "Fixture framework"@en .
+      <https://example.org/pt-framework> rdfs:label "Estrutura de teste"@pt .
+    `, 'text/turtle', 'https://w3id.org/sstim/graph/frameworks')
+    const result = await selectLimited(mergeStores(implementations, frameworks), example.sparql, 100, { timeoutMs: 20_000 })
+    expect(result.rows).toHaveLength(3)
+    const rows = new Map(result.rows.map(row => [row.implementation.value, row]))
+    expect(rows.get('https://example.org/component').componentOf.value)
+      .toBe('https://example.org/pt-parent')
+    expect(rows.get('https://example.org/pt-framework-product').frameworkLabel.value)
+      .toBe('https://example.org/pt-framework')
+    expect(rows.get('https://example.org/pt-parent').label.value).toBe('Produto de teste')
+  }, 30_000)
+
   for (const example of liveExamples) {
     it(`executes live example “${example.title}” against the synthetic ecosystem contract`, async () => {
       // The real projection is intentionally mutable and is never copied into
