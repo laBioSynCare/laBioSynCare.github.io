@@ -63,7 +63,7 @@ The BSC catalog is a typed relationship graph, not a containment tree:
 |---|---|---|
 | `https://w3id.org/sstim` | ontology/vocabulary | Describes BSC and other sensory-stimulation resources; it is not a component of BSC |
 | `https://w3id.org/sstim/framework/bsc` | framework | Defines the BSC-originated techniques and guidance; incorporates generic ones from the vocabulary |
-| `https://w3id.org/sstim/implementation/bsclab` | reference implementation | `sstim:implementsFramework` BSC |
+| `https://w3id.org/sstim/implementation/bsclab` | reference implementation, presented publicly as SSTIM Workbench | `sstim:implementsFramework` BSC |
 | `https://w3id.org/sstim/implementation/biosyncare` | commercial application implementation | `sstim:implementsFramework` BSC; distinct from any BioSynCare organization agent |
 | `https://w3id.org/sstim/implementation/bsclab/component/patch-studio` | BSC Lab software component | Part of BSC Lab and implements BSC |
 | `https://w3id.org/sstim/patch-studio` | ontology module | Part of SSTIM and documents Patch Studio parameters; distinct from the running component |
