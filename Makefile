@@ -99,7 +99,7 @@ DEPLOY_URL   ?= https://w3c-cg.github.io/sstim
 # `make push`. See CLAUDE.md 3.7.
 GIT_REMOTES ?= origin w3c-cg
 
-.PHONY: disjointness-check build check migrate-test session-conformance truth-audit verify-deploy push pull deploy-firestore-rules firestore-rules-test dev ecosystem-contract ecosystem-publish export export-check publish-latest publish-releases publish-releases-check context-roundtrip verify-snapshots bioportal-bundle bioportal-bundle-candidate bioportal-bundle-verify bioportal-ledger-check bioportal-metadata-test bioportal-reproducible ontology-docs vocab-docs preview quality-audit reason shacl shacl-core shacl-full shacl-modules shacl-instances shacl-private-ecosystem shacl-session-negative shacl-session-projection shacl-public-claim-gate shacl-adr-0061 shacl-gb-02 shacl-coverage source-links entailment-check validate-profile preset-contract examples-check sstim-package sstim-package-build term-index term-index-check migration-guide-check adr-index definition-coverage language-coverage hed-crosswalk hed-bundle hed-bundle-check hed-roundtrip registry-verify alignment-verify wikidata-statements wikidata-inbound traffic-snapshot wikidata-submit signal-layer protocol-layer sparql-sanity snapshot test validate validate-release-source wasm help manifest-check module-boundaries core-profile-contract full-equivalence w3id-routes release-dryrun studio-browser-check
+.PHONY: disjointness-check build check migrate-test session-conformance truth-audit verify-deploy push pull deploy-firestore-rules firestore-rules-test dev ecosystem-contract ecosystem-publish export export-check export-records export-records-check publish-latest publish-releases publish-releases-check context-roundtrip verify-snapshots bioportal-bundle bioportal-bundle-candidate bioportal-bundle-verify bioportal-ledger-check bioportal-metadata-test bioportal-reproducible ontology-docs vocab-docs preview quality-audit reason shacl shacl-core shacl-full shacl-modules shacl-instances shacl-private-ecosystem shacl-session-negative shacl-session-projection shacl-public-claim-gate shacl-adr-0061 shacl-gb-02 shacl-coverage source-links entailment-check validate-profile preset-contract examples-check sstim-package sstim-package-build term-index term-index-check migration-guide-check adr-index definition-coverage language-coverage hed-crosswalk hed-bundle hed-bundle-check hed-roundtrip registry-verify alignment-verify wikidata-statements wikidata-inbound traffic-snapshot wikidata-submit signal-layer protocol-layer sparql-sanity snapshot test validate validate-release-source wasm help manifest-check module-boundaries core-profile-contract full-equivalence w3id-routes release-dryrun studio-browser-check
 
 ## Build the production bundle
 build:
@@ -870,6 +870,12 @@ export-check:
 	trap 'rm -rf "$$tmpdir"' EXIT; \
 	$(PYTHON) scripts/export-ontology.py "$$tmpdir"
 
+## Rehearse export-records against the committed instances, the record
+## documents the build generates and the context it publishes, in a temporary
+## directory, so a record the deploy step could not serialize fails here.
+export-records-check:
+	$(PYTHON) scripts/export-records.py --check
+
 ## Verify the published context.jsonld round-trips every top-level and instance
 ## document without triple loss (RDF-02, 2026-07-24 audit) — distinct from
 ## export-check, which uses RDFLib's own generated context, not context.jsonld.
@@ -995,7 +1001,7 @@ validate-release-source: $(RELEASE_SOURCE_VALIDATION_TARGETS)
 ## BioPortal distribution. The required RDF workflow runs the two-build
 ## reproducibility gate only when its actual inputs changed; Pages restores or
 ## builds one exact ledger-bound artifact and verifies it independently.
-validate: $(RELEASE_SOURCE_VALIDATION_TARGETS) quality-audit verify-snapshots publish-releases-check w3id-routes truth-audit
+validate: $(RELEASE_SOURCE_VALIDATION_TARGETS) quality-audit verify-snapshots publish-releases-check export-records-check w3id-routes truth-audit
 	@tree="$$($(TREE_HASH))" || { \
 		echo "validate: could not hash the passing working tree" >&2; \
 		exit 1; \
@@ -1015,6 +1021,13 @@ validate: $(RELEASE_SOURCE_VALIDATION_TARGETS) quality-audit verify-snapshots pu
 ## (default into dist/ontology/ beside the Turtle masters; override EXPORT_DIR=)
 export:
 	$(PYTHON) scripts/export-ontology.py $(EXPORT_DIR)
+
+## Give every committed record's Turtle in the built site a JSON-LD copy beside
+## it, compacted with context.jsonld and verified isomorphic, so a record
+## identifier can negotiate application/ld+json (ADR 0065). Run after the site
+## build, which generates the record documents. Deploy artifact only.
+export-records:
+	$(PYTHON) scripts/export-records.py $(EXPORT_DIR)
 
 ## Publish the newest frozen release at the stable path https://w3id.org/sstim
 ## resolves to, in all three serializations (ADR 0055). Deploy artifact only,
@@ -1204,6 +1217,8 @@ help:
 	@echo "  make full-equivalence Prove Full compatibility outside recorded migrations"
 	@echo "  make export           Write JSON-LD + RDF/XML exports to $(EXPORT_DIR) (EXPORT_DIR=)"
 	@echo "  make export-check     Verify generated serializations round-trip isomorphically"
+	@echo "  make export-records   Write each built record's JSON-LD beside its Turtle in $(EXPORT_DIR)"
+	@echo "  make export-records-check Rehearse export-records in a temporary directory"
 	@echo "  make publish-latest   Publish the newest release at latest/ in all three formats"
 	@echo "  make context-roundtrip Verify context.jsonld round-trips every ontology + instance document"
 	@echo "  make verify-snapshots Verify recorded ontology snapshots match their checksum ledger"

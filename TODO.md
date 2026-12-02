@@ -1309,12 +1309,19 @@ indexed, examiner-searchable records.
       as for the namespace work above: the w3id change comes after its targets
       are live.*
 
-      - [ ] 1. Generate each record document's JSON-LD beside its Turtle at
+      - [x] 1. Generate each record document's JSON-LD beside its Turtle at
             build time, compacted with the published `context.jsonld`,
             verified isomorphic and never committed.
-            `scripts/export-ontology.py` does this for the modules and skips
-            instances on purpose; `make context-roundtrip` already round-trips
-            every committed instance file through that context.
+            *Done 2026-12-02: `make export-records`
+            (`scripts/export-records.py`) in the Pages workflow, rehearsed by
+            `make validate` as `export-records-check`, served checks in
+            `smoke-static.mjs --complete`. 169 documents, 34 instance files
+            and 135 record documents. Each names
+            `https://w3id.org/sstim/context.jsonld`, keeps every literal's
+            lexical form (RDFLib rewrote `…Z` dateTimes to `+00:00` until its
+            normalization was turned off) and builds byte for byte the same.
+            Cross-checked once with N3.js and `jsonld-streaming-parser`: all
+            169 isomorphic to their Turtle.*
       - [ ] 2. Deploy, and measure every new target live.
       - [ ] 3. Add the `application/ld+json` branches to
             `docs/ecosystem/w3id/sstim/.htaccess`, `scripts/w3id-negotiation.mjs`

@@ -43,6 +43,18 @@ what the version route names.
 It verifies each one isomorphic and proves every frozen Turtle file unchanged.
 `make validate` rehearses it with `publish-releases-check`.
 
+Committed records are published in Turtle: presets, protocols and experiments
+in their own instance files, evidence records and references in the record
+documents `scripts/gen-record-documents.mjs` writes at build
+([ADR 0065](../../decisions/0065-committed-records-resolve-by-family-pattern.md)),
+and the framework, programme and implementation records in their instance
+files. At deploy, `make export-records` (`scripts/export-records.py`) writes the
+JSON-LD of every instance file and record document beside it. Each is compacted
+with `context.jsonld` and names it as `https://w3id.org/sstim/context.jsonld`
+rather than embedding it, and each is verified isomorphic to its Turtle with
+every literal in its stated lexical form. `make validate` rehearses it with
+`export-records-check`.
+
 ## Guarding them
 
 `make w3id-routes` (part of `make validate`) checks two independent things:

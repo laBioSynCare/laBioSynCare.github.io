@@ -296,6 +296,15 @@ jobs:
       - name: Export ontology serializations (JSON-LD + RDF/XML)
         run: nix develop --command make export EXPORT_DIR=dist/ontology
 
+      # Every committed record resolves to Turtle (ADR 0065): its own instance
+      # file, or the record document the build just generated. Write each one's
+      # JSON-LD beside it, compacted with the context.jsonld this build
+      # publishes and verified isomorphic, so a record identifier can negotiate
+      # application/ld+json like an ontology IRI. Derived per build, never
+      # committed; `make validate` rehearses it as export-records-check.
+      - name: Export record documents as JSON-LD
+        run: nix develop --command make export-records EXPORT_DIR=dist/ontology
+
       # https://w3id.org/sstim is the ontology IRI, so what it hands an RDF
       # client has to be a citable release rather than the working tree it used
       # to serve (ADR 0055). This copies the newest frozen snapshot to the stable

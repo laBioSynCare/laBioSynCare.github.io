@@ -262,6 +262,36 @@ async function main() {
           : bad(`GET generated ${asset}`, `status ${response.status}`)
       }
 
+      // Each committed instance file and record document has the JSON-LD copy
+      // `make export-records` writes beside it, served as JSON-LD and naming
+      // the persistent context, and each record document's copy describes its
+      // record. export-records.py proves each one isomorphic before writing.
+      const jsonLdTargets = [
+        ...instanceFiles.map(instance => [`/ontology/instances/${instance.replaceAll('\\', '/')}`, null]),
+        ...recordDocuments.map(({ identifier, path }) => [`/ontology/${path}`, identifier]),
+      ].map(([turtle, identifier]) => [turtle.replace(/\.ttl$/, '.jsonld'), identifier])
+      let servedJsonLd = 0
+      for (const [url, identifier] of jsonLdTargets) {
+        const response = await fetch(base + url)
+        let document = null
+        try {
+          document = response.ok ? await response.json() : null
+        } catch {
+          document = null
+        }
+        if (!response.ok) bad(`GET ${url}`, `status ${response.status}`)
+        else if (!(response.headers.get('content-type') ?? '').includes('application/ld+json')) {
+          bad(`GET ${url}`, `content-type ${response.headers.get('content-type')}`)
+        } else if (document?.['@context'] !== 'https://w3id.org/sstim/context.jsonld') {
+          bad(`GET ${url}`, 'does not name https://w3id.org/sstim/context.jsonld as its context')
+        } else if (identifier && !JSON.stringify(document).includes(identifier.split('/').pop())) {
+          bad(`GET ${url}`, `does not describe ${identifier}`)
+        } else servedJsonLd += 1
+      }
+      servedJsonLd === jsonLdTargets.length && servedJsonLd > 0
+        ? ok('GET record JSON-LD', `${servedJsonLd} documents beside their Turtle`)
+        : bad('GET record JSON-LD', `${servedJsonLd} of ${jsonLdTargets.length} served`)
+
       // WIDOCO's generated page has a directory tree of relative resources,
       // provenance pages, downloads, and the pyLODE cross-link. Crawl every
       // local href/src and prove it resolves inside this deployment mount.
