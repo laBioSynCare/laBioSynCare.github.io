@@ -126,6 +126,7 @@ class Closure:
     modules: list[Module]
     source: str
     local_root: Path | None = None
+    term_namespaces: tuple[str, ...] = ()
 
     @property
     def shape_modules(self) -> list[Module]:
@@ -231,6 +232,18 @@ def resolve_profile(
             )
         )
 
+    # Reserve the universal term namespaces of the entire release, not just
+    # the selected profile. Framework-scoped vocabularies are not modules
+    # in the release manifest (ADR 0061).
+    term_namespaces = {
+        record["namespaceIri"] for record in document.get("namespaceDocuments", [])
+        if record.get("namespaceIri")
+    }
+    term_namespaces.update(
+        record["ontologyIri"].rstrip("#") + "#" for record in modules.values()
+        if record.get("ontologyIri", "").startswith(STABLE_IRI)
+    )
+
     return Closure(
         profile=profile,
         version=suite.get("version", "unknown"),
@@ -238,4 +251,5 @@ def resolve_profile(
         modules=resolved,
         source=source,
         local_root=root,
+        term_namespaces=tuple(sorted(term_namespaces)),
     )

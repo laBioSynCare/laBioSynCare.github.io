@@ -8,6 +8,7 @@ is two commands, one of which is `pip install`.
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
 import json
 import sys
 
@@ -57,6 +58,13 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("file", nargs="+", help="Turtle file(s) to check")
     check.add_argument("--offline", action="store_true",
                        help="fail rather than fetch anything not already cached")
+    check.add_argument("--context", action="append", default=[], metavar="SHA256:PATH",
+                       help="explicit local Turtle context (repeatable; hash optional, never implies authority)")
+    check.add_argument("--shapes", action="append", default=[], metavar="SHA256:PATH",
+                       help="additional local SHACL rules, separately evaluated (repeatable)")
+    check.add_argument("--implementation-iri", metavar="IRI",
+                       help="check one nominated implementation identity using the bundled supplemental shape")
+    check.add_argument("--json", action="store_true", help="print validation results as JSON")
     _shared(check)
 
     listing = sub.add_parser("profiles", help="list the profiles a release offers")
@@ -172,11 +180,21 @@ def main(argv: list[str] | None = None) -> int:
             args.profile, version=args.release, manifest=args.manifest,
             offline=args.offline,
         )
+        if args.implementation_iri and len(args.file) != 1:
+            raise SstimError("--implementation-iri requires exactly one file")
         failed = 0
+        results = []
         for path in args.file:
-            report = validate(path, closure=closure, offline=args.offline)
-            print(report)
+            report = validate(path, closure=closure, version=args.release, offline=args.offline,
+                              context=args.context, shapes=args.shapes,
+                              implementation_iri=args.implementation_iri)
+            if args.json:
+                results.append({**asdict(report), "ok": report.ok})
+            else:
+                print(report)
             failed += 0 if report.ok else 1
+        if args.json:
+            print(_json(results[0] if len(results) == 1 else results))
         if failed:
             print(f"\n{failed} of {len(args.file)} file(s) failed", file=sys.stderr)
         return 1 if failed else 0

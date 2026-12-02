@@ -43,6 +43,20 @@ So this runs three checks:
    namespace. It is the first rule an adopter can break and the most expensive
    to undo.
 
+## Explicit context and additional shapes
+
+For a frozen release, `--context PATH` supplies local Turtle dependencies
+without merging an existing record over the file under test. Repeat it as
+needed. `--context SHA256:PATH` verifies an independently recorded expected
+digest. `--shapes PATH` runs supplemental SHACL separately from the released
+profile; a successful extra check cannot override a failed normative one.
+Use `--json` to retain the release, module and input hashes and both results.
+
+For an implementation identity candidate, select Full and explicitly nominate
+its IRI with `--implementation-iri IRI`. This applies the bundled supplemental
+identity shape even if the type is missing. It is not a new profile or
+publication authority. See the [implementation candidate guide](https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/IMPLEMENTATION_CANDIDATE_CHECK.md).
+
 ## Profiles
 
 Take the smallest one that carries what you actually assert. Moving up later is

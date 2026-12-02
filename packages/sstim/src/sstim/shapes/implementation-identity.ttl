@@ -1,0 +1,47 @@
+# Supplemental client identity checks, not normative SSTIM shapes.
+# Applied explicitly by the Python client to one nominated implementation.
+# All properties beyond the released ImplementationShape are optional.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sstim: <https://w3id.org/sstim#> .
+
+[] a sh:NodeShape ;
+    sh:targetClass sstim:SensoryStimulationImplementation ;
+    sh:nodeKind sh:IRI ;
+    sh:closed true ;
+    sh:property [
+        sh:path rdf:type ; sh:hasValue sstim:SensoryStimulationImplementation ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path rdfs:label ; sh:minCount 1 ; sh:nodeKind sh:Literal ;
+        sh:pattern "\\S" ; sh:uniqueLang true ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:qualifiedValueShape [ sh:datatype xsd:string ] ; sh:qualifiedMaxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path dct:description ; sh:minCount 1 ; sh:nodeKind sh:Literal ;
+        sh:pattern "\\S" ; sh:uniqueLang true ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:qualifiedValueShape [ sh:datatype xsd:string ] ; sh:qualifiedMaxCount 1 ;
+    ] ;
+    sh:property [ sh:path sstim:implementsFramework ; sh:minCount 1 ;
+        sh:nodeKind sh:IRI ; sh:class sstim:SensoryStimulationFramework ] ;
+    sh:property [ sh:path sstim:implementsProtocol ;
+        sh:nodeKind sh:IRI ; sh:class sstim:SensoryStimulationProtocol ] ;
+    sh:property [ sh:path dct:created ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path dct:modified ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path dct:source ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dct:creator ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dct:contributor ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dct:license ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dct:hasPart ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dct:isPartOf ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path rdfs:seeAlso ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path schema:url ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path schema:sameAs ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path schema:operatingSystem ; sh:nodeKind sh:Literal ] .

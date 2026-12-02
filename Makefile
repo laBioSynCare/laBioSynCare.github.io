@@ -784,6 +784,7 @@ sstim-package:
 	PYTHONPATH=packages/sstim/src:$$PYTHONPATH $(PYTHON) packages/sstim/tests/test_stimulus.py
 	PYTHONPATH=packages/sstim/src:$$PYTHONPATH $(PYTHON) packages/sstim/tests/test_terms.py
 	PYTHONPATH=packages/sstim/src:$$PYTHONPATH $(PYTHON) packages/sstim/tests/test_cookbook.py
+	PYTHONPATH=packages/sstim/src:$$PYTHONPATH $(PYTHON) packages/sstim/tests/test_context.py
 
 ## Build the `sstim` wheel and sdist into dist/python/ (artifact only, never
 ## committed). --no-isolation because the flake already pins the build backend;

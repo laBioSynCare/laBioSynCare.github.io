@@ -140,6 +140,8 @@ of `static/favicon.svg` and `static/icons/`.
 
 ## `ecosystem/` — IP, governance, outreach
 
+- [`IMPLEMENTATION_CANDIDATE_CHECK.md`](ecosystem/IMPLEMENTATION_CANDIDATE_CHECK.md): proposed client-side explicit context and supplemental identity checks for reviewed implementation records.
+
 - [`MCP_DISTRIBUTION.md`](ecosystem/MCP_DISTRIBUTION.md): every channel the MCP server reaches users through (npm, the official MCP Registry, the hosted endpoint, the ChatGPT and Claude plugin directories, community directories) with its state; attribution and verification.
 - [`AGENT_PLUGINS_AND_CONTRIBUTIONS.md`](ecosystem/AGENT_PLUGINS_AND_CONTRIBUTIONS.md): the plugin packages and the operator-gated GitHub proposal workflow.
 - [`MCP_TOOL_IDEAS.md`](ecosystem/MCP_TOOL_IDEAS.md): ideas for further MCP tools, starting with one that returns a Graph Navigator proposal link, and the boundaries any new tool has to respect.
