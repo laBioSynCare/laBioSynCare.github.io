@@ -48,6 +48,14 @@ registries show should catch up.
 | `@sstim/mcp` | 0.3.3 | 2026-11-30 | The 2025 path's `tools/list` carries the cache hints too: `mcp-proxy`, which Glama runs, relays a 2025 reply to 2026 clients |
 | `@sstim/mcp` | 0.4.0 | 2026-12-01 | `sstim_validate` and `sstim_compare_releases` (stdio only, ten tools), `--about` and `--version`. The first with provenance, as `@sstim/core` 0.3.0 |
 
+**On `main`, not yet released** (measured 2026-12-02: the PyPI simple index
+ends at 0.3.0): `sstim validate --context`, `--shapes` and
+`--implementation-iri` (`4077a91`; the 0.3.0 sdist's `cli.py` has none of
+them), and an sdist without the repository-bound tests (`c60d74d`). Main still
+says 0.3.0 in `pyproject.toml` and `__version__`, so a build from it reports the
+released number with different behavior. Move these lines into the table when
+they ship.
+
 Dates are the registries' own upload times. The publications are recorded in
 more detail in [`ADOPTION.md`](../docs/ecosystem/ADOPTION.md) §3 C for the
 clients and in [`MCP_DISTRIBUTION.md`](../docs/ecosystem/MCP_DISTRIBUTION.md)

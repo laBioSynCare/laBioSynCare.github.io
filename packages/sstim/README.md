@@ -45,6 +45,9 @@ So this runs three checks:
 
 ## Explicit context and additional shapes
 
+These `validate` options were added after 0.3.0; that release does not have
+them.
+
 For a frozen release, `--context PATH` supplies local Turtle dependencies
 without merging an existing record over the file under test. Repeat it as
 needed. `--context SHA256:PATH` verifies an independently recorded expected
