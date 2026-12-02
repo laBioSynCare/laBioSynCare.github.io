@@ -278,6 +278,21 @@ On this machine, Python 3.14 from python.org reached the API only with a CA
 bundle (`SSL_CERT_FILE` from `certifi`), the interpreter's known gap rather
 than the package's.
 
+**`sstim` 0.4.0 published 2026-12-02**, on Renato's instruction:
+`sstim validate --context`, `--shapes` and `--implementation-iri`, which check
+an implementation identity candidate against a frozen release with explicitly
+supplied, optionally hash-pinned context
+([guide](IMPLEMENTATION_CANDIDATE_CHECK.md)), and a source archive without the
+repository-bound tests. PyPI took both files from the trusted-publishing
+workflow at 21:36 UTC with attestations, and both have the sha256 of a local
+`make sstim-package-build` of the same commit (`33f0c33`). Verified from PyPI
+into empty directories with pip's own request: the sdist's source, README and
+`pyproject.toml` equal this repository's; a fresh install answers 0.4.0,
+validates both starter files against 0.21.0 over the network, accepts a
+synthetic candidate with a pinned context, rejects it without its type, and
+refuses a context whose pin does not match. The JavaScript client and the MCP
+server did not change, so neither was republished.
+
 ### D. An exporter for a tool researchers already run
 
 [ADR 0041](../decisions/0041-stimulus-description-layers-and-the-canonical-schema-gap.md)

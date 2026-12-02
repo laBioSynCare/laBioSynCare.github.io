@@ -35,6 +35,7 @@ registries show should catch up.
 | `sstim` | 0.2.0 | 2026-09-28 | Session builder ([ADR 0058](../docs/decisions/0058-session-builder-in-the-clients.md)) |
 | `sstim` | 0.2.1 | 2026-11-27 | The session builder accepts the `ear-one` placement; README written for SSTIM 0.21.0 |
 | `sstim` | 0.3.0 | 2026-12-01 | `search` and `explain` (with `--json`), the `Stimulus` builder, `sstim about`. The first through trusted publishing, with attestations |
+| `sstim` | 0.4.0 | 2026-12-02 | `validate --context`, `--shapes` and `--implementation-iri` for an implementation identity candidate ([guide](../docs/ecosystem/IMPLEMENTATION_CANDIDATE_CHECK.md)); a source archive without the repository-bound tests |
 | `@sstim/core` | 0.1.0 | 2026-09-18 | First release |
 | `@sstim/core` | 0.1.1 | 2026-09-18 | The installed `sstim` command ran nothing, because npm installs a bin as a symlink (`780fcda`) |
 | `@sstim/core` | 0.2.0 | 2026-09-28 | Session builder, also importable alone as `@sstim/core/session` |
@@ -47,14 +48,6 @@ registries show should catch up.
 | `@sstim/mcp` | 0.3.2 | 2026-11-29 | Under the 2026-07-28 protocol, `tools/list` carries the required `ttlMs` and `cacheScope`; Glama's Inspector rejected the tool list without them |
 | `@sstim/mcp` | 0.3.3 | 2026-11-30 | The 2025 path's `tools/list` carries the cache hints too: `mcp-proxy`, which Glama runs, relays a 2025 reply to 2026 clients |
 | `@sstim/mcp` | 0.4.0 | 2026-12-01 | `sstim_validate` and `sstim_compare_releases` (stdio only, ten tools), `--about` and `--version`. The first with provenance, as `@sstim/core` 0.3.0 |
-
-**On `main`, not yet released** (measured 2026-12-02: the PyPI simple index
-ends at 0.3.0): `sstim validate --context`, `--shapes` and
-`--implementation-iri` (`4077a91`; the 0.3.0 sdist's `cli.py` has none of
-them), and an sdist without the repository-bound tests (`c60d74d`). Main still
-says 0.3.0 in `pyproject.toml` and `__version__`, so a build from it reports the
-released number with different behavior. Move these lines into the table when
-they ship.
 
 Dates are the registries' own upload times. The publications are recorded in
 more detail in [`ADOPTION.md`](../docs/ecosystem/ADOPTION.md) §3 C for the

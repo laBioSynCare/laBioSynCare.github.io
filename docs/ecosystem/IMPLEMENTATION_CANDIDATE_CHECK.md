@@ -12,7 +12,7 @@ sstim validate candidate.ttl --profile full --version 0.21.0 \
   --implementation-iri https://example.org/products/controller --json
 ```
 
-The `--context`, `--shapes` and `--implementation-iri` options were added after `sstim` 0.3.0, which rejects them; until a later release, install the client from a checkout of this repository with `pip install ./packages/sstim`.
+The `--context`, `--shapes` and `--implementation-iri` options are new in `sstim` 0.4.0, and earlier releases reject them: `pip install --upgrade sstim`.
 
 Here the context hash is an expected value recorded independently of the file being checked, for instance in a source manifest at a pinned commit. The CLI also accepts plain local paths, recording their actual hashes without claiming independent pinning. Supply additional dependency files with repeated `--context` options. Additional local `--shapes` files are tested separately from the released shape graph. Neither may override normative shapes.
 
