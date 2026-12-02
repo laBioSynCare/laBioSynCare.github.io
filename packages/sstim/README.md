@@ -45,8 +45,7 @@ So this runs three checks:
 
 ## Explicit context and additional shapes
 
-These `validate` options were added after 0.3.0; that release does not have
-them.
+New in 0.4.0: earlier releases do not have these `validate` options.
 
 For a frozen release, `--context PATH` supplies local Turtle dependencies
 without merging an existing record over the file under test. Repeat it as
