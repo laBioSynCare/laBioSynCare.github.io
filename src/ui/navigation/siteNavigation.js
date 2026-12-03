@@ -63,6 +63,7 @@ export const MENU_SECTIONS = [
       { href: applicationRoute('/agents/'), label: 'For AI agents' },
       { href: applicationRoute('/ecosystem/'), label: 'Ecosystem' },
       { href: applicationRoute('/ecosystem/directory/'), label: 'Stakeholder directory' },
+      { href: applicationRoute('/ecosystem/integration/'), label: 'Integration and resources' },
       { href: W3C_GROUP_URL, label: 'W3C Community Group', external: true },
     ],
   },

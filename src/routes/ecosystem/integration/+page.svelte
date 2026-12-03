@@ -21,14 +21,14 @@
         ['BioPortal', 'https://bioportal.bioontology.org/ontologies/SSTIM', 'Biomedical ontology discovery and browsing.'],
         ['BARTOC', 'https://bartoc.org/en/node/21154', 'Knowledge organization systems registry.'],
         ['FAIRsharing', 'https://fairsharing.org/8494', 'Research standards and data-resource registry.'],
-        ['DBpedia Archivo', 'https://archivo.dbpedia.org/info?o=https://w3id.org/sstim', 'Ontology archive; refresh status is tracked separately.'],
+        ['DBpedia Archivo', 'https://archivo.dbpedia.org/info?o=https://w3id.org/sstim', 'Ontology archive. When last checked, on 2026-09-20, it held a 0.16.0 development snapshot that only its own crawler can refresh.'],
         ['Linked Open Vocabularies (LOV)', 'https://lov.linkeddata.es/dataset/vocabs/sstim', 'Reusable linked-data vocabularies.'],
         ['DBpedia KG Catalog', 'https://kg-catalog.dbpedia.org/kg.html?id=sstim', 'Knowledge graph catalog.'],
         ['Wikidata', 'https://www.wikidata.org/wiki/Q141325360', 'Linked reference identifiers and term connections.'],
         ['Open Knowledge Graphs', 'https://openknowledgegraphs.com/resource/sstim/', 'Knowledge graph discovery catalog.'],
         ['Zenodo / DataCite', 'https://doi.org/10.5281/zenodo.21286974', 'Citable, versioned releases and related identifiers.'],
         ['OpenAlex', 'https://openalex.org/W7167924725', 'Scholarly graph record for the software.'],
-        ['Software Heritage', ghBlob('docs/ontology/REGISTRY_SUBMISSIONS.md'), 'Source archive and recorded snapshot identifiers.'],
+        ['Software Heritage', 'https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/w3c-cg/sstim', 'Permanent archive of the source repository and its history.'],
       ],
     },
     {
@@ -111,10 +111,9 @@
     <div class="resource-grid">
       <article><h3><a href={applicationRoute('/graph/') + '#bsclab:'}>Workbench identity</a></h3><p>Inspect a public implementation record and its relationships in the graph.</p></article>
       <article><h3><a href={applicationRoute('/graph/') + '#bsclab:component/patch-studio'}>Patch Studio component</a></h3><p>Explore the identity of a software component, distinct from its authoring vocabulary.</p></article>
-      <article><h3><a href="https://ttm.github.io/music/sstim.html">music Python library</a></h3><p>See documented stimulus serialization, validation and digital rendering. A first-party technical example, not an independent adoption claim.</p></article>
       <article><h3><a href={ghBlob('docs/technical/SESSION_PACKAGE.md')}>Portable session package</a></h3><p>Examine the lossless native patch, partial RDF projection and integrity manifest format.</p></article>
     </div>
-    <p>These are reference examples from the project and its maintainer's work. The <a href={ghBlob('docs/ecosystem/IMPLEMENTATION_PUBLICATION.md')}>implementation publication procedure</a> separates public identity from capability evidence, uses the same criteria for all owners, and records the review relationship.</p>
+    <p>These are artifacts of SSTIM Workbench, the project's own reference environment. Examples from independently owned technologies will join them as their records are published under the <a href={ghBlob('docs/ecosystem/IMPLEMENTATION_PUBLICATION.md')}>implementation publication procedure</a>, which separates public identity from capability evidence, applies the same criteria to every owner, and records the review relationship.</p>
   </section>
 
   <section id="reach">
@@ -135,7 +134,6 @@
       <a href={applicationRoute('/ecosystem/')}>Ecosystem architecture</a>
       <a href={W3C_GROUP_URL}>W3C Community Group</a>
     </nav>
-    <p class="source-note">SSTIM is open infrastructure. Participation and editorial decisions do not require paid consulting.</p>
   </section>
 </main>
 
