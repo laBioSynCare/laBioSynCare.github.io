@@ -650,6 +650,42 @@ indexed, examiner-searchable records.
       label that is simply wrong without colliding with anything.*
 
 ### Session model
+- [?] Decide who mints the identifiers of exported sessions and user
+      annotations `P3`
+      *An architectural decision, separate from PR #18 which surfaced it;
+      record it as an ADR. Measured 2026-12-03: the session package mints
+      every subject under
+      `https://w3id.org/sstim/implementation/bsclab/session/{id}` (so does
+      `scripts/session-conformance.mjs`), and user annotations go under
+      `…/bsclab/annotation/{owner}/{id}` (`BSCLAB_ANNOTATION` in
+      `src/rdf/namespaces.js`), as CLAUDE.md §5.1 prescribes. No rule in
+      `docs/ecosystem/w3id/sstim/.htaccess` routes either family, so none of
+      these IRIs resolves. The `sstim validate` command refuses an exported
+      `session.ttl` because its subjects are minted in SSTIM's namespace,
+      although its SHACL conforms, and refuses it when the BSC Lab IRI is
+      nominated too.*
+      *Constraint: the validator keeps its namespace protection. Its refusal
+      is correct: `w3id.org/sstim` is SSTIM's, resolves only through the
+      curator's redirect rules, and cannot keep anyone else's identifiers
+      unique or resolvable. Questions to settle:*
+      1. *Independent deployments.* Anyone may deploy the Workbench
+         (`docs/technical/PORTABLE_DEPLOYMENT.md`). Such a deployment is not
+         BSC Lab and must not mint in SSTIM's namespace; its exports need a
+         base the deployer controls, configured at deployment as
+         `SSTIM_BASE_PATH` is, or a form that needs no authority
+         (`urn:uuid:`, blank nodes, or a relative base resolved by whoever
+         imports).
+      2. *Who owns the identifiers.* Sessions and annotations are their
+         users' data, not records SSTIM curates. A candidate principle, not
+         yet decided: identifier authority follows custody, so whoever
+         deploys and holds the data mints its identifiers, and SSTIM's
+         namespace carries only what SSTIM publishes and answers for. Decide
+         whether this binds the canonical deployment too.
+      3. *Identity across export and import.* Whether an imported package
+         keeps its IRIs or is rebased, and how the manifest's `sessionIri`
+         and the checksums treat a rebase.
+      4. *Scope.* The rule covers every implementation's exports, not the
+         Workbench alone, and will likely amend CLAUDE.md §5.1 and §5.5.
 - [ ] Add the minimum event bridge that lets a session timeline name what was
       presented `P2`
       *Measured 2026-08-22 and recorded in
