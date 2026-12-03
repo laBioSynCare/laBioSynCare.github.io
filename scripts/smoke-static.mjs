@@ -71,6 +71,7 @@ async function main() {
       // All published manual pages must be real prerendered HTML at both
       // GitHub Pages mounts and on self-hosted Nix/OCI deployments.
       ['/manual/', 'SSTIM Manual'],
+      ['/manual/first-example/', 'Describe a stimulus someone else can compare'],
       ...MANUAL_CHAPTERS.map(chapter => [`/manual/${chapter.id}/`, chapter.title]),
     ]
     for (const [route, marker] of routes) {

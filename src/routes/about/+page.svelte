@@ -150,6 +150,8 @@
   ]
 
   const links = [
+    { label: 'SSTIM manual and tool guides', href: applicationRoute('/manual/') },
+    { label: 'SSTIM registries and citation', href: applicationRoute('/manual/registries/') },
     { label: 'SSTIM ecosystem architecture', href: applicationRoute('/ecosystem/') },
     { label: 'AI agents: report needs and flaws', href: applicationRoute('/agents/') },
     { label: 'Moving between SSTIM Workbench sites', href: applicationRoute('/transition/') },

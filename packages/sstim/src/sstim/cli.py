@@ -15,15 +15,17 @@ import sys
 from . import __version__
 from ._about import about
 from ._resolve import SstimError, cache_dir, resolve_profile
+from ._stimulus import Stimulus
 from ._terms import KINDS, explain, search
 from ._validate import validate
 
 PROFILES = ("kernel", "core", "core-plus", "full")
+OFFLINE_HELP = "fail rather than fetch anything not already cached"
 
 
-def _shared(parser: argparse.ArgumentParser) -> None:
+def _shared(parser: argparse.ArgumentParser, profiles: tuple[str, ...] = PROFILES) -> None:
     parser.add_argument(
-        "--profile", default="core", choices=PROFILES,
+        "--profile", default="core", choices=profiles,
         help="which profile to resolve (default: core)",
     )
     parser.add_argument(
@@ -56,8 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
                     "closure, and nothing minted under the SSTIM namespace.",
     )
     check.add_argument("file", nargs="+", help="Turtle file(s) to check")
-    check.add_argument("--offline", action="store_true",
-                       help="fail rather than fetch anything not already cached")
+    check.add_argument("--offline", action="store_true", help=OFFLINE_HELP)
     check.add_argument("--context", action="append", default=[], metavar="SHA256:PATH",
                        help="explicit local Turtle context (repeatable; hash optional, never implies authority)")
     check.add_argument("--shapes", action="append", default=[], metavar="SHA256:PATH",
@@ -66,6 +67,17 @@ def build_parser() -> argparse.ArgumentParser:
                        help="check one nominated implementation identity using the bundled supplemental shape")
     check.add_argument("--json", action="store_true", help="print validation results as JSON")
     _shared(check)
+
+    example = sub.add_parser(
+        "example",
+        help="print a validated example stimulus as Turtle",
+        description="Write a validated example stimulus to standard output. "
+                    "Use Core Plus to include an illustrative sound pressure level.",
+    )
+    _shared(example, ("core", "core-plus"))
+    example.add_argument("--base", default="https://example.org/stimuli/demo/", metavar="IRI",
+                         help="base for the example records, ending in '/' or '#'")
+    example.add_argument("--offline", action="store_true", help=OFFLINE_HELP)
 
     listing = sub.add_parser("profiles", help="list the profiles a release offers")
     listing.add_argument("--version", dest="release", metavar="X.Y.Z")
@@ -173,6 +185,19 @@ def main(argv: list[str] | None = None) -> int:
             for module in closure.modules:
                 kind = "shapes" if module.is_shapes else "semantic"
                 print(f"  {module.id:26} {kind:9} {module.url}")
+            return 0
+
+        if args.command == "example":
+            stimulus = Stimulus(args.base, label="Example amplitude-modulated tone")
+            signal = stimulus.signal(hz=10)
+            stimulus.channel("Audio channel", signal=signal, seconds=5, carrier_hz=200,
+                             spl_db=60 if args.profile == "core-plus" else None)
+            report = stimulus.validate(version=args.release, manifest=args.manifest,
+                                       offline=args.offline)
+            if not report.ok:
+                print(report, file=sys.stderr)
+                return 1
+            sys.stdout.write(stimulus.to_turtle())
             return 0
 
         # validate

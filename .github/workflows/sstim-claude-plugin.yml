@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'plugins/claude/**'
+      - 'plugins/claude-code/**'
+      - 'plugins/sstim/**'
       - '.claude-plugin/marketplace.json'
       - '.github/workflows/sstim-claude-plugin.yml'
   workflow_dispatch:
@@ -19,4 +21,7 @@ jobs:
         with:
           node-version: '24'
       - name: Validate plugin manifest, MCP config and skill paths
-        run: npx --yes @anthropic-ai/claude-code@latest plugin validate ./plugins/claude/sstim-reference --strict
+        run: |
+          npx --yes @anthropic-ai/claude-code@latest plugin validate ./plugins/claude/sstim-reference --strict
+          npx --yes @anthropic-ai/claude-code@latest plugin validate ./plugins/claude-code/sstim --strict
+          cmp plugins/claude-code/sstim/skills/sstim-sensory-reference/SKILL.md plugins/sstim/skills/sstim-sensory-reference/SKILL.md

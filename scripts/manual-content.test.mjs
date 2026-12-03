@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { MANUAL_CHAPTERS, MANUAL_IDS, getManualChapter } from '../src/ui/manual/chapters.js'
 
-const EXPECTED = ['workbench', 'ontology', 'python', 'javascript', 'mcp', 'repository']
+const EXPECTED = ['workbench', 'ontology', 'python', 'javascript', 'mcp', 'repository', 'tools', 'registries']
 
 describe('public SSTIM manual tutorials', () => {
-  it('has six distinct, addressable public chapter routes', () => {
+  it('has distinct, addressable public chapter routes', () => {
     expect(MANUAL_IDS).toEqual(EXPECTED)
     expect(new Set(MANUAL_IDS).size).toBe(MANUAL_IDS.length)
     expect(MANUAL_CHAPTERS.map(x => x.id)).toEqual(EXPECTED)

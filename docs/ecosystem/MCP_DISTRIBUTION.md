@@ -7,14 +7,14 @@ themselves, their release history and the release procedure are in
 [`packages/README.md`](../../packages/README.md); the plugin folders are in
 [`plugins/README.md`](../../plugins/README.md).
 
-| Channel | What users get | State, checked 27 November 2026 | Details |
+| Channel | What users get | Last recorded publication or review status | Details |
 |---|---|---|---|
 | npm, [`@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) | Stdio server, ten tools | 0.4.0 is `latest` (1 December 2026) | [below](#npm-and-the-official-mcp-registry) |
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.4.0 is the latest version (1 December 2026) | [below](#npm-and-the-official-mcp-registry) |
 | Official MCP Registry, `io.github.w3c-cg/sstim-reference` | The hosted endpoint, nothing to install | Entry added 29 November 2026; published by the registry workflow with `-f entry=hosted` | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md#mcp-registry-entry) |
 | Hosted endpoint, `https://sstim-mcp.netlify.app/mcp` | Streamable HTTP, four knowledge tools, nothing to install, no account | Live, reports 0.3.1 | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md) |
-| ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | Published, plugin version 0.1.0 | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
-| Anthropic plugin directory, SSTIM Reference | The hosted endpoint plus a skill | Scan passed 19 November; waiting for an Anthropic reviewer | [Anthropic record](ANTHROPIC_PLUGIN_SUBMISSION.md) |
+| ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | Published 0.1.0. The 0.2.0 candidate is in source. | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
+| Anthropic plugin directory, SSTIM Reference | The hosted endpoint plus a skill | In review at the 1 December portal check | [Anthropic record](ANTHROPIC_PLUGIN_SUBMISSION.md) |
 | This repository's Claude Code marketplace | Both Claude plugins, hosted or stdio | Installable | [`plugins/`](../../plugins/README.md) |
 | mcprush.com | A listing for this repository | Claim filed 13 October; no decision recorded | [below](#mcprushcom-claim-pending) |
 | [Glama connector](https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference) | The hosted endpoint, scored by Glama | Listed by Glama from the registry entry, 29 November 2026 | [below](#community-directory-publishing) |
@@ -24,6 +24,10 @@ themselves, their release history and the release procedure are in
 | MCP.so | | Not listed. It lists only for a $39 fee per entry (30 November 2026), and none was paid | [below](#mcpso) |
 
 ## npm and the official MCP Registry
+
+**Release candidate:** `@sstim/mcp` 0.4.1 updates the npm description,
+keywords, guides and matching stdio Registry manifest. The registry name
+remains `io.github.w3c-cg/sstim`. See the table for the published version.
 
 **Verified publication state (1 December 2026):** `@sstim/mcp@0.4.0` is
 `latest` on npm (19:24:09 UTC), and `io.github.w3c-cg/sstim` 0.4.0 is the latest

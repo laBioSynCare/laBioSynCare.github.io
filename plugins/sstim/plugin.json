@@ -1,21 +1,26 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sstim-sensory-reference",
-  "version": "0.1.0",
-  "description": "Explore senses, stimuli and perception with SSTIM; compare research and sensory technology, and propose reference improvements.",
+  "version": "0.2.0",
+  "description": "Find and cite sensory-stimulation terms, compare frozen releases, and validate SSTIM Turtle with local MCP.",
   "author": {
     "name": "SSTIM W3C Community Group",
     "url": "https://www.w3.org/community/sstim/"
   },
-  "homepage": "https://w3c-cg.github.io/sstim/",
+  "homepage": "https://w3c-cg.github.io/sstim/manual/mcp/",
   "repository": "https://github.com/w3c-cg/sstim",
   "license": "Apache-2.0",
   "keywords": [
     "sensory-science",
+    "sensory-stimulation",
     "perception",
     "psychoacoustics",
     "music",
     "neuroscience",
-    "research"
+    "research",
+    "linked-data",
+    "rdf",
+    "shacl",
+    "mcp"
   ]
 }

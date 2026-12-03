@@ -29,6 +29,11 @@ release at run time, the latest one or the one you pin, so a new SSTIM release
 needs no package release. Republish when code changes, or when a README the
 registries show should catch up.
 
+Release candidates in the source tree are `sstim` 0.5.0, which adds a validated
+`sstim example` starter, `@sstim/core` 0.3.1, with revised discovery metadata and
+usage examples, and `@sstim/mcp` 0.4.1, with revised npm and MCP Registry metadata
+and guidance by client. The table records verified registry publications.
+
 | Package | Version | Published (UTC) | What changed |
 |---|---|---|---|
 | `sstim` | 0.1.0 | 2026-09-18 | First release |
@@ -83,16 +88,17 @@ step: no workflow publishes on push.
    `npx vitest run packages/sstim-js packages/sstim-mcp`.
 2. **Bump the version.** Python: `packages/sstim/pyproject.toml` and
    `__version__` in `packages/sstim/src/sstim/__init__.py`. JavaScript:
-   `packages/sstim-js/package.json`. MCP: `package.json`, both `version`
-   fields in `server.json`, `info.version` in `server.mjs` and the expectation
-   in `package.test.mjs`; then every `@sstim/mcp@<old>` pin, which the docs,
-   the manual and the example client configurations all carry
-   (`git grep -n '@sstim/mcp@<old>'`).
+   `packages/sstim-js/package.json`. MCP: `package.json` and both `version`
+   fields in `server.json`. The stdio executable reads its version from
+   `package.json`. Update the documented `@sstim/mcp` pins after the new
+   version is available for users to install.
 3. **Build and dry-run.** `make sstim-package-build` writes `dist/python/`;
    check it with `twine check dist/python/*`. In each npm folder, run
    `npm publish --dry-run` and read every warning: npm 11.21 silently drops a
    bin declared as `./server.mjs`, and only the dry run shows it.
-4. **Commit, then publish through the workflows.** One workflow per package
+4. **Commit and push to both remotes** with `make push`. Wait for the public
+   guides linked in the package metadata to deploy before publishing.
+5. **Publish through the workflows.** One workflow per package
    releases from `w3c-cg/sstim` main through trusted publishing, with
    provenance, after running that package's tests and refusing a version the
    registry already has:
@@ -116,15 +122,13 @@ step: no workflow publishes on push.
    0.3.0, `@sstim/core` 0.3.0 and `@sstim/mcp` 0.4.0, on 2026-12-01, were the
    first releases through the workflows; every earlier one was uploaded from a
    maintainer's machine with a token and carries no provenance.
-5. **Push to both remotes** with `make push`, so the docs that name the new
-   version go public with it.
-6. **MCP only, in this order.** Once npm serves the version (for a staged
+6. **Publish the stdio MCP Registry entry.** Once npm serves the version (for a staged
    one, after the approval), run
    `gh workflow run publish-mcp-registry.yml -R w3c-cg/sstim --ref main`: the
-   registry checks npm for the package and its `mcpName`. Then move the hosted
-   adapter to the new version, as its
+   registry checks npm for the package and its `mcpName`. The separately
+   versioned hosted adapter has its own update process in the
    [README](../services/sstim-mcp-remote/README.md#update-to-a-new-sstimmcp-release)
-   describes, and push again.
+   and must keep the public plugin review contract.
 7. **Verify and record.** Run the three checks above against fresh installs,
    then record the publication in `ADOPTION.md` §3 C or `MCP_DISTRIBUTION.md`.
    npm answers "being processed" for about a minute after a publish; wait

@@ -2,9 +2,24 @@
 
 [![w3c-cg/sstim MCP server](https://glama.ai/mcp/servers/w3c-cg/sstim/badges/score.svg)](https://glama.ai/mcp/servers/w3c-cg/sstim)
 
+Start with a question such as “Does 40 Hz identify the stimulus rate, a
+frequency band, or the thing measured in this study?” Use the
+[SSTIM MCP guide](https://w3c-cg.github.io/sstim/manual/mcp/) to choose a client
+setup and try term lookup, schema mapping or release comparison.
+See the [distribution record](https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/MCP_DISTRIBUTION.md)
+for the hosted Streamable HTTP endpoint, ChatGPT and Claude integrations, and
+both official MCP Registry entries.
+
+| Where you work | Connection | Typical task |
+|---|---|---|
+| ChatGPT | SSTIM Reference in the plugin directory | Look up terminology, retrieve sources and compare the records from two releases. |
+| Claude chat | Hosted endpoint as a custom connector | Use the same public term records and release metadata. |
+| Claude Code, Codex, VS Code or Cursor | Local `@sstim/mcp` over stdio | Check draft Turtle, get a structured release comparison or prepare a reviewed proposal. |
+| Node or browser application code | [`@sstim/core`](https://www.npmjs.com/package/@sstim/core) | Validate or build RDF from application code. |
+
 **Status:** since version 0.3.0, an explicitly authorized, GitHub-backed
 contribution workflow accompanies the read-only knowledge tools. The server
-supports the **current MCP `2026-07-28` stateless protocol** and legacy
+supports the **MCP `2026-07-28` stateless protocol** and legacy
 initialization-based clients (`2025-11-25`, `2025-06-18`, `2024-11-05`).
 
 The adapter retrieves frozen SSTIM release data from the
@@ -30,7 +45,7 @@ ecosystem. BioSynCare is not the authority behind the open SSTIM vocabulary.
 
 Community Group work is not a W3C Recommendation or a W3C-endorsed product.
 
-### Install from npm (published)
+## Install from npm
 
 **`@sstim/mcp@0.4.0` is published on npm.** It is listed as
 `io.github.w3c-cg/sstim` in the official
@@ -75,7 +90,7 @@ logs to stdout.
 
 ## What can an AI assistant do with SSTIM MCP?
 
-For a hands-on tutorial with **eight concrete AI prompts**, prerequisites,
+For a hands-on tutorial with concrete AI prompts, prerequisites,
 tool usage and limits, see the
 [**SSTIM MCP manual chapter**](https://w3c-cg.github.io/sstim/manual/mcp/)
 and the [MCP examples cookbook](../../docs/manual/MCP_COOKBOOK.md).

@@ -4,24 +4,57 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sstim"
-version = "0.4.0"
-description = "Find SSTIM terms, and describe, validate and record sensory stimulation against a published SSTIM profile"
+version = "0.5.0"
+description = "Describe sensory stimuli and experimental sessions, find SSTIM terms, and validate RDF with SHACL"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 keywords = [
-    "sstim", "ontology", "rdf", "shacl", "sensory stimulation",
-    "neuroscience", "reproducibility", "semantic web",
+    "sstim", "sensory stimulation", "sensory science", "sensory perception",
+    # Sensory modalities, mechanisms and research terminology in the reference.
+    "auditory stimulation", "visual stimulation", "tactile stimulation",
+    "haptic stimulation", "multisensory stimulation", "audiovisual stimulation",
+    "psychoacoustics", "psychophysics", "neuroscience", "neuromodulation",
+    "binaural beats", "monaural beats", "isochronic tones", "sensory entrainment",
+    "amplitude modulation", "visual flicker", "rhythmic auditory cueing",
+    "auditory steady-state response", "steady-state visual evoked potential",
+    # Study methods and data produced or checked by the client.
+    "stimulus description", "stimulus parameters", "experimental protocols",
+    "exposure metadata", "calibration metadata", "session records", "event logs",
+    "research metadata", "data provenance", "evidence metadata",
+    "reproducibility", "interoperability", "open science", "fair data",
+    "psychopy", "lab streaming layer",
+    # Linked-data formats, reference access and validation.
+    "ontology", "controlled vocabulary", "knowledge graph", "linked data",
+    "semantic web", "persistent identifiers", "ontology profiles",
+    "rdf", "turtle", "owl", "skos", "shacl", "shacl-sparql",
+    "data validation", "rdf validation", "rdflib", "pyshacl",
 ]
 authors = [{ name = "Renato Fabbri" }]
 classifiers = [
     "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Information Technology",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: Apache Software License",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Education",
+    "Topic :: Multimedia :: Sound/Audio",
     "Topic :: Scientific/Engineering",
-    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Utilities",
 ]
 dependencies = [
     "rdflib>=7.0",
@@ -29,8 +62,16 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://w3id.org/sstim"
-Documentation = "https://github.com/w3c-cg/sstim/blob/main/docs/ADOPTING_SSTIM.md"
+Homepage = "https://w3c-cg.github.io/sstim/"
+Documentation = "https://w3c-cg.github.io/sstim/manual/python/"
+Tutorial = "https://w3c-cg.github.io/sstim/manual/first-example/"
+Examples = "https://github.com/w3c-cg/sstim/tree/main/examples/cookbook"
+Changelog = "https://github.com/w3c-cg/sstim/tree/main/packages#versions"
+Security = "https://github.com/w3c-cg/sstim/blob/main/SECURITY.md"
+"Ontology Reference" = "https://w3c-cg.github.io/sstim/ontology/docs/"
+"Registry Directory" = "https://w3c-cg.github.io/sstim/manual/registries/"
+"Stable Namespace" = "https://w3id.org/sstim"
+"SSTIM Citation" = "https://doi.org/10.5281/zenodo.21286974"
 Source = "https://github.com/w3c-cg/sstim"
 Issues = "https://github.com/w3c-cg/sstim/issues"
 "Supported by BioSynCare" = "https://biosyncare.com"

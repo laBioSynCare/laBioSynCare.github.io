@@ -144,6 +144,12 @@ conformance, containment, and namespace discipline.
 Release history, how to check what each registry serves, and the release
 procedure are in [`packages/README.md`](packages/README.md).
 
+Start with a [worked stimulus description](https://w3c-cg.github.io/sstim/manual/first-example/)
+to see what the profiles check. Use the [tool guide](https://w3c-cg.github.io/sstim/manual/tools/)
+to choose between Workbench, Python, JavaScript, API and MCP workflows. The
+[registries and citation guide](https://w3c-cg.github.io/sstim/manual/registries/)
+collects the catalog records, stable namespace, frozen releases and citation links.
+
 Consumers that previously merged the eight pre-modular sources should select
 the Full profile. New reusable integrations should start with Core or Core Plus and
 add concern modules through their manifest-resolved dependency closure. Shapes

@@ -1,3 +1,6 @@
+import { registriesChapter, toolsChapter } from './discoveryChapters.js'
+import { ghBlob } from '../externalLinks.js'
+
 // Human-facing tutorial chapters for the public SSTIM Workbench.
 // Verified against docs/ADOPTING_SSTIM.md, both released validation clients,
 // packages/sstim-mcp/README.md, and examples/tools. Never assert a generated
@@ -6,7 +9,7 @@ export const MANUAL_CHAPTERS = [
   {
     id: 'workbench', title: 'Use the Workbench', short: 'Explore concepts, query the graph and try reference patches.',
     audience: 'Researcher · explorer · practitioner', level: 'No installation',
-    intro: 'The Workbench is SSTIM’s non-normative reference application. Explore the ontology and published reference records, write queries, or preview audiovisual patches. It does not prescribe therapeutic treatment or certify efficacy.',
+    intro: 'The Workbench is SSTIM’s non-normative reference application for exploring the knowledge graph and working with audiovisual examples. You can compare published research methods, write SPARQL queries, annotate graph nodes, or author and preview patches.',
     examples: [
       { title: 'Find the meaning of a stimulation term', goal: 'Look up a canonical IRI, definition, module and neighbouring concepts before using terminology in a study or software model.',
         steps: ['Open Graph Navigator.', 'Search for a term such as “binaural” or “stimulation” using the graph search.', 'Select a node and inspect its full IRI, definition, links and source. Check the source release before citing it.'],
@@ -24,6 +27,12 @@ export const MANUAL_CHAPTERS = [
       { title: 'Keep observations separate from canonical reference data', goal: 'Use the Logbook for your own notes without rewriting the ontology.',
         steps: ['Open Logbook and create a named personal logbook.', 'Record sessions or reflections and apply tags.', 'Treat logbook data as personal information. Local-browser storage and optional account-scoped behaviour are documented in the Workbench, and none of these notes become published SSTIM ontology assertions.'],
         links: [{label: 'Open Logbook', href: '/logbook/'}] },
+      { title: 'Annotate a concept in the graph', goal: 'Attach a named note to a concept so you can return to it later.',
+        steps: ['Select a term in Graph Navigator and open its annotation controls.', 'Add your note and check the sharing choices shown by the deployment. Annotations live in their own named graphs, separate from the published ontology.'],
+        links: [{ label: 'Graph Navigator', href: '/graph/' }, { label: 'Workbench data and privacy', href: '/about/' }] },
+      { title: 'Compare reports of stimulation across studies', goal: 'Find out what was delivered, where levels were measured and what a paper leaves unspecified.',
+        steps: ['Filter the published protocols by sense or species.', 'Select two records with comparable methods. Compare their stimulus, measurement location, schedule and arms, then read the cited papers.'],
+        links: [{ label: 'Published protocols', href: '/protocols/' }] },
     ],
     more: [{label:'Workbench overview',href:'/about/'},{label:'Existing research examples',href:'https://github.com/w3c-cg/sstim/tree/main/examples/tools'}]
   },
@@ -33,7 +42,7 @@ export const MANUAL_CHAPTERS = [
     intro: 'SSTIM supplies shared classes, properties and controlled concepts. You mint your own records under a namespace you control. The released ontology describes vocabulary; it does not validate a scientific effect.',
     examples: [
       {title:'Choose the smallest usable profile',goal:'Avoid downloading an entire ontology when your description only needs a stimulus and its delivery channel.',
-        steps:['Use kernel for upper-level process anchors; core for signals/channels/rendering; core-plus when numeric extents are needed; full for techniques, protocols, sessions, exposure and evidence.', 'For a reproducible publication, pin the ontology to a frozen release such as v0.21.0. The unversioned development manifest is not frozen.'],
+        steps:['Use Kernel for process anchors, Core for signals, channels and renderings, Core Plus for calibrated quantities such as sound pressure or luminance, and Full for techniques, protocols, sessions, exposure and evidence.', 'Pin the ontology to a frozen release such as v0.21.0. The stable manifest URL advances when a newer release is published.'],
         links:[{label:'Adoption guide',href:'https://github.com/w3c-cg/sstim/blob/main/docs/ADOPTING_SSTIM.md'}]},
       {title:'Download and inspect an immutable release',goal:'Fetch a release manifest and one of the module files without cloning the repository.',
         steps:['Use the pinned versioned URL. Consult the manifest to find the correct profile closure and SHA-256 checksums.', 'Do not infer module dependencies from filenames or use a mutable development manifest as a fixed citation.'],
@@ -41,7 +50,7 @@ export const MANUAL_CHAPTERS = [
         links:[{label:'Frozen v0.21.0 manifest',href:'https://w3c-cg.github.io/sstim/ontology/0.21.0/manifest.json'}]},
       {title:'Reuse published terms in your own RDF',goal:'Publish a stimulus record that can be interpreted by other systems using the same stable vocabulary.',
         steps:['Start from the checked Core profile example and replace the example.org namespace with a domain you control.', 'Preserve all sstim: terms exactly and validate before sharing. Never mint new terms under w3id.org/sstim.'],
-        language:'bash',code:'curl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/main/examples/01-stimulus-core.ttl -o my-stimulus.ttl\n# Replace only the example record namespace with your own domain.\n# Then validate using the Python or JavaScript client.',
+        language:'bash',code:'curl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/v0.21.0/examples/01-stimulus-core.ttl -o my-stimulus.ttl\n# Replace only the example record namespace with your own domain.\n# Then validate using the Python or JavaScript client.',
         links:[{label:'Validated starter examples',href:'https://github.com/w3c-cg/sstim/tree/main/examples'}]},
       {title:'Retrieve concept definitions and mappings as JSON',goal:'Build a local search index, documentation browser or ontology-aware agent using exact published terms.',
         steps:['Fetch the API discovery index, then the release-qualified catalog.', 'Search the catalog client-side by label, IRI or CURIE. Fetch the detail file using the returned relative path; do not derive it from a human-readable label.'],
@@ -52,16 +61,17 @@ export const MANUAL_CHAPTERS = [
         language:'bash',code:'python3 scripts/locate-iri.py sstim:composedOfTrack',
         links:[{label:'Term index',href:'https://github.com/w3c-cg/sstim/blob/main/docs/ontology/TERM_INDEX.md'},{label:'Suggest a term',href:'/contribute/'}]},
     ],
-    more:[{label:'Generated OWL reference',href:'/ontology/docs/'},{label:'Controlled SKOS vocabulary',href:'/ontology/docs/vocab/'}]
+    more:[{label:'Compare Core and Core Plus',href:'/manual/first-example/'},{label:'Generated OWL reference',href:'/ontology/docs/'},{label:'Controlled SKOS vocabulary',href:'/ontology/docs/vocab/'}]
   },
   {
-    id:'python',title:'Python package',short:'Validate RDF, choose profile closures and write session records.',
+    id:'python',title:'Python package',short:'Find terms, describe stimuli, validate RDF and write experimental session records.',
     audience:'Laboratory · scientific Python · data pipeline',level:'Python 3.10+',
-    intro:'The sstim package on PyPI provides release-aware SHACL validation plus checks for profile containment and namespace discipline. The Session builder creates descriptive RDF records; it does not drive or deliver stimulation.',
+    intro:'The sstim package on PyPI provides a Python API and CLI for term lookup and release-aware SHACL validation. It also checks that the chosen profile defines your SSTIM terms and that record identifiers use your own namespace. Use Stimulus to describe what you intend to present and Session to record what happened during a run.',
     examples:[
       {title:'Validate a ready-made Core stimulus',goal:'Check an existing stimulus Turtle file with the complete Python validation pipeline.',
-       steps:['Install the package and download the repository’s validated starter file.','Run sstim validate against the frozen Core profile. A successful check is schema conformance, not clinical evidence.'],
-       language:'bash',code:'python3 -m pip install "sstim>=0.2,<0.3"\ncurl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/main/examples/01-stimulus-core.ttl -o stimulus.ttl\nsstim validate stimulus.ttl --profile core --version 0.21.0'},
+       steps:['Install sstim and fetch the same frozen starter file shown in the browser walkthrough.','Run the check and read the reported release, profile conformance, term coverage and namespace result.'],
+       language:'bash',code:'python3 -m pip install sstim\ncurl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/v0.21.0/examples/01-stimulus-core.ttl -o stimulus.ttl\nsstim validate stimulus.ttl --profile core --version 0.21.0',
+       links:[{label:'Worked example',href:'/manual/first-example/'}]},
       {title:'See profile dependencies before modeling',goal:'Understand whether you need kernel, core, core-plus or full.',
        steps:['List the available profiles and the manifest-owned module closure; use this to avoid an accidental dependency on Full.'],
        language:'bash',code:'sstim profiles\nsstim modules --profile full'},
@@ -76,6 +86,17 @@ export const MANUAL_CHAPTERS = [
       {title:'Run offline after caching a frozen release',goal:'Validate study records in a disconnected lab once a release closure has already been fetched.',
        steps:['Fetch the pinned release at least once online.','On subsequent runs, --offline refuses uncached dependencies rather than silently updating a release.'],
        language:'bash',code:'sstim validate stimulus.ttl --profile core --version 0.21.0 --offline\nsstim cache'},
+      {title:'Find a citable term and its multilingual labels',goal:'Use released identifiers and definitions in a dataset, methods section or application schema.',
+       steps:['Search by topic and use explain to inspect a term record, including its available translations and mappings.', 'Keep the release and exact identifier with any term you reuse.'],
+       language:'bash',code:'sstim search "binaural beats" --version 0.21.0\nsstim explain gamma-40 --version 0.21.0 --json'},
+      {title:'Build a standard stimulus description',goal:'Produce a file for a dataset or methods section from a short Python script.',
+       steps:['Run the cookbook’s describe_stimulus.py recipe and inspect the Turtle it writes.', 'Add a calibrated channel quantity such as sound pressure or luminance if your measurement supports it. The builder selects Core Plus when those fields are present.', 'With sstim 0.5.0 or later, generate a small starter from the terminal.'],
+       language:'bash',code:'sstim example --profile core-plus --version 0.21.0 > stimulus-with-level.ttl\nsstim validate stimulus-with-level.ttl --profile core-plus --version 0.21.0',
+       links:[{label:'Python and JavaScript cookbook',href:'https://github.com/w3c-cg/sstim/tree/main/examples/cookbook'}]},
+      {title:'Record validation results for a data pipeline',goal:'Keep machine-readable reports with the pinned release used to check a dataset.',
+       steps:['Pass multiple files of the same profile to validate with --json.', 'Review each report’s profile and release, and check its result. Handle the command’s exit code in your pipeline.'],
+       language:'bash',code:'sstim validate records/*.ttl --profile core --version 0.21.0 --json > validation.json',
+       links:[{label:'Python package documentation',href:ghBlob('packages/sstim/README.md')}]},
     ],
     more:[{label:'Python client reference',href:'https://github.com/w3c-cg/sstim/tree/main/packages/sstim'},{label:'PyPI: sstim',href:'https://pypi.org/project/sstim/'}]
   },
@@ -86,7 +107,8 @@ export const MANUAL_CHAPTERS = [
     examples:[
       {title:'Validate a Core stimulus from the command line',goal:'Add SSTIM conformance checks to a Node or CI project.',
        steps:['Install the JavaScript client. Download a validated starter file.', 'Use the Core profile when the dataset describes signals and renderings, without Full-only terms.'],
-       language:'bash',code:'npm install @sstim/core\ncurl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/main/examples/01-stimulus-core.ttl -o stimulus.ttl\nnpx sstim validate stimulus.ttl --profile core --version 0.21.0'},
+       language:'bash',code:'npm install @sstim/core\ncurl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/v0.21.0/examples/01-stimulus-core.ttl -o stimulus.ttl\nnpx sstim validate stimulus.ttl --profile core --version 0.21.0',
+       links:[{label:'Worked example',href:'/manual/first-example/'}]},
       {title:'Check file conformance in a Node application',goal:'Validate a generated Turtle document before sending it to a collaborator.',
        steps:['Call validate and inspect report.ok.','For Full-profile records, inspect partial and unevaluated; rerun using the Python client for all SHACL-SPARQL checks.'],
        language:'javascript',code:"import { validate } from '@sstim/core'\n\nconst report = await validate('stimulus.ttl', {\n  profile: 'core', version: '0.21.0'\n})\nif (!report.ok) throw new Error(String(report))\nconsole.log('SSTIM Core validation passed')"},
@@ -101,13 +123,17 @@ export const MANUAL_CHAPTERS = [
       {title:'Know when the JS report is only partial',goal:'Avoid claiming complete Full-profile validation when SPARQL constraints were not evaluated.',
        steps:['For kernel/core/core-plus, JavaScript SHACL checks can run completely.', 'For full, the package explicitly reports PARTIAL and an unevaluated count. Use Python sstim or pySHACL for complete Full validation.'],
        links:[{label:'JavaScript package limitations',href:'https://github.com/w3c-cg/sstim/tree/main/packages/sstim-js'}]},
+      {title:'Look up published terms in a JavaScript application',goal:'Build a search or schema-mapping workflow with stable identifiers and release-qualified term records.',
+       steps:['In a project that has @sstim/core installed, save this as terms.mjs and run node terms.mjs.', 'Use the returned IRI, not the display label, as the stable identifier in your data. Use the same release for term lookup and validation.'],
+       language:'javascript',code:"import { search, explain } from '@sstim/core/terms'\n\nconst options = { release: '0.21.0' }\nconst matches = await search('binaural beats', { ...options, limit: 3 })\nconsole.table(matches.map(({ curie, label, iri }) => ({ curie, label, iri })))\nconst term = await explain('gamma-40', options)\nconsole.log(term.iri, term.labels)",
+       links:[{label:'JavaScript term lookup recipe',href:ghBlob('examples/cookbook/js/find-terms.mjs')}]},
     ],
     more:[{label:'npm: @sstim/core',href:'https://www.npmjs.com/package/@sstim/core'},{label:'JS client source',href:'https://github.com/w3c-cg/sstim/tree/main/packages/sstim-js'}]
   },
   {
-    id:'mcp',title:'MCP for AI assistants',short:'Give Codex, Claude, Copilot, Gemini and Cursor reference access to SSTIM.',
-    audience:'AI user · coding agent · researcher',level:'Node.js 20+',
-    intro:'@sstim/mcp is a public stdio MCP server, read-only unless its operator enables public issue submission, published as io.github.w3c-cg/sstim in the official MCP Registry. A hosted, read-only endpoint offers its four knowledge tools to clients that accept a remote MCP server, with nothing to install. It retrieves frozen released concepts, not live clinical findings. Your AI client provides the conversation, code search, comparisons and proposed changes.',
+    id:'mcp',title:'MCP for AI assistants',short:'Connect ChatGPT, Claude, Codex and other MCP clients to released SSTIM terms and definitions.',
+    audience:'AI user · coding agent · researcher',level:'Hosted or Node.js 20+ for stdio',
+    intro:'The hosted, read-only SSTIM Reference server lists releases, searches terms, retrieves exact records and prepares a feedback link. The local @sstim/mcp server also compares frozen releases and validates Turtle. Its proposal tools support review through GitHub Issues, and public submission requires the operator’s explicit approval of the text and a configured credential.',
     examples:[
       {title:'Install the MCP server in VS Code/Copilot',goal:'Make SSTIM terms available to your coding assistant with no SSTIM checkout.',
        steps:['Ensure Node.js 20+ and npx are installed.','Put the following JSON in your project’s .vscode/mcp.json, start the server from VS Code’s MCP command palette, then enable its tools in Copilot Agent.'],
@@ -116,10 +142,10 @@ export const MANUAL_CHAPTERS = [
        steps:['For Codex (CLI and VS Code extension), append this to ~/.codex/config.toml.', 'Claude Code: use claude mcp add. Cursor: use .cursor/mcp.json with mcpServers instead of VS Code’s servers.'],
        language:'toml',code:'[mcp_servers.sstim]\ncommand = "npx"\nargs = ["--yes", "@sstim/mcp@0.4.0"]',
        links:[{label:'All client-specific configurations',href:'https://github.com/w3c-cg/sstim/tree/main/packages/sstim-mcp/examples'}]},
-      {title:'Connect without installing anything',goal:'Use SSTIM from a client that accepts a remote MCP server, with no Node.js or local process.',
-       steps:['Add the hosted, read-only endpoint https://sstim-mcp.netlify.app/mcp (Streamable HTTP). It offers the four knowledge tools and none of the proposal tools.', 'In ChatGPT, add SSTIM Reference from the plugin directory. In Claude, add the URL as a custom connector; in Claude Code, run the command below.'],
-       language:'bash',code:'claude mcp add --transport http sstim https://sstim-mcp.netlify.app/mcp\nclaude mcp get sstim',
-       links:[{label:'Plugins for ChatGPT and Claude',href:'https://github.com/w3c-cg/sstim/tree/main/plugins'}]},
+      {title:'Use SSTIM Reference in ChatGPT',goal:'Ask an introductory or specialist question using the hosted reference and its released sources.',
+       steps:['Open the plugin directory on a supported ChatGPT surface and search for SSTIM Reference by Renato Fabbri.', 'After adding it, start with the question below. Compare the linked definitions with the source record.'],
+       prompt:'How do binaural and monaural beats differ? Give me SSTIM’s released definitions, exact identifiers and source links.',
+       links:[{label:'ChatGPT plugin guide',href:'https://learn.chatgpt.com/docs/plugins'},{label:'SSTIM listing record',href:ghBlob('docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md')}]},
       {title:'Ask which vocabulary terms match your software model',goal:'Map parameter fields onto shared ontology identifiers, flagging gaps rather than inventing names.',
        steps:['Ask your agent to inspect an existing application schema or JSON document.', 'Have it search SSTIM and then retrieve exact term records; review its proposed mapping yourself.'],
        prompt:'Inspect my JSON session model and use sstim_search_concepts and sstim_get_concept to propose mappings for signal, carrier frequency, modulation, channel, exposure and session fields. Return exact IRIs, release, mapping rationale and unresolved gaps. Do not invent SSTIM properties.'},
@@ -127,8 +153,12 @@ export const MANUAL_CHAPTERS = [
        steps:['Ask the agent to search for each key term.','Have it quote or paraphrase the definitions with release and provenance; verify whether distinctions like stimulus rate vs neural band are represented.'],
        prompt:'Find published SSTIM terms related to binaural stimulation, isochronous modulation and oscillatory bands. For each, give the canonical IRI, definition, relevant relationships and the source release. Distinguish asserted ontology facts from your interpretation.'},
       {title:'Compare two frozen releases',goal:'Detect whether term descriptions or mappings changed, useful for migrations and manuscript reproducibility.',
-       steps:['Use an exact IRI/CURIE and query the term in release 0.20.0 and 0.21.0.', 'Compare the returned definitions and relationships. An absent term is a meaningful result, not an invitation to invent one.'],
+       steps:['Use an exact IRI or CURIE and query the term in release 0.20.0 and 0.21.0.', 'Use sstim_compare_releases on the local server, or use the hosted server to retrieve both records and compare their definitions and relationships.'],
        prompt:'Use sstim_get_concept to retrieve the same exact concept IRI from SSTIM v0.20.0 and v0.21.0. Compare labels, definitions, relationships, deprecation status and provenance. Report only verifiable differences.'},
+      {title:'Check a draft Turtle file from an assistant',goal:'Get structured feedback on a generated stimulus description before sharing it.',
+       steps:['Use sstim_validate on the local stdio server with its JavaScript validator available and choose the matching profile.', 'Review the report and use the Python validator when you need complete Full-profile validation.'],
+       prompt:'Validate my draft Turtle against SSTIM Core at release 0.21.0. Report SHACL, profile containment and namespace results separately. Give me the exact term records for any SSTIM identifiers you propose using.',
+       links:[{label:'Python validation guide',href:'/manual/python/'}]},
       {title:'Crosswalk external research vocabularies',goal:'Inspect SKOS mappings and their strength when relating SSTIM to adjacent ontologies.',
        steps:['Search for the relevant SSTIM concept.','Inspect exactMatch, closeMatch, broadMatch and other predicate types rather than treating all mappings as identical.'],
        prompt:'Retrieve SSTIM terms related to sensory stimulation and list their external mappings with exact target IRIs, predicate types, and source provenance. Do not interpret a SKOS mapping as clinical validation.'},
@@ -138,8 +168,16 @@ export const MANUAL_CHAPTERS = [
       {title:'Use SSTIM to guide a small data-pipeline refactor',goal:'Make a coding assistant check interoperability assumptions against the current reference before changing code.',
        steps:['Ask the agent to inspect the repository schema and tests.', 'Have it identify SSTIM term matches and gaps with source provenance, then propose a minimal version-pinned migration plan.'],
        prompt:'Inspect the stimulus-related fields in this repository. Search SSTIM MCP for canonical equivalents, propose a minimal version-pinned mapping plan, and add tests only for relationships supported by the published ontology. Ask before editing code.'},
+      {title:'Add SSTIM as a custom connector in Claude',goal:'Use released SSTIM terms from Claude with the hosted HTTPS connection.',
+       steps:['In Claude’s connectors area, add a custom connector called SSTIM Reference. Use https://sstim-mcp.netlify.app/mcp and select No sign in for the SSTIM server.', 'Enable the connector for the conversation and ask for a released definition. Check the distribution record for the separate Anthropic directory listing status.'],
+       prompt:'Find the SSTIM definition of a binaural beat. Include the term’s link, release and source, then explain it in plain language.',
+       links:[{label:'Anthropic custom connector guide',href:'https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp'},{label:'SSTIM directory submission record',href:ghBlob('docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md')}]},
+      {title:'Choose the hosted or local plugin in Claude Code',goal:'Install the SSTIM plugin that fits your Claude Code workflow.',
+       steps:['Add the SSTIM repository marketplace. Run the hosted plugin command for public term lookup, or the local plugin command for validation and structured release comparison.', 'Use Node.js 20+ for the local edition. Choose one connection for a session so the client sees one set of SSTIM tools.'],
+       language:'bash',code:'claude plugin marketplace add w3c-cg/sstim\n# Hosted reference\nclaude plugin install sstim-reference@sstim\n# Local stdio tools\nclaude plugin install sstim-sensory-reference@sstim',
+       links:[{label:'SSTIM plugin options',href:ghBlob('plugins/README.md')},{label:'Claude Code plugin guide',href:'https://code.claude.com/docs/en/plugins/overview'}]},
     ],
-    more:[{label:'MCP setup reference',href:'https://github.com/w3c-cg/sstim/tree/main/packages/sstim-mcp'},{label:'Official Registry publication',href:'https://github.com/w3c-cg/sstim/actions/runs/45942968734'},{label:'npm package',href:'https://www.npmjs.com/package/@sstim/mcp'}]
+    more:[{label:'MCP setup reference',href:'https://github.com/w3c-cg/sstim/tree/main/packages/sstim-mcp'},{label:'Registry entries',href:'/manual/registries/'},{label:'npm package',href:'https://www.npmjs.com/package/@sstim/mcp'}]
   },
   {
     id:'repository',title:'Work with the repository',short:'Run the Workbench, validate examples and contribute reproducibly.',
@@ -166,7 +204,9 @@ export const MANUAL_CHAPTERS = [
        language:'bash',code:'# Authorized maintainers only, from a fully validated checkout:\nmake push'},
     ],
     more:[{label:'Repository source',href:'https://github.com/w3c-cg/sstim'},{label:'Contribution guidance',href:'https://github.com/w3c-cg/sstim/blob/main/CONTRIBUTING.md'},{label:'Adopting SSTIM',href:'https://github.com/w3c-cg/sstim/blob/main/docs/ADOPTING_SSTIM.md'}]
-  }
+  },
+  toolsChapter,
+  registriesChapter,
 ]
 
 export const MANUAL_IDS = MANUAL_CHAPTERS.map(chapter => chapter.id)

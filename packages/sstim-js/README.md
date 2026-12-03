@@ -3,18 +3,30 @@
 Find [SSTIM](https://w3id.org/sstim) terms, and describe, validate and record
 sensory stimulation against a published SSTIM profile.
 
-SSTIM is an open standard for describing what a stimulus actually is: signals,
-channels, renderings, techniques, protocols, sessions, exposure and evidence.
-This package is a client for it. The ontology, its SHACL shapes and its profiles
-are published independently, and this code only reads them.
+SSTIM is an open sensory-stimulation reference. Use this JavaScript client to
+look up published terms, describe stimulus metadata for methods or datasets,
+check RDF in a Node pipeline, or record timed events from a browser experiment.
+The published vocabulary covers signals, channels, renderings, techniques,
+protocols, sessions, exposure and evidence across sensory modalities.
+
+Use the Node CLI for CI checks, import `@sstim/core/terms` for released
+definitions and mappings, or import `@sstim/core/session` to describe a stimulus
+or record actual playback events from a browser experiment.
+
+[Compare validation results in your browser](https://w3c-cg.github.io/sstim/manual/first-example/) ·
+[JavaScript guide](https://w3c-cg.github.io/sstim/manual/javascript/) ·
+[Runnable recipes](https://github.com/w3c-cg/sstim/tree/main/examples/cookbook) ·
+[jsPsych example](https://github.com/w3c-cg/sstim/tree/main/examples/tools) ·
+[Explore in Workbench](https://w3c-cg.github.io/sstim/manual/workbench/)
 
 ```bash
 npm install @sstim/core
-npx sstim validate my-stimulus.ttl --profile core
+curl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/v0.21.0/examples/01-stimulus-core.ttl -o stimulus.ttl
+npx sstim validate stimulus.ttl --profile core --version 0.21.0
 ```
 
 ```
-my-stimulus.ttl
+stimulus.ttl
   profile core at https://w3id.org/sstim/0.21.0
   ok     SHACL conformance
   ok     every SSTIM term is defined in the core closure

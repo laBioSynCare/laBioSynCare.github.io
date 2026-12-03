@@ -344,6 +344,7 @@ describe('--about and --version', () => {
     expect(out.indexOf('Community')).toBeLessThan(out.indexOf('BioSynCare'))
     expect(out).toContain('this implies no W3C endorsement of BioSynCare')
     expect(about()).toBe(out.trimEnd())
-    expect((await run('--version')).out.trim()).toBe('0.4.0')
+    const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+    expect((await run('--version')).out.trim()).toBe(version)
   })
 })

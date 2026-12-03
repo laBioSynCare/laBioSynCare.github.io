@@ -31,6 +31,7 @@ import {
   ONTOLOGY_TITLE,
   RELEASE_DATE,
   RELEASE_VERSION,
+  VERSION_IRI,
   doiUrl,
 } from '../entrance/releaseMetadata.js'
 import { GITHUB_URL, W3C_GROUP_URL } from '../externalLinks.js'
@@ -55,6 +56,15 @@ const KEYWORDS = [
   'neuromodulation',
   'auditory stimulation',
   'visual stimulation',
+  'tactile stimulation',
+  'multisensory stimulation',
+  'psychophysics',
+  'psychoacoustics',
+  'stimulus description',
+  'experimental protocols',
+  'research metadata',
+  'evidence provenance',
+  'SHACL',
   'reproducible research',
 ]
 
@@ -74,7 +84,9 @@ export function sstimDataset() {
     version: RELEASE_VERSION,
     datePublished: RELEASE_DATE,
     license: ONTOLOGY_LICENSE,
-    inLanguage: 'en',
+    // The released SKOS labels are in these languages. Class/property
+    // documentation and the primary definitions are principally in English.
+    inLanguage: ['en', 'es', 'it', 'pt'],
     isAccessibleForFree: true,
     creator: {
       '@type': 'Person',
@@ -96,7 +108,6 @@ export function sstimDataset() {
         // The content-negotiated front door: the same IRI returns Turtle,
         // JSON-LD or RDF/XML by Accept header, which is why one entry names it
         // and the next names a file a plain GET can fetch.
-        '@id': NAMESPACE_IRI,
         contentUrl: NAMESPACE_IRI,
         encodingFormat: 'text/turtle',
         name: 'SSTIM namespace catalogue, content negotiated',
@@ -106,6 +117,12 @@ export function sstimDataset() {
         contentUrl: NAMESPACE_CATALOGUE_TTL,
         encodingFormat: 'text/turtle',
         name: 'SSTIM namespace catalogue (Turtle)',
+      },
+      {
+        '@type': 'DataDownload',
+        contentUrl: `${VERSION_IRI}/manifest`,
+        encodingFormat: 'application/json',
+        name: `SSTIM ${RELEASE_VERSION} release manifest`,
       },
     ],
   }

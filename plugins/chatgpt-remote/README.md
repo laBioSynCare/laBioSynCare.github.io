@@ -2,7 +2,25 @@
 
 This standalone portable plugin is OpenAI's **With MCP** ZIP upload of SSTIM Reference. Its transport is the read-only HTTPS endpoint deployed from `services/sstim-mcp-remote/`.
 
-**Status:** published. Version 0.1.0 is in ChatGPT's plugin directory as SSTIM Reference (seen 2026-11-27). This directory holds 0.2.0, prepared 2026-12-01 and not yet uploaded. It changes `plugin.json` (listing text, starter prompts, one review case) and the skill, which teaches ChatGPT to search by a term's words, give each term's IRI as a link, answer in the user's language, compare a term between releases, and draft a stimulus description that the Core profile accepts. The server and its four tools are unchanged. [`scripts/chatgpt-plugin.test.mjs`](../../scripts/chatgpt-plugin.test.mjs) holds these files to the server's tools and validates the skill's template. The upload is this directory without this README: `plugin.json`, `mcp.json`, `assets/` and `skills/`, byte for byte. The [submission record](../../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md#what-openai-holds-version-010) gives the uploaded archive's hash and how to rebuild it.
+The published directory entry is **SSTIM Reference** version 0.1.0, as last
+seen in the publisher's account on 2026-11-27. The source here prepares 0.2.0
+with clearer tasks, starter prompts and keywords, as well as Portuguese,
+Spanish and Italian listing translations. The skill walks readers from a
+plain-language stimulus description to draft Turtle and pinned validation in
+the SSTIM clients. It uses the hosted server's four public tools.
+
+[`scripts/chatgpt-plugin.test.mjs`](../../scripts/chatgpt-plugin.test.mjs) checks
+the listing fields, tool references and Core template. The upload ZIP contains
+`plugin.json`, `mcp.json`, `assets/` and `skills/`. The [submission record](../../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md)
+records the deployed version and rebuild command.
+
+## Try it in ChatGPT
+
+Search the plugin directory for **SSTIM Reference** by Renato Fabbri where
+plugin installation is available. Try asking how binaural and monaural beats
+differ, with the exact released definitions and source links. For the
+range of local and hosted client options, see the
+[SSTIM MCP guide](https://w3c-cg.github.io/sstim/manual/mcp/).
 
 ## Prerequisites
 

@@ -36,6 +36,24 @@ describe('the ChatGPT plugin', () => {
     expect(openai.interface.defaultPrompt.length).toBeGreaterThan(0)
   })
 
+  it('fits the directory presentation and translation limits', () => {
+    const listing = openai.interface
+    expect(listing.displayName.length).toBeLessThanOrEqual(30)
+    expect(listing.shortDescription.length).toBeLessThanOrEqual(30)
+    expect(listing.longDescription.length).toBeLessThanOrEqual(4000)
+    expect(listing.defaultPrompt.length).toBeLessThanOrEqual(3)
+    expect(new Set(listing.defaultPrompt).size).toBe(listing.defaultPrompt.length)
+    for (const prompt of listing.defaultPrompt) expect(prompt.length).toBeLessThanOrEqual(128)
+    for (const locale of ['pt-BR', 'es-ES', 'it-IT']) {
+      const { subtitle, description } = openai.publication.translations[locale]
+      expect(subtitle.trim()).toBeTruthy()
+      expect(subtitle.length).toBeLessThanOrEqual(30)
+      expect(subtitle).not.toContain('\n')
+      expect(description.trim()).toBeTruthy()
+      expect(description.length).toBeLessThanOrEqual(4000)
+    }
+  })
+
   it('teaches a stimulus description that the Core profile accepts', async () => {
     // The skill's template is what ChatGPT starts from when it drafts SSTIM
     // for a user, so it is validated as the user would validate the result.

@@ -23,7 +23,7 @@ const packResult = output => {
 describe('SSTIM MCP standalone npm distribution', () => {
   it('aligns authorship, package ownership metadata, and registry identity', () => {
     expect(meta.name).toBe('@sstim/mcp')
-    expect(meta.version).toBe('0.4.0')
+    expect(meta.version).toMatch(/^\d+\.\d+\.\d+$/)
     expect(meta.mcpName).toBe('io.github.w3c-cg/sstim')
     expect(meta.publishConfig.access).toBe('public')
     expect(meta.author.name).toBe('SSTIM W3C Community Group')
@@ -36,6 +36,7 @@ describe('SSTIM MCP standalone npm distribution', () => {
     expect(registry.description).toMatch(/SSTIM/)
     expect(registry.version).toBe(meta.version)
     expect(registry.packages[0].identifier).toBe(meta.name)
+    expect(registry.packages[0].version).toBe(meta.version)
     expect(registry.packages[0].transport.type).toBe('stdio')
     expect(registry.repository.subfolder).toBe('packages/sstim-mcp')
     expect(registry._meta['io.modelcontextprotocol.registry/publisher-provided']

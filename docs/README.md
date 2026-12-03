@@ -10,7 +10,7 @@ the two disagree, the code and the as-built docs win.
 
 ## Start here if you want to use SSTIM
 
-- [**Interactive web manual**](https://w3c-cg.github.io/sstim/manual/): six tutorials, with examples and commands for the Workbench, ontology, Python, JavaScript, MCP and repository. [Manual index](manual/README.md) in this repo.
+- [**Web manual**](https://w3c-cg.github.io/sstim/manual/): task-based guides for the Workbench, ontology, Python, JavaScript, MCP and repository, plus a directory of public registries. [Manual index](manual/README.md) in this repo.
 - [`ADOPTING_SSTIM.md`](ADOPTING_SSTIM.md): the on-ramp for someone outside
   this project: choose a profile, fetch it pinned to a release, copy a starter
   file, change the namespace, validate. Runnable without a checkout, and it
@@ -141,6 +141,7 @@ of `static/favicon.svg` and `static/icons/`.
 ## `ecosystem/` — IP, governance, outreach
 
 - [`IMPLEMENTATION_CANDIDATE_CHECK.md`](ecosystem/IMPLEMENTATION_CANDIDATE_CHECK.md): validating an implementation candidate with explicit context and supplemental identity checks (`sstim` 0.4.0), and showing that a tool works with SSTIM descriptions.
+- [SSTIM discoverability and adoption plan](ecosystem/DISCOVERABILITY_PLAN.md) covers package listings, runnable workflows, the Workbench manual and publication checks.
 - [`IMPLEMENTATION_PUBLICATION.md`](ecosystem/IMPLEMENTATION_PUBLICATION.md): the one procedure for publishing any implementation record, the batch rule that keeps the catalog neutral, and the register of owner reviews.
 
 - [`MCP_DISTRIBUTION.md`](ecosystem/MCP_DISTRIBUTION.md): every channel the MCP server reaches users through (npm, the official MCP Registry, the hosted endpoint, the ChatGPT and Claude plugin directories, community directories) with its state; attribution and verification.

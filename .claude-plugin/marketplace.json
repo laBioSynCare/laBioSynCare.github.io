@@ -7,7 +7,7 @@
     {
       "name": "sstim-sensory-reference",
       "source": "./plugins/claude-code/sstim",
-      "description": "SSTIM senses, perception and sensory research MCP with a scientific reference skill"
+      "description": "Local MCP for released sensory-stimulation terms, release comparison, and Turtle validation."
     },
     {
       "name": "sstim-reference",

@@ -1,21 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.w3c-cg/sstim",
-  "title": "SSTIM MCP: Senses, Stimuli and Perception",
-  "description": "SSTIM reference for senses, stimuli, perception and scientific contributions.",
-  "websiteUrl": "https://w3c-cg.github.io/sstim/",
+  "title": "SSTIM MCP for sensory stimulation (stdio)",
+  "description": "Look up sensory stimulation terms, compare frozen SSTIM releases and validate Turtle RDF.",
+  "websiteUrl": "https://w3c-cg.github.io/sstim/manual/mcp/",
   "repository": {
     "url": "https://github.com/w3c-cg/sstim",
     "source": "github",
     "subfolder": "packages/sstim-mcp"
   },
-  "version": "0.4.0",
+  "version": "0.4.1",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@sstim/mcp",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "transport": {
         "type": "stdio"
       }

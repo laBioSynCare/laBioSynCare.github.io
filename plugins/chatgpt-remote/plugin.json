@@ -2,40 +2,47 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sstim-reference",
   "version": "0.2.0",
-  "description": "Reference for sensory stimulation terminology, definitions, provenance and versioned ontology concepts.",
+  "description": "Find and cite released terms for sensory stimulation, compare versions, and draft stimulus descriptions using SSTIM.",
   "author": {
     "name": "SSTIM W3C Community Group",
     "url": "https://www.w3.org/community/sstim/"
   },
-  "homepage": "https://w3c-cg.github.io/sstim/",
+  "homepage": "https://w3c-cg.github.io/sstim/manual/mcp/",
   "repository": "https://github.com/w3c-cg/sstim",
   "license": "Apache-2.0",
   "keywords": [
     "sensory-stimulation",
+    "sensory-science",
     "neuroscience",
+    "psychoacoustics",
+    "psychophysics",
     "ontology",
+    "controlled-vocabulary",
+    "linked-data",
+    "research-metadata",
+    "provenance",
     "perception",
     "research",
-    "MCP"
+    "mcp"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "SSTIM Reference",
-        "shortDescription": "Sensory science reference",
-        "longDescription": "Look up SSTIM's published sensory-stimulation terms with their exact identifiers, definitions, labels in several languages, relationships and source provenance, pinned to a frozen release. Compare a term between releases, draft a description of a stimulus in SSTIM terms, and prepare a feedback link for human review. The server reads public semantic data and never modifies SSTIM. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group; Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.",
+        "shortDescription": "Sensory stimulation reference",
+        "longDescription": "Find and cite released terms for sound, light, touch and other sensory stimuli. Look up definitions, exact identifiers, multilingual labels, mappings and sources. Compare two frozen releases or draft an RDF description for a study, dataset or application. The plugin reads public SSTIM records and can prepare a feedback link for human review. Use the SSTIM Python or JavaScript client to check drafted RDF. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group. Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.",
         "developerName": "Renato Fabbri",
         "category": "Education & Research",
         "capabilities": [
           "Read"
         ],
-        "websiteURL": "https://w3c-cg.github.io/sstim/",
+        "websiteURL": "https://w3c-cg.github.io/sstim/manual/mcp/",
         "privacyPolicyURL": "https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_PRIVACY.md",
         "termsOfServiceURL": "https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_TERMS.md",
         "defaultPrompt": [
-          "What does SSTIM mean by a binaural beat, and how is it different from a monaural beat?",
+          "How do binaural and monaural beats differ? Give me SSTIM's released definitions and source links.",
           "Compare SSTIM's definition of Gamma 40 Hz in releases 0.20.0 and 0.21.0.",
-          "Help me describe a 10 Hz audiovisual stimulus in SSTIM terms."
+          "Explain pitch and modulation rate in a sound-and-light example, then draft its description using SSTIM terms."
         ],
         "composerIcon": "./assets/icon.svg",
         "logo": "./assets/icon.svg",
@@ -95,7 +102,21 @@
         }
       },
       "publication": {
-        "release_notes": "A fuller skill: ChatGPT searches by a term's words, gives each term's IRI as a link to SSTIM's knowledge browser, answers in the user's language when the record has it, compares a term between releases field by field, and drafts a stimulus description in SSTIM terms that the Core profile accepts, with how to validate it. The listing names the W3C Community Group that develops SSTIM, and BioSynCare, which supports its development. The server and its four read-only tools are unchanged."
+        "release_notes": "Adds source-linked term explanations, frozen-release comparisons, and a worked path from a plain-language stimulus description to draft Turtle and independent validation. Includes Portuguese, Spanish and Italian listing translations.",
+        "translations": {
+          "pt-BR": {
+            "subtitle": "Estimulação sensorial",
+            "description": "Encontre e cite termos publicados pela SSTIM sobre som, luz, tato e outros estímulos sensoriais. Consulte definições, identificadores, rótulos em vários idiomas, mapeamentos e fontes. Compare duas versões publicadas ou prepare um rascunho em RDF para um estudo, conjunto de dados ou aplicativo. O plugin consulta registros públicos e pode preparar um link para revisão humana. Use o cliente SSTIM em Python ou JavaScript para validar o rascunho. A SSTIM é desenvolvida no W3C Sensory Stimulation Vocabulary Community Group. O trabalho do grupo não constitui uma Recomendação W3C. A BioSynCare apoia o desenvolvimento da SSTIM e do SSTIM Workbench, sem que isso implique endosso da BioSynCare pelo W3C."
+          },
+          "es-ES": {
+            "subtitle": "Estimulación sensorial",
+            "description": "Encuentra y cita términos publicados por SSTIM sobre sonido, luz, tacto y otros estímulos sensoriales. Consulta definiciones, identificadores, etiquetas en varios idiomas, correspondencias y fuentes. Compara dos versiones publicadas o redacta un borrador en RDF para un estudio, conjunto de datos o aplicación. El complemento consulta registros públicos y puede preparar un enlace para revisión humana. Usa el cliente SSTIM en Python o JavaScript para validar el borrador. SSTIM se desarrolla en el W3C Sensory Stimulation Vocabulary Community Group. El trabajo del grupo no constituye una Recomendación del W3C. BioSynCare apoya el desarrollo de SSTIM y SSTIM Workbench, sin que ello implique un aval del W3C a BioSynCare."
+          },
+          "it-IT": {
+            "subtitle": "Stimolazione sensoriale",
+            "description": "Trova e cita i termini pubblicati da SSTIM per suono, luce, tatto e altri stimoli sensoriali. Consulta definizioni, identificatori, etichette multilingue, corrispondenze e fonti. Confronta due versioni pubblicate o prepara una bozza RDF per uno studio, un insieme di dati o un'applicazione. Il plugin consulta dati pubblici e può preparare un link per la revisione da parte di una persona. Usa il client SSTIM in Python o JavaScript per convalidare la bozza. SSTIM è sviluppato nel W3C Sensory Stimulation Vocabulary Community Group. Il lavoro del gruppo non costituisce una Raccomandazione del W3C. BioSynCare sostiene lo sviluppo di SSTIM e SSTIM Workbench, senza che ciò implichi l'approvazione di BioSynCare da parte del W3C."
+          }
+        }
       }
     }
   }

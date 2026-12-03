@@ -6,14 +6,15 @@ connect to the hosted, read-only endpoint `https://sstim-mcp.netlify.app/mcp`,
 whose source is [`services/sstim-mcp-remote/`](../services/sstim-mcp-remote/).
 None of them can change canonical RDF.
 
-| Folder | Host | MCP server | Distributed through | State, 27 November 2026 |
+| Folder | Host | MCP server | Distributed through | Verified state and candidate |
 |---|---|---|---|---|
-| [`chatgpt-remote/`](chatgpt-remote/) | ChatGPT (OpenAI "With MCP" plugin) | Hosted endpoint, four knowledge tools | ChatGPT's plugin directory, as SSTIM Reference | Published, plugin version 0.1.0 ([record](../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md)) |
-| [`claude/sstim-reference/`](claude/sstim-reference/) | Claude and Claude Code | Hosted endpoint, four knowledge tools | Anthropic's plugin directory; this repository's marketplace as `sstim-reference@sstim` | Directory: scan passed 19 November, waiting for an Anthropic reviewer ([record](../docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md)). Marketplace: installable |
-| [`claude-code/sstim/`](claude-code/sstim/) | Claude Code | `npx --yes @sstim/mcp@latest`, eight tools | This repository's marketplace as `sstim-sensory-reference@sstim` | Installable |
-| [`sstim/`](sstim/) | Agent Plugins 1.0 hosts: VS Code, Copilot CLI, the Copilot app | `npx --yes @sstim/mcp@latest`, eight tools | In VS Code, **Chat: Install Plugin from Source** with this folder's path in a copy of the repository | Installable; in no marketplace |
+| [`chatgpt-remote/`](chatgpt-remote/) | ChatGPT (OpenAI "With MCP" plugin) | Hosted endpoint, four public tools | ChatGPT's plugin directory, as SSTIM Reference | Published 0.1.0, with 0.2.0 prepared locally. [Submission record](../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md) |
+| [`claude/sstim-reference/`](claude/sstim-reference/) | Claude and Claude Code | Hosted endpoint, four public tools | Anthropic directory submission and this repository's Claude Code marketplace as `sstim-reference@sstim` | Last recorded Anthropic status was in review on 1 December. Installable from the SSTIM marketplace. [Submission record](../docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md) |
+| [`claude-code/sstim/`](claude-code/sstim/) | Claude Code | `npx --yes @sstim/mcp@latest`, ten tools | This repository's marketplace as `sstim-sensory-reference@sstim` | 0.2.0 candidate adds validation and release-comparison guidance |
+| [`sstim/`](sstim/) | Agent Plugins 1.0 hosts: VS Code, Copilot CLI, the Copilot app | `npx --yes @sstim/mcp@latest`, ten tools | In VS Code, **Chat: Install Plugin from Source** with this folder's path in a copy of the repository | 0.2.0 candidate uses the same skill as the local Claude Code plugin |
 
-The eight stdio tools are the four knowledge tools plus four proposal tools.
+The ten stdio tools are the four public tools, two tools for validation and
+release comparison, and four proposal tools.
 The proposal tool that opens a GitHub issue refuses to run unless the operator
 enables it; see
 [`AGENT_PLUGINS_AND_CONTRIBUTIONS.md`](../docs/ecosystem/AGENT_PLUGINS_AND_CONTRIBUTIONS.md).
@@ -43,10 +44,9 @@ directly, for example
 
 ## Two folders must not drift from what was submitted
 
-- **`chatgpt-remote/`.** `plugin.json`, `mcp.json`, `assets/` and `skills/`
-  are byte-identical to the ZIP that OpenAI published. Change them only as part
-  of uploading a new version, then update the record's "What OpenAI holds"
-  section. The folder's README is not part of the upload.
+- **`chatgpt-remote/`.** Its four ZIP payloads form the 0.2.0 release candidate.
+  The submission record identifies the exact 0.1.0 archive that OpenAI holds.
+  Keep the live archive and the candidate identifiable in that record.
 - **`claude/sstim-reference/`.** Anthropic reads this folder directly from
   `w3c-cg/sstim`, and its portal shows a scan date, not a commit. Leave the
   folder unchanged until the review ends, or the reviewer may see a version
@@ -54,8 +54,8 @@ directly, for example
 
 ## Versions and shared text
 
-The plugin versions, all 0.1.0, are independent of the npm package and of SSTIM
-releases. The stdio folders follow `@sstim/mcp@latest`, so a new npm release
+Plugin versions are independent of the npm package and of SSTIM releases.
+The stdio folders follow `@sstim/mcp@latest`, so a new npm release
 reaches them without a plugin change. The two remote folders follow whatever
 the hosted endpoint serves.
 
@@ -68,5 +68,6 @@ hosted endpoint. When the shared text changes, change both stdio copies.
 [`sstim-claude-plugin.yml`](../.github/workflows/sstim-claude-plugin.yml) runs
 `claude plugin validate --strict` on the Claude plugin whenever it or the
 marketplace changes. [`sstim-mcp-remote.yml`](../.github/workflows/sstim-mcp-remote.yml)
-tests the hosted adapter whenever the adapter or `chatgpt-remote/` changes. No
-test or workflow reads the two stdio folders.
+tests the hosted adapter whenever the adapter or `chatgpt-remote/` changes.
+Claude validation includes the local Claude Code manifest and checks that
+the shared stdio skill matches the portable plugin's copy.

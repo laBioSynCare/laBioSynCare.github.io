@@ -2,13 +2,14 @@
 // Read-only concept access plus consent-gated proposal intake for both 2026-07-28 stateless requests
 // and 2025-era initialize-based sessions over stdio.
 // One JSON-RPC message per line; public issue submissions require operator consent and GitHub token.
-import { realpathSync } from 'node:fs'
+import { readFileSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createInterface } from 'node:readline'
 import { createConceptClient, DEFAULT_API_BASE } from './client.mjs'
 import { createContributionClient, KINDS } from './contribution.mjs'
 
-const info = { name: 'sstim-reference', version: '0.4.0' }
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+const info = { name: 'sstim-reference', version }
 const MODERN = '2026-07-28'
 const legacyVersions = new Set(['2025-11-25', '2025-06-18', '2024-11-05'])
 const VERSION_META = 'io.modelcontextprotocol/protocolVersion'

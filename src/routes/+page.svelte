@@ -158,7 +158,7 @@
       <p class="hero-footnote">
         <span class="status-dot" aria-hidden="true"></span>
         Open and versioned · <a href={doiUrl(CONCEPT_DOI)} rel="external">Citable releases</a> ·
-        <a href={applicationRoute('/manual/')}>How it works</a>
+        <a href={applicationRoute('/manual/first-example/')}>Try an example</a>
       </p>
     </div>
 

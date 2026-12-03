@@ -52,6 +52,21 @@ one.
 
 **Secondary: standalone MCP connector listing**, universal remote MCP `https://sstim-mcp.netlify.app/mcp`. The [same new developer portal](https://claude.ai/directory/manage) offers a **Single MCP connector** submission. Do not assume the legacy Team/Enterprise admin submission links are required for an individual developer. This listing is optional after submitting the plugin bundle and should be evaluated for duplication.
 
+## Use SSTIM in Claude today
+
+- In Claude, add a custom connector named `SSTIM Reference` with URL
+  `https://sstim-mcp.netlify.app/mcp` and choose **No sign in** for the SSTIM
+  server. Workspace settings can govern who can add connectors.
+  [Anthropic's custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+- In Claude Code, the [SSTIM marketplace](../../plugins/README.md#install-from-this-repository)
+  provides `sstim-reference@sstim` for the hosted connection and
+  `sstim-sensory-reference@sstim` for the local npm server with validation and
+  release comparison. The marketplace belongs to the SSTIM repository.
+- For a first prompt, ask how binaural and monaural beats differ and request
+  the two released definitions with exact IRI links. The
+  [Workbench MCP guide](https://w3c-cg.github.io/sstim/manual/mcp/) links the
+  worked example and client validation instructions.
+
 ## Listing details
 
 - Display name: **SSTIM Reference**
@@ -63,7 +78,7 @@ one.
 - Privacy: https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_PRIVACY.md
 - Terms: https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_TERMS.md
 - Source: https://github.com/w3c-cg/sstim/tree/main/plugins/claude/sstim-reference
-- Auth: **none**. URL model: **universal**.
+- SSTIM connector authentication is **none** and its URL is **universal**.
 - Server: https://sstim-mcp.netlify.app/mcp
 - Data source: SSTIM's own public, frozen Concept Reference API hosted on GitHub Pages.
 - API data: public terminology; no private health data, user profiles, sponsored placements or financial transactions.

@@ -49,6 +49,7 @@ export const MENU_SECTIONS = [
   {
     title: 'Learn',
     items: [
+      { href: applicationRoute('/manual/first-example/'), label: 'Try a stimulus description', hint: 'Compare two checked examples' },
       { href: applicationRoute('/manual/'), label: 'Manual & tutorials' },
       { href: ONTOLOGY_DOCS_URL, label: 'Ontology reference', external: true },
       { href: VOCAB_DOCS_URL, label: 'Vocabulary reference', external: true },

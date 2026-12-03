@@ -7,20 +7,24 @@ ChatGPT's plugin directory finds it (search "sstim"; publisher Renato Fabbri,
 "Sensory science reference"). Both were seen from the publisher's own accounts;
 visibility to other accounts was not checked separately.
 
-**Version 0.2.0, prepared 1 December 2026, is not yet uploaded.** It changes
-two of the four files and leaves the server alone, so the hosted endpoint stays
-exactly as the Claude plugin's reviewer scanned it.
+**Version 0.2.0 is the release candidate.** The 1 December 2026 draft was
+revised on 3 December. Its source changes are the manifest and skill. The
+candidate uses the same four hosted tools as the published plugin.
 - The skill now teaches ChatGPT to search by a term's words (a code such as
   `gamma-40` matches nothing), give each term's IRI as a link (it opens the
   term in the knowledge browser), answer in the user's language when the record
   has it, read mapping relations exactly, compare a term between releases field
   by field, and draft a stimulus description from a template that the Core
   profile accepts, with how to validate it.
-- `plugin.json`: the long description names those abilities and ends with the
-  Community Group, then the standard BioSynCare credit sentence with its
-  no-endorsement clause; three concrete starter prompts; review case 4 now
-  compares `sstim-v:gamma40`, whose definition did change between 0.20.0 and
-  0.21.0; release notes.
+- `plugin.json` describes term lookup, citation, comparison and draft RDF. Its
+  starter prompts cover term comparison, a version diff and a plain-language
+  stimulus description. It includes Portuguese, Spanish and Italian listing
+  translations and links the Workbench MCP guide. OpenAI retains translated
+  text on import and currently serves the base listing to directory users.
+  [OpenAI listing metadata](https://developers.openai.com/plugins/deploy/submission#translate-listing-text)
+- Review case 4 compares the definition of `sstim-v:gamma40` between 0.20.0
+  and 0.21.0. The draft's stimulus walkthrough uses a tested Core template and
+  names the local clients for actual RDF validation.
 - The credit stays out of the skill and the tool descriptions, which the model
   reads: OpenAI's plugin guidelines ask descriptions to describe functionality
   without promotion, and SSTIM keeps sponsor credit out of model context.
@@ -37,8 +41,8 @@ IP address and country are the user's.
 [`scripts/chatgpt-plugin.test.mjs`](../../scripts/chatgpt-plugin.test.mjs)
 checks the package before any upload: every tool the skill or a review case
 names is one the hosted server registers, the skill's template validates at
-Core (and fails without its regime), and the credit sits only in the listing.
-The rebuilt archive is 5,687 bytes, sha256
+Core, the listing fits OpenAI's text limits, and the credit sits only in the
+listing. The 1 December archive was 5,687 bytes, sha256
 `812a0f7c3df31987c57e9ddf748a1940ef93d9fc3b93d18612777f1843621d4c`; zip
 timestamps vary between builds, so compare the four files, not that hash.
 
@@ -102,8 +106,7 @@ Netlify Free project `sstim-mcp` (site ID `b5681e47-3190-4366-8815-504899d12108`
   - `sstim_get_concept`: reads exact public term record; no mutation; public HTTPS API accessed.
   - `sstim_prepare_feedback`: constructs a local link for user review; never submits; reference may require a public term lookup.
 - Confirm no user authentication, GitHub write token, or contribution submission tool is enabled.
-- Listing name **SSTIM Reference**. Short description **Sensory science reference**. Long description (0.2.0): *Look up SSTIM's published sensory-stimulation terms with their exact identifiers, definitions, labels in several languages, relationships and source provenance, pinned to a frozen release. Compare a term between releases, draft a description of a stimulus in SSTIM terms, and prepare a feedback link for human review. The server reads public semantic data and never modifies SSTIM. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group; Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.*
-- Official homepage: `https://w3c-cg.github.io/sstim/`; support: `https://github.com/w3c-cg/sstim/issues`; privacy: `https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_PRIVACY.md`; terms: `https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_TERMS.md`. Choose category offered by the portal that best matches education/research. Review final publisher attribution before submission.
+- Listing name **SSTIM Reference**, with the subtitle **Sensory stimulation reference**. Use the exact descriptions, prompts, publisher name and URLs in the candidate's [`plugin.json`](../../plugins/chatgpt-remote/plugin.json). Check that its Workbench guide links are deployed before submitting the candidate.
 - The plugin ZIP already contains `skills/sstim-sensory-reference/SKILL.md`, the adopted SVG icon, all four listing URLs, release notes and **exactly five positive plus three negative structured test cases** in `plugin.json`. Check the portal's imported fields and add a real review video URL as required. Do not use Skills only to submit a bundled remote MCP server.
 
 ## Exactly five positive test cases

@@ -4,17 +4,21 @@ The **[public SSTIM Manual](https://w3c-cg.github.io/sstim/manual/)** is a
 browser-accessible, example-first guide to using the released vocabulary,
 Workbench, validation packages and MCP tools.
 
-It is a set of **seven rendered pages**: one landing page and six in-depth
-chapters. All chapters are available without a login or an SSTIM checkout.
+Start with the [worked stimulus example](https://w3c-cg.github.io/sstim/manual/first-example/)
+to read one description and compare validation results in the browser. Use
+the tool guide to find a workflow and the registry guide to look up public
+records or cite a release.
 
 | Guide | What you can do | Public page |
 |---|---|---|
+| Choose a tool | Find browser, package, API and AI workflows by task | [Tools](https://w3c-cg.github.io/sstim/manual/tools/) |
 | Workbench | Navigate definitions, ask SPARQL questions, inspect preset provenance, author patches | [Workbench](https://w3c-cg.github.io/sstim/manual/workbench/) |
 | Ontology | Choose profiles, fetch frozen RDF modules, reuse IRIs, look up concepts | [Ontology](https://w3c-cg.github.io/sstim/manual/ontology/) |
 | Python | Validate a Turtle file, resolve a profile closure, record experiments from PsychoPy/LSL | [Python](https://w3c-cg.github.io/sstim/manual/python/) |
 | JavaScript | Validate from Node, reuse a frozen closure, build a session record, understand Full limitations | [JavaScript](https://w3c-cg.github.io/sstim/manual/javascript/) |
 | MCP | Install SSTIM in AI clients; map schemas, audit code, compare versions and suggest corrections | [MCP](https://w3c-cg.github.io/sstim/manual/mcp/) |
 | Repository | Run the Workbench locally, test examples, find IRIs and contribute safely | [Repository](https://w3c-cg.github.io/sstim/manual/repository/) |
+| Registries and citation | Browse BioPortal, BARTOC, FAIRsharing, LOV and Wikidata, and cite via Zenodo | [Registries and citation](https://w3c-cg.github.io/sstim/manual/registries/) |
 
 For the **MCP use cases as text**, with copyable agent prompts, see
 [MCP_COOKBOOK.md](MCP_COOKBOOK.md).
@@ -31,11 +35,11 @@ For the **MCP use cases as text**, with copyable agent prompts, see
   and session building. Full-profile validation is reported as **PARTIAL**:
   SHACL-SPARQL constraints require Python/pySHACL for complete validation.
 - **Use `@sstim/mcp`** when an AI assistant needs canonical released term
-  lookup, relation/mapping discovery, version comparison and a human-reviewed
-  feedback path. The server itself is read-only and does not run experiments.
-  Clients that accept a remote MCP server can instead use the hosted endpoint
-  `https://sstim-mcp.netlify.app/mcp`, with the four knowledge tools and nothing
-  to install.
+  lookup, release comparison, RDF validation and a human-reviewed proposal
+  path. ChatGPT's SSTIM Reference plugin and Claude's custom connector use the
+  hosted endpoint `https://sstim-mcp.netlify.app/mcp` for release listing, term
+  search, exact records and a feedback link. See the
+  [AI setup guide](https://w3c-cg.github.io/sstim/manual/mcp/) for client options.
 - **Use the GitHub repository** for inspecting and contributing to reference
   code, validation fixtures, ontology modules and the Workbench. The source and
   both remotes have specific maintenance invariants.
@@ -51,8 +55,8 @@ Use one of these paths:
 
 ```bash
 # Python: validate a published Core example using a pinned ontology release
-python3 -m pip install "sstim>=0.2,<0.3"
-curl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/main/examples/01-stimulus-core.ttl -o stimulus.ttl
+python3 -m pip install sstim
+curl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/v0.21.0/examples/01-stimulus-core.ttl -o stimulus.ttl
 sstim validate stimulus.ttl --profile core --version 0.21.0
 
 # Node: perform the same Core validation
@@ -67,10 +71,14 @@ For the MCP server command, configure the stdio client as shown in the
 [manual](https://w3c-cg.github.io/sstim/manual/mcp/) instead of running it
 interactively and expecting human-readable output.
 
+With `sstim` 0.5.0 or later, `sstim example --version 0.21.0 > stimulus.ttl`
+generates a validated Core starter directly. Add `--profile core-plus` for an
+example with a stated sound pressure level.
+
 ## How the web pages stay current
 
-The website's rendered examples are defined in
-[`src/ui/manual/chapters.js`](../../src/ui/manual/chapters.js) and served
+The website's example inventory starts in
+[`src/ui/manual/chapters.js`](../../src/ui/manual/chapters.js) and is served
 through static, prerendered SvelteKit routes at `/manual/` and
 `/manual/{chapter}/`. Every example has a practical goal, actionable steps,
 and where appropriate a code sample or an AI prompt.

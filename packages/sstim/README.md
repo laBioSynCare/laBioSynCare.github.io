@@ -1,47 +1,74 @@
 # sstim
 
-Find [SSTIM](https://w3id.org/sstim) terms, and describe, validate and record
-sensory stimulation against a published SSTIM profile.
+`sstim` helps you answer questions like “Was 10 Hz the sound's pitch or its
+modulation rate?” and “Which playback events did the experiment log?”
+The Python library and command-line tool look up published terms, describe
+stimuli in RDF, validate records, and turn clocked events into session data.
 
 [![Open the cookbook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/w3c-cg/sstim/blob/main/examples/cookbook/sstim-cookbook.ipynb)
 
-SSTIM is an open standard for describing what a stimulus actually is: signals,
-channels, renderings, techniques, protocols, sessions, exposure and evidence.
-This package is a client for it. The ontology, its SHACL shapes and its profiles
-are published independently, and this code only reads them.
+[Try a worked example in your browser](https://w3c-cg.github.io/sstim/manual/first-example/) ·
+[Python guide](https://w3c-cg.github.io/sstim/manual/python/) ·
+[Recipe cookbook](https://github.com/w3c-cg/sstim/tree/main/examples/cookbook) ·
+[Ontology reference](https://w3c-cg.github.io/sstim/ontology/docs/)
+
+## Try a complete example
 
 ```bash
 pip install sstim
-sstim validate my-stimulus.ttl --profile core
+sstim example --version 0.21.0 > stimulus.ttl
+sstim validate stimulus.ttl --profile core --version 0.21.0
 ```
 
 ```
-my-stimulus.ttl
+stimulus.ttl
   profile core at https://w3id.org/sstim/0.21.0
   ok     SHACL conformance
   ok     every SSTIM term is defined in the core closure
   ok     nothing minted under https://w3id.org/sstim
 ```
 
-## Three checks, not one
+`example` (added in 0.5.0) writes a small, validated Turtle description of
+an amplitude-modulated tone. Try `--profile core-plus` for an illustrative
+sound pressure level and pass the same profile to `validate`. Pass `--base`
+with a namespace you control when adapting the example for your own data.
+For offline use, add `--offline` after caching the pinned release or supply
+`--manifest /path/to/manifest.json` from a local frozen release directory.
 
-SHACL conformance on its own does not tell you your file is right, for a reason
-that catches everyone once: **SHACL is silent about a term it has never heard
-of.** Misspell a property, or reach for one from a module your profile does not
-contain, and the shapes have nothing to say. Your file validates. A consumer
-loading that profile then meets a predicate it cannot interpret, and your
-mistake surfaces in their pipeline instead of yours.
+## Choose a workflow
 
-So this runs three checks:
+| Goal | Start here |
+|---|---|
+| Find a definition and citable identifier | `sstim search "binaural beats"`, then `sstim explain` with the returned identifier. Term records include available multilingual labels and mappings. |
+| Share stimulus metadata with a paper or dataset | Use `Stimulus` or adapt a Turtle example to describe signals, channels and delivery parameters. |
+| Compare reported methods | Open the [Workbench protocol comparison](https://w3c-cg.github.io/sstim/protocols/) and follow the source papers and their reported parameters. |
+| Validate linked data in a pipeline | Run `sstim validate --json` on your Turtle files with a pinned profile and release, or reuse a `resolve_profile()` result in Python. |
+| Capture events from an experiment | Use `Session` with readings from your experiment clock, as in the [PsychoPy and Lab Streaming Layer examples](https://github.com/w3c-cg/sstim/tree/main/examples/tools). |
+| Exchange descriptions with an audio renderer | The separate [music package](https://ttm.github.io/music/sstim.html) documents writing and rendering supported auditory stimuli from SSTIM descriptions. |
 
-1. **Conformance** against the shapes of the profile you named, not against the
-   largest one available.
-2. **Containment**: every SSTIM term you used is defined inside that profile's
-   closure.
-3. **Namespace discipline**: you have not minted anything under
-   `https://w3id.org/sstim`. Reuse their terms; mint your records in your own
-   namespace. It is the first rule an adopter can break and the most expensive
-   to undo.
+## What SSTIM covers
+
+The [SSTIM reference](https://w3id.org/sstim) gives shared definitions and
+identifiers to sensory phenomena and stimulation techniques across auditory,
+visual, tactile, multisensory and other modalities. Use it to describe a
+psychoacoustics stimulus, compare visual or auditory steady-state protocols,
+or record exposure, evidence and provenance for a study. The Python client
+reads the separately released OWL ontology, SKOS vocabulary and SHACL shapes.
+The CLI and guide are in English. Released SKOS labels are available in
+English, Spanish, Italian and Portuguese where recorded.
+
+## What validation checks
+
+The report checks three things independently.
+
+1. **SHACL conformance** checks the data rules for the selected profile.
+2. **Profile containment** checks that the profile defines the SSTIM terms you
+   used. This catches misspelled terms and terms from modules outside the profile.
+3. **Namespace discipline** checks that your record identifiers use your own
+   namespace. Reuse SSTIM's term identifiers as published.
+
+For example, a file with sound pressure and luminance can pass Core's shapes
+while failing containment. Choose Core Plus to include the calibrated terms.
 
 ## Explicit context and additional shapes
 

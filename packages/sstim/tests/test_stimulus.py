@@ -13,6 +13,8 @@ change:
 
 from __future__ import annotations
 
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 import json
 import sys
 import tempfile
@@ -25,6 +27,7 @@ sys.path.insert(0, str(ROOT / "packages" / "sstim" / "src"))
 from rdflib import Graph, Namespace  # noqa: E402
 
 import sstim  # noqa: E402
+from sstim.cli import main  # noqa: E402
 
 RELEASE = "0.21.0"  # the most recent frozen release, as in test_sstim.py
 MANIFEST = ROOT / "static" / "ontology" / RELEASE / "manifest.json"
@@ -64,6 +67,30 @@ def golden(profile: str) -> Path:
 def minimal() -> tuple[sstim.Stimulus, sstim.Signal]:
     stimulus = sstim.Stimulus(BASE, label="t")
     return stimulus, stimulus.signal(hz=10)
+
+
+class ExampleCommandTest(unittest.TestCase):
+    def test_examples_are_turtle_and_validate_against_their_profiles(self):
+        for profile in ("core", "core-plus"):
+            with self.subTest(profile=profile):
+                output = StringIO()
+                with redirect_stdout(output):
+                    status = main(["example", "--profile", profile, "--base", BASE,
+                                   "--manifest", str(MANIFEST), "--offline"])
+                self.assertEqual(status, 0)
+                graph = Graph().parse(data=output.getvalue(), format="turtle")
+                self.assertTrue(any(str(node).startswith(BASE) for node in graph.subjects()))
+                self.assertTrue(sstim.validate(graph, profile=profile, manifest=MANIFEST).ok)
+                if profile == "core-plus":
+                    self.assertFalse(sstim.validate(graph, profile="core", manifest=MANIFEST).ok)
+
+    def test_reserved_namespace_failure_leaves_stdout_empty(self):
+        output, errors = StringIO(), StringIO()
+        with redirect_stdout(output), redirect_stderr(errors):
+            status = main(["example", "--base", "https://w3id.org/sstim/demo/", "--offline"])
+        self.assertEqual(status, 2)
+        self.assertEqual(output.getvalue(), "")
+        self.assertIn("Use your own namespace", errors.getvalue())
 
 
 class ParityTest(unittest.TestCase):

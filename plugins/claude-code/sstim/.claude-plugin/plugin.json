@@ -1,9 +1,14 @@
 {
   "name": "sstim-sensory-reference",
-  "version": "0.1.0",
-  "description": "Study senses, perception, sound/music and sensory technologies with SSTIM and propose improvements.",
+  "displayName": "SSTIM Reference (local MCP)",
+  "version": "0.2.0",
+  "description": "Find and cite sensory-stimulation terms, compare frozen releases, and validate SSTIM Turtle in Claude Code.",
   "author": {
-    "name": "SSTIM W3C Community Group"
+    "name": "SSTIM W3C Community Group",
+    "url": "https://www.w3.org/community/sstim/"
   },
-  "homepage": "https://w3c-cg.github.io/sstim/"
+  "homepage": "https://w3c-cg.github.io/sstim/manual/mcp/",
+  "repository": "https://github.com/w3c-cg/sstim",
+  "license": "Apache-2.0",
+  "keywords": ["sensory-stimulation", "psychoacoustics", "psychophysics", "ontology", "linked-data", "rdf", "shacl", "mcp"]
 }

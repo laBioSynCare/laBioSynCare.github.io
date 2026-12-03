@@ -108,7 +108,10 @@ export const LLMS_SECTIONS = [
       ['Living reference vision', { repo: 'docs/concept/REFERENCE_VISION.md' }, 'how SSTIM evolves while preserving published meaning and provenance'],
       ['AI agents: contribution invitation', { site: '/agents/' }, 'report real needs, flaws, missing concepts, evidence conflicts or reproducibility failures for human review'],
       ['Reviewable contribution form', { site: '/contribute/' }, 'prepare a GitHub issue draft; nothing is submitted automatically'],
-      ['SSTIM manual and tutorials', { site: '/manual/' }, 'six practical guides: Workbench, ontology, Python, JavaScript, AI/MCP and repository workflows'],
+      ['SSTIM manual and tutorials', { site: '/manual/' }, 'task-based guides for the Workbench, ontology, Python, JavaScript, MCP and repository'],
+      ['Worked stimulus example', { site: '/manual/first-example/' }, 'plain-language walkthrough, pinned Turtle sources and real validation outcomes for Core and Core Plus'],
+      ['Choose an SSTIM tool', { site: '/manual/tools/' }, 'browser exploration, protocol comparison, reference patches, package validation and AI integrations'],
+      ['Registries and citation', { site: '/manual/registries/' }, 'BioPortal, BARTOC, FAIRsharing, Wikidata, public MCP listings and frozen release citation'],
       ['MCP use cases and installation', { site: '/manual/mcp/' }, 'real agent tasks, setup, release comparison, code mapping and feedback'],
       ['Scope', { repo: 'docs/concept/SCOPE.md' }, 'what SSTIM claims'],
       ['Non-scope', { repo: 'docs/concept/NON_SCOPE.md' }, 'what SSTIM explicitly does not claim; read before inferring capability'],
@@ -233,8 +236,8 @@ export function buildLlmsIndex({ siteRoot, repository, facts, sponsor }) {
     `DOI ${facts.versionDoi}; all-version concept DOI ${facts.conceptDoi}. ` +
     `${facts.moduleCount} manifest-owned Turtle modules behind ${facts.profileCount} profile entry points.\n` +
     `\n` +
-    `The work is non-clinical. SSTIM represents evidence claims; it does not create, ` +
-    `certify or evaluate evidence, and modelling a technique is not a statement that it works.\n` +
+    `SSTIM describes sensory stimulation in research, clinical and other contexts, ` +
+    `including how claims link to evidence. The Workbench is non-clinical reference software.\n` +
     `\n` +
     `${sections}\n` +
     `## Consolidated\n` +

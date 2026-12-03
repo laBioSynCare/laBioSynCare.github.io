@@ -8,6 +8,7 @@ import {
   ONTOLOGY_TITLE,
   RELEASE_DATE,
   RELEASE_VERSION,
+  VERSION_IRI,
 } from '../entrance/releaseMetadata.js'
 
 describe('SSTIM schema.org description', () => {
@@ -39,6 +40,7 @@ describe('SSTIM schema.org description', () => {
     expect(data.license).toBe(ONTOLOGY_LICENSE)
     expect(data.identifier).toContain(`https://doi.org/${CONCEPT_DOI}`)
     expect(data.distribution.map((d) => d.contentUrl)).toContain(NAMESPACE_CATALOGUE_TTL)
+    expect(data.distribution.map((d) => d.contentUrl)).toContain(`${VERSION_IRI}/manifest`)
   })
 
   it('names only persistent identifiers, never this deployment origin', () => {
