@@ -34,6 +34,12 @@ Serialisation is canonical (keys sorted) throughout, so the same patch and the
 same options always produce byte-identical output. That is what makes the
 checksum meaningful and the conformance test possible.
 
+A reader checks the outer checksum and requires exactly the five declared
+files, with one SHA-256 digest for each of the four payloads. The manifest
+itself is covered by the outer checksum. These checks detect inconsistency;
+a sender can recompute every digest, so they do not authenticate the sender
+or establish agreement between the patch and its RDF projection.
+
 ---
 
 ## 2. The ontology finding — raised, then closed
@@ -66,7 +72,8 @@ Closed by [ADR 0041](../decisions/0041-stimulus-description-layers-and-the-canon
 which supersedes ADR 0040. The projection emits properly typed RDF: an
 `sstim:Preset` composed of typed `sstim:Track` instances. Its tests parse the
 graph and account for ontology terms, but the producer path does **not yet run
-SHACL**; the generated report's current “SHACL-validated” phrase is premature.
+SHACL**; the generated mapping report explicitly requires producer-side SHACL
+validation and does not claim that it ran.
 Actual producer-adjacent validation is a gate in
 [`PATCH_STUDIO_CONFORMANCE_AND_NEUTRALITY.md`](../ecosystem/PATCH_STUDIO_CONFORMANCE_AND_NEUTRALITY.md).
 
@@ -153,6 +160,24 @@ skip [L3]        rendered-signal comparison
 ```
 
 ---
+
+### Checking an exported description outside the Workbench
+
+Extract the five files from the package's `files` object without changing
+any of their strings. Check the package integrity using its reader, then
+validate the extracted Turtle against the explicitly named frozen release:
+
+```sh
+sstim validate session.ttl --profile full --version 0.21.0 --json
+```
+
+Here 0.21.0 is an example of a frozen release, not a default to apply to
+all packages. Use the actual declared release and report the input hash,
+profile, tool version and unresolved references. Compare the Turtle and
+JSON-LD as RDF graphs, not JSON strings. A conformant graph and an intact
+package are distinct checks; neither demonstrates rendered-signal or
+physical-delivery equivalence. See the [implementation candidate guide](../ecosystem/IMPLEMENTATION_CANDIDATE_CHECK.md)
+for the corresponding checks on an external tool.
 
 ## 5. The privacy boundary is enforced, not assumed
 
