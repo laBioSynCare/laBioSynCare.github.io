@@ -2007,7 +2007,11 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       organization already in the live graph (the first ecosystem batch above
       is the obvious source) and ask the company to review it; publish once one
       has. The `music` record is drafted, held outside the repository
-      until its batch, and still needs Renato's self review of its exact text. One w3id.org pull request per batch.*
+      until its batch, and still needs Renato's self review of its exact text.
+      One w3id.org pull request per batch. Once independent implementations
+      are published, expand the examples on `/ecosystem/integration/` (now
+      only the Workbench's own artifacts) to show SSTIM across different
+      technologies and sensory modalities.*
 
 ### Phase 1 community tasks
 - [ ] Personal message to each named partner (not mass email) with
