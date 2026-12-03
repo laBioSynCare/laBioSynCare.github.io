@@ -43,8 +43,11 @@ checks the package before any upload: every tool the skill or a review case
 names is one the hosted server registers, the skill's template validates at
 Core, the listing fits OpenAI's text limits, and the credit sits only in the
 listing. The 1 December archive was 5,687 bytes, sha256
-`812a0f7c3df31987c57e9ddf748a1940ef93d9fc3b93d18612777f1843621d4c`; zip
-timestamps vary between builds, so compare the four files, not that hash.
+`812a0f7c3df31987c57e9ddf748a1940ef93d9fc3b93d18612777f1843621d4c`.
+The 3 December candidate archive was built from `22aaf074`. It is 6,657 bytes
+with sha256 `f84d5f4e346bc27b137f429fe4c8ba291696e4f4312f0ffe54460361df2a7c03`.
+ZIP timestamps vary between builds. Compare the four payload files to verify
+a rebuild.
 
 ## What OpenAI holds (version 0.1.0)
 
@@ -87,7 +90,9 @@ plugin in the portal, scan the tools again, and update the section above with
 the new archive's hash and source commit. Until then, leave the four files in
 `plugins/chatgpt-remote/` exactly as uploaded.
 
-Canonical source: `w3c-cg/sstim`. The existing local `@sstim/mcp@0.3.1` remains available over stdio; a separate **read-only** remote adapter at `services/sstim-mcp-remote/` provides four tools over Streamable HTTP for public users.
+The canonical source is `w3c-cg/sstim`. Use [`@sstim/mcp`](../../packages/sstim-mcp/)
+for stdio. The **read-only** adapter at `services/sstim-mcp-remote/` provides the
+four hosted tools over Streamable HTTP.
 
 ## Deploy the endpoint
 

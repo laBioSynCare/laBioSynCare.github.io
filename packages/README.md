@@ -29,10 +29,10 @@ release at run time, the latest one or the one you pin, so a new SSTIM release
 needs no package release. Republish when code changes, or when a README the
 registries show should catch up.
 
-Release candidates in the source tree are `sstim` 0.5.0, which adds a validated
-`sstim example` starter, `@sstim/core` 0.3.1, with revised discovery metadata and
-usage examples, and `@sstim/mcp` 0.4.1, with revised npm and MCP Registry metadata
-and guidance by client. The table records verified registry publications.
+The next npm releases are `@sstim/core` 0.3.1, with revised discovery metadata
+and usage examples, and `@sstim/mcp` 0.4.1, with revised npm and MCP Registry
+metadata and guidance by client. Both are staged for maintainer approval. The
+table records verified registry publications.
 
 | Package | Version | Published (UTC) | What changed |
 |---|---|---|---|
@@ -41,6 +41,7 @@ and guidance by client. The table records verified registry publications.
 | `sstim` | 0.2.1 | 2026-11-27 | The session builder accepts the `ear-one` placement; README written for SSTIM 0.21.0 |
 | `sstim` | 0.3.0 | 2026-12-01 | `search` and `explain` (with `--json`), the `Stimulus` builder, `sstim about`. The first through trusted publishing, with attestations |
 | `sstim` | 0.4.0 | 2026-12-02 | `validate --context`, `--shapes` and `--implementation-iri` for an implementation identity candidate ([guide](../docs/ecosystem/IMPLEMENTATION_CANDIDATE_CHECK.md)); a source archive without the repository-bound tests |
+| `sstim` | 0.5.0 | 2026-12-03 | `sstim example` for a validated starter graph, plus new use cases, discovery metadata and Workbench guide links |
 | `@sstim/core` | 0.1.0 | 2026-09-18 | First release |
 | `@sstim/core` | 0.1.1 | 2026-09-18 | The installed `sstim` command ran nothing, because npm installs a bin as a symlink (`780fcda`) |
 | `@sstim/core` | 0.2.0 | 2026-09-28 | Session builder, also importable alone as `@sstim/core/session` |

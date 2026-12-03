@@ -293,6 +293,16 @@ synthetic candidate with a pinned context, rejects it without its type, and
 refuses a context whose pin does not match. The JavaScript client and the MCP
 server did not change, so neither was republished.
 
+**`sstim` 0.5.0 published to PyPI on 2026-12-03.** This release adds
+`sstim example` to generate and validate a starter graph. It also expands the
+guide, the discovery metadata and the links to Workbench tutorials. PyPI
+served both files with provenance after the trusted publishing workflow ran
+from commit `22aaf074`. The simple index records the wheel and source archive
+at 18:54 UTC. A fresh install from that wheel generated a starter that passed
+all three Core checks against SSTIM 0.21.0.
+[PyPI release](https://pypi.org/project/sstim/0.5.0/)
+[Publishing run](https://github.com/w3c-cg/sstim/actions/runs/47177128720)
+
 ### D. An exporter for a tool researchers already run
 
 [ADR 0041](../decisions/0041-stimulus-description-layers-and-the-canonical-schema-gap.md)
