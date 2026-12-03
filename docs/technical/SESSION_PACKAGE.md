@@ -77,6 +77,14 @@ validation and does not claim that it ran.
 Actual producer-adjacent validation is a gate in
 [`PATCH_STUDIO_CONFORMANCE_AND_NEUTRALITY.md`](../ecosystem/PATCH_STUDIO_CONFORMANCE_AND_NEUTRALITY.md).
 
+The public `sstim` validator cannot check an exported `session.ttl` as it
+stands. Its subjects are minted under
+`https://w3id.org/sstim/implementation/bsclab/session/`, and `sstim validate`
+refuses external data minted in SSTIM's namespaces; nominating the BSC Lab
+implementation IRI is refused too (measured with `sstim` 0.4.0 on 2026-12-03,
+when SHACL itself conformed). Who should mint these identifiers is an open
+decision in [`TODO.md`](../../TODO.md); the validator's protection stays as it is.
+
 **A preset is still not the stimulation.** It configures an engine; what actually
 reaches the target is `sstim:StimulusSpecification`
 ([ADR 0042](../decisions/0042-stimulus-specification.md)) — `65 dB SPL at the ear`
@@ -160,24 +168,6 @@ skip [L3]        rendered-signal comparison
 ```
 
 ---
-
-### Checking an exported description outside the Workbench
-
-Extract the five files from the package's `files` object without changing
-any of their strings. Check the package integrity using its reader, then
-validate the extracted Turtle against the explicitly named frozen release:
-
-```sh
-sstim validate session.ttl --profile full --version 0.21.0 --json
-```
-
-Here 0.21.0 is an example of a frozen release, not a default to apply to
-all packages. Use the actual declared release and report the input hash,
-profile, tool version and unresolved references. Compare the Turtle and
-JSON-LD as RDF graphs, not JSON strings. A conformant graph and an intact
-package are distinct checks; neither demonstrates rendered-signal or
-physical-delivery equivalence. See the [implementation candidate guide](../ecosystem/IMPLEMENTATION_CANDIDATE_CHECK.md)
-for the corresponding checks on an external tool.
 
 ## 5. The privacy boundary is enforced, not assumed
 
