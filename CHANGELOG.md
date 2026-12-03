@@ -17,7 +17,23 @@ file is the human-readable summary.
 
 ## [Unreleased]
 
-Nothing yet on the 0.22.0-dev line.
+**Upgrading from 0.21.0.** Nothing is removed, renamed or deprecated, and no
+data that conformed stops conforming. Two rules are relaxed and one definition
+widens; no OWL axiom changes.
+
+### Changed
+
+- **Any product, device or engine can be an implementation** (ADR 0073).
+  `sstim:SensoryStimulationImplementation` is now "a concrete means of
+  delivering sensory stimulation", whether or not it realizes an identified
+  framework or protocol, and `sstim-sh:ImplementationShape` no longer requires
+  `sstim:implementsFramework`, a rule from 0.6.0, when every implementation in
+  the repository realized BSC. A framework that is named must still be a
+  declared one.
+- **A framework may only incorporate techniques** (ADR 0073).
+  `sstim-sh:FrameworkShape` accepts `sstim:incorporatesTechnique` where it
+  required `sstim:definesTechnique`, which ADR 0033 reserved for originated
+  techniques. A framework must still name at least one technique.
 
 ## [0.21.0] - 2026-11-01
 

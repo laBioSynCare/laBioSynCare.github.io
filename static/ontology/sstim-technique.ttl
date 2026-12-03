@@ -116,7 +116,9 @@ sstim:SensoryStimulationProtocol a owl:Class ;
 sstim:SensoryStimulationImplementation a owl:Class ;
     rdfs:subClassOf prov:Entity ;
     rdfs:label "Sensory Stimulation Implementation"@en ;
-    skos:definition "A concrete realization of a sensory stimulation framework or protocol, represented in SSTIM by the implementation identity and metadata. An implementation can be software, hardware, mechanical, manual, or hybrid."@en ;
+    skos:definition "A concrete means of delivering sensory stimulation, represented in SSTIM by the implementation identity and metadata: software, hardware, a device, a service, a mechanical or manual practice, or a hybrid. It may realize an identified framework or protocol, stated with sstim:implementsFramework or sstim:implementsProtocol; a record that states neither says nothing about whether it follows one."@en ;
+    skos:scopeNote "Includes general-purpose engines and libraries that render whatever protocol their users write, and products whose framework or protocol has not been identified. A preset configures an implementation's parameter model (sstim:forImplementation). The organization or person responsible for an implementation is a separate agent, related to it by sstim-eco:ImplementationResponsibility."@en ;
+    skos:historyNote "Changed in 0.22.0 by ADR 0073. The definition was \"A concrete realization of a sensory stimulation framework or protocol\", and the shapes required at least one sstim:implementsFramework, a rule dating from 0.6.0, when every implementation in the repository realized BSC. Both now admit any product, device or engine."@en ;
     rdfs:seeAlso <https://github.com/w3c-cg/sstim/blob/v0.21.0/docs/decisions/0007-framework-protocol-implementation.md> ;
     rdfs:isDefinedBy <https://w3id.org/sstim/technique> .
 

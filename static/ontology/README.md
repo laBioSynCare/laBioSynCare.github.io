@@ -183,7 +183,7 @@ SSTIM keeps these levels distinct:
 | `SensoryStimulationFramework` | Broad principles, evidence rules, techniques, and constraints |
 | `SensoryStimulationTechnique` | Reusable information category for a parameterizable method |
 | `SensoryStimulationProtocol` | Structured use specification combining techniques and constraints |
-| `SensoryStimulationImplementation` | Software, hardware, manual, or hybrid realization |
+| `SensoryStimulationImplementation` | Any concrete means of delivering it: software, hardware, a device, a service, or a manual or hybrid practice, whether or not it names a framework or protocol (ADR 0073) |
 | `Preset` | Versioned parameter configuration for one implementation |
 | `SessionSpecification` | Immutable `prov:Plan` for one intended execution |
 | `SessionInstance` | Actual `prov:Activity` and sensory stimulation intervention |

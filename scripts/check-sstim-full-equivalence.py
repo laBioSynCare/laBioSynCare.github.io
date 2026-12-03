@@ -312,7 +312,31 @@ EXCLUDED_SHAPE_PROPERTY_ROOTS = (
     # undeclared framework, one citing a source that is not a bibliographic
     # record, and one without a label or a description.
     (SSTIM_SH.ProtocolShape, SH.property),
+    # ADR 0073 did the same for implementations and frameworks, two rules from
+    # 0.6.0 that only BSC's records could meet. ImplementationShape's
+    # implementsFramework block loses its minCount and keeps its sh:class
+    # check; FrameworkShape's definesTechnique block does the same, and the
+    # requirement of at least one technique moves to an sh:or of
+    # definesTechnique and incorporatesTechnique on the shape itself. Both
+    # blocks are anonymous, so their triples are replaced and their labels move.
+    #
+    # What excluding the two closures would stop noticing is covered by
+    # src/rdf/adr-0073-any-implementation.test.mjs, run by `make test`: it
+    # rejects an implementation without a label or a description, one naming
+    # something that is not a framework, a framework naming no technique, and
+    # one defining something that is not a technique, and accepts the four
+    # records the old rules refused.
+    (SSTIM_SH.FrameworkShape, SH.property),
+    (SSTIM_SH.ImplementationShape, SH.property),
 )
+
+# ADR 0073 widened the implementation definition from "a concrete realization
+# of a sensory stimulation framework or protocol" to any concrete means of
+# delivering sensory stimulation, whether or not it names a framework or
+# protocol. The former wording is kept in the term's skos:historyNote.
+ADR_0073_DEFINITION_FIELDS = {
+    (SSTIM.SensoryStimulationImplementation, SKOS.definition),
+}
 
 
 # ADR 0050 rewrote the public-claim gate on sstim-sh:BscCatalogPresetShape from a
@@ -727,6 +751,8 @@ def normalized(
             continue
         if (subject, predicate) in ADR_0067_DEFINITION_FIELDS:
             continue
+        if (subject, predicate) in ADR_0073_DEFINITION_FIELDS:
+            continue
         if (subject, predicate) in ADR_0061_COMPLETION_FIELDS:
             continue
         if triple == (SSTIM_EX.StimulusChannel, SKOS.definition, channel_definition):
@@ -758,7 +784,7 @@ def main() -> int:
         print(
             "Full-union compatibility: PASS "
             f"({len(old)} baseline triples all survive; {added} added since 0.12; "
-            "ownership, ontology metadata, and the documented ADR 0043/0044/0048/0050/0051/0052/0061/0064/0067 "
+            "ownership, ontology metadata, and the documented ADR 0043/0044/0048/0050/0051/0052/0061/0064/0067/0073 "
             "annotation, definition, and SHACL exceptions plus the named 0.14 "
             "alignment migration excluded)"
         )

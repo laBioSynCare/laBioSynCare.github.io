@@ -215,7 +215,7 @@
       "source": {
         "path": "static/ontology/sstim-technique.ttl",
         "mediaType": "text/turtle",
-        "sha256": "7b2f115bd91c7f3e9a3c2aa700972e857c881e51178d037575cf8f042e341a3e"
+        "sha256": "a93fc1e326585cefe0e69949fed88eae0ad3f48a868ef22f7a40f7cb50a5fe87"
       },
       "runtime": {
         "url": "sstim-technique.ttl",
@@ -672,7 +672,7 @@
       "source": {
         "path": "static/ontology/sstim-shapes.ttl",
         "mediaType": "text/turtle",
-        "sha256": "d706edde1b5834777c2520f8a0cadbcf2f9390cad1b33d8c7bf84cdaeb0cfa7a"
+        "sha256": "8352c661afd154c217d7fda973a0131dce92e5529819b4f6bf45b0e12070ce25"
       },
       "runtime": {
         "url": "sstim-shapes.ttl",
@@ -908,7 +908,7 @@
         "test/competency/full.rq",
         "test/competency/full-session-timeline.rq"
       ],
-      "sha256": "941bb5d9684d202843e3f07185f68a4536e1df896758c57d11bac281b86c52ea"
+      "sha256": "9cce667c8e749009bbdca79f2b0b6071c8adcd966ece4d3ca9ba8b60d7058bd8"
     }
   ]
 }

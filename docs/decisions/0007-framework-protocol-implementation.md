@@ -1,6 +1,9 @@
 # ADR 0007 — Framework, Technique, Protocol, Implementation, Preset, Session
 
-**Status:** Accepted — 2026-04-25
+**Status:** Accepted — 2026-04-25. Amended 2026-12-03 by
+[ADR 0073](0073-any-product-device-or-engine-is-an-implementation.md): an
+implementation is any concrete means of delivering sensory stimulation, whether
+or not it realizes an identified framework or protocol.
 
 ## Context
 

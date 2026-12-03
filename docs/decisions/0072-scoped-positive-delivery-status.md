@@ -36,6 +36,6 @@ A direct implementation-to-technique property loses provenance and scope. A seco
 
 ## Consequences
 
-This is a proposal only. The maintainer of SSTIM is also founder of BioSynCare, a commercial product that motivated this proposal. Record an unaffiliated advisory review and the maintainer's response publicly before implementing it, under the coalition safeguards. Apply the same model and review rules to every implementation. General-purpose products that realize no stimulation framework or protocol require a separate modeling decision. Bibliographic records retain their existing class.
+This is a proposal only. The maintainer of SSTIM is also founder of BioSynCare, a commercial product that motivated this proposal. Record an unaffiliated advisory review and the maintainer's response publicly before implementing it, under the coalition safeguards. Apply the same model and review rules to every implementation. [ADR 0073](0073-any-product-device-or-engine-is-an-implementation.md) made any product, device or engine an implementation, whether or not it names a framework or protocol, so the scope rule above excludes none of them. Bibliographic records retain their existing class.
 
 See [ADR 0061](0061-universal-namespaces-carry-no-framework-structure.md), [ADR 0062](0062-sensory-stimulation-ecosystem-contributor.md), [ADR 0027](0027-evidence-claim-family-and-public-claim-gate.md), and [coalition safeguards](../ecosystem/PATCH_STUDIO_CONFORMANCE_AND_NEUTRALITY.md#8-coalition-safeguards).

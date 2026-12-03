@@ -1,6 +1,9 @@
 # ADR 0033 — BSC framework scope and generic-technique deduplication
 
-**Status:** Accepted — 2026-07-19
+**Status:** Accepted — 2026-07-19. Amended 2026-12-03 by
+[ADR 0073](0073-any-product-device-or-engine-is-an-implementation.md):
+`sstim-sh:FrameworkShape` accepts a framework that only incorporates
+techniques; it must still name at least one.
 
 Refines [ADR 0007](0007-framework-protocol-implementation.md) (which remains
 Accepted: BSC is still a framework, not an implementation) and supplies the

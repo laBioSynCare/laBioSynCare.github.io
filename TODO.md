@@ -1542,6 +1542,17 @@ Turtle files are listed in section 1. After they exist:
       should cover sub-bands and non-auditory modalities.*
 
 ### Phase 2 ontology extensions
+- [ ] Let a neuromodulation device name its protocol `P2`
+      *Left open by [ADR 0073](docs/decisions/0073-any-product-device-or-engine-is-an-implementation.md),
+      which made any product, device or engine a
+      `sstim:SensoryStimulationImplementation`. `sstim:implementsProtocol`
+      takes `sstim:SensoryStimulationProtocol` values, and
+      `sstim:NeuromodulationProtocol` is a `sstim:StimulationProtocol` but not
+      a sensory one, so a tDCS or ECT device cannot name its protocol, and the
+      class name says sensory stimulation. Widening the published range would
+      remove an entailment 0.21.0 data has; ADR 0033 chose an additive property
+      in the same position. Decide between an additive property and a widened
+      range, and whether the class needs a neutral superclass.*
 - [ ] Record recognized **named methods / schools** (Snoezelen / MSE, Tomatis,
       Bérard AIT, Ayres Sensory Integration, vibroacoustic therapy, sound baths,
       …) as a neutral, evidence-scoped catalogue `P2`

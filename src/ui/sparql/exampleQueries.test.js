@@ -68,6 +68,8 @@ describe('curated SPARQL example contract', () => {
       ex:unlabelled-framework-product a sstim:SensoryStimulationImplementation ;
         rdfs:label "Fixture without framework label" ;
         sstim:implementsFramework ex:unknown-framework .
+      ex:framework-free-device a sstim:SensoryStimulationImplementation ;
+        rdfs:label "Fixture stating no framework" .
     `, 'text/turtle', 'https://w3id.org/sstim/graph/implementations')
     const frameworks = await parseIntoStore(`
       @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -76,8 +78,11 @@ describe('curated SPARQL example contract', () => {
     const result = await selectLimited(mergeStores(implementations, frameworks), example.sparql, 100, { timeoutMs: 20_000 })
     expect(result.truncated).toBe(false)
     expect(result.columns).toEqual(['implementation', 'label', 'frameworkLabel', 'componentOf', 'website'])
-    expect(result.rows).toHaveLength(3)
+    // ADR 0073: a product stating no framework is listed once, with no
+    // framework, and not joined to the fixture framework's label.
+    expect(result.rows).toHaveLength(4)
     const rows = new Map(result.rows.map(row => [row.implementation.value, row]))
+    expect(rows.get('https://example.org/framework-free-device').frameworkLabel).toBeUndefined()
     const parent = rows.get('https://example.org/parent')
     expect(parent.frameworkLabel.value).toBe('Fixture framework')
     expect(parent.componentOf).toBeUndefined()

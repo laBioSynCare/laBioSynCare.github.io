@@ -88,7 +88,7 @@ ORDER BY ?presetLabel`,
     category: 'Catalog',
     title: 'Implementation identities — frameworks and components',
     description:
-      'Committed implementation records with their stated framework name, component relationship and website when recorded. The current inventory is limited; absence is not evidence that a product does not exist. A framework link does not establish support for its individual techniques, conformance, or endorsement. Missing labels fall back to their IRIs.',
+      'Committed implementation records with any framework they state, component relationship and website when recorded. An implementation that states no framework is listed too; that says nothing about whether it follows one. The current inventory is limited; absence is not evidence that a product does not exist. A framework link does not establish support for its individual techniques, conformance, or endorsement. Missing labels fall back to their IRIs.',
     requiresLive: false,
     sparql: `PREFIX sstim: <https://w3id.org/sstim#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -98,8 +98,7 @@ PREFIX schema: <https://schema.org/>
 SELECT DISTINCT ?implementation ?label ?frameworkLabel ?componentOf ?website WHERE {
   GRAPH <https://w3id.org/sstim/graph/implementations> {
     ?implementation a sstim:SensoryStimulationImplementation ;
-                    rdfs:label ?label ;
-                    sstim:implementsFramework ?framework .
+                    rdfs:label ?label .
     OPTIONAL {
       ?implementation dct:isPartOf ?parent .
       OPTIONAL {
@@ -110,13 +109,21 @@ SELECT DISTINCT ?implementation ?label ?frameworkLabel ?componentOf ?website WHE
     }
     OPTIONAL { ?implementation schema:url ?website }
   }
+  # ADR 0073: a framework is optional. Its name is looked up inside the same
+  # OPTIONAL that binds it, so a product stating none is never joined to an
+  # unrelated framework's label.
   OPTIONAL {
-    GRAPH <https://w3id.org/sstim/graph/frameworks> {
-      ?framework rdfs:label ?frameworkName .
-      FILTER(LANG(?frameworkName) = "" || LANGMATCHES(LANG(?frameworkName), "en"))
+    GRAPH <https://w3id.org/sstim/graph/implementations> {
+      ?implementation sstim:implementsFramework ?framework .
     }
+    OPTIONAL {
+      GRAPH <https://w3id.org/sstim/graph/frameworks> {
+        ?framework rdfs:label ?frameworkName .
+        FILTER(LANG(?frameworkName) = "" || LANGMATCHES(LANG(?frameworkName), "en"))
+      }
+    }
+    BIND(COALESCE(?frameworkName, STR(?framework)) AS ?frameworkLabel)
   }
-  BIND(COALESCE(?frameworkName, STR(?framework)) AS ?frameworkLabel)
 }
 ORDER BY ?label ?frameworkLabel ?componentOf ?website`,
   },

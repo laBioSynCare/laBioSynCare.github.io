@@ -1288,11 +1288,22 @@ sstim-sh:FrameworkShape a sh:NodeShape ;
         sh:path dct:description ; sh:minCount 1 ;
         sh:message "SensoryStimulationFramework must have a dct:description."@en ;
     ] ;
+    # ADR 0073: a framework need not originate a technique. Until 0.22.0 this
+    # shape required sstim:definesTechnique, which ADR 0033 reserved for
+    # originated techniques, so a framework applying only techniques others
+    # defined could not be recorded. What stays required is that it name at
+    # least one stimulation technique, either way: that is what makes it a
+    # stimulation framework rather than any body of principles.
     sh:property [
-        sh:path sstim:definesTechnique ; sh:minCount 1 ;
+        sh:path sstim:definesTechnique ;
         sh:class sstim:SensoryStimulationTechnique ;
-        sh:message "SensoryStimulationFramework must define at least one technique."@en ;
-    ] .
+        sh:message "Every definesTechnique value of a SensoryStimulationFramework must be a declared sensory stimulation technique."@en ;
+    ] ;
+    sh:or (
+        [ sh:path sstim:definesTechnique ; sh:minCount 1 ]
+        [ sh:path sstim:incorporatesTechnique ; sh:minCount 1 ]
+    ) ;
+    sh:message "SensoryStimulationFramework must name at least one sensory stimulation technique it defines (sstim:definesTechnique) or incorporates (sstim:incorporatesTechnique)."@en .
 
 sstim-sh:ProtocolShape a sh:NodeShape ;
     sh:targetClass sstim:SensoryStimulationProtocol ;
@@ -1338,10 +1349,16 @@ sstim-sh:ImplementationShape a sh:NodeShape ;
         sh:path dct:description ; sh:minCount 1 ;
         sh:message "SensoryStimulationImplementation must have a dct:description."@en ;
     ] ;
+    # ADR 0073: an implementation need not name a framework. Until 0.22.0 this
+    # required at least one, a rule from 0.6.0, when every implementation in the
+    # repository realized BSC; ADR 0064 retired its twin for protocols. A
+    # product, device or engine whose framework is unknown, or which follows
+    # none, is recorded all the same. A framework that is named must still be a
+    # declared one.
     sh:property [
-        sh:path sstim:implementsFramework ; sh:minCount 1 ;
+        sh:path sstim:implementsFramework ;
         sh:class sstim:SensoryStimulationFramework ;
-        sh:message "SensoryStimulationImplementation must identify at least one implemented framework."@en ;
+        sh:message "Every implementsFramework value of a SensoryStimulationImplementation must be a declared sensory stimulation framework."@en ;
     ] .
 
 
