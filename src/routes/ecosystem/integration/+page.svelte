@@ -21,7 +21,7 @@
         ['BioPortal', 'https://bioportal.bioontology.org/ontologies/SSTIM', 'Biomedical ontology discovery and browsing.'],
         ['BARTOC', 'https://bartoc.org/en/node/21154', 'Knowledge organization systems registry.'],
         ['FAIRsharing', 'https://fairsharing.org/8494', 'Research standards and data-resource registry.'],
-        ['DBpedia Archivo', 'https://archivo.dbpedia.org/info?o=https://w3id.org/sstim', 'Ontology archive. When last checked, on 2026-09-20, it held a 0.16.0 development snapshot that only its own crawler can refresh.'],
+        ['DBpedia Archivo', 'https://archivo.dbpedia.org/info?o=https://w3id.org/sstim', 'Ontology archive. Unreachable when checked on 2026-12-03; on 2026-09-20 it held a 0.16.0 development snapshot that only its own crawler can refresh.'],
         ['Linked Open Vocabularies (LOV)', 'https://lov.linkeddata.es/dataset/vocabs/sstim', 'Reusable linked-data vocabularies.'],
         ['DBpedia KG Catalog', 'https://kg-catalog.dbpedia.org/kg.html?id=sstim', 'Knowledge graph catalog.'],
         ['Wikidata', 'https://www.wikidata.org/wiki/Q141325360', 'Linked reference identifiers and term connections.'],
@@ -109,8 +109,10 @@
     <p class="eyebrow">Inspect real artifacts</p>
     <h2>From description to implementation</h2>
     <div class="resource-grid">
-      <article><h3><a href={applicationRoute('/graph/') + '#bsclab:'}>Workbench identity</a></h3><p>Inspect a public implementation record and its relationships in the graph.</p></article>
-      <article><h3><a href={applicationRoute('/graph/') + '#bsclab:component/patch-studio'}>Patch Studio component</a></h3><p>Explore the identity of a software component, distinct from its authoring vocabulary.</p></article>
+      <!-- The graph resolves these fragments after loading RDF; they are
+           not HTML element IDs for the prerender crawler to validate. -->
+      <article><h3><a href={applicationRoute('/graph/') + '#bsclab:'} rel="external">Workbench identity</a></h3><p>Inspect a public implementation record and its relationships in the graph.</p></article>
+      <article><h3><a href={applicationRoute('/graph/') + '#bsclab:component/patch-studio'} rel="external">Patch Studio component</a></h3><p>Explore the identity of a software component, distinct from its authoring vocabulary.</p></article>
       <article><h3><a href={ghBlob('docs/technical/SESSION_PACKAGE.md')}>Portable session package</a></h3><p>Examine the lossless native patch, partial RDF projection and integrity manifest format.</p></article>
     </div>
     <p>These are artifacts of SSTIM Workbench, the project's own reference environment. Examples from independently owned technologies will join them as their records are published under the <a href={ghBlob('docs/ecosystem/IMPLEMENTATION_PUBLICATION.md')}>implementation publication procedure</a>, which separates public identity from capability evidence, applies the same criteria to every owner, and records the review relationship.</p>
@@ -160,6 +162,7 @@
   .resource-grid article { margin: 0; padding: .85rem 1rem; border: 1px solid var(--app-border); border-radius: .55rem; box-shadow: none; }
   .resource-grid h3, .resource-grid h4 { font-size: 1rem; margin: 0 0 .3rem; }
   .resource-grid p { margin: 0; font-size: .88rem; line-height: 1.55; color: var(--app-muted); }
+  .resource-grid + p { margin-top: 1rem; }
   .source-note { font-size: .86rem; color: var(--app-muted); }
   @media (max-width: 650px) {
     .flow, .resource-grid { grid-template-columns: 1fr; }
