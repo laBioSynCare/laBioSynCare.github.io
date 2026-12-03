@@ -10,7 +10,7 @@ ADR 0061 replaced implementation-specific negative delivery statuses with neutra
 
 Add a vendor-neutral value, tentatively `sstim-ex:currentlyUsed`, to the existing KnowledgeStatus scheme. Its meaning is that the scoped implementation currently uses the identified subject (as of the assertion date), the plain counterpart of `notCurrentlyUsed`. The status itself says nothing about who reported it, how it was verified, effectiveness, safety, certification, or universal availability.
 
-Use the existing KnowledgeStatusAssertion and KnowledgeStatusActivity pattern (ADR 0027): one identified subject, one controlled status, one as-of date, one named implementation scope, and qualified provenance. The source, responsible agent, date, method and conditions belong to the generating activity; vendor documentation and actual delivery measurements are different methods of establishing a statement, not values of the delivery status.
+Use the existing KnowledgeStatusAssertion and KnowledgeStatusActivity pattern (ADR 0027): one identified subject, one controlled status, one as-of date, one named implementation scope, and qualified provenance. The source, responsible agent, date, method and conditions belong to the generating activity; documentation, analysis of a digital rendering and measurement of physical delivery are different methods of establishing a statement, not values of the delivery status.
 
 Reuse the three independent review axes of the existing EvidenceReviewDecision model: reviewer relationship (self, same organization, external, unknown), policy-based independence determination, and decision. A curator's editorial responsibility does not establish independence; external affiliation alone is insufficient. For example, a review of a BioSynCare assertion by its founder is a self review and not independent. An independent measurement must cite the measurement method, conditions and accountable agent; neither an editorial review nor a favorable review decision establishes that measurements occurred.
 
@@ -18,7 +18,13 @@ The existing `reviewsAssessment` relation targets EvidenceAssessmentClaim and mu
 
 ### Open question for independent review: queryable provenance methods
 
-The existing KnowledgeStatusActivity shape requires a `prov:used` value but does not classify the method. Therefore a query for measured delivery cannot safely distinguish measurement from vendor documentation or other documentary sources merely by inspecting that property. Determine whether an existing controlled method vocabulary can be reused or whether a minimal controlled method classification is needed, with separately identified source, method and conditions. Retain the three review axes independently: measurement is a method, while independence is a policy-based determination, not a synonym for measurement. If the adopted representation supports a measured-only filter, require explicit method classification and a regression test that excludes documentary assertions even when they have a favorable independent review. Missing method classification must remain unknown, not measured.
+The existing KnowledgeStatusActivity shape requires a `prov:used` value but does not classify the method. At least three methods have to be told apart:
+
+- **documentation**: what the maker, or another party, states the implementation does;
+- **digital rendering**: whether the signal or file the implementation produces contains the stimulus, established by analysing that output;
+- **physical delivery**: whether the stimulus reaches a person through stated hardware under stated conditions, established by measurement.
+
+They answer different questions, so they are not levels of one scale, and none implies another. Through loudspeakers both channels reach both ears, so a correctly rendered binaural beat arrives as a monaural one; a delivery measurement holds only for the setup measured; and which method is relevant depends on the question being asked. A query for one method must therefore not accept another, and it cannot tell them apart by inspecting `prov:used` alone. Determine whether an existing controlled method vocabulary can be reused or whether a minimal controlled method classification is needed, with separately identified source, method and conditions. Retain the three review axes independently: a method is not a review outcome, and independence is a policy-based determination, not a synonym for measurement. If the adopted representation supports filtering by method, require explicit method classification and a regression test that excludes assertions established by another method even when they have a favorable independent review. Missing method classification must remain unknown, never read as any method.
 
 Record any material version, platform or configuration scope. Do not copy framework descriptions as proof of product behavior. Unknown remains unknown. Preserve dated assertions and review decisions; corrections supersede earlier revisions rather than overwriting them.
 
@@ -28,7 +34,7 @@ The protected development files `static/ontology/sstim-exposure.ttl` and `static
 
 Test the actual new shape coverage with synthetic passing examples and failing mutations: absent or multiple scope, untyped or unresolved scope, missing subject, unresolved subject, undefined status, missing activity, agent or source, review targeting the wrong assertion revision, missing review axes, and a self review falsely represented as independent under the applicable policy. Verify that a vendor statement does not become an independently measured assertion by adding an unrelated curator review. Do not publish or change a frozen release.
 
-Discovery must expose the scope, as-of date, provenance and review status and must not infer positive capabilities from framework membership, missing negatives, or a successful structural validation. Discovery infrastructure and adoption tooling are separate changes.
+Discovery must expose the scope, as-of date, provenance, method and review status and must not infer positive capabilities from framework membership, missing negatives, or a successful structural validation. Discovery infrastructure and adoption tooling are separate changes.
 
 ## Alternatives
 
