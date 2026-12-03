@@ -168,10 +168,16 @@ export async function parseSessionPackage(text) {
   if (outer?.model !== SESSION_PACKAGE_MODEL) {
     throw new Error(`Unsupported package model "${outer?.model}"; expected "${SESSION_PACKAGE_MODEL}".`)
   }
-  if (!outer.files || typeof outer.files !== 'object') throw new Error('This package has no files.')
+  if (!outer.files || typeof outer.files !== 'object' || Array.isArray(outer.files)) {
+    throw new Error('This package has no files.')
+  }
 
   for (const name of PACKAGE_FILES) {
     if (typeof outer.files[name] !== 'string') throw new Error(`This package is missing ${name}.`)
+  }
+
+  if (Object.keys(outer.files).length !== PACKAGE_FILES.length) {
+    throw new Error('This package contains unexpected files.')
   }
 
   // Integrity before interpretation.
@@ -198,9 +204,25 @@ export async function parseSessionPackage(text) {
     throw new Error('This package manifest does not match its Patch Studio model.')
   }
 
+  // The format has one fixed inventory. Do not let a sender omit a digest
+  // or make a reader hash a name that is not part of this package.
+  const listed = manifest.files
+  if (!Array.isArray(listed) || listed.length !== PACKAGE_FILES.length
+    || !PACKAGE_FILES.every((name) => listed.includes(name))) {
+    throw new Error('This package manifest has an invalid file inventory.')
+  }
+  const payloadNames = PACKAGE_FILES.filter((name) => name !== 'manifest.json')
+  const checksums = manifest.checksums
+  if (!checksums || typeof checksums !== 'object' || Array.isArray(checksums)
+    || Object.keys(checksums).length !== payloadNames.length
+    || !payloadNames.every((name) => Object.hasOwn(checksums, name)
+      && typeof checksums[name] === 'string' && /^[a-f0-9]{64}$/.test(checksums[name]))) {
+    throw new Error('This package manifest has an invalid checksum inventory.')
+  }
+
   // Per-file checksums, so a reader can tell *which* part was damaged.
-  for (const [name, expected] of Object.entries(manifest.checksums ?? {})) {
-    if (await sha256Hex(outer.files[name]) !== expected) {
+  for (const name of payloadNames) {
+    if (await sha256Hex(outer.files[name]) !== checksums[name]) {
       throw new Error(`This package is damaged: ${name} does not match its recorded checksum.`)
     }
   }
