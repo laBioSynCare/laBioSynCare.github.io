@@ -58,6 +58,7 @@
       conformance.
     </p>
     <nav class="hero-actions" aria-label="Ecosystem page sections">
+      <a href={applicationRoute('/ecosystem/integration/')}>Integration &amp; ecosystem resources</a>
       <a href="#architecture">See the architecture</a>
       <a href="#directory">Browse applications and initiatives</a>
       <a href={applicationRoute('/ecosystem/directory/')}>Stakeholder directory</a>
