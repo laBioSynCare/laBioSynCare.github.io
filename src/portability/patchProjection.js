@@ -41,6 +41,19 @@ export const PROJECTION_MODEL = 'bsc-lab-patch-projection-1'
 
 const SSTIM = 'https://w3id.org/sstim#'
 const DCT = 'http://purl.org/dc/terms/'
+
+// A package is a user's export, and only curated records are minted in SSTIM's
+// namespace (ADR 0074). The root is derived from the local constant above
+// because this module stays free of the namespace map, so that the conformance
+// harness can load it on its own.
+const SSTIM_ROOT = SSTIM.slice(0, -1)
+const inSstimNamespace = (iri) =>
+  iri === SSTIM_ROOT || iri.startsWith(`${SSTIM_ROOT}/`) || iri.startsWith(`${SSTIM_ROOT}#`)
+
+/** A part of the session: a path under a hierarchical IRI, a fragment of a URN. */
+function partIri(sessionIri, kind, id) {
+  return sessionIri.startsWith('urn:') ? `${sessionIri}#${kind}-${id}` : `${sessionIri}/${kind}/${id}`
+}
 const RDFS = 'http://www.w3.org/2000/01/rdf-schema#'
 const XSD = 'http://www.w3.org/2001/XMLSchema#'
 
@@ -240,13 +253,21 @@ function reportUnmappedLeaves(unmapped, source, value, reason) {
  *
  * @param {object} patchExport a supported Patch Studio document
  * @param {{ sessionIri: string, created: string }} options
- *        `created` is supplied rather than read from the clock so the same patch
- *        always yields the same bytes.
+ *        `sessionIri` is chosen by whoever exports the patch: an IRI under a
+ *        domain they control, or a urn:uuid. It may not lie in SSTIM's
+ *        namespace (ADR 0074). `created` is supplied rather than read from the
+ *        clock so the same patch always yields the same bytes.
  * @returns {{ turtle: string, jsonld: object, report: object }}
  */
 export function projectPatch(patchExport, { sessionIri, created }) {
   assertPatchStudioPatch(patchExport, 'Only Patch Studio patches can be projected into SSTIM.')
   if (!sessionIri) throw new Error('projectPatch needs a sessionIri.')
+  if (inSstimNamespace(sessionIri)) {
+    throw new Error(`Refusing to mint an exported session under SSTIM's namespace (${sessionIri}): use an IRI you control or a urn:uuid (ADR 0074).`)
+  }
+  if (!/^[a-z][a-z0-9+.-]*:[^\s#]+$/i.test(sessionIri)) {
+    throw new Error('projectPatch needs an absolute sessionIri without a fragment.')
+  }
   if (!created) throw new Error('projectPatch needs a created timestamp.')
 
   const mapped = []
@@ -295,7 +316,7 @@ export function projectPatch(patchExport, { sessionIri, created }) {
 
   for (const [group, tracks] of trackGroups) {
     for (const [index, track] of (tracks ?? []).entries()) {
-      const iri = `${sessionIri}/track/${group}-${index + 1}`
+      const iri = partIri(sessionIri, 'track', `${group}-${index + 1}`)
       const statements = [
         ['a', `sstim:${TRACK_CLASSES[group]}`],
         ['rdfs:label', `"${escapeLiteral(track.trackType ?? 'Track')}"`],
@@ -355,7 +376,7 @@ export function projectPatch(patchExport, { sessionIri, created }) {
 
   // Control tracks.
   for (const [index, control] of (patchExport.controlTracks ?? []).entries()) {
-    const iri = `${sessionIri}/control/${index + 1}`
+    const iri = partIri(sessionIri, 'control', index + 1)
     const statements = [
       ['a', 'sstim:ControlTrack'],
       ['rdfs:label', `"${escapeLiteral(control.type ?? 'Control')}"`],

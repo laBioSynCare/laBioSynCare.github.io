@@ -288,12 +288,15 @@ const unsubscribe = store.subscribeForTarget(SSTIM_V('alpha'), (annotations) => 
   console.log(annotations)
 })
 
-// Named graph IRI: https://w3id.org/sstim/implementation/bsclab/annotation/{userId}
+// Named graph IRIs: urn:uuid, from userDataIri('private-annotation-graph',
+// pseudonym), and PUBLIC_ANNOTATION_GRAPH_IRI for public notes (ADR 0074)
 ```
 
 Firestore documents carry `targetIri`, `annotationText`, timestamps, and the
-authenticated `userId`. The annotation graph IRI is derived from `userId` during
-RDF export rather than stored redundantly in every document.
+authenticated `userId`. Every annotation identifier (the annotation, its
+pseudonymous agent and its graph) is derived during RDF export rather than
+stored in a document, and none is minted in SSTIM's namespace
+([ADR 0074](../../docs/decisions/0074-users-data-is-never-minted-in-sstims-namespace.md)).
 `AnnotationStore.serialize()` can materialize those records as Turtle using the
 W3C Web Annotation vocabulary. The default graph is never modified.
 

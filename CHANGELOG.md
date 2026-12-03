@@ -19,10 +19,19 @@ file is the human-readable summary.
 
 **Upgrading from 0.21.0.** Nothing is removed, renamed or deprecated, and no
 data that conformed stops conforming. Two rules are relaxed and one definition
-widens; no OWL axiom changes.
+widens; no OWL axiom changes. Outside the ontology, the Workbench names users'
+annotations and exports differently (ADR 0074, below).
 
 ### Changed
 
+- **Users' data is never minted in SSTIM's namespace** (ADR 0074). The
+  Workbench names annotations, their pseudonymous agents and annotation graphs
+  by name-based `urn:uuid`, where they were minted under
+  `w3id.org/sstim/implementation/bsclab/annotation/` and `.../user/`; the public
+  notes graph is `urn:uuid:79336999-a6f7-8508-bbbe-f34e421628f4`. Session
+  projection takes the holder's base, and session packages refuse a session IRI
+  in SSTIM's namespace, so an exported package now passes `sstim validate`.
+  Curated records, including BSC Lab's reference sessions, keep their IRIs.
 - **Any product, device or engine can be an implementation** (ADR 0073).
   `sstim:SensoryStimulationImplementation` is now "a concrete means of
   delivering sensory stimulation", whether or not it realizes an identified

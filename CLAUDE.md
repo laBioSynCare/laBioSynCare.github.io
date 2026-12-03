@@ -574,8 +574,17 @@ The canonical BSC namespace prefixes:
 - `https://w3id.org/sstim/implementation/bsclab` — the open **BSC Lab**
   reference implementation, public seeds, and knowledge-browser data.
 
-Implementation data uses implementation-scoped subpaths:
-`/preset/{id}`, `/session/{id}`, `/annotation/{id}`, and `/evidence/{id}`.
+Curated implementation records use implementation-scoped subpaths:
+`/preset/{id}`, `/protocol/{id}`, `/session/{id}`, and `/evidence/{id}`.
+
+**Data users create is never minted under `https://w3id.org/sstim`** (ADR
+0074): not annotations, not recorded or exported sessions, not packages, and
+not under any implementation's path either. It gets a name-based `urn:uuid`
+from `src/rdf/userDataIri.js`, or a base its holder controls. Code that mints
+IRIs from local ids takes that base from its caller and refuses SSTIM's
+namespace unless the records are curated (`isSstimIri` in
+`src/rdf/namespaces.js`). The validator refuses such data from the other side;
+never weaken it to let a producer through.
 
 Never publish a BSC preset or session in the reusable ontology term space
 (`sstim#`, `sstim/vocab#`, `sstim/shapes#`); never declare an OWL class or
@@ -667,8 +676,8 @@ graph contains only authoritative ontology data. This separation is enforced in
 `src/rdf/annotations/AnnotationStore.js`.
 
 ```javascript
-// CORRECT — annotation in named graph
-const annotationGraph = namedNode(`https://w3id.org/sstim/implementation/bsclab/annotation/${userId}`);
+// CORRECT: annotation in a named graph, named by urn:uuid (ADR 0074)
+const annotationGraph = namedNode(await userDataIri('private-annotation-graph', pseudonym));
 store.addQuad(subject, predicate, object, annotationGraph);
 
 // WRONG — annotation in default graph pollutes authoritative data

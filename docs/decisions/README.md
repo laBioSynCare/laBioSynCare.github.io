@@ -97,6 +97,7 @@ annotations lives here.
 | [0071](0071-usage-read-out-separates-probable-people.md) | The usage read-out names `server/discover` and separates probable people (software people use interactively) from automated clients | Accepted |
 | [0072](0072-scoped-positive-delivery-status.md) | Scoped positive delivery status for implementation capability discovery | Proposed |
 | [0073](0073-any-product-device-or-engine-is-an-implementation.md) | Any product, device or engine can be an implementation; a framework may only incorporate techniques | Accepted |
+| [0074](0074-users-data-is-never-minted-in-sstims-namespace.md) | Users' data is never minted in SSTIM's namespace: it is named by `urn:uuid` or a base its holder controls | Accepted |
 
 ## ADR lifecycle and revision policy
 

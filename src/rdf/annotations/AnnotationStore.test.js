@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { Parser } from 'n3'
 import { AnnotationStore } from './AnnotationStore.js'
+import { PUBLIC_ANNOTATION_GRAPH_IRI } from './annotationRdf.js'
+import { userDataIri } from '../userDataIri.js'
 
 // Golden serialization tests for the Web Annotation RDF projection
 // (improvement plan phases 0.1 and 1.5; audit finding KR-12).
@@ -9,7 +11,7 @@ import { AnnotationStore } from './AnnotationStore.js'
 // authentication ID into any exported IRI.
 
 const RAW_UID = 'FirebaseUid1234567890abcdefg'
-const PUBLIC_GRAPH = 'https://w3id.org/sstim/implementation/bsclab/annotation/public'
+const PUBLIC_GRAPH = PUBLIC_ANNOTATION_GRAPH_IRI
 const OA = 'http://www.w3.org/ns/oa#'
 
 const annotation = (over = {}) => ({
@@ -71,7 +73,7 @@ describe('AnnotationStore RDF projection (KR-12)', () => {
     const other = attributed(await store.toQuads([annotation({ userId: 'AnotherUid000000000000000000' })]))
     expect(a).toBe(b)
     expect(a).not.toBe(other)
-    expect(a).toMatch(/\/user\/[0-9a-f]{24}$/)
+    expect(a).toMatch(/^urn:uuid:[0-9a-f-]{36}$/)
   })
 
   it('rejects targets that are not absolute http(s) IRIs', async () => {
@@ -131,6 +133,6 @@ describe('what a public note may show (GB-03)', async () => {
   it('attributes others’ public notes to the one anonymous agent in RDF', async () => {
     const quads = await store.toQuads([annotation({ userId: null })])
     const agent = quads.find((q) => q.predicate.value === 'http://www.w3.org/ns/prov#wasAttributedTo').object.value
-    expect(agent).toMatch(/\/user\/anonymous$/)
+    expect(agent).toBe(await userDataIri('agent', 'anonymous'))
   })
 })

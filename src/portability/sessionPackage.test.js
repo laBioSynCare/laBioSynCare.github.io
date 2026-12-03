@@ -22,7 +22,7 @@ import {
   from '../ui/creator/presetDraft.js'
 
 const OPTIONS = {
-  sessionIri: 'https://w3id.org/sstim/implementation/bsclab/session/pkg-1',
+  sessionIri: 'urn:uuid:3b9f6c2e-8d41-4a7e-b0c5-6e2f1a9d7c48',
   created: '2026-07-31T00:00:00Z',
   bscLabCommit: '6dfc79a',
   sstimRelease: '0.11.0',

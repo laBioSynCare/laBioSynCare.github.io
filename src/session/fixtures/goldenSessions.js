@@ -15,6 +15,16 @@
 // change in the recorder cannot quietly rewrite the contract's own fixtures.
 // `sessionRecorder.test.js` checks the recorder produces the same shape.
 
+import { BSCLAB_SESSION } from '../../rdf/namespaces.js'
+
+// The golden sessions are curated synthetic reference records, so they are the
+// one kind of session minted under BSC Lab's session path; a session a user
+// records is never minted in SSTIM's namespace (ADR 0074).
+export const GOLDEN_SESSION_OPTIONS = Object.freeze({
+  base: BSCLAB_SESSION('').value,
+  curated: true,
+})
+
 const PRIVACY_SYNTHETIC = {
   classification: 'synthetic',
   reportingRole: 'synthetic',
@@ -90,6 +100,7 @@ function specification(id, overrides = {}) {
 }
 
 // ── 1. Helpful, no unwanted experience, pre + immediate-post ────────────────
+
 export const helpfulNoUnwanted = {
   model: 'bsc-lab-session-bundle-1',
   specification: specification('synthetic-helpful-spec'),

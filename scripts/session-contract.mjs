@@ -22,7 +22,7 @@
 //
 // Usage:  node scripts/session-contract.mjs [--terms]
 
-import { GOLDEN_SESSIONS } from '../src/session/fixtures/goldenSessions.js'
+import { GOLDEN_SESSIONS, GOLDEN_SESSION_OPTIONS } from '../src/session/fixtures/goldenSessions.js'
 import { createSessionValidator, validateSessionBundle } from '../src/session/sessionValidator.js'
 import { projectSession } from '../src/session/sessionProjection.js'
 import {
@@ -48,7 +48,7 @@ for (const [name, bundle] of cases) {
   // 2 — the projection accounts for every field.
   let projection
   try {
-    projection = projectSession(bundle)
+    projection = projectSession(bundle, GOLDEN_SESSION_OPTIONS)
   } catch (error) {
     fail(name, `projection threw: ${error.message}`)
     continue

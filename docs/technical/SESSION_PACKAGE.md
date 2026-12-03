@@ -77,13 +77,15 @@ validation and does not claim that it ran.
 Actual producer-adjacent validation is a gate in
 [`PATCH_STUDIO_CONFORMANCE_AND_NEUTRALITY.md`](../ecosystem/PATCH_STUDIO_CONFORMANCE_AND_NEUTRALITY.md).
 
-The public `sstim` validator cannot check an exported `session.ttl` as it
-stands. Its subjects are minted under
-`https://w3id.org/sstim/implementation/bsclab/session/`, and `sstim validate`
-refuses external data minted in SSTIM's namespaces; nominating the BSC Lab
-implementation IRI is refused too (measured with `sstim` 0.4.0 on 2026-12-03,
-when SHACL itself conformed). Who should mint these identifiers is an open
-decision in [`TODO.md`](../../TODO.md); the validator's protection stays as it is.
+A package's session IRI belongs to whoever exports it: an IRI under a domain
+they control, or a `urn:uuid`, whose tracks and controls are then named by
+fragment. `projectPatch` refuses one in SSTIM's namespace
+([ADR 0074](../decisions/0074-users-data-is-never-minted-in-sstims-namespace.md)).
+Until 2026-12-03 packages were minted under
+`https://w3id.org/sstim/implementation/bsclab/session/`, and the public `sstim`
+validator refused every one of them; a package exported under a `urn:uuid` now
+passes `sstim validate session.ttl --profile full --version 0.21.0` with `sstim`
+0.4.0 (measured 2026-12-03). The validator's protection is unchanged.
 
 **A preset is still not the stimulation.** It configures an engine; what actually
 reaches the target is `sstim:StimulusSpecification`

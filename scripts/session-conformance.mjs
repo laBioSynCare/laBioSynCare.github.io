@@ -57,7 +57,7 @@ const TYPES = {
 }
 
 const PACKAGE_OPTIONS = {
-  sessionIri: 'https://w3id.org/sstim/implementation/bsclab/session/conformance-1',
+  sessionIri: 'urn:uuid:9a4d2f71-5c3e-4b8a-a6d0-1e7f3c2b5d94',
   created: '2026-07-31T00:00:00Z',
   bscLabCommit: 'conformance-harness',
   sstimRelease: '0.11.0',

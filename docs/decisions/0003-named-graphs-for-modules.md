@@ -1,6 +1,8 @@
 # ADR 0003 — Named graphs for runtime module isolation
 
-**Status:** Accepted — 2026-04
+**Status:** Accepted — 2026-04 · The user-annotation graph pattern below was
+replaced on 2026-12-03 by [ADR 0074](0074-users-data-is-never-minted-in-sstims-namespace.md):
+annotation graphs are named by `urn:uuid`, never in SSTIM's namespace.
 
 ## Context
 

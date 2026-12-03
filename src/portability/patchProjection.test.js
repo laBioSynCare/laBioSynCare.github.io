@@ -183,7 +183,7 @@ describe('the mapping table is grounded in the ontology', () => {
 // ── projection behaviour ────────────────────────────────────────────────────
 
 const OPTIONS = {
-  sessionIri: 'https://w3id.org/sstim/implementation/bsclab/session/test-1',
+  sessionIri: 'https://example.org/sessions/test-1',
   created: '2026-07-31T00:00:00Z',
 }
 
@@ -387,5 +387,41 @@ describe('nothing private travels', () => {
     expect(all).not.toMatch(/local-device/)
     expect(all).not.toMatch(/AIza[0-9A-Za-z_-]{20,}/)
     expect(all).not.toMatch(/\buid\b/i)
+  })
+})
+
+describe('who mints the exported identifiers (ADR 0074)', () => {
+  const subjects = (turtle) =>
+    new Set(new Parser().parse(turtle).filter((q) => q.subject.termType === 'NamedNode').map((q) => q.subject.value))
+
+  it('refuses a session IRI in SSTIM\'s namespace, under any path', () => {
+    for (const sessionIri of [
+      'https://w3id.org/sstim/implementation/bsclab/session/x',
+      'https://w3id.org/sstim/session/x',
+      'https://w3id.org/sstim#x',
+    ]) {
+      expect(() => projectPatch(sample(), { ...OPTIONS, sessionIri })).toThrow(/ADR 0074/)
+    }
+  })
+
+  it('refuses a relative or fragment session IRI', () => {
+    for (const sessionIri of ['sessions/x', 'https://example.org/s#x']) {
+      expect(() => projectPatch(sample(), { ...OPTIONS, sessionIri })).toThrow(/absolute sessionIri/)
+    }
+  })
+
+  it('names the parts of a urn:uuid session by fragment, and nothing in SSTIM\'s namespace', () => {
+    const sessionIri = 'urn:uuid:3b9f6c2e-8d41-4a7e-b0c5-6e2f1a9d7c48'
+    const minted = subjects(projectPatch(sample(), { ...OPTIONS, sessionIri }).turtle)
+    expect(minted.has(sessionIri)).toBe(true)
+    expect([...minted].some((s) => s.startsWith(`${sessionIri}#track-`))).toBe(true)
+    expect([...minted].some((s) => s.startsWith(`${sessionIri}#control-`))).toBe(true)
+    for (const s of minted) expect(s.startsWith('https://w3id.org/sstim')).toBe(false)
+  })
+
+  it('keeps path-shaped parts under a hierarchical session IRI', () => {
+    const minted = subjects(projectPatch(sample(), OPTIONS).turtle)
+    expect(minted.has(`${OPTIONS.sessionIri}/track/audioTracks-1`)).toBe(true)
+    expect(minted.has(`${OPTIONS.sessionIri}/control/1`)).toBe(true)
   })
 })

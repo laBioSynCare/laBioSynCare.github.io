@@ -19,7 +19,7 @@
 
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { GOLDEN_SESSIONS } from '../src/session/fixtures/goldenSessions.js'
+import { GOLDEN_SESSIONS, GOLDEN_SESSION_OPTIONS } from '../src/session/fixtures/goldenSessions.js'
 import { projectSession, sessionToTurtle } from '../src/session/sessionProjection.js'
 
 const outputDir = process.argv[2]
@@ -58,7 +58,7 @@ const edgeCases = {
 let count = 0
 for (const [name, bundle] of [...Object.entries(GOLDEN_SESSIONS), ...Object.entries(edgeCases)]) {
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-  const { quads } = projectSession(bundle)
+  const { quads } = projectSession(bundle, GOLDEN_SESSION_OPTIONS)
   writeFileSync(join(outputDir, `${slug}.ttl`), await sessionToTurtle(quads), 'utf8')
   count += 1
 }

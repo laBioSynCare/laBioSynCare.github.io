@@ -28,7 +28,7 @@
 
 import { DataFactory, Writer } from 'n3'
 import {
-  SSTIM, SSTIM_V, RDF, RDFS, DCT, XSD, PROV, BSCLAB_SESSION, BSCLAB_IRI, PREFIXES,
+  SSTIM, SSTIM_V, RDF, RDFS, DCT, XSD, PROV, BSCLAB_IRI, PREFIXES, isSstimIri,
 } from '../rdf/namespaces.js'
 import { leafPointers } from './sessionContract.js'
 
@@ -230,13 +230,26 @@ const SCALAR_PROPERTIES = {
  * Project a bundle.
  *
  * @param {object} bundle a document conforming to static/schemas/session.schema.json
- * @param {{ trackIri?: (localId: string) => string }} [options]
- *        `trackIri` resolves a disabled track's local id to the IRI its own
- *        configuration projection used. Without it the disabled-track list is
- *        withheld rather than pointed at IRIs this graph does not define.
+ * @param {{ base: string, curated?: boolean,
+ *           trackIri?: (localId: string) => string }} options
+ *        `base` is the IRI the bundle's local ids are resolved against, chosen
+ *        by whoever holds the record; it ends in '/' or '#'. A base in SSTIM's
+ *        namespace is refused unless `curated` is true, because only curated
+ *        records, such as the golden reference sessions, are minted there
+ *        (ADR 0074). `trackIri` resolves a disabled track's local id to the IRI
+ *        its own configuration projection used. Without it the disabled-track
+ *        list is withheld rather than pointed at IRIs this graph does not define.
  * @returns {{ quads: import('n3').Quad[], report: object }}
  */
 export function projectSession(bundle, options = {}) {
+  const { base } = options
+  if (typeof base !== 'string' || !/^[a-z][a-z0-9+.-]*:\S*[/#]$/i.test(base)) {
+    throw new Error('projectSession needs the base IRI of whoever holds the record, ending in "/" or "#".')
+  }
+  if (isSstimIri(base) && options.curated !== true) {
+    throw new Error(`Refusing to mint session records under SSTIM's namespace (${base}): only curated records belong there (ADR 0074).`)
+  }
+  const local = (id) => namedNode(`${base}${id}`)
   if (bundle?.model !== 'bsc-lab-session-bundle-1') {
     throw new Error(`Unsupported session bundle model "${bundle?.model}".`)
   }
@@ -264,8 +277,8 @@ export function projectSession(bundle, options = {}) {
 
   const spec = bundle.specification
   const inst = bundle.instance
-  const specNode = BSCLAB_SESSION(spec.id)
-  const instNode = BSCLAB_SESSION(inst.id)
+  const specNode = local(spec.id)
+  const instNode = local(inst.id)
   const sourceNode = namedNode(spec.source.ref)
 
   // ── The source configuration ───────────────────────────────────────────────
@@ -434,7 +447,7 @@ export function projectSession(bundle, options = {}) {
       return
     }
 
-    const node = BSCLAB_SESSION(event.id)
+    const node = local(event.id)
     add(node, a, SSTIM('SessionEvent'))
     add(node, SSTIM('hasEventType'), SSTIM_V(concept))
     add(node, SSTIM('sessionClockOffsetSeconds'), dec(event.offsetSeconds))
@@ -481,7 +494,7 @@ export function projectSession(bundle, options = {}) {
       return
     }
 
-    const reportNode = BSCLAB_SESSION(report.id)
+    const reportNode = local(report.id)
     add(reportNode, a, SSTIM('SelfReport'))
     add(reportNode, RDFS('label'), en(`Report ${report.id}`))
     add(reportNode, SSTIM('hasReportPhase'), SSTIM_V(concept))
@@ -502,7 +515,7 @@ export function projectSession(bundle, options = {}) {
     }
 
     // ── Instrument ──
-    const instrumentNode = BSCLAB_SESSION(`${report.id}-instrument`)
+    const instrumentNode = local(`${report.id}-instrument`)
     add(instrumentNode, a, SSTIM('ObservationInstrument'))
     add(instrumentNode, RDFS('label'), en(`${report.instrument.id} ${report.instrument.version}`))
     add(instrumentNode, DCT('identifier'), literal(report.instrument.id, XSD('string')))
@@ -534,7 +547,7 @@ export function projectSession(bundle, options = {}) {
         dropTree(`${base}/statedGoal`, report.statedGoal,
           'A supplied goal is withheld with its text: free text stays out of exports by default because it can carry identifying information, and an answer projected without its answer would claim the participant said nothing. sstim:observedTextValue carries it when the caller passes includeFreeText and the governing privacy profile permits it.')
       } else {
-        const goalNode = BSCLAB_SESSION(`${report.id}-item-stated-goal`)
+        const goalNode = local(`${report.id}-item-stated-goal`)
         add(goalNode, a, SSTIM('ParticipantObservation'))
         add(goalNode, SSTIM('hasObservationRole'), SSTIM_V('roleStatedGoal'))
         add(goalNode, SSTIM('hasResponseState'), declaredConcept(RESPONSE_STATE_CONCEPTS, report.statedGoal.responseState, 'response state'))
@@ -582,7 +595,7 @@ export function projectSession(bundle, options = {}) {
       return
     }
 
-    const node = BSCLAB_SESSION(item.id)
+    const node = local(item.id)
     add(node, a, SSTIM('ParticipantObservation'))
     add(node, SSTIM('hasObservationRole'), SSTIM_V(role))
     add(node, SSTIM('hasResponseState'), declaredConcept(RESPONSE_STATE_CONCEPTS, item.responseState, 'response state'))
@@ -653,7 +666,7 @@ export function projectSession(bundle, options = {}) {
 
   function projectUnwantedExperiences(report, base, reportNode) {
     const block = report.unwantedExperiences
-    const node = BSCLAB_SESSION(`${report.id}-item-unwanted-experience-report`)
+    const node = local(`${report.id}-item-unwanted-experience-report`)
 
     // The asking is itself an observation. That is what keeps "asked, none
     // reported" distinct from "never asked" and from "declined" — an empty
@@ -679,7 +692,7 @@ export function projectSession(bundle, options = {}) {
       return
     }
 
-    const node = BSCLAB_SESSION(record.id)
+    const node = local(record.id)
     add(node, a, SSTIM('UnwantedExperienceObservation'))
     add(node, SSTIM('hasExperienceCategory'), SSTIM_V(category))
     add(node, SSTIM('hasReportedSeverity'), declaredConcept(SEVERITY_CONCEPTS, record.participantReportedSeverity, 'reported severity'))

@@ -7,7 +7,8 @@
 // the implementations only decide *where* records are kept.
 
 import { DataFactory, Writer } from 'n3'
-import { BSCLAB_ANNOTATION, DCT, OA, PREFIXES, PROV, RDF, XSD } from '../namespaces.js'
+import { DCT, OA, PREFIXES, PROV, RDF, XSD } from '../namespaces.js'
+import { userDataIri } from '../userDataIri.js'
 
 const { literal, namedNode, quad } = DataFactory
 
@@ -38,8 +39,8 @@ export function safeMotivation(value) {
 }
 
 // RDF exports never carry the Firebase authentication ID. Agent and graph
-// IRIs use a deterministic SHA-256-derived pseudonym instead: stable enough
-// for attribution across exports, but not an authentication identifier.
+// identifiers derive from a deterministic SHA-256 pseudonym instead: stable
+// enough for attribution across exports, but not an authentication identifier.
 // Linking a pseudonym to a public identity requires explicit consent and is
 // deliberately not implemented here.
 //
@@ -65,24 +66,44 @@ function dateTimeLiteral(value) {
   return literal(value, XSD('dateTime'))
 }
 
+// Annotations are their authors' data, so none of their identifiers is minted
+// in SSTIM's namespace (ADR 0074): each is a name-based urn:uuid, the same on
+// every deployment. Before ADR 0074 they were minted under
+// https://w3id.org/sstim/implementation/bsclab/annotation/ and .../user/.
+//
+// The graph holding every public note, wherever it was written. Equal to
+// userDataIri('public-annotation-graph', 'public'); a test holds them together.
+export const PUBLIC_ANNOTATION_GRAPH_IRI = 'urn:uuid:79336999-a6f7-8508-bbbe-f34e421628f4'
+
 /** Project annotation records into quads, public ones into the shared graph. */
 export async function annotationsToQuads(annotations) {
-  const publicGraph = namedNode('https://w3id.org/sstim/implementation/bsclab/annotation/public')
-  const pseudonyms = new Map()
+  const publicGraph = namedNode(PUBLIC_ANNOTATION_GRAPH_IRI)
+  // Per owner: the pseudonymous agent and the graph of that owner's private notes.
+  const owners = new Map()
   for (const annotation of annotations) {
-    if (!pseudonyms.has(annotation.userId)) {
-      pseudonyms.set(annotation.userId, await pseudonymFor(annotation.userId))
+    if (!owners.has(annotation.userId)) {
+      const pseudonym = await pseudonymFor(annotation.userId)
+      owners.set(annotation.userId, {
+        agent: namedNode(await userDataIri('agent', pseudonym)),
+        privateGraph: namedNode(await userDataIri('private-annotation-graph', pseudonym)),
+      })
+    }
+  }
+  const nodes = new Map()
+  for (const annotation of annotations) {
+    if (!nodes.has(annotation.id)) {
+      nodes.set(annotation.id, namedNode(await userDataIri('annotation', String(annotation.id))))
     }
   }
 
   return annotations.flatMap((annotation) => {
-    const ownerSegment = pseudonyms.get(annotation.userId)
-    const annotationNode = BSCLAB_ANNOTATION(`${ownerSegment}/${annotation.id}`)
-    const actor = namedNode(`https://w3id.org/sstim/implementation/bsclab/user/${ownerSegment}`)
+    const owner = owners.get(annotation.userId)
+    const annotationNode = nodes.get(annotation.id)
+    const actor = owner.agent
     // Fail closed: only an explicit 'public' reaches the public graph.
     const graph = safeVisibility(annotation.visibility) === 'public'
       ? publicGraph
-      : BSCLAB_ANNOTATION(ownerSegment)
+      : owner.privateGraph
     const quads = [
       quad(annotationNode, RDF('type'), OA('Annotation'), graph),
       quad(annotationNode, OA('hasTarget'), namedNode(annotation.targetIri), graph),

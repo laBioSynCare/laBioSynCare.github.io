@@ -51,8 +51,6 @@ export const BSC_SH = ns('https://w3id.org/sstim/framework/bsc/shapes#')
 export const BIOSYNCARE = ns('https://w3id.org/sstim/implementation/biosyncare/')
 export const BIOSYNCARE_PRESET = ns('https://w3id.org/sstim/implementation/biosyncare/preset/')
 export const BIOSYNCARE_EVIDENCE = ns('https://w3id.org/sstim/implementation/biosyncare/evidence/')
-export const BIOSYNCARE_SESSION = ns('https://w3id.org/sstim/implementation/biosyncare/session/')
-export const BIOSYNCARE_ANNOTATION = ns('https://w3id.org/sstim/implementation/biosyncare/annotation/')
 export const BSCLAB = ns('https://w3id.org/sstim/implementation/bsclab/')
 // Committed public records in bsclab-preset, -protocol, -experiment and
 // -evidence, and in sstim-ref, resolve at w3id.org by one pattern per family
@@ -62,8 +60,23 @@ export const BSCLAB_PRESET = ns('https://w3id.org/sstim/implementation/bsclab/pr
 export const BSCLAB_PROTOCOL = ns('https://w3id.org/sstim/implementation/bsclab/protocol/')
 export const BSCLAB_EXPERIMENT = ns('https://w3id.org/sstim/implementation/bsclab/experiment/')
 export const BSCLAB_EVIDENCE = ns('https://w3id.org/sstim/implementation/bsclab/evidence/')
+// Curated reference sessions only, such as the golden fixtures. A session a
+// user records or exports is never minted here, nor is any other user data
+// (ADR 0074): see isSstimIri below and src/rdf/userDataIri.js.
 export const BSCLAB_SESSION = ns('https://w3id.org/sstim/implementation/bsclab/session/')
-export const BSCLAB_ANNOTATION = ns('https://w3id.org/sstim/implementation/bsclab/annotation/')
+
+/** The root of every identifier SSTIM's curator publishes. */
+export const SSTIM_ROOT = 'https://w3id.org/sstim'
+
+/**
+ * Whether an IRI sits in SSTIM's namespace, where only curated records may be
+ * minted (ADR 0074). The validator refuses external data minted there; this
+ * lets producers refuse it before it is written.
+ */
+export function isSstimIri(iri) {
+  return typeof iri === 'string'
+    && (iri === SSTIM_ROOT || iri.startsWith(`${SSTIM_ROOT}/`) || iri.startsWith(`${SSTIM_ROOT}#`))
+}
 
 // ── W3C vocabularies ─────────────────────────────────────────────────────────
 export const RDF  = ns('http://www.w3.org/1999/02/22-rdf-syntax-ns#')
@@ -126,15 +139,12 @@ export const PREFIXES = {
   'biosyncare': 'https://w3id.org/sstim/implementation/biosyncare/',
   'biosyncare-preset': 'https://w3id.org/sstim/implementation/biosyncare/preset/',
   'biosyncare-evidence': 'https://w3id.org/sstim/implementation/biosyncare/evidence/',
-  'biosyncare-session': 'https://w3id.org/sstim/implementation/biosyncare/session/',
-  'biosyncare-annotation': 'https://w3id.org/sstim/implementation/biosyncare/annotation/',
   'bsclab': 'https://w3id.org/sstim/implementation/bsclab/',
   'bsclab-preset': 'https://w3id.org/sstim/implementation/bsclab/preset/',
   'bsclab-protocol': 'https://w3id.org/sstim/implementation/bsclab/protocol/',
   'bsclab-experiment': 'https://w3id.org/sstim/implementation/bsclab/experiment/',
   'bsclab-evidence': 'https://w3id.org/sstim/implementation/bsclab/evidence/',
   'bsclab-session': 'https://w3id.org/sstim/implementation/bsclab/session/',
-  'bsclab-annotation': 'https://w3id.org/sstim/implementation/bsclab/annotation/',
   'rdf':      'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
   'rdfs':     'http://www.w3.org/2000/01/rdf-schema#',
   'owl':      'http://www.w3.org/2002/07/owl#',

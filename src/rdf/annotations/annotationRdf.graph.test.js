@@ -18,10 +18,11 @@
  */
 
 import { describe, expect, it } from 'vitest'
-import { annotationsToQuads, safeVisibility } from './annotationRdf.js'
+import { PUBLIC_ANNOTATION_GRAPH_IRI, annotationsToQuads, safeVisibility } from './annotationRdf.js'
+import { userDataIri } from '../userDataIri.js'
 
-const PUBLIC_GRAPH = 'https://w3id.org/sstim/implementation/bsclab/annotation/public'
-const ANNOTATION_BASE = 'https://w3id.org/sstim/implementation/bsclab/annotation/'
+const PUBLIC_GRAPH = PUBLIC_ANNOTATION_GRAPH_IRI
+const UUID_URN = /^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
 const record = (overrides = {}) => ({
   id: 'a1',
@@ -50,7 +51,7 @@ describe('annotation RDF — the named-graph invariant', () => {
       // malformed term.
       expect(q.graph.termType).not.toBe('DefaultGraph')
       expect(q.graph.value).not.toBe('')
-      expect(q.graph.value.startsWith(ANNOTATION_BASE)).toBe(true)
+      expect(q.graph.value).toMatch(UUID_URN)
     }
   })
 
@@ -107,5 +108,43 @@ describe('annotation RDF — the named-graph invariant', () => {
         expect(term.value).not.toContain(userId)
       }
     }
+  })
+})
+
+describe('annotation RDF: nothing minted in SSTIM\'s namespace (ADR 0074)', () => {
+  it('names every annotation, agent and graph with a name-based urn:uuid', async () => {
+    const quads = await annotationsToQuads([
+      record(),
+      record({ id: 'a2', visibility: 'public' }),
+      record({ id: 'a3', userId: undefined, visibility: 'public' }),
+    ])
+    for (const q of quads) {
+      expect(q.subject.value).toMatch(UUID_URN)
+      expect(q.graph.value).toMatch(UUID_URN)
+      if (q.predicate.value === 'http://www.w3.org/ns/prov#wasAttributedTo') {
+        expect(q.object.value).toMatch(UUID_URN)
+      }
+      // Only the annotated target and vocabulary terms may be SSTIM IRIs.
+      for (const term of [q.subject, q.graph]) {
+        expect(term.value.startsWith('https://w3id.org/sstim')).toBe(false)
+      }
+    }
+  })
+
+  it('keeps the published public graph identifier equal to its derivation', async () => {
+    expect(PUBLIC_ANNOTATION_GRAPH_IRI)
+      .toBe(await userDataIri('public-annotation-graph', 'public'))
+  })
+
+  it('gives one annotation one identifier, whoever views it', async () => {
+    const [mine] = await annotationsToQuads([record({ id: 'shared-1', visibility: 'public' })])
+    const [seen] = await annotationsToQuads([record({ id: 'shared-1', userId: undefined, visibility: 'public' })])
+    expect(mine.subject.value).toBe(seen.subject.value)
+  })
+
+  it('keeps kinds apart, so an annotation and an agent never share an identifier', async () => {
+    expect(await userDataIri('annotation', 'x')).not.toBe(await userDataIri('agent', 'x'))
+    expect(await userDataIri('annotation', 'x')).toBe(await userDataIri('annotation', 'x'))
+    await expect(userDataIri('annotation', '')).rejects.toThrow()
   })
 })

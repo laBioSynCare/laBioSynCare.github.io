@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { Parser, Store } from 'n3'
-import { CONCEPT_TABLES, projectSession, sessionToTurtle } from './sessionProjection.js'
+import { CONCEPT_TABLES, projectSession as projectWithBase, sessionToTurtle } from './sessionProjection.js'
 import { SESSION_SCHEMA, canonicalJson, leafPointers } from './sessionContract.js'
-import { GOLDEN_SESSIONS } from './fixtures/goldenSessions.js'
+import { GOLDEN_SESSIONS, GOLDEN_SESSION_OPTIONS } from './fixtures/goldenSessions.js'
+
+// Every bundle here is a curated golden fixture, projected as one (ADR 0074).
+const projectSession = (bundle, options = {}) =>
+  projectWithBase(bundle, { ...GOLDEN_SESSION_OPTIONS, ...options })
 
 const SSTIM = 'https://w3id.org/sstim#'
 const SSTIM_V = 'https://w3id.org/sstim/vocab#'
@@ -461,6 +465,33 @@ describe('round trip', () => {
     for (const bundle of Object.values(GOLDEN_SESSIONS)) {
       const offsets = bundle.events.map((e) => e.offsetSeconds)
       expect([...offsets].sort((x, y) => x - y)).toEqual(offsets)
+    }
+  })
+})
+
+describe('who mints the identifiers (ADR 0074)', () => {
+  const helpful = GOLDEN_SESSIONS[Object.keys(GOLDEN_SESSIONS)[0]]
+
+  it('refuses to guess a base', () => {
+    expect(() => projectWithBase(helpful)).toThrow(/base IRI of whoever holds the record/)
+    expect(() => projectWithBase(helpful, { base: 'https://example.org/sessions' })).toThrow(/ending in/)
+  })
+
+  it('refuses SSTIM\'s namespace unless the records are curated', () => {
+    const base = GOLDEN_SESSION_OPTIONS.base
+    expect(() => projectWithBase(helpful, { base })).toThrow(/only curated records/)
+    expect(() => projectWithBase(helpful, { base: 'https://w3id.org/sstim/session/' })).toThrow(/only curated records/)
+    expect(() => projectWithBase(helpful, { base, curated: true })).not.toThrow()
+  })
+
+  it('mints every record under the holder\'s base, outside SSTIM\'s namespace', () => {
+    const base = 'urn:uuid:0f6a1e3c-2b7d-4c1a-9e8f-3d2c1b0a9f8e#'
+    const { quads } = projectWithBase(helpful, { base })
+    const minted = new Set(quads.filter((q) => q.subject.termType === 'NamedNode').map((q) => q.subject.value))
+    expect(minted.size).toBeGreaterThan(1)
+    for (const subject of minted) {
+      if (subject === helpful.specification.source.ref) continue
+      expect(subject.startsWith(base)).toBe(true)
     }
   })
 })

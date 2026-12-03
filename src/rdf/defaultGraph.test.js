@@ -13,6 +13,7 @@ import { DataFactory } from 'n3'
 import { AUTHORITATIVE_GRAPH_IRIS, INSTANCE_SOURCES, ONTOLOGY_SOURCES, mergeStores, parseIntoStore } from './loader.js'
 import { select } from './query.js'
 import { ECOSYSTEM_AGENTS_GRAPH_IRI } from './namespaces.js'
+import { PUBLIC_ANNOTATION_GRAPH_IRI } from './annotations/annotationRdf.js'
 
 const { namedNode, literal, quad } = DataFactory
 const ROOT = new URL('../../', import.meta.url)
@@ -21,7 +22,7 @@ const RDFS_LABEL = namedNode('http://www.w3.org/2000/01/rdf-schema#label')
 const SKOS_PREF = namedNode('http://www.w3.org/2004/02/skos/core#prefLabel')
 const SKOS_NARROWER = namedNode('http://www.w3.org/2004/02/skos/core#narrower')
 const SSTIM = (local) => namedNode(`https://w3id.org/sstim#${local}`)
-const ANNOTATION_GRAPH = 'https://w3id.org/sstim/implementation/bsclab/annotation/public'
+const ANNOTATION_GRAPH = PUBLIC_ANNOTATION_GRAPH_IRI
 
 function claudeQuery(name) {
   const text = readFileSync(new URL('CLAUDE.md', ROOT), 'utf8')

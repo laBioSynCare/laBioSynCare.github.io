@@ -2,9 +2,13 @@ import { globSync, readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { DataFactory, Parser, Store } from 'n3'
 import SHACLValidator from 'rdf-validate-shacl'
-import { CONCEPT_TABLES, projectSession } from './sessionProjection.js'
-import { GOLDEN_SESSIONS } from './fixtures/goldenSessions.js'
+import { CONCEPT_TABLES, projectSession as projectWithBase } from './sessionProjection.js'
+import { GOLDEN_SESSIONS, GOLDEN_SESSION_OPTIONS } from './fixtures/goldenSessions.js'
 import { openSession } from './sessionRecorder.js'
+
+// Every bundle here is a curated golden fixture, projected as one (ADR 0074).
+const projectSession = (bundle, options = {}) =>
+  projectWithBase(bundle, { ...GOLDEN_SESSION_OPTIONS, ...options })
 
 // Gate P0-B, second half: the RDF projection of every golden session validates.
 //
