@@ -147,7 +147,60 @@ describe('round-trip: the patch survives exactly', () => {
   })
 })
 
+async function rehashPackage(outer) {
+  const bytes = new TextEncoder().encode(canonical(outer.files))
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes)
+  outer.checksum = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+  return JSON.stringify(outer)
+}
+
 describe('a malformed package fails before anything is applied', () => {
+
+  it.each([
+    ['missing checksums', (m) => { delete m.checksums }],
+    ['empty checksums', (m) => { m.checksums = {} }],
+    ['missing digest', (m) => { delete m.checksums['session.ttl'] }],
+    ['unexpected digest', (m) => { m.checksums['unknown'] = '0'.repeat(64) }],
+    ['malformed digest', (m) => { m.checksums['session.ttl'] = 'not-a-digest' }],
+  ])('rejects %s even with a valid outer checksum', async (_label, mutate) => {
+    const outer = JSON.parse(await serialiseSessionPackage(sample(), OPTIONS))
+    const manifest = JSON.parse(outer.files['manifest.json'])
+    mutate(manifest)
+    outer.files['manifest.json'] = canonical(manifest)
+    await expect(parseSessionPackage(await rehashPackage(outer)))
+      .rejects.toThrow(/invalid checksum inventory/)
+  })
+
+  it.each([
+    ['missing inventory', (m) => { delete m.files }],
+    ['duplicate entry', (m) => { m.files[0] = m.files[1] }],
+    ['unexpected entry', (m) => { m.files[0] = 'unknown' }],
+  ])('rejects %s even with a valid outer checksum', async (_label, mutate) => {
+    const outer = JSON.parse(await serialiseSessionPackage(sample(), OPTIONS))
+    const manifest = JSON.parse(outer.files['manifest.json'])
+    mutate(manifest)
+    outer.files['manifest.json'] = canonical(manifest)
+    await expect(parseSessionPackage(await rehashPackage(outer)))
+      .rejects.toThrow(/invalid file inventory/)
+  })
+
+  it('rejects extra files even with a valid outer checksum', async () => {
+    const outer = JSON.parse(await serialiseSessionPackage(sample(), OPTIONS))
+    outer.files['unknown.txt'] = 'unexpected content'
+    await expect(parseSessionPackage(await rehashPackage(outer)))
+      .rejects.toThrow(/unexpected files/)
+  })
+
+  it('rejects modified payload with its digest omitted and outer hash repaired', async () => {
+    const outer = JSON.parse(await serialiseSessionPackage(sample(), OPTIONS))
+    outer.files['session.ttl'] += '\n# changed\n'
+    const manifest = JSON.parse(outer.files['manifest.json'])
+    delete manifest.checksums['session.ttl']
+    outer.files['manifest.json'] = canonical(manifest)
+    await expect(parseSessionPackage(await rehashPackage(outer)))
+      .rejects.toThrow(/invalid checksum inventory/)
+  })
+
   it('rejects a foreign model', async () => {
     await expect(parseSessionPackage(JSON.stringify({ model: 'something-else', files: {} })))
       .rejects.toThrow(/Unsupported package model/)
