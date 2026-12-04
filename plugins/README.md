@@ -8,7 +8,7 @@ None of them can change canonical RDF.
 
 | Folder | Host | MCP server | Distributed through | Verified state and candidate |
 |---|---|---|---|---|
-| [`chatgpt-remote/`](chatgpt-remote/) | ChatGPT (OpenAI "With MCP" plugin) | Hosted endpoint, four public tools | ChatGPT's plugin directory, as SSTIM Reference | 0.2.0 public. The 0.2.1 draft has a skill check error (4 December 2026). [Submission record](../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md) |
+| [`chatgpt-remote/`](chatgpt-remote/) | ChatGPT (OpenAI "With MCP" plugin) | Hosted endpoint, four public tools | ChatGPT's plugin directory, as SSTIM Reference | 0.2.0 public. The 0.2.1 and 0.2.2 drafts show the same skill check error (4 December 2026). [Submission record](../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md) |
 | [`claude/sstim-reference/`](claude/sstim-reference/) | Claude and Claude Code | Hosted endpoint, four public tools | Anthropic directory submission and this repository's Claude Code marketplace as `sstim-reference@sstim` | 0.2.1 in the SSTIM marketplace. Its Anthropic review request awaits portal confirmation. [Submission record](../docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md) |
 | [`claude-code/sstim/`](claude-code/sstim/) | Claude Code | `npx --yes @sstim/mcp@latest`, ten tools | This repository's marketplace as `sstim-sensory-reference@sstim` | 0.2.0 adds validation and release-comparison guidance |
 | [`sstim/`](sstim/) | Agent Plugins 1.0 hosts: VS Code, Copilot CLI, the Copilot app | `npx --yes @sstim/mcp@latest`, ten tools | In VS Code, **Chat: Install Plugin from Source** with this folder's path in a copy of the repository | 0.2.0 is available from source and uses the same skill as the local Claude Code plugin |

@@ -2,12 +2,19 @@
 
 **Status as of 4 December 2026.** The publisher's OpenAI Platform dashboard
 shows SSTIM Reference **0.2.0** as publicly visible with MCP configured.
-The **0.2.1 draft** shows no metadata findings and a skill check error for
-`sstim-sensory-reference` with the message "Activity task failed". The
-dashboard screenshot gives no further cause. The candidate ZIP passed its
-five local tests, and all four hosted tools answered the live smoke test.
-OpenAI requires the skill scan to finish successfully before submission.
-[OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission#check-skills)
+The **0.2.1 and 0.2.2 drafts** both show no metadata findings and a skill
+check error for `sstim-sensory-reference`. The detail panel says
+"Activity task failed" and "No completed findings are available for this
+skill." Version 0.2.2 changed only the manifest version. The screenshots
+show the same draft ID in the dashboard URL for both versions, so they
+cannot establish whether the second upload started a separate scan.
+
+The package passed its five local tests, and all four hosted tools answered
+the live smoke test. OpenAI requires the skill scan to finish successfully
+before submission. The review guide directs publishers to Support with the
+plugin ID when the documentation cannot resolve a check failure.
+[OpenAI skill checks](https://developers.openai.com/plugins/deploy/submission#check-skills)
+· [OpenAI review support](https://developers.openai.com/plugins/deploy/app-review#getting-help)
 
 **Version 0.2.1 is the release candidate.** The listing starts with questions
 about two kinds of beats and how Alpha connects to more specific terms. The
@@ -57,6 +64,10 @@ The 4 December 0.2.1 archive is 7,378 bytes with sha256
 Its four payload files match the source, and the live hosted tool returned all
 three narrower Alpha records in the updated review case. ZIP timestamps vary
 between builds. Compare the four payload files to verify a rebuild.
+
+The 0.2.2 retry archive is 7,378 bytes with sha256
+`2cf7d632cf69d6e97e7181e021e7473766f1d014e7c989e41bf5ecff48aafc7d`.
+Its skill, MCP configuration and icon match 0.2.1 byte for byte.
 
 ## Original 0.1.0 publication
 

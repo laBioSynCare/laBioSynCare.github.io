@@ -3,8 +3,9 @@
 This standalone portable plugin is OpenAI's **With MCP** ZIP upload of SSTIM Reference. Its transport is the read-only HTTPS endpoint deployed from `services/sstim-mcp-remote/`.
 
 The publisher's dashboard showed **SSTIM Reference 0.2.0** as public on
-4 December 2026. The 0.2.1 draft has a skill check error. Its source adds
-plain-language starter questions, published links you can follow or count,
+4 December 2026. The 0.2.1 draft and 0.2.2 retry show the same skill check
+error. The 0.2.1 source adds plain-language starter questions, published
+links you can follow or count,
 and updated Portuguese, Spanish and Italian listing translations. The skill
 also covers release comparisons and drafting Turtle for validation in the
 SSTIM clients. It uses the hosted server's four public tools.
