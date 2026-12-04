@@ -16,7 +16,13 @@ plugin ID when the documentation cannot resolve a check failure.
 [OpenAI skill checks](https://developers.openai.com/plugins/deploy/submission#check-skills)
 · [OpenAI review support](https://developers.openai.com/plugins/deploy/app-review#getting-help)
 
-**Version 0.2.1 is the release candidate.** The listing starts with questions
+**Version 0.2.3 is prepared for a fresh skill scan.** It uses a shorter skill
+with explicit instructions for looking up terms, counting direct links and
+comparing releases. The validated Turtle example is included. Only the skill
+and manifest version differ from 0.2.2, so the listing and review cases stay
+the same across the retry. Support has the earlier failure report.
+
+**The 0.2.1 update.** The listing starts with questions
 about two kinds of beats and how Alpha connects to more specific terms. The
 skill shows ChatGPT how to count direct links by predicate, follow target
 records in the same release, and cite the sources. The listing translations
@@ -61,13 +67,18 @@ The 3 December candidate archive was built from `22aaf074`. It is 6,657 bytes
 with sha256 `f84d5f4e346bc27b137f429fe4c8ba291696e4f4312f0ffe54460361df2a7c03`.
 The 4 December 0.2.1 archive is 7,378 bytes with sha256
 `cb7d46e69fc84d3de49302596f716a77bfe878299e9b5e9c4357c659d8b1d3ee`.
-Its four payload files match the source, and the live hosted tool returned all
+Its four payload files match the source at `f23c19e`, and the live hosted tool returned all
 three narrower Alpha records in the updated review case. ZIP timestamps vary
 between builds. Compare the four payload files to verify a rebuild.
 
 The 0.2.2 retry archive is 7,378 bytes with sha256
 `2cf7d632cf69d6e97e7181e021e7473766f1d014e7c989e41bf5ecff48aafc7d`.
 Its skill, MCP configuration and icon match 0.2.1 byte for byte.
+
+The 0.2.3 archive is 6,388 bytes with sha256
+`68209326ff4d976825fb056b4c3cfdf6e21dddfb541c6f37da74034c6b4b1aa4`.
+The skill is 3,900 bytes, down from 6,461. Its Turtle example matches 0.2.2
+byte for byte.
 
 ## Original 0.1.0 publication
 

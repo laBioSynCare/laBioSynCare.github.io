@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sstim-reference",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "description": "Find published definitions and connections for sound, light, touch and other sensory stimuli. Cite terms and compare SSTIM releases.",
   "author": {
     "name": "SSTIM W3C Community Group",

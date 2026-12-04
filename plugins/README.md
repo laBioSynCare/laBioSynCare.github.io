@@ -44,7 +44,7 @@ directly, for example
 
 ## Two folders must not drift from what was submitted
 
-- **`chatgpt-remote/`.** Its four ZIP payloads form the 0.2.1 release candidate.
+- **`chatgpt-remote/`.** Its four ZIP payloads form the 0.2.3 candidate.
   The submission record tracks the public version, draft status and archive
   fingerprints.
 - **`claude/sstim-reference/`.** Anthropic reads this folder directly from
