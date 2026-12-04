@@ -13,7 +13,7 @@ themselves, their release history and the release procedure are in
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.4.0 is the latest version (1 December 2026) | [below](#npm-and-the-official-mcp-registry) |
 | Official MCP Registry, `io.github.w3c-cg/sstim-reference` | The hosted endpoint, nothing to install | Entry added 29 November 2026; published by the registry workflow with `-f entry=hosted` | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md#mcp-registry-entry) |
 | Hosted endpoint, `https://sstim-mcp.netlify.app/mcp` | Streamable HTTP, four knowledge tools, nothing to install, no account | Live, reports 0.3.1 | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md) |
-| ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | Last confirmed publication 0.1.0. The 0.2.1 candidate is in source. | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
+| ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | 0.2.0 public. The 0.2.1 draft has a skill check error (4 December 2026). | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
 | Anthropic plugin directory, SSTIM Reference | The hosted endpoint plus a skill | In review at the 1 December portal check | [Anthropic record](ANTHROPIC_PLUGIN_SUBMISSION.md) |
 | This repository's Claude Code marketplace | Both Claude plugins, hosted or stdio | Installable | [`plugins/`](../../plugins/README.md) |
 | mcprush.com | A listing for this repository | Claim filed 13 October; no decision recorded | [below](#mcprushcom-claim-pending) |

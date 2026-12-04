@@ -1,11 +1,13 @@
 # SSTIM: OpenAI public Plugin Directory submission
 
-Prepared 17 November 2026. **Status, seen 27 November 2026: published.** The
-OpenAI Platform's Plugins page lists SSTIM Reference with publication
-"Version 0.1.0", MCP configuration "Configured" and no review status, and
-ChatGPT's plugin directory finds it (search "sstim"; publisher Renato Fabbri,
-"Sensory science reference"). Both were seen from the publisher's own accounts;
-visibility to other accounts was not checked separately.
+**Status as of 4 December 2026.** The publisher's OpenAI Platform dashboard
+shows SSTIM Reference **0.2.0** as publicly visible with MCP configured.
+The **0.2.1 draft** shows no metadata findings and a skill check error for
+`sstim-sensory-reference` with the message "Activity task failed". The
+dashboard screenshot gives no further cause. The candidate ZIP passed its
+five local tests, and all four hosted tools answered the live smoke test.
+OpenAI requires the skill scan to finish successfully before submission.
+[OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission#check-skills)
 
 **Version 0.2.1 is the release candidate.** The listing starts with questions
 about two kinds of beats and how Alpha connects to more specific terms. The
@@ -56,9 +58,9 @@ Its four payload files match the source, and the live hosted tool returned all
 three narrower Alpha records in the updated review case. ZIP timestamps vary
 between builds. Compare the four payload files to verify a rebuild.
 
-## What OpenAI holds (version 0.1.0)
+## Original 0.1.0 publication
 
-The live listing was uploaded on 17 November 2026 as
+The original listing was uploaded on 17 November 2026 as
 `SSTIM_OpenAI_Plugin_Individual_Publisher_v2.zip` (3,963 bytes, sha256
 `39e94c0255a665bce6029b7f62854976b46a5e0614821e2f8fc9b6a73f357284`), built at
 22:18 UTC from commit `360c57a`. It holds four files, `plugin.json`, `mcp.json`,
