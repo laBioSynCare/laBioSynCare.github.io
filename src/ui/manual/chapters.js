@@ -7,7 +7,7 @@ import { ghBlob } from '../externalLinks.js'
 // IRIs or validate an untested technique by guessing.
 export const MANUAL_CHAPTERS = [
   {
-    id: 'workbench', title: 'Use the Workbench', short: 'Explore concepts, query the graph and try reference patches.',
+    id: 'workbench', title: 'Use the Workbench', short: 'Follow a term to its neighbours, compare what studies did, or explore a sound and light example.',
     audience: 'Researcher · explorer · practitioner', level: 'No installation',
     intro: 'The Workbench is SSTIM’s non-normative reference application for exploring the knowledge graph and working with audiovisual examples. You can compare published research methods, write SPARQL queries, annotate graph nodes, or author and preview patches.',
     examples: [
@@ -37,7 +37,7 @@ export const MANUAL_CHAPTERS = [
     more: [{label:'Workbench overview',href:'/about/'},{label:'Existing research examples',href:'https://github.com/w3c-cg/sstim/tree/main/examples/tools'}]
   },
   {
-    id: 'ontology', title: 'Reuse the ontology', short: 'Choose profiles, publish Turtle and retrieve versioned concepts.',
+    id: 'ontology', title: 'Reuse the ontology', short: 'See how SSTIM gives a word an exact meaning and a link you can share.',
     audience: 'Data modeller · researcher · integrator', level: 'Beginner to intermediate',
     intro: 'SSTIM supplies shared classes, properties and controlled concepts. You mint your own records under a namespace you control. The released ontology describes vocabulary; it does not validate a scientific effect.',
     examples: [
@@ -64,7 +64,7 @@ export const MANUAL_CHAPTERS = [
     more:[{label:'Compare Core and Core Plus',href:'/manual/first-example/'},{label:'Generated OWL reference',href:'/ontology/docs/'},{label:'Controlled SKOS vocabulary',href:'/ontology/docs/vocab/'}]
   },
   {
-    id:'python',title:'Python package',short:'Find terms, describe stimuli, validate RDF and write experimental session records.',
+    id:'python',title:'Python package',short:'Look up a term, follow its connections, and see what you can do with the same records in Python.',
     audience:'Laboratory · scientific Python · data pipeline',level:'Python 3.10+',
     intro:'The sstim package on PyPI provides a Python API and CLI for term lookup and release-aware SHACL validation. It also checks that the chosen profile defines your SSTIM terms and that record identifiers use your own namespace. Use Stimulus to describe what you intend to present and Session to record what happened during a run.',
     examples:[
@@ -97,11 +97,24 @@ export const MANUAL_CHAPTERS = [
        steps:['Pass multiple files of the same profile to validate with --json.', 'Review each report’s profile and release, and check its result. Handle the command’s exit code in your pipeline.'],
        language:'bash',code:'sstim validate records/*.ttl --profile core --version 0.21.0 --json > validation.json',
        links:[{label:'Python package documentation',href:ghBlob('packages/sstim/README.md')}]},
+      {title:'Audit a term before moving to a new release',goal:'Check how the definition and links for Gamma 40 Hz changed between two frozen releases before updating a glossary or study dataset.',
+       steps:['Retrieve the same term by exact identifier in both releases. Read the definition diff and check which links were added or removed.', 'Keep the earlier release with published material and review the differences before applying the newer vocabulary.'],
+       language:'python',code:`from difflib import unified_diff
+import sstim
+
+term = "sstim-v:gamma40"
+before = sstim.explain(term, release="0.20.0")
+after = sstim.explain(term, release="0.21.0")
+for line in unified_diff([before.definition or ""], [after.definition or ""],
+                         before.release, after.release, lineterm=""):
+    print(line)
+print("Added links", sorted(set(after.relationships) - set(before.relationships)))
+print("Removed links", sorted(set(before.relationships) - set(after.relationships)))`},
     ],
     more:[{label:'Python client reference',href:'https://github.com/w3c-cg/sstim/tree/main/packages/sstim'},{label:'PyPI: sstim',href:'https://pypi.org/project/sstim/'}]
   },
   {
-    id:'javascript',title:'Node and browser package',short:'Validate stimulus data and build session records in JavaScript.',
+    id:'javascript',title:'Node and browser package',short:'Make a tiny glossary or count a term’s connections with a few lines of JavaScript.',
     audience:'App developer · frontend · Node.js researcher',level:'Node.js 18+',
     intro:'@sstim/core is the JavaScript validation/session package (distinct from the @sstim/mcp executable). It checks conformance, profile containment and namespace discipline. Its Full-profile SHACL result is PARTIAL because the JavaScript validator does not evaluate sh:sparql constraints.',
     examples:[
@@ -131,7 +144,7 @@ export const MANUAL_CHAPTERS = [
     more:[{label:'npm: @sstim/core',href:'https://www.npmjs.com/package/@sstim/core'},{label:'JS client source',href:'https://github.com/w3c-cg/sstim/tree/main/packages/sstim-js'}]
   },
   {
-    id:'mcp',title:'MCP for AI assistants',short:'Connect ChatGPT, Claude, Codex and other MCP clients to released SSTIM terms and definitions.',
+    id:'mcp',title:'MCP for AI assistants',short:'Ask ChatGPT, Claude or another assistant a question and get a term link you can check.',
     audience:'AI user · coding agent · researcher',level:'Hosted or Node.js 20+ for stdio',
     intro:'The hosted, read-only SSTIM Reference server lists releases, searches terms, retrieves exact records and prepares a feedback link. The local @sstim/mcp server also compares frozen releases and validates Turtle. Its proposal tools support review through GitHub Issues, and public submission requires the operator’s explicit approval of the text and a configured credential.',
     examples:[
@@ -180,7 +193,7 @@ export const MANUAL_CHAPTERS = [
     more:[{label:'MCP setup reference',href:'https://github.com/w3c-cg/sstim/tree/main/packages/sstim-mcp'},{label:'Registry entries',href:'/manual/registries/'},{label:'npm package',href:'https://www.npmjs.com/package/@sstim/mcp'}]
   },
   {
-    id:'repository',title:'Work with the repository',short:'Run the Workbench, validate examples and contribute reproducibly.',
+    id:'repository',title:'Work with the repository',short:'Read the exact example files or suggest a correction. Run the Workbench locally when you want to make changes.',
     audience:'Contributor · maintainer · developer',level:'Git + Node + Python',
     intro:'The source repository hosts the formal ontology, developer documentation, reference Workbench, validation clients and MCP adapter. Not all repository data are canonical release artifacts; ontology edits require explicit review and release procedures.',
     examples:[

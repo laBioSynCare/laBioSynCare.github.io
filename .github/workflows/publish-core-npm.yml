@@ -46,6 +46,10 @@ jobs:
         run: npm ci
       - name: Test the client and its session builder
         run: npm test -- --run packages/sstim-js
+      - name: Check published imports and declarations
+        run: |
+          npm --prefix packages/sstim-js test
+          ./node_modules/.bin/tsc --noEmit --strict --module NodeNext packages/sstim-js/test/public-api.types.mts
       - name: Check package is not already published
         working-directory: packages/sstim-js
         run: |

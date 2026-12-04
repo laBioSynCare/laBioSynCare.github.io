@@ -1,6 +1,6 @@
 {
   "name": "@sstim/core",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Describe sensory stimuli, log experimental sessions, look up SSTIM terms, and validate RDF with SHACL in JavaScript",
   "keywords": [
     "sstim",
@@ -51,16 +51,18 @@
   ],
   "license": "Apache-2.0",
   "type": "module",
+  "types": "./src/index.d.ts",
   "exports": {
-    ".": "./src/index.js",
-    "./session": "./src/session.js",
-    "./terms": "./src/terms.js"
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
+    "./session": { "types": "./src/session.d.ts", "default": "./src/session.js" },
+    "./terms": { "types": "./src/terms.d.ts", "default": "./src/terms.js" }
   },
   "bin": {
     "sstim": "src/cli.js"
   },
   "files": [
     "src",
+    "test/smoke.mjs",
     "README.md",
     "LICENSE"
   ],
@@ -70,7 +72,11 @@
   "publishConfig": {
     "access": "public"
   },
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  },
   "dependencies": {
+    "@rdfjs/types": "^2.0.1",
     "n3": "^1.17.3",
     "rdf-validate-shacl": "^0.5.6"
   }

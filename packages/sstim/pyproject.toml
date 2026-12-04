@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sstim"
-version = "0.5.0"
+version = "0.5.1"
 description = "Describe sensory stimuli and experimental sessions, find SSTIM terms, and validate RDF with SHACL"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -10,6 +10,9 @@ the version it serves was published.
 | [`sstim-js/`](sstim-js/) | [`@sstim/core`](https://www.npmjs.com/package/@sstim/core) on npm | The same API in JavaScript. Full-profile results are `PARTIAL`, because `rdf-validate-shacl` cannot evaluate `sh:sparql` |
 | [`sstim-mcp/`](sstim-mcp/) | [`@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) on npm, and `io.github.w3c-cg/sstim` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim) | Stdio MCP server: six read-only tools (four knowledge tools, validation and release comparison) and four proposal tools, whose public submission stays off unless the operator enables it |
 
+Both npm packages ship TypeScript declarations and a small offline test to check
+the installed package with example data. Run `npm test` from the package directory.
+
 [`fixtures/`](fixtures/) holds what the clients are tested against, and is not
 published: golden session and stimulus files, the expected search rankings and
 `--json` output, and a miniature Concept Reference API that
@@ -29,10 +32,11 @@ release at run time, the latest one or the one you pin, so a new SSTIM release
 needs no package release. Republish when code changes, or when a README the
 registries show should catch up.
 
-The next npm releases are `@sstim/core` 0.3.1, with revised discovery metadata
-and usage examples, and `@sstim/mcp` 0.4.1, with revised npm and MCP Registry
-metadata and guidance by client. Both are staged for maintainer approval. The
-table records verified registry publications.
+The release candidates are `sstim` 0.5.1 with the revised README,
+`@sstim/core` 0.3.2 and `@sstim/mcp` 0.4.2 with declarations, offline package
+checks and the revised discovery metadata. These candidates supersede the
+0.3.1 and 0.4.1 npm staging artifacts from `22aaf074`. The table records verified
+registry publications.
 
 | Package | Version | Published (UTC) | What changed |
 |---|---|---|---|

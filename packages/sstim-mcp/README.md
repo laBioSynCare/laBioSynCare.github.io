@@ -10,6 +10,15 @@ See the [distribution record](https://github.com/w3c-cg/sstim/blob/main/docs/eco
 for the hosted Streamable HTTP endpoint, ChatGPT and Claude integrations, and
 both official MCP Registry entries.
 
+Try this in ChatGPT with **SSTIM Reference** or in Claude with the hosted
+connector enabled. [Setup and more prompts](https://w3c-cg.github.io/sstim/manual/mcp/)
+
+> Where do the two tones go in a binaural beat and in a monaural beat? Use
+> SSTIM Reference, give me the two term links, and tell me which release you used.
+
+For a question with a count you can check, ask for the names of the three
+narrower links listed on Alpha’s record in SSTIM 0.21.0.
+
 | Where you work | Connection | Typical task |
 |---|---|---|
 | ChatGPT | SSTIM Reference in the plugin directory | Look up terminology, retrieve sources and compare the records from two releases. |
@@ -329,6 +338,10 @@ After configuring your chosen client, ask:
 The search tools may be automatically chosen by the agent, but whether a tool
 is called depends on client settings and model behavior. You can also inspect
 the tool inventory in your host's MCP panel.
+
+The package ships a small smoke test so you can check the installed executable
+and reference client with example data. Run `npm test` from the package
+directory to check both without network access.
 
 For tests inside this repository:
 

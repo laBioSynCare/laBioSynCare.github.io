@@ -13,9 +13,10 @@
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={applicationRoute('/')}>SSTIM</a><span>/</span><span aria-current="page">Manual</span></nav>
   <header class="hero">
     <h1>Use SSTIM</h1>
-    <p class="lead">SSTIM is a living reference for sensory stimulation. Use the manual to explore how stimuli are described, compare published methods, document an experiment, or bring shared definitions into your software.</p>
+    <p class="lead">Why are binaural and monaural beats different? Can one number describe a change in both sound and light? Explore what SSTIM records about sound, sight, touch and other senses, then use those descriptions in your own work.</p>
     <div class="hero-actions">
-      <a class="primary" href={applicationRoute('/manual/first-example/')}>Try an example in your browser</a>
+      <a class="primary" href={applicationRoute('/manual/python/#term-lookup')}>Look up a term</a>
+      <a href={applicationRoute('/manual/first-example/')}>Explore sound and light</a>
       <a href={applicationRoute('/manual/tools/')}>Choose a tool</a>
       <a href={applicationRoute('/manual/registries/')}>Find or cite SSTIM</a>
     </div>
@@ -24,6 +25,11 @@
   <section class="paths" aria-labelledby="workflows-heading">
     <h2 id="workflows-heading">Start with a task</h2>
     <div class="path-list">
+      <article>
+        <h3>Follow an idea to its neighbours</h3>
+        <p>Start with “alpha”. See why a frequency range, a single frequency and a rhythm in neural activity get different entries.</p>
+        <a href={applicationRoute('/manual/ontology/#first-steps')}>Explore the Alpha entries</a>
+      </article>
       <article>
         <h3>Understand what was delivered</h3>
         <p>See how sound and light can share a signal, and how a description keeps their rates and levels clear.</p>
@@ -37,17 +43,9 @@
         <a href={applicationRoute('/manual/tools/')}>Research metadata tools</a>
       </article>
       <article>
-        <h3>Publish or integrate linked data</h3>
-        <p>Choose a profile, reuse stable identifiers, and validate data against a frozen release from your application or CI.</p>
-        <a href={applicationRoute('/manual/ontology/')}>Ontology guide</a>
-        <a href={applicationRoute('/manual/python/')}>Python</a>
-        <a href={applicationRoute('/manual/javascript/')}>JavaScript</a>
-      </article>
-      <article>
-        <h3>Give an AI assistant a reference</h3>
-        <p>Connect an MCP client to search released terms, retrieve exact identifiers and review mappings for an existing data model.</p>
+        <h3>Ask a chat assistant for a source</h3>
+        <p>Try a question about headphones and beats. Check the answer against the term links it gives you.</p>
         <a href={applicationRoute('/manual/mcp/')}>ChatGPT, Claude and other MCP clients</a>
-        <a href={applicationRoute('/agents/')}>Agent contribution guide</a>
       </article>
     </div>
   </section>

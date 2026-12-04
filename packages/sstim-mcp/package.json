@@ -1,6 +1,6 @@
 {
   "name": "@sstim/mcp",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "mcpName": "io.github.w3c-cg/sstim",
   "description": "MCP server for SSTIM sensory science terms, mappings, release comparisons, and RDF validation",
   "keywords": [
@@ -58,22 +58,27 @@
     "sstim-mcp": "server.mjs"
   },
   "exports": {
-    "./client": "./client.mjs"
+    "./client": { "types": "./client.d.mts", "default": "./client.mjs" }
   },
   "files": [
     "server.mjs",
     "client.mjs",
+    "client.d.mts",
     "contribution.mjs",
     "README.md",
     "LICENSE",
     "server.json",
-    "examples"
+    "examples",
+    "test/smoke.mjs"
   ],
   "engines": {
     "node": ">=20"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/smoke.mjs"
   },
   "optionalDependencies": {
     "@sstim/core": "^0.3.0"

@@ -3,11 +3,11 @@
 This standalone portable plugin is OpenAI's **With MCP** ZIP upload of SSTIM Reference. Its transport is the read-only HTTPS endpoint deployed from `services/sstim-mcp-remote/`.
 
 The published directory entry is **SSTIM Reference** version 0.1.0, as last
-seen in the publisher's account on 2026-11-27. The source here prepares 0.2.0
-with clearer tasks, starter prompts and keywords, as well as Portuguese,
-Spanish and Italian listing translations. The skill walks readers from a
-plain-language stimulus description to draft Turtle and pinned validation in
-the SSTIM clients. It uses the hosted server's four public tools.
+seen in the publisher's account on 2026-11-27. The source here prepares 0.2.1
+with plain-language starter questions, published links you can follow or count,
+and updated Portuguese, Spanish and Italian listing translations. The skill
+also covers release comparisons and drafting Turtle for validation in the
+SSTIM clients. It uses the hosted server's four public tools.
 
 [`scripts/chatgpt-plugin.test.mjs`](../../scripts/chatgpt-plugin.test.mjs) checks
 the listing fields, tool references and Core template. The upload ZIP contains

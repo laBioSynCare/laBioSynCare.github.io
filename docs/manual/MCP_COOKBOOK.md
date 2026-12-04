@@ -8,6 +8,17 @@ and registered under `io.github.w3c-cg/sstim`.
 
 **User-facing tutorial:** [SSTIM Manual: MCP](https://w3c-cg.github.io/sstim/manual/mcp/).
 
+## Two questions to try in chat
+
+With SSTIM Reference enabled, ask either question and follow the term links
+in the reply. [ChatGPT and Claude setup](https://w3c-cg.github.io/sstim/manual/mcp/#first-steps)
+
+> Where do the two tones go in binaural and monaural beats? Give me the two
+> SSTIM term links and the release you used.
+
+> How many narrower links does the Alpha entry list in SSTIM 0.21.0? Give me
+> the names so I can check the count.
+
 ## Install in a coding assistant
 
 **VS Code Copilot Agent**, `.vscode/mcp.json`:

@@ -47,6 +47,8 @@ jobs:
         run: npm ci
       - name: Test MCP protocols, proposal permissions and npm tarball
         run: npm test -- --run packages/sstim-mcp/mcp.test.mjs packages/sstim-mcp/contribution.test.mjs packages/sstim-mcp/package.test.mjs
+      - name: Check the published client declarations
+        run: ./node_modules/.bin/tsc --noEmit --strict --module NodeNext packages/sstim-mcp/test/public-api.types.mts
       - name: Check package is not already published
         working-directory: packages/sstim-mcp
         run: |

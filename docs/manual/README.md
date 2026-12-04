@@ -4,19 +4,20 @@ The **[public SSTIM Manual](https://w3c-cg.github.io/sstim/manual/)** is a
 browser-accessible, example-first guide to using the released vocabulary,
 Workbench, validation packages and MCP tools.
 
-Start with the [worked stimulus example](https://w3c-cg.github.io/sstim/manual/first-example/)
-to read one description and compare validation results in the browser. Use
-the tool guide to find a workflow and the registry guide to look up public
-records or cite a release.
+Start with the [browser term lookup](https://w3c-cg.github.io/sstim/manual/python/#term-lookup)
+to read a definition and count its connections, or try the
+[sound and light example](https://w3c-cg.github.io/sstim/manual/first-example/)
+to see which details researchers record. Each chapter opens with short tasks
+and links to its deeper workflows.
 
 | Guide | What you can do | Public page |
 |---|---|---|
 | Choose a tool | Find browser, package, API and AI workflows by task | [Tools](https://w3c-cg.github.io/sstim/manual/tools/) |
 | Workbench | Navigate definitions, ask SPARQL questions, inspect preset provenance, author patches | [Workbench](https://w3c-cg.github.io/sstim/manual/workbench/) |
 | Ontology | Choose profiles, fetch frozen RDF modules, reuse IRIs, look up concepts | [Ontology](https://w3c-cg.github.io/sstim/manual/ontology/) |
-| Python | Validate a Turtle file, resolve a profile closure, record experiments from PsychoPy/LSL | [Python](https://w3c-cg.github.io/sstim/manual/python/) |
-| JavaScript | Validate from Node, reuse a frozen closure, build a session record, understand Full limitations | [JavaScript](https://w3c-cg.github.io/sstim/manual/javascript/) |
-| MCP | Install SSTIM in AI clients; map schemas, audit code, compare versions and suggest corrections | [MCP](https://w3c-cg.github.io/sstim/manual/mcp/) |
+| Python | Find terms, follow and count their links, then validate data or record real experiments | [Python](https://w3c-cg.github.io/sstim/manual/python/) |
+| JavaScript | Print a glossary or count links, then validate data or record a session from an app | [JavaScript](https://w3c-cg.github.io/sstim/manual/javascript/) |
+| MCP | Ask a chat assistant about a term or start a bilingual glossary, then compare versions or check a draft | [MCP](https://w3c-cg.github.io/sstim/manual/mcp/) |
 | Repository | Run the Workbench locally, test examples, find IRIs and contribute safely | [Repository](https://w3c-cg.github.io/sstim/manual/repository/) |
 | Registries and citation | Browse BioPortal, BARTOC, FAIRsharing, LOV and Wikidata, and cite via Zenodo | [Registries and citation](https://w3c-cg.github.io/sstim/manual/registries/) |
 

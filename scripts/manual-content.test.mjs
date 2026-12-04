@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { MANUAL_CHAPTERS, MANUAL_IDS, getManualChapter } from '../src/ui/manual/chapters.js'
+import { FIRST_STEPS } from '../src/ui/manual/firstSteps.js'
 
 const EXPECTED = ['workbench', 'ontology', 'python', 'javascript', 'mcp', 'repository', 'tools', 'registries']
 
@@ -17,8 +18,9 @@ describe('public SSTIM manual tutorials', () => {
       expect(chapter.short.length).toBeGreaterThan(15)
       expect(chapter.intro.length).toBeGreaterThan(80)
       expect(chapter.examples.length, chapter.id).toBeGreaterThanOrEqual(5)
+      expect(FIRST_STEPS[chapter.id]?.length, chapter.id).toBeGreaterThanOrEqual(2)
       expect(chapter.more.length).toBeGreaterThan(0)
-      for (const example of chapter.examples) {
+      for (const example of [...FIRST_STEPS[chapter.id], ...chapter.examples]) {
         expect(example.title.length).toBeGreaterThan(9)
         expect(example.goal.length).toBeGreaterThan(25)
         expect(example.steps.length).toBeGreaterThan(0)

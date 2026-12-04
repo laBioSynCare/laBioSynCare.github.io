@@ -46,14 +46,13 @@ describe('SSTIM MCP standalone npm distribution', () => {
   it('packs a source-independent CLI with its license and registry metadata', () => {
     const pack = packResult(runNpm(['pack', '--dry-run', '--json', '--ignore-scripts']))
     const paths = pack.files.map(x => x.path)
-    for (const expected of ['package.json', 'server.mjs', 'client.mjs',
-      'README.md', 'LICENSE', 'server.json', 'contribution.mjs']) {
+    const required = ['package.json', 'server.mjs', 'client.mjs', 'client.d.mts',
+      'README.md', 'LICENSE', 'server.json', 'contribution.mjs', 'test/smoke.mjs']
+    for (const expected of required) {
       expect(paths).toContain(expected)
     }
     expect(paths.some(x => x.startsWith('examples/'))).toBe(true)
-    expect(paths.every(x => ['package.json', 'server.mjs', 'client.mjs',
-      'README.md', 'LICENSE', 'server.json', 'contribution.mjs'].includes(x) ||
-      x.startsWith('examples/'))).toBe(true)
+    expect(paths.every(x => required.includes(x) || x.startsWith('examples/'))).toBe(true)
     // npm 11.21 drops a bin written "./server.mjs" at publish ("script name
     // server.mjs was invalid and removed") although `npm pack` keeps it, so
     // only `npm publish --dry-run` shows the loss. Caught before 0.3.0.
@@ -73,6 +72,7 @@ describe('SSTIM MCP standalone npm distribution', () => {
       const prefix = join(tmp, 'consumer')
       runNpm(['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund',
         '--prefix', prefix, archive])
+      runNpm(['test'], { cwd: join(prefix, 'node_modules', '@sstim', 'mcp') })
       const cli = join(prefix, 'node_modules', '.bin',
         process.platform === 'win32' ? 'sstim-mcp.cmd' : 'sstim-mcp')
       expect(existsSync(cli)).toBe(true)

@@ -6,16 +6,40 @@ The Python library and command-line tool look up published terms, describe
 stimuli in RDF, validate records, and turn clocked events into session data.
 
 [![Open the cookbook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/w3c-cg/sstim/blob/main/examples/cookbook/sstim-cookbook.ipynb)
+[![Supported by BioSynCare](https://img.shields.io/badge/supported%20by-BioSynCare-00424E.svg)](https://biosyncare.com/)
 
 [Try a worked example in your browser](https://w3c-cg.github.io/sstim/manual/first-example/) ·
 [Python guide](https://w3c-cg.github.io/sstim/manual/python/) ·
 [Recipe cookbook](https://github.com/w3c-cg/sstim/tree/main/examples/cookbook) ·
 [Ontology reference](https://w3c-cg.github.io/sstim/ontology/docs/)
 
-## Try a complete example
+## Look up a term
+
+What makes a beat *binaural*? Search for the phrase, then open the technique’s
+record. It shows the definition, labels in four languages, links to related
+terms such as Monaural Beat Stimulation, and the release the record came from.
 
 ```bash
 pip install sstim
+sstim search "binaural beats" --limit 3 --version 0.21.0
+sstim explain sstim-v:techBinauralBeats --version 0.21.0
+```
+
+For a quick count from Python, group the connections by what they mean. Alpha
+has three `narrower` links in SSTIM 0.21.0, to Alpha 10 Hz, High Alpha and Low Alpha.
+You can inspect the same term and its links in your browser. [Python guide](https://w3c-cg.github.io/sstim/manual/python/)
+
+```python
+from collections import Counter
+import sstim
+
+alpha = sstim.explain("sstim-v:alpha", release="0.21.0")
+print(Counter(relation for relation, target in alpha.relationships))
+```
+
+## Describe and check a stimulus
+
+```bash
 sstim example --version 0.21.0 > stimulus.ttl
 sstim validate stimulus.ttl --profile core --version 0.21.0
 ```

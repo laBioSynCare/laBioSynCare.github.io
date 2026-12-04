@@ -78,6 +78,7 @@
   <section class="next" aria-labelledby="next-heading">
     <h2 id="next-heading">Take the next step</h2>
     <ul>
+      <li><a href={applicationRoute('/manual/python/#term-lookup')}>Find a term and count its links in your browser</a></li>
       <li><a href={applicationRoute('/protocols/')}>Compare methods from published studies</a></li>
       <li><a href={applicationRoute('/manual/python/')}>Run a validation check in Python</a></li>
       <li><a href={applicationRoute('/manual/javascript/')}>Run a validation check in JavaScript</a></li>

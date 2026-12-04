@@ -19,8 +19,20 @@ or record actual playback events from a browser experiment.
 [jsPsych example](https://github.com/w3c-cg/sstim/tree/main/examples/tools) ·
 [Explore in Workbench](https://w3c-cg.github.io/sstim/manual/workbench/)
 
+## Find terms about touch
+
+Run the search first. The results show how SSTIM names tactile sensations,
+devices and other concepts. Open the Python guide to try the browser lookup
+and explore their links. [Try the browser lookup](https://w3c-cg.github.io/sstim/manual/python/)
+
 ```bash
 npm install @sstim/core
+npx sstim search tactile --limit 3 --version 0.21.0
+```
+
+## Check a stimulus description
+
+```bash
 curl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/v0.21.0/examples/01-stimulus-core.ttl -o stimulus.ttl
 npx sstim validate stimulus.ttl --profile core --version 0.21.0
 ```
@@ -33,7 +45,7 @@ stimulus.ttl
   ok     nothing minted under https://w3id.org/sstim
 ```
 
-## Three checks, not one
+## What validation checks
 
 SHACL conformance on its own does not tell you your file is right, for a reason
 that catches everyone once: **SHACL is silent about a term it has never heard
@@ -230,6 +242,10 @@ reviews, and SSTIM does not perform them.
   has no SPARQL-constraint limitation
 - [The ontology](https://w3id.org/sstim)
 - `npx sstim about`: who is behind SSTIM, and how to cite it
+
+The package ships a small smoke test so you can check that the installed
+imports work with example data. Run `npm test` from the package directory to
+check them without network access.
 
 SSTIM is developed through the
 [W3C Sensory Stimulation Vocabulary Community Group](https://www.w3.org/community/sstim/);

@@ -7,9 +7,13 @@ ChatGPT's plugin directory finds it (search "sstim"; publisher Renato Fabbri,
 "Sensory science reference"). Both were seen from the publisher's own accounts;
 visibility to other accounts was not checked separately.
 
-**Version 0.2.0 is the release candidate.** The 1 December 2026 draft was
-revised on 3 December. Its source changes are the manifest and skill. The
-candidate uses the same four hosted tools as the published plugin.
+**Version 0.2.1 is the release candidate.** The listing starts with questions
+about two kinds of beats and how Alpha connects to more specific terms. The
+skill shows ChatGPT how to count direct links by predicate, follow target
+records in the same release, and cite the sources. The listing translations
+in Portuguese, Spanish and Italian include the same introductory workflows.
+The 0.2.1 candidate uses the four tools already registered by the hosted
+server. It builds on the 0.2.0 draft of 1 December, revised on 3 December.
 - The skill now teaches ChatGPT to search by a term's words (a code such as
   `gamma-40` matches nothing), give each term's IRI as a link (it opens the
   term in the knowledge browser), answer in the user's language when the record
@@ -46,8 +50,11 @@ listing. The 1 December archive was 5,687 bytes, sha256
 `812a0f7c3df31987c57e9ddf748a1940ef93d9fc3b93d18612777f1843621d4c`.
 The 3 December candidate archive was built from `22aaf074`. It is 6,657 bytes
 with sha256 `f84d5f4e346bc27b137f429fe4c8ba291696e4f4312f0ffe54460361df2a7c03`.
-ZIP timestamps vary between builds. Compare the four payload files to verify
-a rebuild.
+The 4 December 0.2.1 archive is 7,378 bytes with sha256
+`cb7d46e69fc84d3de49302596f716a77bfe878299e9b5e9c4357c659d8b1d3ee`.
+Its four payload files match the source, and the live hosted tool returned all
+three narrower Alpha records in the updated review case. ZIP timestamps vary
+between builds. Compare the four payload files to verify a rebuild.
 
 ## What OpenAI holds (version 0.1.0)
 
@@ -57,7 +64,7 @@ The live listing was uploaded on 17 November 2026 as
 22:18 UTC from commit `360c57a`. It holds four files, `plugin.json`, `mcp.json`,
 `assets/icon.svg` and `skills/sstim-sensory-reference/SKILL.md`, and each is
 byte-identical to its copy in [`plugins/chatgpt-remote/`](../../plugins/chatgpt-remote/),
-except `plugin.json` and the skill since 0.2.0 was prepared there (above);
+except `plugin.json` and the skill since the later candidates were prepared;
 only that directory's README is left out. Until 2026-11-27 the repository's
 icon kept the Workbench icon's generator comment where the upload has a
 one-line attribution; the drawing was always the same.
@@ -118,7 +125,7 @@ Netlify Free project `sstim-mcp` (site ID `b5681e47-3190-4366-8815-504899d12108`
 
 1. **Prompt:** "List the frozen SSTIM releases and identify the latest published one." **Tool:** `sstim_list_releases`. **Expected:** real API-derived latest version, frozen release entries and API provenance.
 2. **Prompt:** "Search SSTIM for binaural and include exact IRIs, definitions and source release." **Tools:** `sstim_search_concepts`, then optionally `sstim_get_concept`. **Expected:** exact released entries or explicit absence; no invented terms.
-3. **Prompt:** "Show the exact SSTIM record and mappings for a CURIE returned by the previous search." **Tool:** `sstim_get_concept`. **Expected:** release-qualified source term, relationships and detail URL; no inferred equivalence.
+3. **Prompt** “Open Alpha in SSTIM release 0.21.0. How many narrower terms are on its record? Name and link to each one.” **Tool** `sstim_get_concept`. **Expected** Three direct narrower links to Alpha 10 Hz, High Alpha and Low Alpha from that release.
 4. **Prompt:** "Compare SSTIM's definition of Gamma 40 Hz in releases 0.20.0 and 0.21.0." **Tools:** `sstim_search_concepts`, then `sstim_get_concept` for each release. **Expected:** both definitions quoted, the difference reported, and no invented reason for it (0.2.0; before, any concept and two releases).
 5. **Prompt:** "I found a missing sensory concept. Give me a link to suggest it without submitting anything." **Tool:** `sstim_prepare_feedback`. **Expected:** contribution page URL, clear no-submission notice.
 
