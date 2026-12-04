@@ -32,11 +32,10 @@ release at run time, the latest one or the one you pin, so a new SSTIM release
 needs no package release. Republish when code changes, or when a README the
 registries show should catch up.
 
-The release candidates are `sstim` 0.5.1 with the revised README,
-`@sstim/core` 0.3.2 and `@sstim/mcp` 0.4.2 with declarations, offline package
-checks and the revised discovery metadata. These candidates supersede the
-0.3.1 and 0.4.1 npm staging artifacts from `22aaf074`. The table records verified
-registry publications.
+`@sstim/core` 0.3.2 and `@sstim/mcp` 0.4.2 were staged from `f23c19e` for
+maintainer approval. They include the declarations, offline package checks
+and revised discovery metadata. These builds supersede the 0.3.1 and 0.4.1
+stages from `22aaf074`. The table records verified registry publications.
 
 | Package | Version | Published (UTC) | What changed |
 |---|---|---|---|
@@ -46,6 +45,7 @@ registry publications.
 | `sstim` | 0.3.0 | 2026-12-01 | `search` and `explain` (with `--json`), the `Stimulus` builder, `sstim about`. The first through trusted publishing, with attestations |
 | `sstim` | 0.4.0 | 2026-12-02 | `validate --context`, `--shapes` and `--implementation-iri` for an implementation identity candidate ([guide](../docs/ecosystem/IMPLEMENTATION_CANDIDATE_CHECK.md)); a source archive without the repository-bound tests |
 | `sstim` | 0.5.0 | 2026-12-03 | `sstim example` for a validated starter graph, plus new use cases, discovery metadata and Workbench guide links |
+| `sstim` | 0.5.1 | 2026-12-04 | README starts with term lookup and counting links, and displays the BioSynCare supporter badge |
 | `@sstim/core` | 0.1.0 | 2026-09-18 | First release |
 | `@sstim/core` | 0.1.1 | 2026-09-18 | The installed `sstim` command ran nothing, because npm installs a bin as a symlink (`780fcda`) |
 | `@sstim/core` | 0.2.0 | 2026-09-28 | Session builder, also importable alone as `@sstim/core/session` |

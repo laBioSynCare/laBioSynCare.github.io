@@ -303,6 +303,15 @@ all three Core checks against SSTIM 0.21.0.
 [PyPI release](https://pypi.org/project/sstim/0.5.0/)
 [Publishing run](https://github.com/w3c-cg/sstim/actions/runs/47177128720)
 
+**`sstim` 0.5.1 published to PyPI on 2026-12-04.** The README now starts with
+term lookup and link counts, and displays the BioSynCare supporter badge.
+The wheel and source archive were published from `f23c19e` at 00:16 UTC
+with provenance. A fresh install from the published wheel returned the
+binaural beat technique and generated a starter that passed the three Core
+checks against SSTIM 0.21.0.
+[PyPI release](https://pypi.org/project/sstim/0.5.1/)
+[Publishing run](https://github.com/w3c-cg/sstim/actions/runs/47232947887)
+
 ### D. An exporter for a tool researchers already run
 
 [ADR 0041](../decisions/0041-stimulus-description-layers-and-the-canonical-schema-gap.md)
