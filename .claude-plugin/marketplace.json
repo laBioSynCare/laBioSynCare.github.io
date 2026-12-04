@@ -1,5 +1,6 @@
 {
   "name": "sstim",
+  "description": "SSTIM plugins for looking up sensory-stimulation terms and checking stimulus records.",
   "owner": {
     "name": "SSTIM W3C Community Group"
   },
@@ -12,7 +13,7 @@
     {
       "name": "sstim-reference",
       "source": "./plugins/claude/sstim-reference",
-      "description": "Public read-only SSTIM semantic reference with live HTTP MCP server and research skill"
+      "description": "Look up sensory-stimulation terms, follow their published links, and compare SSTIM releases."
     }
   ]
 }
