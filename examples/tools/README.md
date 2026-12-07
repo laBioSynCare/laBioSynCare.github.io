@@ -27,6 +27,10 @@ session.close(at=core.getTime(), completed=True)
 session.write("run-001.ttl")          # validates against Full first; writes nothing if it fails
 ```
 
+For a headless workflow, [convert a synthetic PsychoPy tone log](psychopy-tone-log/)
+into a release-pinned SSTIM stimulus specification and a separate software-clock
+record. No sound playback or PsychoPy installation is needed.
+
 ## What the builder does for you
 
 - **Offsets.** Pass readings of your own clock; the builder subtracts the
