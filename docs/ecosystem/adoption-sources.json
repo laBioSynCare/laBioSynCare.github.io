@@ -1,0 +1,201 @@
+{
+  "about": "Inputs to scripts/adoption-snapshot.mjs that no package or release metadata file holds: directory listings and their submissions, vocabulary registry checks, known first-party automation, and the curated ledger of outside evidence. Package names, MCP Registry names, the hosted endpoint, the concept DOI and the Workbench identity are read from the repository instead (see ADOPTION_SNAPSHOT.md). Every entry names the document that records it.",
+  "directory_listings": [
+    {
+      "id": "glama-connector",
+      "subject": "mcp_hosted",
+      "directory": "Glama (connector)",
+      "url": "https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference",
+      "check": "page",
+      "submitted_by": "directory_automatic",
+      "recorded_in": "docs/ecosystem/MCP_DISTRIBUTION.md"
+    },
+    {
+      "id": "glama-server",
+      "subject": "mcp_stdio",
+      "directory": "Glama (server)",
+      "url": "https://glama.ai/mcp/servers/w3c-cg/sstim",
+      "check": "page",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ecosystem/MCP_DISTRIBUTION.md"
+    },
+    {
+      "id": "awesome-remote-mcp-servers",
+      "subject": "mcp_hosted",
+      "directory": "Awesome Remote MCP Servers",
+      "url": "https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479",
+      "check": "github_pull_request",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ecosystem/MCP_DISTRIBUTION.md"
+    },
+    {
+      "id": "awesome-mcp-servers",
+      "subject": "mcp_stdio",
+      "directory": "Awesome MCP Servers",
+      "url": "https://github.com/punkpeye/awesome-mcp-servers/pull/21156",
+      "check": "github_pull_request",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ecosystem/MCP_DISTRIBUTION.md"
+    },
+    {
+      "id": "chatgpt-plugin-directory",
+      "subject": "mcp_hosted",
+      "directory": "ChatGPT plugin directory (SSTIM Reference)",
+      "url": null,
+      "check": "unverifiable",
+      "reason": "Only the signed-in OpenAI portal shows the listing and its installs; no public endpoint answers a script.",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md"
+    },
+    {
+      "id": "anthropic-plugin-directory",
+      "subject": "mcp_hosted",
+      "directory": "Anthropic plugin directory (SSTIM Reference)",
+      "url": null,
+      "check": "unverifiable",
+      "reason": "Only the signed-in claude.ai/directory/manage portal shows the review state.",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md"
+    }
+  ],
+  "vocabulary_registries": [
+    {
+      "id": "lov",
+      "registry": "Linked Open Vocabularies",
+      "url": "https://lov.linkeddata.es/dataset/api/v2/vocabulary/info?vocab=sstim",
+      "check": "found_unless_404",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md"
+    },
+    {
+      "id": "bartoc",
+      "registry": "BARTOC",
+      "url": "https://bartoc.org/api/data?uri=http://bartoc.org/en/node/21154",
+      "check": "nonempty_json_array",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md"
+    },
+    {
+      "id": "bioregistry",
+      "registry": "Bioregistry",
+      "url": "https://bioregistry.io/api/registry/sstim",
+      "check": "found_unless_404",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md"
+    },
+    {
+      "id": "wikidata",
+      "registry": "Wikidata (Q141325360)",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q141325360.json",
+      "check": "found_unless_404",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md"
+    },
+    {
+      "id": "prefix-cc",
+      "registry": "prefix.cc",
+      "url": "http://prefix.cc/sstim.file.txt",
+      "check": "found_unless_404",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md"
+    },
+    {
+      "id": "bioportal",
+      "registry": "NCBO BioPortal",
+      "url": null,
+      "check": "unverifiable",
+      "reason": "The page answers 403 to scripts for real and missing ontologies alike (measured 2026-12-08), and the API needs a key, which this report does not use.",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md"
+    },
+    {
+      "id": "fairsharing",
+      "registry": "FAIRsharing",
+      "url": null,
+      "check": "unverifiable",
+      "reason": "The record page answers 200 for missing records too (measured 2026-12-08), and the API needs sign-in.",
+      "submitted_by": "maintainer",
+      "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md"
+    }
+  ],
+  "known_automation": [
+    {
+      "affects": "pypi:sstim",
+      "github_repository": "ttm/music",
+      "what": "First-party CI: the music package's sstim extra installs sstim on Python 3.10 to 3.14. Measured 2026-11-29, daily PyPI downloads tracked its CI runs at r = 0.99.",
+      "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+    }
+  ],
+  "outside_evidence": [
+    {
+      "url": "https://github.com/linked-data-python/corpus-study",
+      "subject": "vocabulary",
+      "kind": "used_as_material",
+      "party": "outside",
+      "outcome": "An empirical study of RDFLib code ran scripts/sstim-definition-coverage.py against the 18 released modules",
+      "recorded_on": "2026-11-28",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+    },
+    {
+      "url": "https://github.com/oekazuma/svelte-vitals",
+      "subject": "workbench",
+      "kind": "used_as_material",
+      "party": "outside",
+      "outcome": "A SvelteKit static analyser lists the w3c-cg/sstim repository in its test corpus",
+      "recorded_on": "2026-11-28",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+    },
+    {
+      "url": "https://github.com/Just-Denzel/MCPScan",
+      "subject": "mcp_stdio",
+      "kind": "used_as_material",
+      "party": "outside",
+      "outcome": "An MCP scanning project includes @sstim/mcp 0.3.0 in its control sample",
+      "recorded_on": "2026-11-28",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+    },
+    {
+      "url": "https://github.com/bendyline/gilde",
+      "subject": "mcp_stdio",
+      "kind": "catalog_import",
+      "party": "outside",
+      "outcome": "Imported automatically from the MCP Registry as a community toolset, unreviewed by its maintainers",
+      "recorded_on": "2026-11-28",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+    },
+    {
+      "url": "https://openknowledgegraphs.com/resource/sstim/",
+      "subject": "vocabulary",
+      "kind": "catalog_import",
+      "party": "outside",
+      "outcome": "Listed automatically from Wikidata",
+      "recorded_on": "2026-11-28",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+    },
+    {
+      "url": "https://github.com/dbpedia/kg-catalog/issues/90",
+      "subject": "vocabulary",
+      "kind": "catalog_import",
+      "party": "outside",
+      "outcome": "The DBpedia KG Catalog's download test fetched SSTIM successfully; the catalog entry itself was the maintainer's submission",
+      "recorded_on": "2026-11-28",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+    },
+    {
+      "url": "https://pypi.org/project/music/",
+      "subject": "python_client",
+      "kind": "integration",
+      "party": "first_party",
+      "outcome": "music 2.x declares sstim in an optional extra and writes SSTIM descriptions of its stimuli; same maintainer",
+      "recorded_on": "2026-11-28",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+    }
+  ]
+}

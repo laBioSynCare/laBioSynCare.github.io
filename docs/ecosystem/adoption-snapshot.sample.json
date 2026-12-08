@@ -1,0 +1,872 @@
+{
+  "schema": "sstim-adoption-snapshot/1",
+  "generated_by": "scripts/adoption-snapshot.mjs",
+  "documentation": "docs/ecosystem/ADOPTION_SNAPSHOT.md",
+  "fetched_at": "2026-12-08T19:12:37Z",
+  "window": {
+    "definition": "The last complete ISO week (Monday 00:00 to Sunday 24:00 UTC) before fetched_at, and the week before it.",
+    "current": {
+      "week": "2026-W49",
+      "start": "2026-11-30",
+      "end": "2026-12-06"
+    },
+    "previous": {
+      "week": "2026-W48",
+      "start": "2026-11-23",
+      "end": "2026-11-29"
+    }
+  },
+  "reading_rules": [
+    "Three kinds of evidence are kept apart: discovery (being found), use (being called), independent adoption (outside parties building on SSTIM).",
+    "No figure is summed across sources, and none is a count of users.",
+    "null means unmeasured or unavailable, with a reason or an error beside it; it never means 0.",
+    "A week that a source did not cover in full has value null and states days_covered and partial_value."
+  ],
+  "subjects": {
+    "vocabulary": {
+      "name": "SSTIM",
+      "namespace": "https://w3id.org/sstim#",
+      "latest_release": "0.21.0",
+      "concept_doi": "10.5281/zenodo.21286974",
+      "zenodo_deposit_shared_with_workbench": true,
+      "source": "src/ui/entrance/releaseMetadata.js"
+    },
+    "python_client": {
+      "registry": "PyPI",
+      "name": "sstim",
+      "repository_version": "0.5.1",
+      "source": "packages/sstim/pyproject.toml"
+    },
+    "js_client": {
+      "registry": "npm",
+      "name": "@sstim/core",
+      "repository_version": "0.3.2",
+      "source": "packages/sstim-js/package.json"
+    },
+    "mcp_stdio": {
+      "registry": "npm",
+      "name": "@sstim/mcp",
+      "repository_version": "0.4.2",
+      "mcp_registry_name": "io.github.w3c-cg/sstim",
+      "source": "packages/sstim-mcp/package.json, packages/sstim-mcp/server.json"
+    },
+    "mcp_hosted": {
+      "mcp_registry_name": "io.github.w3c-cg/sstim-reference",
+      "endpoint": "https://sstim-mcp.netlify.app/mcp",
+      "repository_version": "0.3.1",
+      "package_registry": null,
+      "source": "services/sstim-mcp-remote/server.json"
+    },
+    "workbench": {
+      "name": "SSTIM Workbench",
+      "url": "https://w3c-cg.github.io/sstim/",
+      "repository": "https://github.com/w3c-cg/sstim",
+      "github_repository": "w3c-cg/sstim",
+      "community_group": "https://www.w3.org/groups/cg/sstim/",
+      "package_registry": null,
+      "note": "Published as a web application and inside the Zenodo software deposit; not as a package.",
+      "source": "codemeta.json"
+    }
+  },
+  "discovery": {
+    "listing_rules": [
+      "status is listed, not_listed, submitted (an open pull request), accepted (a merged one), or null when it could not be verified; a null carries its reason or error.",
+      "A listing shows that SSTIM can be found. It says nothing about use (docs/ecosystem/ADOPTION.md §1).",
+      "Vocabulary registries are checked for presence only; `make registry-verify` checks what several of those records say.",
+      "For a directory reached by pull request, what is read is the pull request's state, not the published list."
+    ],
+    "listings": [
+      {
+        "id": "pypi-sstim",
+        "subject": "python_client",
+        "registry": "PyPI",
+        "record": "sstim",
+        "status": "listed",
+        "submitted_by": "maintainer",
+        "latest_version": "0.5.1",
+        "repository_version": "0.5.1",
+        "versions_published": {
+          "current_week": [
+            {
+              "version": "0.3.0",
+              "day": "2026-12-01"
+            },
+            {
+              "version": "0.4.0",
+              "day": "2026-12-02"
+            },
+            {
+              "version": "0.5.0",
+              "day": "2026-12-03"
+            },
+            {
+              "version": "0.5.1",
+              "day": "2026-12-04"
+            }
+          ],
+          "previous_week": [
+            {
+              "version": "0.2.1",
+              "day": "2026-11-27"
+            }
+          ]
+        },
+        "source_url": "https://pypi.org/pypi/sstim/json",
+        "fetched_at": "2026-12-08T19:12:37Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "npm-@sstim/core",
+        "subject": "js_client",
+        "registry": "npm",
+        "record": "@sstim/core",
+        "status": "listed",
+        "submitted_by": "maintainer",
+        "latest_version": "0.3.2",
+        "repository_version": "0.3.2",
+        "versions_published": {
+          "current_week": [
+            {
+              "version": "0.3.0",
+              "day": "2026-12-01"
+            },
+            {
+              "version": "0.3.2",
+              "day": "2026-12-04"
+            }
+          ],
+          "previous_week": [
+            {
+              "version": "0.2.1",
+              "day": "2026-11-27"
+            }
+          ]
+        },
+        "source_url": "https://registry.npmjs.org/@sstim%2Fcore",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "npm-@sstim/mcp",
+        "subject": "mcp_stdio",
+        "registry": "npm",
+        "record": "@sstim/mcp",
+        "status": "listed",
+        "submitted_by": "maintainer",
+        "latest_version": "0.4.2",
+        "repository_version": "0.4.2",
+        "versions_published": {
+          "current_week": [
+            {
+              "version": "0.3.3",
+              "day": "2026-11-30"
+            },
+            {
+              "version": "0.4.0",
+              "day": "2026-12-01"
+            },
+            {
+              "version": "0.4.2",
+              "day": "2026-12-04"
+            }
+          ],
+          "previous_week": [
+            {
+              "version": "0.3.1",
+              "day": "2026-11-27"
+            },
+            {
+              "version": "0.3.2",
+              "day": "2026-11-29"
+            }
+          ]
+        },
+        "source_url": "https://registry.npmjs.org/@sstim%2Fmcp",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "mcp-registry-io.github.w3c-cg/sstim",
+        "subject": "mcp_stdio",
+        "registry": "Official MCP Registry",
+        "record": "io.github.w3c-cg/sstim",
+        "status": "listed",
+        "submitted_by": "maintainer",
+        "latest_version": "0.4.0",
+        "latest_published_at": "2026-12-01T19:25:30.575273Z",
+        "source_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg%2Fsstim",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "mcp-registry-io.github.w3c-cg/sstim-reference",
+        "subject": "mcp_hosted",
+        "registry": "Official MCP Registry",
+        "record": "io.github.w3c-cg/sstim-reference",
+        "status": "listed",
+        "submitted_by": "maintainer",
+        "latest_version": "0.3.1",
+        "latest_published_at": "2026-11-29T17:54:15.240897Z",
+        "source_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg%2Fsstim",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "glama-connector",
+        "subject": "mcp_hosted",
+        "registry": "Glama (connector)",
+        "record": "https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference",
+        "submitted_by": "directory_automatic",
+        "recorded_in": "docs/ecosystem/MCP_DISTRIBUTION.md",
+        "status": "listed",
+        "source_url": "https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "glama-server",
+        "subject": "mcp_stdio",
+        "registry": "Glama (server)",
+        "record": "https://glama.ai/mcp/servers/w3c-cg/sstim",
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ecosystem/MCP_DISTRIBUTION.md",
+        "status": "listed",
+        "source_url": "https://glama.ai/mcp/servers/w3c-cg/sstim",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "awesome-remote-mcp-servers",
+        "subject": "mcp_hosted",
+        "registry": "Awesome Remote MCP Servers",
+        "record": "https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479",
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ecosystem/MCP_DISTRIBUTION.md",
+        "status": "submitted",
+        "outcome": "pull_request_open",
+        "source_url": "https://api.github.com/repos/punkpeye/awesome-remote-mcp-servers/pulls/6479",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "awesome-mcp-servers",
+        "subject": "mcp_stdio",
+        "registry": "Awesome MCP Servers",
+        "record": "https://github.com/punkpeye/awesome-mcp-servers/pull/21156",
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ecosystem/MCP_DISTRIBUTION.md",
+        "status": "submitted",
+        "outcome": "pull_request_open",
+        "source_url": "https://api.github.com/repos/punkpeye/awesome-mcp-servers/pulls/21156",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "chatgpt-plugin-directory",
+        "subject": "mcp_hosted",
+        "registry": "ChatGPT plugin directory (SSTIM Reference)",
+        "record": null,
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md",
+        "status": null,
+        "reason": "Only the signed-in OpenAI portal shows the listing and its installs; no public endpoint answers a script."
+      },
+      {
+        "id": "anthropic-plugin-directory",
+        "subject": "mcp_hosted",
+        "registry": "Anthropic plugin directory (SSTIM Reference)",
+        "record": null,
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md",
+        "status": null,
+        "reason": "Only the signed-in claude.ai/directory/manage portal shows the review state."
+      },
+      {
+        "id": "lov",
+        "subject": "vocabulary",
+        "registry": "Linked Open Vocabularies",
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md",
+        "status": "listed",
+        "source_url": "https://lov.linkeddata.es/dataset/api/v2/vocabulary/info?vocab=sstim",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "bartoc",
+        "subject": "vocabulary",
+        "registry": "BARTOC",
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md",
+        "status": "listed",
+        "source_url": "https://bartoc.org/api/data?uri=http://bartoc.org/en/node/21154",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "bioregistry",
+        "subject": "vocabulary",
+        "registry": "Bioregistry",
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md",
+        "status": "listed",
+        "source_url": "https://bioregistry.io/api/registry/sstim",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "wikidata",
+        "subject": "vocabulary",
+        "registry": "Wikidata (Q141325360)",
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md",
+        "status": "listed",
+        "source_url": "https://www.wikidata.org/wiki/Special:EntityData/Q141325360.json",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "prefix-cc",
+        "subject": "vocabulary",
+        "registry": "prefix.cc",
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md",
+        "status": "listed",
+        "source_url": "http://prefix.cc/sstim.file.txt",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "bioportal",
+        "subject": "vocabulary",
+        "registry": "NCBO BioPortal",
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md",
+        "status": null,
+        "reason": "The page answers 403 to scripts for real and missing ontologies alike (measured 2026-12-08), and the API needs a key, which this report does not use."
+      },
+      {
+        "id": "fairsharing",
+        "subject": "vocabulary",
+        "registry": "FAIRsharing",
+        "submitted_by": "maintainer",
+        "recorded_in": "docs/ontology/REGISTRY_SUBMISSIONS.md",
+        "status": null,
+        "reason": "The record page answers 200 for missing records too (measured 2026-12-08), and the API needs sign-in."
+      },
+      {
+        "id": "zenodo-concept-record",
+        "subject": "vocabulary_and_workbench",
+        "registry": "Zenodo",
+        "record": "https://doi.org/10.5281/zenodo.21286974",
+        "status": "listed",
+        "submitted_by": "maintainer",
+        "latest_version": "0.21.0",
+        "metric": "Zenodo record statistics (views and downloads, robots filtered by Zenodo under COUNTER rules)",
+        "definition": "Running totals since the first version: `all_versions_*` across every version of the concept record, `latest_version_*` for the newest version alone. Unique counts are Zenodo's, per visit, not per person.",
+        "cumulative": {
+          "all_versions_views": 876,
+          "all_versions_unique_views": 830,
+          "all_versions_downloads": 169,
+          "all_versions_unique_downloads": 164,
+          "latest_version_views": 193,
+          "latest_version_downloads": 66
+        },
+        "current_week": null,
+        "previous_week": null,
+        "weekly_reason": "Zenodo publishes running totals only, with no per-day series; the change between two reports is the closest weekly figure, and it is not aligned to week boundaries.",
+        "limitations": [
+          "One deposit holds both the vocabulary and the Workbench software (codemeta.json names the same concept DOI), so these counts cannot be split between them.",
+          "Includes the maintainer's own visits."
+        ],
+        "source_url": "https://zenodo.org/api/records/21286974",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      }
+    ],
+    "downloads": [
+      {
+        "id": "npm-downloads-@sstim/core",
+        "subject": "@sstim/core",
+        "metric": "npm registry downloads",
+        "definition": "Package tarball downloads counted by npm per UTC day, summed over the week. Every install counts, including CI, mirrors, scanners and repeat installs; it is not a count of users.",
+        "data_through": "2026-12-06",
+        "current_week": {
+          "value": 486,
+          "days_covered": 7
+        },
+        "previous_week": {
+          "value": 207,
+          "days_covered": 7
+        },
+        "context": {
+          "downloads_on_publish_days": {
+            "current_week": 397,
+            "previous_week": 179
+          },
+          "note": "Publish days draw registry mirrors, scanners and the maintainer's own verification installs."
+        },
+        "limitations": [
+          "Not de-duplicated and not separable by who installed."
+        ],
+        "source_url": "https://api.npmjs.org/downloads/range/2026-11-23:2026-12-06/@sstim/core",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "npm-downloads-@sstim/mcp",
+        "subject": "@sstim/mcp",
+        "metric": "npm registry downloads",
+        "definition": "Package tarball downloads counted by npm per UTC day, summed over the week. Every install counts, including CI, mirrors, scanners and repeat installs; it is not a count of users.",
+        "data_through": "2026-12-06",
+        "current_week": {
+          "value": 971,
+          "days_covered": 7
+        },
+        "previous_week": {
+          "value": 459,
+          "days_covered": 7
+        },
+        "context": {
+          "downloads_on_publish_days": {
+            "current_week": 785,
+            "previous_week": 397
+          },
+          "note": "Publish days draw registry mirrors, scanners and the maintainer's own verification installs."
+        },
+        "limitations": [
+          "Not de-duplicated and not separable by who installed.",
+          "Every build of the hosted adapter installs @sstim/mcp; those builds are not counted here, so they cannot be subtracted."
+        ],
+        "source_url": "https://api.npmjs.org/downloads/range/2026-11-23:2026-12-06/@sstim/mcp",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "pypi-downloads-sstim",
+        "subject": "sstim",
+        "metric": "PyPI downloads without mirrors (pypistats.org)",
+        "definition": "Downloads of any file of the project per UTC day as pypistats.org reports them from PyPI's public BigQuery data, excluding known mirrors, summed over the week. Every pip install counts, including CI and repeat installs; it is not a count of users.",
+        "data_through": "2026-12-07",
+        "current_week": {
+          "value": 534,
+          "days_covered": 7
+        },
+        "previous_week": {
+          "value": 181,
+          "days_covered": 7
+        },
+        "context": {
+          "downloads_on_publish_days": {
+            "current_week": 482,
+            "previous_week": 123
+          },
+          "known_first_party_automation": [
+            {
+              "github_repository": "ttm/music",
+              "what": "First-party CI: the music package's sstim extra installs sstim on Python 3.10 to 3.14. Measured 2026-11-29, daily PyPI downloads tracked its CI runs at r = 0.99.",
+              "workflow_runs": {
+                "current_week": 27,
+                "previous_week": 20
+              },
+              "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md",
+              "source_url": "https://api.github.com/repos/ttm/music/actions/runs?created=2026-11-23..2026-12-06&per_page=100",
+              "fetched_at": "2026-12-08T19:12:39Z",
+              "http_status": 200,
+              "from_cache": false
+            }
+          ],
+          "note": "Known automation is reported beside the count, not subtracted from it: the downloads per run are not recorded anywhere."
+        },
+        "limitations": [
+          "pypistats.org omits days with no downloads, so a day absent before data_through is counted as 0.",
+          "Not de-duplicated and not separable by who installed."
+        ],
+        "source_url": "https://pypistats.org/api/packages/sstim/overall?mirrors=false",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "jsdelivr-gh-w3c-cg/sstim",
+        "subject": "vocabulary_and_workbench",
+        "metric": "jsDelivr CDN requests for files of the GitHub repository",
+        "definition": "Requests served by cdn.jsdelivr.net/gh/w3c-cg/sstim@<ref>/ for any file at any ref, per UTC day, summed over the week. Nothing in this repository links to jsDelivr, so these are fetches by others, but crawlers count too.",
+        "data_through": "2026-12-06",
+        "current_week": {
+          "value": 40,
+          "days_covered": 7
+        },
+        "previous_week": {
+          "value": 0,
+          "days_covered": 7
+        },
+        "limitations": [
+          "Counts every file in the repository, ontology modules or not; the per-file split is at /v1/stats/packages/gh/<repo>@<ref>/files and is not read here.",
+          "Treat the most recent days as provisional."
+        ],
+        "source_url": "https://data.jsdelivr.com/v1/stats/packages/gh/w3c-cg/sstim?period=month",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      }
+    ]
+  },
+  "use": {
+    "hosted_mcp": {
+      "id": "hosted-mcp-usage",
+      "subject": "mcp_hosted",
+      "metric": "JSON-RPC requests to the hosted MCP endpoint, by client class",
+      "definition": "Requests counted by the endpoint itself (ADR 0069 to 0071), per UTC day, summed over the week. listing_calls are initialize, server/discover, tools/list, ping, prompts/list, resources/list and other non-tool requests; tool_calls are tools/call requests, of which term_lookups, term_searches, feedback_links_prepared and release_listings succeeded, failed_tool_calls did not, and unknown_tool_calls named no published tool. probable_people are clients whose software name is on the endpoint's list of interactive assistants (ChatGPT, Claude, Claude Code, Cursor and others); automated is every other outside client. SSTIM's own checks (clients named sstim-*) are excluded and counted separately.",
+      "data_through": "2026-12-06",
+      "counting_since": "2026-11-29",
+      "current_week": {
+        "value": {
+          "probable_people": {
+            "listing_calls": 79,
+            "tool_calls": 2,
+            "term_lookups": 0,
+            "term_searches": 0,
+            "feedback_links_prepared": 0,
+            "release_listings": 2,
+            "unknown_tool_calls": 0,
+            "failed_tool_calls": 0,
+            "distinct_client_names": 2,
+            "clients": [
+              {
+                "client": "ChatGPT",
+                "calls": 79
+              },
+              {
+                "client": "Claude Code",
+                "calls": 2
+              }
+            ]
+          },
+          "automated": {
+            "listing_calls": 6321,
+            "tool_calls": 60,
+            "term_lookups": 6,
+            "term_searches": 12,
+            "feedback_links_prepared": 2,
+            "release_listings": 17,
+            "unknown_tool_calls": 0,
+            "failed_tool_calls": 23,
+            "distinct_client_names": 308
+          },
+          "excluded_own_checks": 115
+        },
+        "days_covered": 7
+      },
+      "previous_week": {
+        "value": null,
+        "days_covered": 1,
+        "partial_value": {
+          "probable_people": {
+            "listing_calls": 12,
+            "tool_calls": 0,
+            "term_lookups": 0,
+            "term_searches": 0,
+            "feedback_links_prepared": 0,
+            "release_listings": 0,
+            "unknown_tool_calls": 0,
+            "failed_tool_calls": 0,
+            "distinct_client_names": 1,
+            "clients": [
+              {
+                "client": "ChatGPT",
+                "calls": 12
+              }
+            ]
+          },
+          "automated": {
+            "listing_calls": 273,
+            "tool_calls": 30,
+            "term_lookups": 0,
+            "term_searches": 8,
+            "feedback_links_prepared": 2,
+            "release_listings": 8,
+            "unknown_tool_calls": 0,
+            "failed_tool_calls": 12,
+            "distinct_client_names": 107
+          },
+          "excluded_own_checks": 20
+        }
+      },
+      "protocol_validation": null,
+      "protocol_validation_reason": "The hosted endpoint has no validation tool; sstim_validate exists only in the locally installed stdio server.",
+      "limitations": [
+        "Calls, not people: no user is identified, so unique users cannot be counted.",
+        "The people class is a name heuristic: it misses software it does not name, a bot can borrow a listed name, and it cannot tell a person from automated runs of the same software, such as a directory's periodic health check.",
+        "For ChatGPT and Claude the call comes from the provider's servers.",
+        "Counting started on 2026-11-29; a week before or across that day has value null and its counted days as partial_value."
+      ],
+      "source_url": "https://sstim-mcp.netlify.app/usage?days=16",
+      "fetched_at": "2026-12-08T19:12:38Z",
+      "http_status": 200,
+      "from_cache": false
+    },
+    "mcp_local_stdio": {
+      "subject": "mcp_stdio",
+      "value": null,
+      "reason": "The stdio server runs on the user's machine and reports nothing back, by design. Its npm downloads are discovery, not use, and are not used to estimate it."
+    },
+    "python_and_js_clients": {
+      "subject": [
+        "sstim",
+        "@sstim/core"
+      ],
+      "value": null,
+      "reason": "The clients have no telemetry. Their downloads are reported under discovery."
+    },
+    "workbench": {
+      "subject": "workbench",
+      "value": null,
+      "reason": "No existing aggregate: the Workbench has no analytics or usage counter, so starting a preview, validating a record or exporting a patch is not measured; GitHub Pages and w3id.org keep no logs the project can read. GitHub repository traffic, archived privately, measures repository pages, not Workbench use. v1 adds no tracking."
+    },
+    "vocabulary_resolution": {
+      "subject": "vocabulary",
+      "value": null,
+      "reason": "Resolutions of w3id.org/sstim IRIs and fetches of the Turtle from GitHub Pages are not logged anywhere readable. CDN fetches through jsDelivr are reported under discovery."
+    }
+  },
+  "independent_adoption": {
+    "ledger": {
+      "source_url": "docs/ecosystem/adoption-sources.json",
+      "definition": "Verified entries in the curated ledger, counted by kind: integration, reproducible_example, contribution, citation, used_as_material, catalog_import. meets_adoption_definition follows docs/ecosystem/ADOPTION.md §1: someone outside publishes a protocol, session or assessment in SSTIM.",
+      "outside_by_kind": {
+        "used_as_material": 3,
+        "catalog_import": 3
+      },
+      "first_party_by_kind": {
+        "integration": 1
+      },
+      "outside_meeting_adoption_definition": 0,
+      "entries": [
+        {
+          "url": "https://github.com/linked-data-python/corpus-study",
+          "subject": "vocabulary",
+          "kind": "used_as_material",
+          "party": "outside",
+          "outcome": "An empirical study of RDFLib code ran scripts/sstim-definition-coverage.py against the 18 released modules",
+          "recorded_on": "2026-11-28",
+          "meets_adoption_definition": false,
+          "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+        },
+        {
+          "url": "https://github.com/oekazuma/svelte-vitals",
+          "subject": "workbench",
+          "kind": "used_as_material",
+          "party": "outside",
+          "outcome": "A SvelteKit static analyser lists the w3c-cg/sstim repository in its test corpus",
+          "recorded_on": "2026-11-28",
+          "meets_adoption_definition": false,
+          "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+        },
+        {
+          "url": "https://github.com/Just-Denzel/MCPScan",
+          "subject": "mcp_stdio",
+          "kind": "used_as_material",
+          "party": "outside",
+          "outcome": "An MCP scanning project includes @sstim/mcp 0.3.0 in its control sample",
+          "recorded_on": "2026-11-28",
+          "meets_adoption_definition": false,
+          "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+        },
+        {
+          "url": "https://github.com/bendyline/gilde",
+          "subject": "mcp_stdio",
+          "kind": "catalog_import",
+          "party": "outside",
+          "outcome": "Imported automatically from the MCP Registry as a community toolset, unreviewed by its maintainers",
+          "recorded_on": "2026-11-28",
+          "meets_adoption_definition": false,
+          "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+        },
+        {
+          "url": "https://openknowledgegraphs.com/resource/sstim/",
+          "subject": "vocabulary",
+          "kind": "catalog_import",
+          "party": "outside",
+          "outcome": "Listed automatically from Wikidata",
+          "recorded_on": "2026-11-28",
+          "meets_adoption_definition": false,
+          "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+        },
+        {
+          "url": "https://github.com/dbpedia/kg-catalog/issues/90",
+          "subject": "vocabulary",
+          "kind": "catalog_import",
+          "party": "outside",
+          "outcome": "The DBpedia KG Catalog's download test fetched SSTIM successfully; the catalog entry itself was the maintainer's submission",
+          "recorded_on": "2026-11-28",
+          "meets_adoption_definition": false,
+          "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+        },
+        {
+          "url": "https://pypi.org/project/music/",
+          "subject": "python_client",
+          "kind": "integration",
+          "party": "first_party",
+          "outcome": "music 2.x declares sstim in an optional extra and writes SSTIM descriptions of its stimuli; same maintainer",
+          "recorded_on": "2026-11-28",
+          "meets_adoption_definition": false,
+          "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+        }
+      ],
+      "limitations": [
+        "Holds what code search and manual review found and verified; new entries are added by hand, so an absence here is not evidence of absence."
+      ]
+    },
+    "outside_github_activity": {
+      "definition": "Issues and pull requests opened in the week by accounts that are neither the project's nor marked by GitHub as owner, member or collaborator, and are not bots. An opened issue is interest, not adoption; each item carries its outcome as it stands.",
+      "repositories": [
+        {
+          "repository": "w3c-cg/sstim",
+          "current_week": {
+            "opened": 1,
+            "items": [
+              {
+                "url": "https://github.com/w3c-cg/sstim/issues/16",
+                "kind": "issue",
+                "created": "2026-12-02",
+                "state": "open",
+                "merged": false,
+                "state_reason": null,
+                "labels": [],
+                "outcome": "open"
+              }
+            ]
+          },
+          "previous_week": {
+            "opened": 0,
+            "items": []
+          },
+          "source_url": "https://api.github.com/repos/w3c-cg/sstim/issues?state=all&since=2026-11-23T00:00:00Z&per_page=100",
+          "fetched_at": "2026-12-08T19:12:38Z",
+          "http_status": 200,
+          "from_cache": false
+        },
+        {
+          "repository": "laBioSynCare/laBioSynCare.github.io",
+          "current_week": {
+            "opened": 0,
+            "items": []
+          },
+          "previous_week": {
+            "opened": 0,
+            "items": []
+          },
+          "source_url": "https://api.github.com/repos/laBioSynCare/laBioSynCare.github.io/issues?state=all&since=2026-11-23T00:00:00Z&per_page=100",
+          "fetched_at": "2026-12-08T19:12:38Z",
+          "http_status": 200,
+          "from_cache": false
+        }
+      ]
+    },
+    "citations": [
+      {
+        "id": "openalex-citations",
+        "subject": "vocabulary_and_workbench",
+        "metric": "Works citing the concept DOI (OpenAlex cited_by_count)",
+        "definition": "Running total of works OpenAlex has indexed as citing 10.5281/zenodo.21286974.",
+        "cumulative": {
+          "cited_by": 0
+        },
+        "openalex_work": "https://openalex.org/W7167924725",
+        "limitations": [
+          "Covers what OpenAlex indexes; citations of a version DOI or of an IRI without a DOI are not counted.",
+          "Without an API key requests share a small free daily budget."
+        ],
+        "source_url": "https://api.openalex.org/works/doi:10.5281/zenodo.21286974?select=id,cited_by_count",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      },
+      {
+        "id": "datacite-citations",
+        "subject": "vocabulary_and_workbench",
+        "metric": "Citations of the concept DOI (DataCite citationCount)",
+        "definition": "Running total of citations DataCite holds for 10.5281/zenodo.21286974, from Crossref and DataCite metadata.",
+        "cumulative": {
+          "cited_by": 0
+        },
+        "limitations": [
+          "Only citations that a publisher deposited as related identifiers."
+        ],
+        "source_url": "https://api.datacite.org/dois/10.5281/zenodo.21286974",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 200,
+        "from_cache": false
+      }
+    ],
+    "dependents": [
+      {
+        "id": "depsdev-dependents-sstim",
+        "subject": "sstim",
+        "version": "0.5.1",
+        "metric": "Packages depending on this version (deps.dev dependentCount)",
+        "value": null,
+        "reason": "deps.dev holds no dependents record for this version, which is not the same as none.",
+        "source_url": "https://api.deps.dev/v3alpha/systems/pypi/packages/sstim/versions/0.5.1:dependents",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 404,
+        "from_cache": false
+      },
+      {
+        "id": "depsdev-dependents-@sstim/core",
+        "subject": "@sstim/core",
+        "version": "0.3.2",
+        "metric": "Packages depending on this version (deps.dev dependentCount)",
+        "value": null,
+        "reason": "deps.dev holds no dependents record for this version, which is not the same as none.",
+        "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40sstim%2Fcore/versions/0.3.2:dependents",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 404,
+        "from_cache": false
+      },
+      {
+        "id": "depsdev-dependents-@sstim/mcp",
+        "subject": "@sstim/mcp",
+        "version": "0.4.2",
+        "metric": "Packages depending on this version (deps.dev dependentCount)",
+        "value": null,
+        "reason": "deps.dev holds no dependents record for this version, which is not the same as none.",
+        "source_url": "https://api.deps.dev/v3alpha/systems/npm/packages/%40sstim%2Fmcp/versions/0.4.2:dependents",
+        "fetched_at": "2026-12-08T19:12:38Z",
+        "http_status": 404,
+        "from_cache": false
+      }
+    ],
+    "community_group": {
+      "id": "w3c-community-group",
+      "subject": "vocabulary",
+      "metric": "W3C Community Group participants",
+      "definition": "Running total of participants the W3C API lists for the group, the chair included.",
+      "cumulative": {
+        "participants": 4
+      },
+      "source_url": "https://api.w3.org/groups/cg/sstim/participations",
+      "fetched_at": "2026-12-08T19:12:38Z",
+      "http_status": 200,
+      "from_cache": false
+    }
+  }
+}

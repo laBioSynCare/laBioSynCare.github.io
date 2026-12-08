@@ -164,6 +164,11 @@ of `static/favicon.svg` and `static/icons/`.
   joined (Zenodo, PyPI, npm, jsDelivr, GitHub, the W3C participation API, code
   search), the third parties already using SSTIM as material, and what the
   instruments cannot see.
+- [`ADOPTION_SNAPSHOT.md`](ecosystem/ADOPTION_SNAPSHOT.md): the weekly,
+  read-only adoption report (`make adoption-snapshot`): discovery, use and
+  independent adoption for the last complete UTC week, kept apart, with every
+  source's definition and limits. Its inputs are in
+  [`adoption-sources.json`](ecosystem/adoption-sources.json).
 - [`W3C_REPOSITORY_MIGRATION.md`](ecosystem/W3C_REPOSITORY_MIGRATION.md) —
   **executed 2026-08-23; still not production-cutover authorization.** Decision
   analysis, gates and checkpointed plan for moving the complete repository and

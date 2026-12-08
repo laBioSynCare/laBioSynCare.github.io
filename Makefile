@@ -99,7 +99,7 @@ DEPLOY_URL   ?= https://w3c-cg.github.io/sstim
 # `make push`. See CLAUDE.md 3.7.
 GIT_REMOTES ?= origin w3c-cg
 
-.PHONY: disjointness-check build check migrate-test session-conformance truth-audit verify-deploy push pull deploy-firestore-rules firestore-rules-test dev ecosystem-contract ecosystem-publish export export-check export-records export-records-check publish-latest publish-releases publish-releases-check context-roundtrip verify-snapshots bioportal-bundle bioportal-bundle-candidate bioportal-bundle-verify bioportal-ledger-check bioportal-metadata-test bioportal-reproducible ontology-docs vocab-docs preview quality-audit reason shacl shacl-core shacl-full shacl-modules shacl-instances shacl-private-ecosystem shacl-session-negative shacl-session-projection shacl-public-claim-gate shacl-adr-0061 shacl-gb-02 shacl-coverage source-links entailment-check validate-profile preset-contract examples-check sstim-package sstim-package-build term-index term-index-check migration-guide-check adr-index definition-coverage language-coverage hed-crosswalk hed-bundle hed-bundle-check hed-roundtrip registry-verify alignment-verify wikidata-statements wikidata-inbound traffic-snapshot wikidata-submit signal-layer protocol-layer sparql-sanity snapshot test validate validate-release-source wasm help manifest-check module-boundaries core-profile-contract full-equivalence w3id-routes release-dryrun studio-browser-check
+.PHONY: disjointness-check build check migrate-test session-conformance truth-audit verify-deploy push pull deploy-firestore-rules firestore-rules-test dev ecosystem-contract ecosystem-publish export export-check export-records export-records-check publish-latest publish-releases publish-releases-check context-roundtrip verify-snapshots bioportal-bundle bioportal-bundle-candidate bioportal-bundle-verify bioportal-ledger-check bioportal-metadata-test bioportal-reproducible ontology-docs vocab-docs preview quality-audit reason shacl shacl-core shacl-full shacl-modules shacl-instances shacl-private-ecosystem shacl-session-negative shacl-session-projection shacl-public-claim-gate shacl-adr-0061 shacl-gb-02 shacl-coverage source-links entailment-check validate-profile preset-contract examples-check sstim-package sstim-package-build term-index term-index-check migration-guide-check adr-index definition-coverage language-coverage hed-crosswalk hed-bundle hed-bundle-check hed-roundtrip registry-verify alignment-verify wikidata-statements wikidata-inbound traffic-snapshot adoption-snapshot wikidata-submit signal-layer protocol-layer sparql-sanity snapshot test validate validate-release-source wasm help manifest-check module-boundaries core-profile-contract full-equivalence w3id-routes release-dryrun studio-browser-check
 
 ## Build the production bundle
 build:
@@ -546,6 +546,15 @@ wikidata-inbound:
 traffic-snapshot:
 	@test -n "$(OUT)" || { echo "usage: make traffic-snapshot OUT=<data dir>" >&2; exit 2; }
 	GH_TOKEN="$${GH_TOKEN:-$$(gh auth token)}" node scripts/github-traffic-snapshot.mjs --out "$(OUT)"
+
+## Weekly adoption snapshot (NETWORK, read-only, no credentials): one JSON
+## report of discovery, use and independent-adoption signals for the last
+## complete UTC week, beside the week before. Without OUT it prints to stdout;
+## with OUT it writes adoption-<ISO week>.json there, and running totals show
+## their change since the previous report in OUT. See
+## docs/ecosystem/ADOPTION_SNAPSHOT.md.
+adoption-snapshot:
+	node scripts/adoption-snapshot.mjs $(if $(OUT),--out "$(OUT)",)
 
 ## Post the reciprocal statements from here instead of pasting them, using the
 ## bot password in the gitignored docs/credentials/wikidata.md. NETWORK, opt-in,
@@ -1208,6 +1217,7 @@ help:
 	@echo "  make wikidata-statements Emit the QuickStatements batch that makes Wikidata cite SSTIM"
 	@echo "  make wikidata-inbound Count the mapped Wikidata items that reference an SSTIM IRI (network)"
 	@echo "  make traffic-snapshot OUT=dir Save the 14 days of GitHub traffic GitHub keeps (network)"
+	@echo "  make adoption-snapshot [OUT=dir] Weekly adoption report as JSON, read-only (network)"
 	@echo "  make wikidata-submit  Post the reciprocal statements (dry run unless WRITE=1)"
 	@echo "  make validate         Run the current ontology validation suite"
 	@echo "  make validate-release-source Validate release-prepared sources before snapshot creation"

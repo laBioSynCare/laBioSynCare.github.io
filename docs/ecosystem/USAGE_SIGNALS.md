@@ -111,6 +111,10 @@ An unreachable instrument is never evidence of absence (CLAUDE.md §3.6).
 
 ## 5. Repeating the reading
 
+`make adoption-snapshot` repeats most of these reads for the last complete UTC
+week, as one JSON report ([ADOPTION_SNAPSHOT.md](ADOPTION_SNAPSHOT.md)). The
+commands below are the same reads by hand.
+
 ```bash
 # Zenodo: one record per version; plain stats fields are all versions,
 # version_* fields are that version alone. Unauthenticated pages hold 25.
