@@ -1,0 +1,2 @@
+trial,carrier_hz,modulation_hz,requested_duration_s,tone.started,tone.stopped
+1,230,7,5,0.250,5.262
