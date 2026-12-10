@@ -1,0 +1,5 @@
+{
+  "sstim_term": "https://w3id.org/sstim/vocab#mechanismAmplitudeModulation",
+  "sstim_release": "https://w3id.org/sstim/0.21.0",
+  "planned_modulation_hz": {"t1": 6, "t2": 14}
+}

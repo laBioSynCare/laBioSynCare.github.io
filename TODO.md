@@ -108,9 +108,9 @@ is left is repair, then recruiting, in that order.
 
 Waiting on someone else, with nothing to do here: SNOMED's licence decision and
 BioPortal's release date and Version IRI (§2), any response to the follow-up on
-closed OLS4 PR #1351 and the ShowVoc enquiry (§3), Zenodo linked subjects
-([w3c-cg/sstim#3](https://github.com/w3c-cg/sstim/issues/3)), and the two open
-repository issues, native label review (§3) and public-claim governance.
+closed OLS4 PR #1351 and the ShowVoc enquiry (§3),
+[native label review](https://github.com/laBioSynCare/laBioSynCare.github.io/issues/15) (§3)
+and [product-claim review before launch](https://github.com/laBioSynCare/laBioSynCare.github.io/issues/14).
 
 **Standing state.** The modular ontology architecture shipped, with namespace
 catalogues, profile and schema routes, conformance contracts for Core, Core Plus,
@@ -633,11 +633,10 @@ indexed, examiner-searchable records.
       it. That is probably why nobody checked.*
 
 - [ ] Get native review of the Italian, Portuguese and Spanish labels `P2`
-      *All 555 concepts carry four languages, but the 276 labels written on
-      2026-08-18, the 6 written on 2026-08-19 and the twelve ADR 0061 added on
-      2026-10-06 were written by the maintainers and no native speaker has read
-      any of them. Class and property labels are English (GB-13); they are not
-      part of this request.*
+      *On 2026-12-09, `make language-coverage` passed for 645/645 concepts in
+      80/80 schemes. The [review request](https://github.com/laBioSynCare/laBioSynCare.github.io/issues/15)
+      asks domain practitioners to check individual vocabulary labels for meaning
+      and idiomatic usage, starting with public discovery and acknowledgment.*
 
       *`make language-coverage` now gates one mechanical property — a
       translation must not give two concepts the same label where English

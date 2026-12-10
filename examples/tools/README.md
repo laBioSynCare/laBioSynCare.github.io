@@ -31,6 +31,25 @@ For a headless workflow, [convert a synthetic PsychoPy tone log](psychopy-tone-l
 into a release-pinned SSTIM stimulus specification and a separate software-clock
 record. No sound playback or PsychoPy installation is needed.
 
+### Check trial assignments in NWB
+
+The [synthetic NWB example](nwb-template-assignment/test_assignment.py) stores
+two 250 ms design templates and two 259 ms software intervals. It reopens each
+file and checks the samples against a [separate trial plan](nwb-template-assignment/plan.json).
+The correct and swapped files both pass PyNWB schema validation. Comparing the
+templates to the planned modulation rates identifies both swapped trials.
+
+From the repository root, with a Python 3.12 virtual environment active:
+
+```sh
+python -m pip install 'pynwb==4.2.0' 'hdmf==6.2.0' 'numpy==2.5.5'
+python examples/tools/nwb-template-assignment/test_assignment.py
+```
+
+The example uses SSTIM 0.21.0. Its custom columns belong to the example.
+The files contain design samples and synthetic software timestamps. Acoustic
+output is unmeasured. [Original NWB experiment](https://github.com/w3c-cg/sstim/issues/22#issuecomment-7517752459)
+
 ## What the builder does for you
 
 - **Offsets.** Pass readings of your own clock; the builder subtracts the
