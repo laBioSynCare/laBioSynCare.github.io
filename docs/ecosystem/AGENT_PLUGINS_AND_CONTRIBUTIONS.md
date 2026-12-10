@@ -31,9 +31,8 @@ one's host, MCP transport, distribution channel and current state.
   hosted endpoint's four read-only tools plus a research skill. No GitHub
   writes. This is the ChatGPT route for web and mobile.
 
-The two local folders run npx --yes @sstim/mcp@latest, which resolves 0.4.0
-since 2026-12-01, with ten tools (0.3.3 from 2026-11-30, 0.3.2 from 2026-11-29,
-0.3.1 from 2026-11-27 and 0.3.0 from 2026-10-11, all with the same eight).
+The portable plugin runs `npx --yes @sstim/mcp@0.4.2`. The local Claude Code
+plugin follows `@sstim/mcp@latest`. Both offer ten tools in the 0.4 series.
 Submission stays disabled unless the operator opts in, as described below.
 The two public folders use https://sstim-mcp.netlify.app/mcp, which has no
 proposal tools.
@@ -62,7 +61,7 @@ Claude Code with a compatible version may use:
   claude plugin install sstim-sensory-reference@sstim
   claude plugin install sstim-reference@sstim
 
-The first plugin runs the local stdio server with all eight tools; the second
+The first plugin runs the local stdio server with all ten tools; the second
 uses the hosted endpoint and its four read-only tools.
 
 If marketplace support differs, use the standalone documented MCP

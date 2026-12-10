@@ -11,7 +11,7 @@ None of them can change canonical RDF.
 | [`chatgpt-remote/`](chatgpt-remote/) | ChatGPT (OpenAI "With MCP" plugin) | Hosted endpoint, four public tools | ChatGPT's plugin directory, as SSTIM Reference | 0.2.0 public. The 0.2.1 and 0.2.2 drafts show the same skill check error (4 December 2026). [Submission record](../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md) |
 | [`claude/sstim-reference/`](claude/sstim-reference/) | Claude and Claude Code | Hosted endpoint, four public tools | Anthropic directory submission and this repository's Claude Code marketplace as `sstim-reference@sstim` | 0.2.1 in the SSTIM marketplace. Its Anthropic review request awaits portal confirmation. [Submission record](../docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md) |
 | [`claude-code/sstim/`](claude-code/sstim/) | Claude Code | `npx --yes @sstim/mcp@latest`, ten tools | This repository's marketplace as `sstim-sensory-reference@sstim` | 0.2.0 adds validation and release-comparison guidance |
-| [`sstim/`](sstim/) | Agent Plugins 1.0 hosts: VS Code, Copilot CLI, the Copilot app | `npx --yes @sstim/mcp@latest`, ten tools | In VS Code, **Chat: Install Plugin from Source** with this folder's path in a copy of the repository | 0.2.0 is available from source and uses the same skill as the local Claude Code plugin |
+| [`sstim/`](sstim/) | Agent Plugins 1.0 hosts: VS Code, Copilot CLI, the Copilot app | `npx --yes @sstim/mcp@0.4.2`, ten tools | In VS Code, **Chat: Install Plugin from Source** with this folder's path in a copy of the repository | Source version 0.2.1 pins the runtime. [Awesome Copilot is reviewing the earlier 0.2.0 submission](https://github.com/github/awesome-copilot/issues/6908). |
 
 The ten stdio tools are the four public tools, two tools for validation and
 release comparison, and four proposal tools.
@@ -54,9 +54,13 @@ directly, for example
 ## Versions and shared text
 
 Plugin versions are independent of the npm package and of SSTIM releases.
-The stdio folders follow `@sstim/mcp@latest`, so a new npm release
-reaches them without a plugin change. The two remote folders follow whatever
-the hosted endpoint serves.
+The portable plugin pins its published npm runtime. To update it, change
+`sstim/mcp.json`, bump `sstim/plugin.json`, and install the candidate in a clean
+Copilot profile. Run the pinned command, check its reported version and resolve
+`sstim-v:mechanismAmplitudeModulation` at SSTIM 0.21.0. Record the tested commit
+and package version in [the review thread](https://github.com/w3c-cg/sstim/issues/23).
+The local Claude Code plugin follows `@sstim/mcp@latest`. The two remote
+plugins use the deployed endpoint.
 
 The skill `sstim-sensory-reference` has three texts: one shared byte for byte by
 the two stdio folders, and one each for ChatGPT and Claude that describe the
