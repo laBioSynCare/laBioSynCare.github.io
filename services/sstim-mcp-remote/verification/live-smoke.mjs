@@ -77,6 +77,14 @@ const feedback = jsonText(await invoke('tools/call', {
   name:'sstim_prepare_feedback', arguments:{},
 }, 6))
 assert.match(feedback.url, /^https:\/\/w3c-cg\.github\.io\/sstim\/contribute\//)
+for (const release of ['0.20.0', '0.21.0']) {
+  const qualified = jsonText(await invoke('tools/call', {
+    name: 'sstim_prepare_feedback',
+    arguments: { identifier: 'sstim-v:mechanismAmplitudeModulation', release },
+  }, 8))
+  assert.equal(qualified.release, release)
+  assert.equal(new URL(qualified.url).searchParams.get('release'), release)
+}
 
 const rejected = await fetch(url, {
   method:'POST', headers, signal:AbortSignal.timeout(20000),

@@ -27,10 +27,21 @@ describe('SSTIM contribution links', () => {
     // The route carries the deployment's mount path (/sstim on the W3C CG site).
     expect(route.startsWith(`${applicationRoute('/contribute/')}?`)).toBe(true)
     const search = route.slice(route.indexOf('?'))
-    expect(contributionPrefill(search)).toEqual({ targetIri: term, label: 'Binaural beats' })
+    expect(contributionPrefill(search)).toEqual({ targetIri: term, label: 'Binaural beats', release: '' })
     expect(contributionRoute('https://example.com/no')).toBe(applicationRoute('/contribute/'))
     expect(contributionPrefill('?label=Fake&term=https://example.com/no'))
-      .toEqual({ targetIri: '', label: '' })
+      .toEqual({ targetIri: '', label: '', release: '' })
+  })
+
+  it('carries a frozen term release through to the reviewable GitHub draft', () => {
+    for (const release of ['0.20.0', '0.21.0']) {
+      const fields = contributionPrefill(new URLSearchParams({ term, release }))
+      expect(fields.release).toBe(release)
+      const draft = new URL(feedbackIssueUrl({ ...fields, description: 'Check the definition.' }))
+      expect(draft.searchParams.get('body')).toContain('## SSTIM version / release (if known)\n\n' + release)
+    }
+    expect(contributionPrefill(new URLSearchParams({ term, release: 'untrusted text' })).release).toBe('')
+    expect(contributionPrefill('?term=invalid&release=0.20.0').release).toBe('')
   })
 
   it('never embeds proposed private feedback into entry-point links', () => {

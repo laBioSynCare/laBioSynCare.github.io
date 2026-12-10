@@ -65,7 +65,14 @@ export function buildServer(client = source) {
     {
       identifier: z.string().min(1).max(1024).optional(),
       release: z.string().regex(/^\d+\.\d+\.\d+$/).optional(),
-    }, (args) => client.prepareFeedback(args))
+    }, async (args) => {
+      const feedback = await client.prepareFeedback(args)
+      // The pinned 0.3.1 client returns the resolved release alongside its URL.
+      if (!feedback.release) return feedback
+      const url = new URL(feedback.url)
+      url.searchParams.set('release', feedback.release)
+      return { ...feedback, url: url.href }
+    })
   return server
 }
 

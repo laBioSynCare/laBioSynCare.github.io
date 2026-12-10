@@ -48,9 +48,11 @@ export function contributionRoute(targetIri = '', label = '') {
 export function contributionPrefill(search = '') {
   const params = new URLSearchParams(search)
   const iri = normalizeSstimIri(params.get('term') ?? '')
+  const release = params.get('release') ?? ''
   return {
     targetIri: iri,
     label: iri ? (params.get('label') ?? '').trim().slice(0, 140) : '',
+    release: iri && release.length <= 30 && /^\d+\.\d+\.\d+$/.test(release) ? release : '',
   }
 }
 

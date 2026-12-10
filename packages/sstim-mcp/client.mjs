@@ -239,6 +239,7 @@ export function createConceptClient({
     if (term) {
       url.searchParams.set('term', term.iri)
       url.searchParams.set('label', term.label)
+      url.searchParams.set('release', term.version)
     }
     return {
       url: url.href,

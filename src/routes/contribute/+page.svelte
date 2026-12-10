@@ -13,10 +13,11 @@
   let release = $state('')
 
   onMount(() => {
-    // No conversation content is accepted via the URL, only term identity.
+    // Prefill the catalog term and its frozen release.
     const prefill = contributionPrefill(window.location.search)
     targetIri = prefill.targetIri
     label = prefill.label
+    release = prefill.release
   })
 
   const validTarget = $derived(!targetIri.trim() || !!normalizeSstimIri(targetIri))
