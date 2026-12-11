@@ -22,6 +22,8 @@ docs/funding/
 .private/
 
 .playwright-cli/
+# Playwright MCP browser output: console logs and printed pages
+.playwright-mcp/
 
 # Local Python validation bytecode
 __pycache__/
