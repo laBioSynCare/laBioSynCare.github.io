@@ -1,6 +1,28 @@
 # SSTIM Reference: Anthropic / Claude publication checklist
 
-**Version 0.2.1 is the directory candidate as of 4 December 2026.** The skill
+**Version 0.2.2 is the directory candidate as of 11 December 2026.** On 11
+December the portal's automatic directory policy check refused 0.2.1, scanned
+at `8ba68dd`, for "Files with commands or web addresses". It named the README
+(the `claude` command blocks, which match its rules on Claude Code options and
+on steps that start another agent) and the skill (three Workbench links, the
+Turtle prefix IRIs and an `sstim validate` command). Version 0.2.2 removes
+them, and moves the icon to `.claude-plugin/icon.png` as an informational
+finding asked; nothing else changes. The README keeps its web addresses, which the
+policy allows in a plugin's top-level README, and points to the
+[repository's plugin guide](../../plugins/README.md) for the marketplace and
+local-check steps. The skill names the Workbench manual's examples instead of
+linking them and tells Claude to declare prefixes from the namespace IRIs in
+the tool records. `claude plugin validate --strict` passes on 2.1.341; its
+advice to add an install line to the README conflicts with the directory
+policy and is not followed. The portal's other findings were warnings or
+notes: four unrecognized `plugin.json` fields (it exempts listing fields that
+only the directory reads, such as `privacyPolicyUrl`; Claude Code 2.1.341
+accepts all of them, so they stay), `icon` read from another tool's manifest
+("no action needed") and the image passed without a code check. Its security
+scan passed. An appeal of the 0.2.1
+decision stays open to the account holder until 11 June 2027.
+
+**Version 0.2.1 (4 December 2026).** The skill
 now starts with plain-language definitions, follows and counts direct links
 in a named release, and guides Claude through version comparison and drafting
 Turtle for separate validation. The bundle uses the four tools on the hosted
@@ -10,7 +32,7 @@ repository's Claude Code marketplace.
 The last authenticated check of the [Claude directory portal](https://claude.ai/directory/manage)
 on 1 December showed **0.1.0 in review**. The account holder reported on
 4 December that 0.1 had yet to publish and requested the 0.2.1 update.
-The 0.2.1 scan and review request are pending confirmation in the portal.
+The portal later scanned 0.2.1 and refused it, as described above.
 
 ## GitHub source and version review
 
@@ -21,7 +43,7 @@ publish request for `v0.1.0 · c61e543` at 21:05 UTC. The original November
 scan had read the folder at `6814a3c`.
 
 Open the existing SSTIM Reference entry. Select **Check for new commits** if
-available, then look for 0.2.1 on the Versions tab. After it passes, select
+available, then look for 0.2.2 on the Versions tab. After it passes, select
 **Publish** if offered and check which version the request names. The portal
 ties a request to a version and shows who publishes it under the listing's
 review settings.

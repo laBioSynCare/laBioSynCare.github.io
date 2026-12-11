@@ -20,21 +20,10 @@ and the release it came from.
 
 Add a custom connector named **SSTIM Reference** in Claude. Enter
 `https://sstim-mcp.netlify.app/mcp` and choose **No sign in** for the connector.
-To load the skill and the connector together in Claude Code, use the SSTIM
-marketplace.
-
-```sh
-claude plugin marketplace add w3c-cg/sstim
-claude plugin install sstim-reference@sstim
-```
-
-For development, use a current Claude Code release to check and load a local
-checkout. Strict validation of the directory metadata requires v2.1.281 or later.
-
-```sh
-claude plugin validate ./plugins/claude/sstim-reference --strict
-claude --plugin-dir ./plugins/claude/sstim-reference
-```
+The skill and the connector can also be loaded together from the SSTIM
+marketplace, as the
+[repository's plugin guide](https://github.com/w3c-cg/sstim/blob/main/plugins/README.md)
+describes, along with how to check a local copy.
 
 ## Research and technical workflows
 
