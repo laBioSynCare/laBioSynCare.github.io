@@ -163,7 +163,7 @@ legacy origin, whose extra five concern the same packages):
   rate-limited per IP. Moving the adapter to zod 4 (the MCP SDK accepts 3 and
   4) changes the tool definitions clients receive: the keys come out in another
   order and three input schemas lose `"additionalProperties": false`. The
-  published ChatGPT plugin and the Claude plugin under review were built
+  published ChatGPT and Claude plugins were built
   against the current definitions, so the upgrade waits for the next plugin
   upload.
 

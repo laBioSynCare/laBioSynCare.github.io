@@ -53,7 +53,7 @@
       "directory": "Anthropic plugin directory (SSTIM Reference)",
       "url": null,
       "check": "unverifiable",
-      "reason": "Only the signed-in claude.ai/directory/manage portal shows the review state.",
+      "reason": "Published 2026-12-12; its public listing URL is not recorded yet, so nothing checks it.",
       "submitted_by": "maintainer",
       "recorded_in": "docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md"
     }

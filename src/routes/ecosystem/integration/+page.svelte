@@ -51,7 +51,7 @@
       intro: 'SSTIM provides reference knowledge and validation tools for AI workflows. Your own structured data can be supplied separately to compatible retrieval and integration workflows.',
       links: [
         ['OpenAI ChatGPT', ghBlob('docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md'), 'SSTIM Reference is public in ChatGPT\'s plugin directory. The publication record tracks the listed version and pending updates.'],
-        ['Anthropic Claude / Claude Code', ghBlob('plugins/README.md#install-from-this-repository'), 'Both plugins install now from this repository\'s Claude Code marketplace. The official Claude directory listing is tracked separately.'],
+        ['Anthropic Claude / Claude Code', ghBlob('plugins/README.md#install-from-this-repository'), 'SSTIM Reference is published in the Claude directory for Claude Code, Cowork and the Claude apps. Both plugins also install from this repository\'s Claude Code marketplace.'],
         ['GitHub Copilot and VS Code', ghBlob('plugins/README.md'), 'Agent Plugin for VS Code and Copilot hosts, installed from source. Its Awesome Copilot catalog status is kept in the plugin index.'],
         ['Google Gemini CLI', ghBlob('packages/sstim-mcp/README.md#configure-your-software'), 'Documented MCP configuration, distinct from a dedicated Gemini app integration.'],
         ['Codex, Cursor, Neovim and other MCP clients', ghBlob('packages/sstim-mcp/README.md#configure-your-software'), 'Client-specific MCP setup instructions.'],

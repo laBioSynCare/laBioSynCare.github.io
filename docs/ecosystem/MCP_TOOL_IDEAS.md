@@ -20,7 +20,7 @@ no tool declares an output schema.
    tool that needs a secret or writes anything belongs in the stdio package,
    behind an operator opt-in, as `sstim_submit_contribution` is.
 2. **A change to the hosted tool list changes what the plugins were built
-   against.** The published ChatGPT plugin and the Claude plugin under review
+   against.** The published ChatGPT and Claude plugins
    ([OpenAI](OPENAI_PLUGIN_SUBMISSION.md), [Anthropic](ANTHROPIC_PLUGIN_SUBMISSION.md))
    use its tool definitions, so a hosted change ships with the next plugin
    upload, as the zod 4 upgrade does ([SECURITY.md](../../SECURITY.md)). A new

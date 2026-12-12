@@ -105,8 +105,10 @@ An unreachable instrument is never evidence of absence (CLAUDE.md §3.6).
   only a day.
 - **Visits to the Pages sites and resolutions through w3id.org**: neither keeps
   logs we can read.
-- **Installs of the ChatGPT plugin**: only OpenAI's portal shows them. The Claude
-  plugin is not listed yet ([ANTHROPIC_PLUGIN_SUBMISSION.md](ANTHROPIC_PLUGIN_SUBMISSION.md)).
+- **Installs of the ChatGPT and Claude plugins**: only OpenAI's portal shows
+  ChatGPT installs, and nothing here has read Claude installs. The Claude plugin
+  was published on 12 December 2026
+  ([ANTHROPIC_PLUGIN_SUBMISSION.md](ANTHROPIC_PLUGIN_SUBMISSION.md)).
 - **Use inside the Workbench** (sign-ins, saved annotations): not read.
 
 ## 5. Repeating the reading

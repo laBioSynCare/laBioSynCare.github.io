@@ -93,8 +93,8 @@ tool.
    registry's latest version, and a real install lists ten tools. It is the
    first release through the workflow, with provenance: the workflow stages
    the version and the maintainer approves it with 2FA (MCP_DISTRIBUTION.md).
-3. Partly done. The ChatGPT plugin is published and the Claude plugin is
-   waiting for Anthropic's review. Tests of the local folders in real Claude
+3. Partly done. The ChatGPT and Claude plugins are both published, the
+   Claude plugin on 12 December 2026. Tests of the local folders in real Claude
    Code and VS Code/Copilot clients are still to be recorded.
 4. The read-only remote MCP (four tools, no accounts) is deployed. A remote
    service with proposal tools still waits on specified user identities,

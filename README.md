@@ -225,9 +225,9 @@ configuration.
 `https://sstim-mcp.netlify.app/mcp` (Streamable HTTP), serves the four
 knowledge tools to any client that accepts a remote MCP server, for example
 `claude mcp add --transport http sstim https://sstim-mcp.netlify.app/mcp`.
-The SSTIM Reference plugin in ChatGPT's plugin directory uses it, and so does
-the Claude plugin that is waiting for Anthropic's review; Claude Code can
-install either Claude plugin from this repository's marketplace. See
+The SSTIM Reference plugins in ChatGPT's plugin directory and in the Claude
+directory use it, and Claude Code can also install either Claude plugin from
+this repository's marketplace. See
 [`plugins/`](plugins/README.md) and the
 [hosted adapter](services/sstim-mcp-remote/README.md).
 

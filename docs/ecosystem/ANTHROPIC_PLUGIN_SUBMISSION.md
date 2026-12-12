@@ -1,6 +1,18 @@
 # SSTIM Reference: Anthropic / Claude publication checklist
 
-**Version 0.2.2 is the directory candidate as of 11 December 2026.** On 11
+**Published 12 December 2026.** Version 0.2.2, from `91686e9`, is live in
+the Claude directory and listed in Claude Code, Cowork and the Claude apps
+(portal Overview, read from the account holder's screenshot). The portal's
+activity shows an earlier publish request for 0.2.2 that "didn't go through",
+twelve hours before the one that did; it gives no reason. New listings and
+updates can take up to an hour to reach the catalog. The Claude GitHub App is
+not connected, so the directory checks `w3c-cg/sstim` for new commits about
+every six hours; with the app, pushes are picked up in minutes. Every change
+to the plugin folder therefore becomes a candidate within hours: treat edits
+there as releases. The portal shows usage once it has data. The public
+listing URL is not yet recorded here.
+
+**Version 0.2.2 (11 December 2026).** On 11
 December the portal's automatic directory policy check refused 0.2.1, scanned
 at `8ba68dd`, for "Files with commands or web addresses". It named the README
 (the `claude` command blocks, which match its rules on Claude Code options and
