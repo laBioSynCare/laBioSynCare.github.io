@@ -122,8 +122,8 @@ read-only Streamable HTTP service is implemented in
 is the frozen, public Concept Reference API on GitHub Pages; it is not a
 replacement for Workbench hosting. The Netlify service at `https://sstim-mcp.netlify.app/mcp` passed live
 end-to-end MCP smoke tests in [CI](https://github.com/w3c-cg/sstim/actions/runs/44186545274).
-Both directory plugins are published: OpenAI's (0.2.0 public at the
-2026-12-04 check) and Anthropic's (0.2.2, live 2026-12-12). Both use this endpoint: four
+Both directory plugins are published: OpenAI's (0.2.3 public at the
+2026-12-12 check) and Anthropic's (0.2.2, live 2026-12-12). Both use this endpoint: four
 knowledge/feedback-link tools and **never** `sstim_submit_contribution`, no
 credentials, and no way to mutate canonical RDF. Since ADRs 0069 and 0070 the
 endpoint also stores aggregate usage counts (day, method, tool, outcome, client

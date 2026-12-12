@@ -164,6 +164,12 @@ of `static/favicon.svg` and `static/icons/`.
   joined (Zenodo, PyPI, npm, jsDelivr, GitHub, the W3C participation API, code
   search), the third parties already using SSTIM as material, and what the
   instruments cannot see.
+- [`SSTIM_PRESENCE.md`](ecosystem/SSTIM_PRESENCE.md) and
+  [`WORKBENCH_PRESENCE.md`](ecosystem/WORKBENCH_PRESENCE.md): every known place
+  where SSTIM, and separately SSTIM Workbench, is published, listed, used or
+  mentioned, each with the date and instrument of its last check, plus what was
+  checked and found absent, what no instrument can see, and how to repeat the
+  sweep. They index the records above rather than replace them.
 - [`ADOPTION_SNAPSHOT.md`](ecosystem/ADOPTION_SNAPSHOT.md): the weekly,
   read-only adoption report (`make adoption-snapshot`): discovery, use and
   independent adoption for the last complete UTC week, kept apart, with every

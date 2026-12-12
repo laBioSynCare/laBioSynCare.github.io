@@ -9,11 +9,11 @@ themselves, their release history and the release procedure are in
 
 | Channel | What users get | Last recorded publication or review status | Details |
 |---|---|---|---|
-| npm, [`@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) | Stdio server, ten tools | 0.4.0 is `latest` (1 December 2026) | [below](#npm-and-the-official-mcp-registry) |
-| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.4.0 is the latest version (1 December 2026) | [below](#npm-and-the-official-mcp-registry) |
+| npm, [`@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) | Stdio server, ten tools | 0.4.2 is `latest` (4 December 2026) | [below](#npm-and-the-official-mcp-registry) |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.4.0 is still the latest version (checked 12 December 2026), while npm has 0.4.2 | [below](#npm-and-the-official-mcp-registry) |
 | Official MCP Registry, `io.github.w3c-cg/sstim-reference` | The hosted endpoint, nothing to install | Entry added 29 November 2026; published by the registry workflow with `-f entry=hosted` | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md#mcp-registry-entry) |
 | Hosted endpoint, `https://sstim-mcp.netlify.app/mcp` | Streamable HTTP, four knowledge tools, nothing to install, no account | Live, reports 0.3.1 | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md) |
-| ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | 0.2.0 public. The 0.2.1 and 0.2.2 drafts show the same skill check error (4 December 2026). | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
+| ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | 0.2.3 public ([listing](https://chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6), checked 12 December 2026), after the 0.2.1 and 0.2.2 drafts failed the skill check. | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
 | Anthropic plugin directory, SSTIM Reference | The hosted endpoint plus a skill | 0.2.2 published 12 December 2026, listed in Claude Code, Cowork and the Claude apps. The automatic policy check had refused 0.2.1 on 11 December for commands and web addresses in its text. | [Anthropic record](ANTHROPIC_PLUGIN_SUBMISSION.md) |
 | This repository's Claude Code marketplace | Both Claude plugins, hosted or stdio | Installable | [`plugins/`](../../plugins/README.md) |
 | mcprush.com | A listing for this repository | Claim filed 13 October; no decision recorded | [below](#mcprushcom-claim-pending) |
@@ -23,14 +23,22 @@ themselves, their release history and the release procedure are in
 | Awesome MCP Servers | The stdio package | Pull request [#21156](https://github.com/punkpeye/awesome-mcp-servers/pull/21156) open | [below](#community-directory-publishing) |
 | MCP.so | | Not listed. It lists only for a $39 fee per entry (30 November 2026), and none was paid | [below](#mcpso) |
 
+Directories that copy the registry entries without a submission (AgentAtlas,
+mcptry, plug.directory, PublicMCPs, mcpservers.org, Claude Plugin Hub and
+others) are listed, with the date each was checked, in
+[SSTIM_PRESENCE.md](SSTIM_PRESENCE.md) §2.5.
+
 ## npm and the official MCP Registry
 
-**Release candidate:** `@sstim/mcp` 0.4.2 includes the revised discovery
-metadata, client guides, TypeScript declarations and an offline package
-check. Its stdio Registry name is `io.github.w3c-cg/sstim`. See the table for
-the published version.
+**Verified publication state (12 December 2026):** `@sstim/mcp@0.4.2` has
+been `latest` on npm since 4 December 2026 (11:20:29 UTC), staged from
+`f23c19e` by the npm workflow with a provenance attestation. It adds revised
+discovery metadata, client guides, TypeScript declarations and an offline
+package check. The official MCP Registry entry `io.github.w3c-cg/sstim` still
+names 0.4.0, because the registry workflow last ran on 1 December, so a client
+that installs from the registry gets 0.4.0.
 
-**Verified publication state (1 December 2026):** `@sstim/mcp@0.4.0` is
+**Earlier verified state (1 December 2026):** `@sstim/mcp@0.4.0` is
 `latest` on npm (19:24:09 UTC), and `io.github.w3c-cg/sstim` 0.4.0 is the latest
 version in the **official MCP Registry** (19:25:30 UTC), published by
 [GitHub Actions run #46726109490](https://github.com/w3c-cg/sstim/actions/runs/46726109490).

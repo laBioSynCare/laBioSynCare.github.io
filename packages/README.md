@@ -32,10 +32,12 @@ release at run time, the latest one or the one you pin, so a new SSTIM release
 needs no package release. Republish when code changes, or when a README the
 registries show should catch up.
 
-`@sstim/core` 0.3.2 and `@sstim/mcp` 0.4.2 were staged from `f23c19e` for
-maintainer approval. They include the declarations, offline package checks
-and revised discovery metadata. These builds supersede the 0.3.1 and 0.4.1
-stages from `22aaf074`. The table records verified registry publications.
+`@sstim/core` 0.3.2 and `@sstim/mcp` 0.4.2 were staged from `f23c19e` and
+published on 4 December 2026, each with a provenance attestation; the 0.3.1
+and 0.4.1 stages from `22aaf074` were superseded and never published. The
+official MCP Registry entry `io.github.w3c-cg/sstim` still names 0.4.0
+(checked 2026-12-12), because its workflow has not run since 1 December. The
+table records verified registry publications.
 
 | Package | Version | Published (UTC) | What changed |
 |---|---|---|---|
@@ -51,6 +53,7 @@ stages from `22aaf074`. The table records verified registry publications.
 | `@sstim/core` | 0.2.0 | 2026-09-28 | Session builder, also importable alone as `@sstim/core/session` |
 | `@sstim/core` | 0.2.1 | 2026-11-27 | As `sstim` 0.2.1 |
 | `@sstim/core` | 0.3.0 | 2026-12-01 | As `sstim` 0.3.0, and `parseTurtle`. The first with provenance: staged by its workflow, approved by the maintainer |
+| `@sstim/core` | 0.3.2 | 2026-12-04 | TypeScript declarations, an offline package check and revised discovery metadata, staged from `f23c19e` |
 | `@sstim/mcp` | 0.0.0-stage | 2026-10-10 | A placeholder that created the package name ("Temporary package placeholder for staged publishing"); not a release. Deprecated on 2026-11-30 with a message pointing to `@sstim/mcp@latest` |
 | `@sstim/mcp` | 0.2.0 | 2026-10-10 | First release, and the first MCP Registry entry |
 | `@sstim/mcp` | 0.3.0 | 2026-10-11 | The four proposal tools |
@@ -58,6 +61,7 @@ stages from `22aaf074`. The table records verified registry publications.
 | `@sstim/mcp` | 0.3.2 | 2026-11-29 | Under the 2026-07-28 protocol, `tools/list` carries the required `ttlMs` and `cacheScope`; Glama's Inspector rejected the tool list without them |
 | `@sstim/mcp` | 0.3.3 | 2026-11-30 | The 2025 path's `tools/list` carries the cache hints too: `mcp-proxy`, which Glama runs, relays a 2025 reply to 2026 clients |
 | `@sstim/mcp` | 0.4.0 | 2026-12-01 | `sstim_validate` and `sstim_compare_releases` (stdio only, ten tools), `--about` and `--version`. The first with provenance, as `@sstim/core` 0.3.0 |
+| `@sstim/mcp` | 0.4.2 | 2026-12-04 | As `@sstim/core` 0.3.2, plus client guides. The MCP Registry entry was not republished and still names 0.4.0 (2026-12-12) |
 
 Dates are the registries' own upload times. The publications are recorded in
 more detail in [`ADOPTION.md`](../docs/ecosystem/ADOPTION.md) §3 C for the

@@ -1,5 +1,12 @@
 # SSTIM: OpenAI public Plugin Directory submission
 
+**Public as of 12 December 2026.** The public directory page,
+[chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6](https://chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6),
+serves SSTIM Reference **0.2.3**: the version in the page's own public data,
+read on 12 December 2026. So the fresh skill scan passed and 0.2.3 replaced
+0.2.0. When it went live is not recorded here. The paragraphs below are the
+earlier record.
+
 **Status as of 4 December 2026.** The publisher's OpenAI Platform dashboard
 shows SSTIM Reference **0.2.0** as publicly visible with MCP configured.
 The **0.2.1 and 0.2.2 drafts** both show no metadata findings and a skill
@@ -16,7 +23,7 @@ plugin ID when the documentation cannot resolve a check failure.
 [OpenAI skill checks](https://developers.openai.com/plugins/deploy/submission#check-skills)
 · [OpenAI review support](https://developers.openai.com/plugins/deploy/app-review#getting-help)
 
-**Version 0.2.3 is prepared for a fresh skill scan.** It uses a shorter skill
+**Version 0.2.3 was prepared for a fresh skill scan.** It uses a shorter skill
 with explicit instructions for looking up terms, counting direct links and
 comparing releases. The validated Turtle example is included. Only the skill
 and manifest version differ from 0.2.2, so the listing and review cases stay
