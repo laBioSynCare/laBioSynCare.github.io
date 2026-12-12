@@ -1,0 +1,9 @@
+# What GitHub lists under "Sponsor this project": GitHub Sponsors for the
+# maintainer, Renato Fabbri. GitHub shows the button only while the
+# repository's Sponsorships feature is on (Settings > Features), so check that
+# setting, not this file, if the button disappears.
+#
+# BioSynCare is not listed here: SSTIM credits it as sponsor only when someone
+# asks (.zenodo.json, `sstim about`), Community Group first, and never as
+# promotion.
+github: ttm
