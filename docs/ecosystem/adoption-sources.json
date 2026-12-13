@@ -114,9 +114,8 @@
       "id": "anthropic-plugin-directory",
       "subject": "mcp_hosted",
       "directory": "Anthropic plugin directory (SSTIM Reference)",
-      "url": null,
-      "check": "unverifiable",
-      "reason": "Published 2026-12-12 in Anthropic's portal, with no public page yet: claude.com/marketplace/plugins/sstim-reference answered 404 that day while a listed plugin's page answered 200, and every plugin that site served was in the anthropics/claude-plugins-official marketplace file, which did not include SSTIM Reference.",
+      "url": "https://claude.com/marketplace/plugins/sstim-reference",
+      "check": "page",
       "submitted_by": "maintainer",
       "recorded_in": "docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md"
     }

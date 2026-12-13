@@ -106,8 +106,8 @@ is left is repair, then recruiting, in that order.
    0058) and three tested examples in `examples/tools/`, with the candidate
    tools ranked in [`ADOPTION.md`](docs/ecosystem/ADOPTION.md) §3 D.
 
-Waiting on someone else, with nothing to do here: SNOMED's licence decision and
-BioPortal's release date and Version IRI (§2), any response to the follow-up on
+Waiting on someone else, with nothing to do here: the outside entries under
+presence follow-ups (§7), any response to the follow-up on
 closed OLS4 PR #1351 and the ShowVoc enquiry (§3),
 [native label review](https://github.com/laBioSynCare/laBioSynCare.github.io/issues/15) (§3)
 and [product-claim review before launch](https://github.com/laBioSynCare/laBioSynCare.github.io/issues/14).
@@ -286,6 +286,16 @@ indexed, examiner-searchable records.
       unchanged pull, then PATCH it to Released 2026-11-01 and check the
       Version IRI reads `https://w3id.org/sstim/0.21.0`.*
 
+      *2026-12-13, read with the stored API key: rows 33 (0.19.0, created
+      2026-10-16), 34 (0.20.0, 2026-10-19) and 35 (0.21.0, 2026-11-01, the
+      current row) exist, 35 rows in all and none newer, so each had outlived
+      its unchanged pulls. All three showed 2026-04-12 and were PATCHed to
+      2026-10-10, 2026-10-19 and 2026-11-01 (HTTP 204), then read back through
+      the API; the web page answers 403 to scripts. Next: the same steps for
+      0.22.0, then the homepage and documentation PATCH that
+      `REGISTRY_SUBMISSIONS.md` describes, because each new row takes both
+      from the file.*
+
 - [~] **Confirm and, if necessary, correct BioPortal's current Version IRI** `P1`
       *The portal historically retained `https://w3id.org/sstim/0.14.0` after
       development bundles correctly omitted a version IRI. The deterministic
@@ -298,7 +308,8 @@ indexed, examiner-searchable records.
       verify the displayed/resolved value, and preserve archived submissions as
       history. Repeat this check for each genuine release.* *Read back
       2026-10-11: rows 31 and 32 carry the Version IRIs submitted for 0.17.0
-      and 0.18.0 respectively.*
+      and 0.18.0 respectively.* *Read back 2026-12-13: rows 33, 34 and 35
+      carry those of 0.19.0, 0.20.0 and 0.21.0.*
 
 - [x] **Automate the DBpedia KG Catalog release refresh** `P3`
       *[dbpedia/kg-catalog#53](https://github.com/dbpedia/kg-catalog/pull/53)
@@ -314,7 +325,19 @@ indexed, examiner-searchable records.
       catalog now tracks stable tags without a submission; see
       [REGISTRY_SUBMISSIONS.md](docs/ontology/REGISTRY_SUBMISSIONS.md).*
 
-- [~] **SNOMED Affiliate Licence: applied 2026-09-04, awaiting approval** `P2`
+- [~] **SNOMED Affiliate Licence: approved 2026-09-04; two things left** `P2`
+      *Approved the afternoon it was applied for, and found only on 2026-12-13:
+      MLDS mailed "Your application for using SNOMED CT has been approved" at
+      15:02 UTC on 2026-09-04, and the Chief Digital Information Officer wrote
+      at 15:20 UTC that he had approved it. Neither reached this file, which
+      said "awaiting approval" for three months. Left: (1) the comment block
+      in `static/ontology/sstim-alignments.ttl` (line 349) still says the
+      application "is awaiting approval"; the file is protected (`CLAUDE.md`
+      §3.4) and changes only on an instruction naming it, and frozen releases
+      keep their text. (2) As the Affiliate in a non-Member territory, file
+      the annual Statement of Usage through MLDS; its due date is in the MLDS
+      account, which no instrument here can read.*
+
       *SNOMED International replied on 2026-09-04 offering a no-fee "public good"
       affiliate licence for the two mapping statements in the alignment module,
       applied for through MLDS, with a note to their Chief Digital Information
@@ -324,8 +347,8 @@ indexed, examiner-searchable records.
       happened: submitted 2026-09-04 in the name of Aeterni Anima (organisation
       type "Other / Non-formalized"), Public Good agreement, Academic /
       Development usage, Italy as the sole non-Member country, no hospitals, no
-      practices, no sublicensed institutions. Account standing "Applying".
-      Complete this when the licence is approved.*
+      practices, no sublicensed institutions. Account standing at submission:
+      "Applying".*
 
       *Three things to carry into the decision. The narrow question we asked, on
       whether reference-only IRI use needs a licence at all, was not answered
@@ -401,6 +424,10 @@ indexed, examiner-searchable records.
       reasoner verdict exists. A crawl of any release should clear both licence
       checks with no change here.*
 
+      *2026-12-12 and 2026-12-13: `archivo.dbpedia.org` refused connections
+      both days, so the record could not be read; #58 has had no maintainer
+      comment since our 2026-09-20 report. Re-read before asking again.*
+
 - [x] **LOV: listed 2026-09-28, record corrected 2026-09-29**
       `P1`
       *Measured 2026-09-20. `/dataset/lov/vocabs/sstim` is 404 against a `skos`
@@ -468,7 +495,25 @@ indexed, examiner-searchable records.
       [REGISTRY_SUBMISSIONS.md](docs/ontology/REGISTRY_SUBMISSIONS.md).* Record in
       [REGISTRY_SUBMISSIONS.md](docs/ontology/REGISTRY_SUBMISSIONS.md).*
 
-- [ ] **Submit SSTIM to LovPortal (LIRMM)** `P1`
+      *2026-12-13: LOV was asked by email for 0.19.0 to 0.21.0 and for the
+      group's URI on its publisher agent. BARTOC now describes 0.21.0, its
+      extent refreshed through
+      [gbv/bartoc.org#426](https://github.com/gbv/bartoc.org/issues/426) the
+      same day, so its publisher field, still "BSC Lab (Æterni Anima)" at
+      `https://github.com/laBioSynCare`, is due: ask on or after 2026-12-14,
+      unless the harvest of `sstim-namespace.ttl` that its maintainer described
+      has changed it first. The draft is
+      `~/sstim-drafts/2026-12-13-presence-followups/04-bartoc-publisher.md`.
+      FAIRsharing's organisation link needs a sign-in to read (item below).*
+
+- [!] **Submit SSTIM to LovPortal (LIRMM): closed to deposits for now** `P1`
+      *Corrected 2026-12-13. LovPortal's maintainer answered and closed #3 on
+      2026-09-10: account creation and deposits are deliberately not allowed
+      on the prototype, while they look for an adoption strategy before making
+      it a read/write portal. Registration is closed by design rather than
+      broken, and the answer went unrecorded for three months. Nothing to
+      send; re-check `lovportal.lirmm.fr` for word that deposits are open.*
+
       *Raised 2026-09-06. `lovportal.lirmm.fr` is an OntoPortal instance, the same
       software and API as BioPortal, describing itself as a gateway to reusable
       semantic vocabularies. 755 vocabularies, SSTIM absent, and 754 of the 755
@@ -612,6 +657,12 @@ indexed, examiner-searchable records.
       intended BSC Lab maintaining-organisation link exists; if absent, add it
       without changing publisher identity. Exact values are in
       `REGISTRY_SUBMISSIONS.md`.*
+
+      *2026-12-13: the record's public structured data now carries
+      `https://w3c-cg.github.io/sstim/ontology/docs/` (`mainEntity.identifier`)
+      and no legacy link. The rest cannot be read from here: the API answers
+      401 and the page renders in the browser, so a signed-in look finishes
+      this.*
 
 - [x] **Correct the prefix.cc registration** — **done 2026-08-18**, hours after it
       was found. All four serialisations now serve `https://w3id.org/sstim#`,
@@ -2129,6 +2180,34 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       deprecated, pointing to `@sstim/mcp@latest`. (6) Ideas for further
       tools, starting with one that returns a `#draft=` proposal link, are in
       [`MCP_TOOL_IDEAS.md`](docs/ecosystem/MCP_TOOL_IDEAS.md).*
+
+- [ ] **Presence follow-ups: entries waiting on outside maintainers** `P1`
+      *State, with the date and instrument of each check, is in
+      [`SSTIM_PRESENCE.md`](docs/ecosystem/SSTIM_PRESENCE.md) §5 and §9; this
+      item holds only the next step. Re-read each with the instrument the
+      listing names, and update the listing and this item in the same commit.
+      Opened 2026-12-13.*
+
+      *Waiting, nothing to send: Awesome Copilot
+      [#7118](https://github.com/github/awesome-copilot/pull/7118), every
+      automated gate passed (on merge, record it in `plugins/README.md`); the
+      two Awesome list pull requests (item above); LOV, asked by email on
+      2026-12-13 (read its API record for new versions and the publisher
+      agent's URI, and do not write again unless the curator does); Claude
+      Plugin Hub, asked by email the same day to index `w3c-cg/sstim` (check
+      whether its two pages still link the legacy repository).*
+
+      *Ours to do: BARTOC's publisher field (§2, on or after 2026-12-14); and
+      the Claude directory's public page, which the weekly adoption snapshot
+      now checks: when `claude.com/marketplace/plugins/sstim-reference`
+      reads as listed, record the URL in
+      [`ANTHROPIC_PLUGIN_SUBMISSION.md`](docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md)
+      and the listing.*
+
+      *Needs Renato's own sign-in: claiming the two Claude Plugin Hub listings
+      on its "For plugin authors" page, if the email goes unanswered; the LOD
+      Cloud submission, whose form needs a Google login; the FAIRsharing edit
+      (§2); and the SNOMED Statement of Usage (§2).*
 
 ---
 

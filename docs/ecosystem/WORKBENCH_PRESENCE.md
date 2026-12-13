@@ -37,7 +37,7 @@ they concern the application.
 | [OpenAlex `W7167924725`](https://api.openalex.org/works/W7167924725) | The deposit, typed software; cited by none | 2026-12-12, OpenAlex API | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §1 |
 | [DataCite](https://api.datacite.org/dois/10.5281/zenodo.21286974) | The concept DOI's metadata; no citations | 2026-12-12, DataCite API | |
 | [OpenAIRE Graph](https://api.openaire.eu/graph/v2/researchProducts?search=sstim) | Records under both titles, harvested from Zenodo; some are in the EOSC community | 2026-12-12, Graph API | |
-| BioPortal project `SSTIMWB` | "SSTIM Workbench", listed on the MESH and UBERON project pages since 2026-09-06. BioPortal cannot be read by script today | 2026-09-06, recorded | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §2.3 |
+| BioPortal project `SSTIMWB` | "SSTIM Workbench", with the `w3c-cg` site as its homepage, declaring SSTIM, MESH, UBERON and SNOMEDCT; listed among MESH's 16 projects and UBERON's 7 since 2026-09-06 | 2026-12-13, BioPortal API with the project's key | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §2.3 |
 | [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/w3c-cg/sstim) | Both repositories archived, last visited 2026-11-25 and 2026-11-18 (legacy); the archived snapshot of `w3c-cg/sstim` holds every release tag | 2026-12-12, Software Heritage API | |
 | [Internet Archive](https://web.archive.org/web/*/w3c-cg.github.io/sstim/*) | 538 captures of 307 URLs of `w3c-cg.github.io/sstim` since 2026-09-06; 380 of 306 of the legacy origin since 2026-08-01 | 2026-12-12, CDX API | |
 
@@ -83,8 +83,8 @@ here could see that if it happened (§6).
 - **Use of the application:** it keeps no analytics, sign-ins and saved
   annotations are not read, installs of the offline app are not counted, and
   GitHub Pages keeps no logs this project can read.
-- **BioPortal** refuses scripts, so the `SSTIMWB` project page was not read
-  today.
+- **BioPortal**'s web pages refuse scripts; its API, read with the project's
+  key, is what §2 reports.
 - **RRID citations** outside Europe PMC's index, and SciCrunch's own mention
   counts, were not read.
 - Every surface in [SSTIM_PRESENCE.md](SSTIM_PRESENCE.md) §7 applies here too.

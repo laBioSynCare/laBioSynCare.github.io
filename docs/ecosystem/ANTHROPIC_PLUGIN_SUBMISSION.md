@@ -18,7 +18,10 @@ marketplace file of
 [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official),
 which also holds outside plugins pinned to a commit of their own repositories.
 SSTIM Reference is not in that file yet; its last change was on 11 December.
-Recheck both, and record the public URL here once it answers.
+Still the same on 13 December. The weekly adoption snapshot now checks the page
+itself, a HEAD request that answers 200 for a listed plugin and 404 for ours and
+for an invented name, so its status turns to listed when the page appears;
+record the public URL here then.
 
 **Version 0.2.2 (11 December 2026).** On 11
 December the portal's automatic directory policy check refused 0.2.1, scanned
