@@ -9,8 +9,16 @@ updates can take up to an hour to reach the catalog. The Claude GitHub App is
 not connected, so the directory checks `w3c-cg/sstim` for new commits about
 every six hours; with the app, pushes are picked up in minutes. Every change
 to the plugin folder therefore becomes a candidate within hours: treat edits
-there as releases. The portal shows usage once it has data. The public
-listing URL is not yet recorded here.
+there as releases. The portal shows usage once it has data.
+
+**No public page yet (checked 12 December 2026, late in the day UTC).** `claude.com/plugins/sstim-reference` redirects to
+`claude.com/marketplace/plugins/sstim-reference`, which answers 404 while a
+listed plugin's page answers 200. Every plugin that site serves is in the
+marketplace file of
+[`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official),
+which also holds outside plugins pinned to a commit of their own repositories.
+SSTIM Reference is not in that file yet; its last change was on 11 December.
+Recheck both, and record the public URL here once it answers.
 
 **Version 0.2.2 (11 December 2026).** On 11
 December the portal's automatic directory policy check refused 0.2.1, scanned

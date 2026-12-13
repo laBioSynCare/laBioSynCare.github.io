@@ -10,7 +10,7 @@ themselves, their release history and the release procedure are in
 | Channel | What users get | Last recorded publication or review status | Details |
 |---|---|---|---|
 | npm, [`@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) | Stdio server, ten tools | 0.4.2 is `latest` (4 December 2026) | [below](#npm-and-the-official-mcp-registry) |
-| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.4.0 is still the latest version (checked 12 December 2026), while npm has 0.4.2 | [below](#npm-and-the-official-mcp-registry) |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.4.2 is the latest version (12 December 2026, 23:17 UTC) | [below](#npm-and-the-official-mcp-registry) |
 | Official MCP Registry, `io.github.w3c-cg/sstim-reference` | The hosted endpoint, nothing to install | Entry added 29 November 2026; published by the registry workflow with `-f entry=hosted` | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md#mcp-registry-entry) |
 | Hosted endpoint, `https://sstim-mcp.netlify.app/mcp` | Streamable HTTP, four knowledge tools, nothing to install, no account | Live, reports 0.3.1 | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md) |
 | ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | 0.2.3 public ([listing](https://chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6), checked 12 December 2026), after the 0.2.1 and 0.2.2 drafts failed the skill check. | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
@@ -34,9 +34,10 @@ others) are listed, with the date each was checked, in
 been `latest` on npm since 4 December 2026 (11:20:29 UTC), staged from
 `f23c19e` by the npm workflow with a provenance attestation. It adds revised
 discovery metadata, client guides, TypeScript declarations and an offline
-package check. The official MCP Registry entry `io.github.w3c-cg/sstim` still
-names 0.4.0, because the registry workflow last ran on 1 December, so a client
-that installs from the registry gets 0.4.0.
+package check. The official MCP Registry entry `io.github.w3c-cg/sstim` named 0.4.0
+until 12 December, when
+[GitHub Actions run #49039264320](https://github.com/w3c-cg/sstim/actions/runs/49039264320)
+published 0.4.2 (23:17:49 UTC); it is now the registry's latest version.
 
 **Earlier verified state (1 December 2026):** `@sstim/mcp@0.4.0` is
 `latest` on npm (19:24:09 UTC), and `io.github.w3c-cg/sstim` 0.4.0 is the latest
@@ -343,8 +344,10 @@ the repository's protected, manually triggered
 on `w3c-cg/sstim` main. It authenticates using GitHub Actions OIDC,
 without npm tokens or personal owner credentials. First synchronize
 the exact same commit to both SSTIM remotes using `make push`.
-The 0.4.0 registry publication has already succeeded; do **not**
-rerun publishing merely to list the same artifact elsewhere. The whole release
+The 0.4.2 registry publication has already succeeded; do **not**
+rerun publishing merely to list the same artifact elsewhere. Do run it after
+each npm release of `@sstim/mcp`: 0.4.2 sat on npm for eight days while the
+registry still offered 0.4.0. The whole release
 order, including the hosted adapter, is in
 [`packages/README.md`](../../packages/README.md#release).
 

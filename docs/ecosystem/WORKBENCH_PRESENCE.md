@@ -1,6 +1,7 @@
 # Where SSTIM Workbench appears
 
-**Status:** listing, first full sweep 2026-12-12. Maintainer: Renato Fabbri.
+**Status:** listing; a first full sweep and a second, deeper one, both on
+2026-12-12 (UTC). Maintainer: Renato Fabbri.
 
 This file lists every known place where SSTIM Workbench, the non-normative
 reference application, is published, listed, used or mentioned, with the date
@@ -32,12 +33,12 @@ they concern the application.
 | Place | What | Checked | Record |
 |---|---|---|---|
 | [Zenodo](https://doi.org/10.5281/zenodo.21286974) | 17 versions. Titled *BSC Lab* up to v0.15.0 (2026-08-17) and *SSTIM Workbench: Open Sensory Stimulation Platform and SSTIM Ontology* from v0.16.0 (2026-08-19). In the `biosyncare` and `linkeddata` communities | 2026-12-12, Zenodo API | [SSTIM_PRESENCE.md](SSTIM_PRESENCE.md) §2.2 |
-| [SciCrunch, RRID:SCR_029394](https://scicrunch.org/resolver/RRID:SCR_029394) | Names SSTIM Workbench, also as "Sensory STIMulation Vocabulary Workbench", typed software resource, web service and data access protocol, freely available | 2026-12-12, resolver JSON | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3 |
+| [SciCrunch, RRID:SCR_029394](https://scicrunch.org/resolver/RRID:SCR_029394) | Names SSTIM Workbench, also as "Sensory STIMulation Vocabulary Workbench", typed software resource, web service and data access protocol, freely available. Its description names Patch Studio and the published protocol examples, and ends "Formerly BSC Lab" | 2026-12-12, resolver JSON | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3 |
 | [OpenAlex `W7167924725`](https://api.openalex.org/works/W7167924725) | The deposit, typed software; cited by none | 2026-12-12, OpenAlex API | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §1 |
 | [DataCite](https://api.datacite.org/dois/10.5281/zenodo.21286974) | The concept DOI's metadata; no citations | 2026-12-12, DataCite API | |
 | [OpenAIRE Graph](https://api.openaire.eu/graph/v2/researchProducts?search=sstim) | Records under both titles, harvested from Zenodo; some are in the EOSC community | 2026-12-12, Graph API | |
 | BioPortal project `SSTIMWB` | "SSTIM Workbench", listed on the MESH and UBERON project pages since 2026-09-06. BioPortal cannot be read by script today | 2026-09-06, recorded | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §2.3 |
-| [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/w3c-cg/sstim) | Both repositories archived, last visited 2026-11-25 and 2026-11-18 (legacy) | 2026-12-12, Software Heritage API | |
+| [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/w3c-cg/sstim) | Both repositories archived, last visited 2026-11-25 and 2026-11-18 (legacy); the archived snapshot of `w3c-cg/sstim` holds every release tag | 2026-12-12, Software Heritage API | |
 | [Internet Archive](https://web.archive.org/web/*/w3c-cg.github.io/sstim/*) | 538 captures of 307 URLs of `w3c-cg.github.io/sstim` since 2026-09-06; 380 of 306 of the legacy origin since 2026-08-01 | 2026-12-12, CDX API | |
 
 ---
@@ -71,6 +72,9 @@ here could see that if it happened (§6).
 | Hacker News | 0 for the exact phrase `"SSTIM Workbench"` |
 | Web search, `"SSTIM Workbench"` | Only the project's own pages, the W3C group pages, PyPI and a directory entry for the hosted MCP endpoint |
 | silentstars.dev | Reported by another check to list the legacy repository; not in its sitemap or in its server-rendered listings, so not confirmed |
+| Europe PMC | 0 for `"SCR_029394"`: no paper in its index cites the RRID |
+| OpenAlex, DataCite and Zenodo search, `"SSTIM Workbench"` | Only the deposit itself |
+| Wikipedia in English, Portuguese, Italian and Spanish | 0 for `SSTIM` |
 
 ---
 
@@ -81,8 +85,16 @@ here could see that if it happened (§6).
   GitHub Pages keeps no logs this project can read.
 - **BioPortal** refuses scripts, so the `SSTIMWB` project page was not read
   today.
+- **RRID citations** outside Europe PMC's index, and SciCrunch's own mention
+  counts, were not read.
 - Every surface in [SSTIM_PRESENCE.md](SSTIM_PRESENCE.md) §7 applies here too.
 
 Repeat the sweep as SSTIM_PRESENCE.md §8 describes, adding the search terms
 `"SSTIM Workbench"`, `"BSC Lab" sstim`, `labiosyncare.github.io` and
 `RRID:SCR_029394`, and add a dated section for what changed.
+
+### Second sweep, 2026-12-12
+
+The instruments of SSTIM_PRESENCE.md's second sweep found nothing new for the
+Workbench either. They added the absences in §5 and the release tags in the
+Software Heritage row, and the SciCrunch record was read again in full.

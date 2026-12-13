@@ -35,9 +35,9 @@ registries show should catch up.
 `@sstim/core` 0.3.2 and `@sstim/mcp` 0.4.2 were staged from `f23c19e` and
 published on 4 December 2026, each with a provenance attestation; the 0.3.1
 and 0.4.1 stages from `22aaf074` were superseded and never published. The
-official MCP Registry entry `io.github.w3c-cg/sstim` still names 0.4.0
-(checked 2026-12-12), because its workflow has not run since 1 December. The
-table records verified registry publications.
+official MCP Registry entry `io.github.w3c-cg/sstim` was republished at 0.4.2
+on 2026-12-12 (23:17 UTC), after a check found it still at 0.4.0. The table
+records verified registry publications.
 
 | Package | Version | Published (UTC) | What changed |
 |---|---|---|---|
@@ -61,7 +61,7 @@ table records verified registry publications.
 | `@sstim/mcp` | 0.3.2 | 2026-11-29 | Under the 2026-07-28 protocol, `tools/list` carries the required `ttlMs` and `cacheScope`; Glama's Inspector rejected the tool list without them |
 | `@sstim/mcp` | 0.3.3 | 2026-11-30 | The 2025 path's `tools/list` carries the cache hints too: `mcp-proxy`, which Glama runs, relays a 2025 reply to 2026 clients |
 | `@sstim/mcp` | 0.4.0 | 2026-12-01 | `sstim_validate` and `sstim_compare_releases` (stdio only, ten tools), `--about` and `--version`. The first with provenance, as `@sstim/core` 0.3.0 |
-| `@sstim/mcp` | 0.4.2 | 2026-12-04 | As `@sstim/core` 0.3.2, plus client guides. The MCP Registry entry was not republished and still names 0.4.0 (2026-12-12) |
+| `@sstim/mcp` | 0.4.2 | 2026-12-04 | As `@sstim/core` 0.3.2, plus client guides. The MCP Registry entry followed on 2026-12-12 |
 
 Dates are the registries' own upload times. The publications are recorded in
 more detail in [`ADOPTION.md`](../docs/ecosystem/ADOPTION.md) §3 C for the

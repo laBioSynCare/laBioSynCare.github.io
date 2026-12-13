@@ -20,6 +20,69 @@
       "recorded_in": "docs/ecosystem/MCP_DISTRIBUTION.md"
     },
     {
+      "id": "awesome-copilot",
+      "subject": "mcp_stdio",
+      "directory": "Awesome Copilot (sstim-sensory-reference plugin)",
+      "url": "https://awesome-copilot.github.com/plugin/sstim-sensory-reference/",
+      "check": "page",
+      "submitted_by": "maintainer",
+      "recorded_in": "plugins/README.md"
+    },
+    {
+      "id": "agentatlas-server",
+      "subject": "mcp_stdio",
+      "directory": "AgentAtlas (server)",
+      "url": "https://agentatlas.dev/servers/io-github-w3c-cg-sstim/",
+      "check": "page",
+      "submitted_by": "directory_automatic",
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
+    },
+    {
+      "id": "agentatlas-hosted",
+      "subject": "mcp_hosted",
+      "directory": "AgentAtlas (hosted)",
+      "url": "https://agentatlas.dev/servers/io-github-w3c-cg-sstim-reference/",
+      "check": "page",
+      "submitted_by": "directory_automatic",
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
+    },
+    {
+      "id": "plug-directory-server",
+      "subject": "mcp_stdio",
+      "directory": "plug.directory (server)",
+      "url": "https://plug.directory/servers/io.github.w3c-cg/sstim",
+      "check": "page",
+      "submitted_by": "directory_automatic",
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
+    },
+    {
+      "id": "plug-directory-hosted",
+      "subject": "mcp_hosted",
+      "directory": "plug.directory (hosted)",
+      "url": "https://plug.directory/servers/io.github.w3c-cg/sstim-reference",
+      "check": "page",
+      "submitted_by": "directory_automatic",
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
+    },
+    {
+      "id": "publicmcps-server",
+      "subject": "mcp_stdio",
+      "directory": "PublicMCPs (server)",
+      "url": "https://publicmcps.com/servers/sstim",
+      "check": "page",
+      "submitted_by": "directory_automatic",
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
+    },
+    {
+      "id": "publicmcps-hosted",
+      "subject": "mcp_hosted",
+      "directory": "PublicMCPs (hosted)",
+      "url": "https://publicmcps.com/servers/sstim-reference",
+      "check": "page",
+      "submitted_by": "directory_automatic",
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
+    },
+    {
       "id": "awesome-remote-mcp-servers",
       "subject": "mcp_hosted",
       "directory": "Awesome Remote MCP Servers",
@@ -41,9 +104,9 @@
       "id": "chatgpt-plugin-directory",
       "subject": "mcp_hosted",
       "directory": "ChatGPT plugin directory (SSTIM Reference)",
-      "url": null,
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6",
       "check": "unverifiable",
-      "reason": "Only the signed-in OpenAI portal shows the listing and its installs; no public endpoint answers a script.",
+      "reason": "The public listing answers 200 for any plugin id, so its status proves nothing; its page data, read with Accept: application/json, named version 0.2.3 on 2026-12-12. Installs show only in the signed-in OpenAI portal.",
       "submitted_by": "maintainer",
       "recorded_in": "docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md"
     },
@@ -53,7 +116,7 @@
       "directory": "Anthropic plugin directory (SSTIM Reference)",
       "url": null,
       "check": "unverifiable",
-      "reason": "Published 2026-12-12; its public listing URL is not recorded yet, so nothing checks it.",
+      "reason": "Published 2026-12-12 in Anthropic's portal, with no public page yet: claude.com/marketplace/plugins/sstim-reference answered 404 that day while a listed plugin's page answered 200, and every plugin that site served was in the anthropics/claude-plugins-official marketplace file, which did not include SSTIM Reference.",
       "submitted_by": "maintainer",
       "recorded_in": "docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md"
     }
@@ -196,6 +259,56 @@
       "recorded_on": "2026-11-28",
       "meets_adoption_definition": false,
       "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+    },
+    {
+      "url": "https://github.com/MaastrichtU-IDS/ontoexplorer/pull/479",
+      "subject": "vocabulary",
+      "kind": "used_as_material",
+      "party": "outside",
+      "outcome": "OntoExplorer's GitHub discovery harvested SSTIM's release tree, which filled its whole harvest budget, so it added a per-repository cap",
+      "recorded_on": "2026-12-12",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
+    },
+    {
+      "url": "https://github.com/yunusarda-sudo/mcp-benchmark",
+      "subject": "mcp_hosted",
+      "kind": "used_as_material",
+      "party": "outside",
+      "outcome": "An MCP quality benchmark holds a copy of the hosted endpoint's registry entry",
+      "recorded_on": "2026-12-12",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
+    },
+    {
+      "url": "https://github.com/yimeng2026/garden-templates/pull/1",
+      "subject": "vocabulary_and_workbench",
+      "kind": "citation",
+      "party": "outside",
+      "outcome": "A Zenodo publishing runbook cites a w3c-cg/sstim commit as evidence about Zenodo's user-agent blocking",
+      "recorded_on": "2026-12-12",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
+    },
+    {
+      "url": "https://mcptry.com/servers/io.github.w3c-cg/sstim",
+      "subject": "mcp_stdio",
+      "kind": "catalog_import",
+      "party": "outside",
+      "outcome": "Copied automatically from the MCP Registry, with the hosted entry at /servers/io.github.w3c-cg/sstim-reference; the site answers 200 for any path, so the page title, not the status, confirms the entry",
+      "recorded_on": "2026-12-12",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
+    },
+    {
+      "url": "https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference",
+      "subject": "mcp_hosted",
+      "kind": "catalog_import",
+      "party": "outside",
+      "outcome": "Claude Plugin Hub indexed both Claude plugins automatically from the legacy repository, at 0.2.1 and 0.2.0, with a warning that manifest and repository differ; the pages refuse plain requests",
+      "recorded_on": "2026-12-12",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
     }
   ]
 }
