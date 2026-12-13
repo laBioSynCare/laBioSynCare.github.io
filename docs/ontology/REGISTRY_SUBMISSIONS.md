@@ -148,7 +148,7 @@ BARTOC or FAIRsharing field edits have already landed.
 |---|---|---|---|
 | prefix.cc | ✅ **corrected 2026-08-18** — now serves `sstim` → `https://w3id.org/sstim#` in all four serialisations (`txt`, `json`, `ttl`, `sparql`), verified by `make registry-verify`. It had served the slash form since before 2026-07-11; the hash entry was added and voted above it, and the slash form remains listed but outranked. Its TLS certificate expired 2025-12-31, so `https://` still fails certificate validation and plain `http://` is the only way to read it | yes | — |
 | DBpedia Archivo | ⚠️ **listed, serving a development snapshot; only their crawler can replace it — measured 2026-09-20** — the record holds two versions, both crawled 2026-08-17, carrying `owl:versionInfo "0.16.0-dev"` and `mod:status "under development"`, which is the state [ADR 0055](../decisions/0055-namespace-iri-resolves-to-a-release.md) predicted registries would archive and fixed on 2026-08-29. `/download?o=https%3A//w3id.org/sstim&f=owl` now answers **200** (2026-09-02 measured 500), redirecting to Archivo's Leipzig file store and serving 2043064 bytes that parse to 10436 triples. **A re-add cannot repair it:** POSTing the URI to `/add` answers "The Ontology is already part of Archivo!" and stops at the index check, as [dbpedia/archivo#58](https://github.com/dbpedia/archivo/issues/58) predicted. **Their crawler resumed 2026-09-15** after roughly seven months: 154 crawls between 09-15 and 09-19 across 2010 listed entries, working through `purl.obolibrary.org/obo/*`, so a sweep is in progress and ours is behind it; reported on #58 with that measurement and with the Databus artifact `https://databus.dbpedia.org/ontologies/w3id.org/sstim` still 404 against a `foaf` control at 200. The list row scores ★☆☆☆. **Both licence ✘ explained, measured 2026-09-23** with Archivo's own `shacl-library/license-I.ttl` and `license-II.ttl`, which target every `owl:Ontology` and every `skos:ConceptScheme`: in the held 0.16.0-dev copy all 67 concept schemes lack `dct:license` and both shapes fail, while the 0.17.0 document `https://w3id.org/sstim` serves today conforms to both (16 ontology headers, 68 schemes, all licensed). `Consistency` is ❔ on the info page for both snapshots, not ✘, so no reasoner verdict exists to explain | no | wait for the sweep; a release crawl should clear both licence checks; ask again on #58 if the 2026-08-17 timestamp survives it |
-| LOV | ✅ **listed 2026-09-28, corrected 2026-09-29:** [`/dataset/vocabs/sstim`](https://lov.linkeddata.es/dataset/vocabs/sstim), added by María Poveda-Villalón 80 days after the 2026-07-10 suggestion. All five requested changes are in, read back from the API record: `uri` `https://w3id.org/sstim`, the root header's description, publisher the W3C Sensory Stimulation Vocabulary Community Group, homepage `https://w3id.org/sstim`, tags Methods and Health. It holds two versions, v0.17.0 and v0.18.0, the second byte-identical to the file sent. The first listing had carried a module's `uri` and another module's description because LOV's loader offered her many candidates from the namespace document, which carries sixteen `owl:Ontology` headers. `make registry-verify` reads `uri`, `nsp` and the description against `sstim-core.ttl`. Two loose ends, neither worth a message on its own: term search is not indexed yet (`Preset` 0 results against a `skos` `Concept` control at 2), and the publisher agent's identifier is its own name rather than `https://www.w3.org/community/sstim/` | no | re-run the `Preset` search; mention the agent URI only if there is another reason to write |
+| LOV | ✅ **listed 2026-09-28, corrected 2026-09-29:** [`/dataset/vocabs/sstim`](https://lov.linkeddata.es/dataset/vocabs/sstim), added by María Poveda-Villalón 80 days after the 2026-07-10 suggestion. All five requested changes are in, read back from the API record: `uri` `https://w3id.org/sstim`, the root header's description, publisher the W3C Sensory Stimulation Vocabulary Community Group, homepage `https://w3id.org/sstim`, tags Methods and Health. It holds two versions, v0.17.0 and v0.18.0, the second byte-identical to the file sent; the record had not changed by 2026-12-13. The first listing had carried a module's `uri` and another module's description because LOV's loader offered her many candidates from the namespace document, which carries sixteen `owl:Ontology` headers. `make registry-verify` reads `uri`, `nsp` and the description against `sstim-core.ttl`. **0.19.0 to 0.21.0 requested 2026-12-13**, by email in the same thread, together with the loose end that had waited for another reason to write: the publisher agent's identifier is its own name rather than `https://www.w3.org/community/sstim/`. Term search is still not indexed on 2026-12-13 (`Preset` and `FrequencyBand` 0 results against a `skos` `Concept` control at 2) | no | read the API record for the new versions and the agent's URI; re-run the `Preset` search |
 | BARTOC | ✅ **migrated 2026-09-02** — the curator applied every requested change and closed [issue #319](https://github.com/gbv/bartoc.org/issues/319) as completed. JSKOS verified field by field at `https://bartoc.org/api/data?uri=http://bartoc.org/en/node/21154` (`modified` 2026-09-02T06:15:49Z): `url` → `https://w3c-cg.github.io/sstim/ontology/docs/`, `subjectOf` → `https://github.com/w3c-cg/sstim` (legacy repository gone; concept DOI and the frozen 0.16.0 namespace document retained), `extent` → "164 classes, 304 properties, 551 concepts, 68 concept schemes (SSTIM 0.16.0, 2026-08)", which matches `TERM_INDEX.md` and a `skos:ConceptScheme` count of the frozen document exactly. Preserved as asked: node URI, `identifier` `https://w3id.org/sstim`, `namespace` `https://w3id.org/sstim#`, and the publisher field | yes (GitHub) | the extent still describes 0.16.0; a refresh for 0.21.0 (182 classes, 372 properties, 645 concepts, 80 concept schemes) was requested in [issue #426](https://github.com/gbv/bartoc.org/issues/426) on 2026-12-13, since the edit form cannot save changes from this account |
 | BioPortal | ✅ **live at 0.18.0 (submission `32`); 0.19.0 not pulled as of 2026-10-12, during a portal-wide stall: no submission was created for any ontology on 2026-10-09, 10-10 or 10-11.** The 0.17.0 row recovered 2026-09-08 from a parse failure that recorded no error state: submission `31` completed the whole pipeline at version IRI `https://w3id.org/sstim/0.17.0` (181 classes, 637 individuals, 301 properties) after submission `30` stalled at `UPLOADED`. The pull URL serves the ledger bytes (1,342,715 bytes; SHA-256 `e734245b1b2478ee30e1fb7100074acd54aa4e02f19d90b141fb4c7695eb8e3b`). Incident record in section 3 | account ✓ (@rfabbri) | if their pull has not resumed, create the 0.19.0 row through the API against the same `pullLocation`, as for 0.17.0; once it parses, PATCH Released to 2026-10-10 and, separately, homepage and documentation (metadata gaps below). Rows 29, 31 and 32 were corrected on 2026-10-11 |
 | FAIRsharing | ✅ **migrated, enriched and unblocked 2026-09-04.** Homepage, six support links and the cross-reference DOI are on W3C-CG/w3id, the DOI now naming the concept record `10.5281/zenodo.21286974` rather than the 0.6.0 version it had been pinned to since July; the description lists all nine modalities; `sleep` added to domains; seven relations (IAO, BFO, OBI, PROV-O as `extends`; SKOS, OWL, HED as `related_to`); and the three required `read` data processes were added in the edit form, `updated_at` 2026-09-04T09:46:36Z. Publications and citations stay empty until a paper exists. DOI [10.25504/FAIRsharing.660ff4](https://doi.org/10.25504/FAIRsharing.660ff4) is assigned and must be preserved | yes | await curator review; add hearing/vision domains if the controlled list has them |
@@ -931,6 +931,44 @@ Status:             DONE
                     creator's is the ORCID IRI. Neither is worth a message on
                     its own; mention the agent URI if there is ever another
                     reason to write.
+```
+
+**Three versions requested, 2026-12-13.** One reply in the same thread, after
+the presence sweep found the record unchanged since 2026-09-29
+([SSTIM_PRESENCE.md](../ecosystem/SSTIM_PRESENCE.md) §9). Any answer stays in
+the private thread.
+
+```text
+Service:            LOV (Linked Open Vocabularies)
+Channel:            email reply to María Poveda-Villalón, copying Ghislain
+                    Atemezing, as before
+Date:               2026-12-13 06:48 UTC
+Sent by:            Renato Fabbri
+Content:            asks for 0.19.0, 0.20.0 and 0.21.0, the releases since the
+                    two LOV holds, pointing to the merged file
+                    https://w3c-cg.github.io/sstim/ontology/sstim-full.owl
+                    (read back that morning: 200, 1574820 bytes, one
+                    owl:Ontology header, versionIRI .../0.21.0). Notes that
+                    from 0.19.0 the files name the group as publisher (ADR
+                    0059), so the stored files and the record agree once one
+                    is added, and asks for https://www.w3.org/community/sstim/
+                    as the publisher agent's URI. No attachment this time: the
+                    link follows the latest release, so a later fetch gets
+                    whatever is newest
+Measured before:    API record unchanged: v0.17.0 and v0.18.0,
+                    lastModifiedInLOVAt 2026-09-29T07:05:44Z, no incoming
+                    relations. The agent record
+                    (/dataset/api/v2/agent/info?agent=<name>) has prefUri
+                    "W3C Sensory Stimulation Vocabulary Community Group" and
+                    no altUris. Term search 0 for Preset and FrequencyBand in
+                    sstim against Concept in skos at 2, not raised in the
+                    message
+Status:             SENT, awaiting the curator
+
+                    Next: read the API record for new versions and the agent
+                    record for the URI; make registry-verify still checks
+                    uri, nsp and the description. Do not write again unless
+                    she does.
 ```
 
 ### BARTOC — LIVE; W3C-CG update requested 2026-09-01

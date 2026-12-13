@@ -100,7 +100,7 @@ correspondence are left out, and no person is named.
 | [Bioregistry](https://bioregistry.io/sstim) | Four prefixes: `sstim`, `sstim.vocab`, `sstim.exposure`, `sstim.ecosystem`; `bioregistry.io/sstim:alpha` redirects to the term | 2026-12-12, registry API, 200 each | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3 |
 | [Semantic Farm](https://semantic.farm/registry/sstim) | A front end to Bioregistry data, with a page per prefix | 2026-12-12, 200 | |
 | [BioPortal](https://bioportal.bioontology.org/ontologies/SSTIM) | The ontology, submitted per release. Unreadable by script today (§7); the release integrity ledger records bundles through 0.21.0 | 2026-12-12, not readable | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
-| [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) | Listed since 2026-09-28, with only versions 0.17.0 and 0.18.0 (§9). No other vocabulary in LOV declares a relation to it | 2026-12-12, LOV API | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
+| [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) | Listed since 2026-09-28, with only versions 0.17.0 and 0.18.0; the three later ones were requested on 2026-12-13 (§9). No other vocabulary in LOV declares a relation to it | 2026-12-13, LOV API | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [BARTOC](https://bartoc.org/en/node/21154) | Node 21154; its extent still describes 0.16.0 (§9) | 2026-12-12, BARTOC API | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [FAIRsharing](https://fairsharing.org/FAIRsharing.660ff4) | Record 8494, with its own DOI, [10.25504/FAIRsharing.660ff4](https://doi.org/10.25504/FAIRsharing.660ff4) | 2026-12-12, page title and DataCite | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [DBpedia Databus](https://databus.dbpedia.org/knowledge-graph-catalog/sstim) and the [KG Catalog](https://kg-catalog.dbpedia.org/kg.html?id=sstim) | Seven versions, the latest of 2026-11-01 | 2026-12-12, Databus SPARQL | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
@@ -150,7 +150,7 @@ PublicMCPs and Awesome Copilot), and its ledger holds the others
 | [plug.directory](https://plug.directory/servers/io.github.w3c-cg/sstim) and [its hosted entry](https://plug.directory/servers/io.github.w3c-cg/sstim-reference) | Both servers | Automatic | 2026-12-12, 200 each |
 | [PublicMCPs](https://publicmcps.com/servers/sstim) and [its hosted entry](https://publicmcps.com/servers/sstim-reference) | Both servers | Automatic | 2026-12-12, 200 each |
 | [mcpservers.org](https://mcpservers.org/servers/w3c-cg/sstim) | The hosted endpoint, as "SSTIM Reference (hosted)" | Unknown | 2026-12-12, web search results only; the page refuses scripts |
-| [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference) and [its local entry](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-sensory-reference-plugins-claude-code-sstim) | Both Claude plugins, indexed from the legacy repository's plugin folders at 0.2.1 and 0.2.0, with a warning that the manifest and repository differ (§9) | Automatic | 2026-12-12, read with a page-reading tool; the pages refuse plain requests |
+| [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference) and [its local entry](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-sensory-reference-plugins-claude-code-sstim) | Both Claude plugins, indexed from the legacy repository's plugin folders at 0.2.1 and 0.2.0, with a warning that the manifest and repository differ; indexing from `w3c-cg/sstim` was requested on 2026-12-13 (§9) | Automatic | 2026-12-13, read with a page-reading tool; the pages refuse plain requests |
 | [Awesome Copilot](https://awesome-copilot.github.com/plugin/sstim-sensory-reference/) | The Copilot plugin, `sstim-sensory-reference` 0.2.0, pinned to commit `36f951b`; the source has since moved to 0.2.1 (§9). [Request #6908](https://github.com/github/awesome-copilot/issues/6908) approved, [catalog pull request #7005](https://github.com/github/awesome-copilot/pull/7005) merged 2026-12-10; the update to 0.2.1 is proposed in [#7118](https://github.com/github/awesome-copilot/pull/7118) | The maintainer | 2026-12-12, 200; GitHub API |
 | [The Gilde](https://github.com/bendyline/gilde) | `@sstim/mcp` 0.3.0, its only version, as a community toolset unreviewed by its maintainers (§9) | Automatic, from the registry | 2026-12-12, code search |
 
@@ -231,6 +231,8 @@ SSTIM is in [WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md).
 | [awesome-remote-mcp-servers#6479](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479) | The hosted endpoint | Open since 2026-11-29, its submission check passed |
 | [bartoc.org#426](https://github.com/gbv/bartoc.org/issues/426) | Refresh BARTOC's extent for 0.21.0 | Open since 2026-12-13 |
 | [awesome-copilot#7118](https://github.com/github/awesome-copilot/pull/7118) | Update the Copilot plugin's entry to 0.2.1 | Open since 2026-12-13 |
+| [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) | Add 0.19.0 to 0.21.0, and the group's URI for the publisher agent | Asked its curator by email, 2026-12-13 |
+| [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference) | Index both Claude plugins from `w3c-cg/sstim` | Asked by email, 2026-12-13 |
 | mcprush.com | A claim to this repository's listing, filed 2026-10-13 | No decision recorded ([MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md)) |
 | EBI OLS4 | [ols4#1351](https://github.com/EBISPOT/ols4/pull/1351) | Closed 2026-09-17, over maintenance and community concerns |
 | LovPortal (LIRMM) | Registration | Blocked on their side ([lovportal#3](https://github.com/lovportal/project-management/issues/3)) |
@@ -389,9 +391,11 @@ be updated:
 
 - **Requested:** BARTOC's extent
   ([bartoc.org#426](https://github.com/gbv/bartoc.org/issues/426); its edit
-  form cannot save changes from this account, so an issue is the route) and
+  form cannot save changes from this account, so an issue is the route),
   Awesome Copilot's entry, through its version-update pull request
-  ([awesome-copilot#7118](https://github.com/github/awesome-copilot/pull/7118)).
+  ([awesome-copilot#7118](https://github.com/github/awesome-copilot/pull/7118)),
+  and, by email, LOV's three missing versions and the repository Claude Plugin
+  Hub indexes (§5).
 - **Done directly:** the legacy repository's description now names it the
   legacy origin and points to `w3c-cg/sstim`, and Software Heritage visited
   both repositories again (§2.3).
@@ -400,11 +404,8 @@ be updated:
   preferred version) and FAIRsharing (its structured data names the `w3c-cg`
   documentation, which an earlier check had found pointing to the legacy
   origin).
-- **Left as they are:** LOV, whose two versions came from a file sent to its
-  curator ([REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md));
-  Claude Plugin Hub, where an author can claim the listing; The Gilde, which
-  updates in batches (§9); and directories that copy the MCP Registry, which
-  follow it on their own.
+- **Left as they are:** The Gilde, which updates in batches (§9), and
+  directories that copy the MCP Registry, which follow it on their own.
 
 ---
 
@@ -416,7 +417,8 @@ here except the row.
 - **LOV** offers only 0.17.0 and 0.18.0, and its record has not changed since
   2026-09-29. Its stored files will name the group as publisher only once
   0.19.0 or later is added
-  ([REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md)).
+  ([REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md)). The three
+  later versions were requested from its curator on 2026-12-13.
 - **BARTOC**'s extent describes 0.16.0. For 0.21.0 it would read 182 classes,
   372 properties, 645 concepts and 80 concept schemes, counted the way the
   0.16.0 figures were (the method reproduces them exactly). Requested in
@@ -430,8 +432,9 @@ here except the row.
   2026-11-16), so there is nothing to request.
 - **Claude Plugin Hub** indexes both Claude plugins from the legacy
   repository's folders, at older versions, and warns that manifest and
-  repository differ. Its About page lets an author claim a listing; the site
-  answered 503 on 2026-12-13.
+  repository differ (unchanged when read again on 2026-12-13). Asked by email
+  on 2026-12-13 to index `w3c-cg/sstim`; an author can also claim a listing on
+  the site.
 - **BioPortal:** a search engine's cached result shows version 0.9.0. The page
   cannot be read by script, so whether BioPortal itself still shows it is
   unknown.
