@@ -236,7 +236,7 @@ SSTIM is in [WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md).
 | mcprush.com | A claim to this repository's listing, filed 2026-10-13 | No decision recorded ([MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md)) |
 | EBI OLS4 | [ols4#1351](https://github.com/EBISPOT/ols4/pull/1351) | Closed 2026-09-17, over maintenance and community concerns |
 | LovPortal (LIRMM) | Registration | Closed to deposits by design: its maintainer answered [lovportal#3](https://github.com/lovportal/project-management/issues/3) on 2026-09-10 that the prototype takes none yet |
-| LOD Cloud | Submission | Not submitted: the form needs a Google login ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3) |
+| [LOD Cloud](https://github.com/lod-cloud/lod-cloud-site/issues/151) | Add SSTIM as dataset `sstim`, Life Sciences | Submitted 2026-12-13 through its GitHub issue form; its bot opened [PR #152](https://github.com/lod-cloud/lod-cloud-site/pull/152), whose `validate` check passed, for a maintainer's review ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3) |
 
 ---
 

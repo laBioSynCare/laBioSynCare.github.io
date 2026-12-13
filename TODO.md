@@ -2217,7 +2217,11 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       whether its two pages still link the legacy repository); BARTOC
       [#428](https://github.com/gbv/bartoc.org/issues/428), the publisher and
       the download, asked the same day (read the record's `publisher` and
-      `distributions` in its JSKOS API).*
+      `distributions` in its JSKOS API); the LOD Cloud, submitted the same day
+      as [lod-cloud-site#151](https://github.com/lod-cloud/lod-cloud-site/issues/151), whose bot opened pull
+      request [#152](https://github.com/lod-cloud/lod-cloud-site/pull/152) for a maintainer's
+      review (on merge, read `https://lod-cloud.net/dataset/sstim` and add it to
+      the listing's §2).*
 
       *Ours to do: the Claude directory's public page, which the weekly adoption snapshot
       now checks: when `claude.com/marketplace/plugins/sstim-reference`
@@ -2226,9 +2230,8 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       and the listing.*
 
       *Needs Renato's own sign-in: claiming the two Claude Plugin Hub listings
-      on its "For plugin authors" page, if the email goes unanswered; the LOD
-      Cloud submission, whose form needs a Google login; and the SNOMED
-      usage declaration for 2027, between 1 and 15
+      on its "For plugin authors" page, if the email goes unanswered; and the
+      SNOMED usage declaration for 2027, between 1 and 15
       January 2027 (§2; 2026's was filed with the application).*
 
 ---
