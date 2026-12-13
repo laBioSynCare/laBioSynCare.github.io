@@ -512,7 +512,8 @@ indexed, examiner-searchable records.
       harvest, `ontology/sstim-namespace.ttl`, is the development head
       (`0.22.0-dev` that day), so the issue proposes `https://w3id.org/sstim`,
       which serves the latest release's Turtle to any client.
-      FAIRsharing's organisation link needs a sign-in to read (item below).*
+      FAIRsharing's organisations were updated the same day: the group now
+      leads them (item below). Left: LOV and BARTOC, both asked.*
 
 - [!] **Submit SSTIM to LovPortal (LIRMM): closed to deposits for now** `P1`
       *Corrected 2026-12-13. LovPortal's maintainer answered and closed #3 on
@@ -654,7 +655,7 @@ indexed, examiner-searchable records.
       discoverability. Full measurement in
       [`REGISTRY_SUBMISSIONS.md`](docs/ontology/REGISTRY_SUBMISSIONS.md).*
 
-- [ ] **Migrate FAIRsharing record 8494's mutable links to W3C-CG** `P2`
+- [x] **Migrate FAIRsharing record 8494's mutable links to W3C-CG**, **done 2026-12-13** `P2`
       *The public record still exposes the legacy homepage. FAIRsharing edits
       require its signed-in SPA/API, and the available in-app browser runtime
       failed to start on 2026-09-01. In one authenticated edit, replace the
@@ -671,6 +672,16 @@ indexed, examiner-searchable records.
       and no legacy link. The rest cannot be read from here: the API answers
       401 and the page renders in the browser, so a signed-in look finishes
       this.*
+
+      *Finished 2026-12-13 by Renato in the signed-in editor, each tab read
+      back there. The organisations now lead with the W3C Sensory Stimulation
+      Vocabulary Community Group as `maintains`, types Consortium and
+      Publisher (FAIRsharing has no "publishes" relation); BSC Lab stays
+      `maintains` but is no longer lead; BioSynCare stays `collaborates_on`.
+      The BioPortal record is cross-referenced. The data process pinned to
+      0.16.0 was removed rather than re-pinned, so the two left never go
+      stale. Details in
+      [`REGISTRY_SUBMISSIONS.md`](docs/ontology/REGISTRY_SUBMISSIONS.md).*
 
 - [x] **Correct the prefix.cc registration** — **done 2026-08-18**, hours after it
       was found. All four serialisations now serve `https://w3id.org/sstim#`,
@@ -2216,8 +2227,8 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
 
       *Needs Renato's own sign-in: claiming the two Claude Plugin Hub listings
       on its "For plugin authors" page, if the email goes unanswered; the LOD
-      Cloud submission, whose form needs a Google login; the FAIRsharing edit
-      (§2); and the SNOMED usage declaration for 2027, between 1 and 15
+      Cloud submission, whose form needs a Google login; and the SNOMED
+      usage declaration for 2027, between 1 and 15
       January 2027 (§2; 2026's was filed with the application).*
 
 ---

@@ -102,7 +102,7 @@ correspondence are left out, and no person is named.
 | [BioPortal](https://bioportal.bioontology.org/ontologies/SSTIM) | The ontology, 35 submissions since 0.6.0; the current one is 0.21.0 (submission 35), Released 2026-11-01 since that field was corrected on 2026-12-13 | 2026-12-13, BioPortal API with the project's key; the web pages refuse scripts | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) | Listed since 2026-09-28, with only versions 0.17.0 and 0.18.0; the three later ones were requested on 2026-12-13 (§9). No other vocabulary in LOV declares a relation to it | 2026-12-13, LOV API | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [BARTOC](https://bartoc.org/en/node/21154) | Node 21154; its extent describes 0.21.0 since 2026-12-13, its publisher is still the one before 0.19.0, and its download is the development file (§9) | 2026-12-13, BARTOC API | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
-| [FAIRsharing](https://fairsharing.org/FAIRsharing.660ff4) | Record 8494, with its own DOI, [10.25504/FAIRsharing.660ff4](https://doi.org/10.25504/FAIRsharing.660ff4) | 2026-12-12, page title and DataCite | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
+| [FAIRsharing](https://fairsharing.org/FAIRsharing.660ff4) | Record 8494, with its own DOI, [10.25504/FAIRsharing.660ff4](https://doi.org/10.25504/FAIRsharing.660ff4); led by the Community Group as maintainer since 2026-12-13 | 2026-12-13, the signed-in editor (its API answers 401) | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [DBpedia Databus](https://databus.dbpedia.org/knowledge-graph-catalog/sstim) and the [KG Catalog](https://kg-catalog.dbpedia.org/kg.html?id=sstim) | Seven versions, the latest of 2026-11-01 | 2026-12-12, Databus SPARQL | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [prefix.cc](http://prefix.cc/sstim) | Maps `sstim` to `https://w3id.org/sstim#`. Readable over plain HTTP; its HTTPS certificate has expired (§7) | 2026-12-12, `sstim.file.json` | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | DBpedia Archivo | Listed by the records; unreadable today (§7) | 2026-12-12 | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
@@ -415,7 +415,9 @@ be updated:
   LovPortal's issue had been answered and closed on 2026-09-10, so §5 now says
   what its maintainer said. BARTOC's publisher and download were asked for in
   [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) that
-  afternoon. What is still open is tracked in
+  afternoon. FAIRsharing's organisations, cross-references and downloads were
+  updated in its signed-in editor: the group leads, BioPortal is linked, and no
+  download names a version any more. What is still open is tracked in
   [TODO.md](../../TODO.md) §7, "Presence follow-ups".
 
 ---
