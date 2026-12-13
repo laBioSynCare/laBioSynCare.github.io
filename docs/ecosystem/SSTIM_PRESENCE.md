@@ -233,6 +233,7 @@ SSTIM is in [WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md).
 | [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) | Add 0.19.0 to 0.21.0, and the group's URI for the publisher agent | Asked its curator by email, 2026-12-13 |
 | [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference) | Index both Claude plugins from `w3c-cg/sstim` | Asked by email, 2026-12-13 |
 | [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) | BARTOC's publisher, and a release file as its download | Open since 2026-12-13 |
+| [zazuko/rdf-vocabularies#260](https://github.com/zazuko/rdf-vocabularies/pull/260) | The `sstim:` prefix and the release's triples, for `prefix.zazuko.com` and the `@zazuko/prefixes` package | Open since 2026-12-13 |
 | mcprush.com | A claim to this repository's listing, filed 2026-10-13 | No decision recorded ([MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md)) |
 | EBI OLS4 | [ols4#1351](https://github.com/EBISPOT/ols4/pull/1351) | Closed 2026-09-17, over maintenance and community concerns |
 | LovPortal (LIRMM) | Registration | Closed to deposits by design: its maintainer answered [lovportal#3](https://github.com/lovportal/project-management/issues/3) on 2026-09-10 that the prototype takes none yet |
@@ -264,7 +265,7 @@ request for a known entry succeeded.
 | Mastodon | The `#sstim` hashtag exists with no use in the last week |
 | Dev.to | 0 results from its API |
 | Bing and DuckDuckGo, `"w3id.org/sstim"` | Only the project's own pages |
-| LOD Cloud, AberOWL, Zazuko prefixes | Absent on 2026-09-05 and 2026-09-06 ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3). The LOD Cloud has since been asked (§5) |
+| LOD Cloud, AberOWL, Zazuko prefixes | Absent on 2026-09-05 and 2026-09-06 ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3). The LOD Cloud and Zazuko have since been asked (§5). AberOWL answered again on 2026-12-13, with 971 ontologies and not SSTIM (its `listOntologies` API) |
 | Europe PMC | 0 for `"w3id.org/sstim"`, `"SCR_029394"` and `"sensory stimulation vocabulary"`; `SSTIM` alone returns 30 unrelated papers |
 | arXiv | 0 for `SSTIM` and `"sensory stimulation vocabulary"` |
 | Crossref, OpenCitations | No work names SSTIM; no citation of the concept DOI |
@@ -288,7 +289,8 @@ request for a known entry succeeded.
   mcphub.io charge for automated access.
 - **Down or broken:** prefix.cc over HTTPS (expired certificate; plain HTTP
   answers, §2.1), DBpedia Archivo (connection refused), AberOWL (502 for the
-  control too), and several OntoPortal instances (timeouts).
+  control too on 2026-12-12, back on 2026-12-13, §6), and several OntoPortal
+  instances (timeouts).
 - **Literature:** Google Scholar and Google Dataset Search, Crossref Event Data
   (timed out), and Altmetric (403; its API now needs a key). Semantic Scholar
   refused the first request (429) and answered the second (§6).
@@ -419,6 +421,37 @@ be updated:
   updated in its signed-in editor: the group leads, BioPortal is linked, and no
   download names a version any more. What is still open is tracked in
   [TODO.md](../../TODO.md) §7, "Presence follow-ups".
+
+### New listings, 2026-12-13
+
+On the maintainer's instruction to add SSTIM wherever §6 found it absent and
+the place suits it:
+
+- **Asked:** Zazuko's prefix list
+  ([zazuko/rdf-vocabularies#260](https://github.com/zazuko/rdf-vocabularies/pull/260)),
+  which feeds `prefix.zazuko.com` and the `@zazuko/prefixes` package, with the
+  `sstim:` prefix and the release's triples (§5).
+- **Added:** `context7.json` at the repository root, which tells Context7
+  which documentation to index. A Wikidata item for SSTIM Workbench is being
+  created ([WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md)).
+- **Waiting on the maintainer's own sign-in or name:** Context7, the TIB
+  Terminology Service, bio.tools and identifiers.org
+  ([TODO.md](../../TODO.md) §7).
+- **Judged unsuitable** and left alone: EBI OLS4, which declined in September
+  (§5); Ontobee and MatPortal, which serve OBO and materials-science
+  ontologies only; mcp.so, which lists only for a fee; Docker Hub and Hugging
+  Face, where SSTIM has no images, models or datasets to publish; Wikipedia,
+  which needs independent coverage SSTIM does not have yet; the Research
+  Software Directory, whose instances list their own institutions' software;
+  the literature indexes, which only a paper would reach; and the social sites
+  and forums, where a post is outreach in the maintainer's voice rather than
+  a listing.
+- **Not now:** Smithery shut down its hosted services on 2026-10-31 and says
+  it stays a public registry, run with Arcade.dev; its documentation pages
+  answered 404, so there was no route to follow. AberOWL is back, without
+  SSTIM, and its new site shows a script no way to add an ontology. The
+  smaller MCP directories and GitHub's MCP registry are left for a later
+  sweep.
 
 ---
 

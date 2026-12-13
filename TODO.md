@@ -2221,9 +2221,15 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       as [lod-cloud-site#151](https://github.com/lod-cloud/lod-cloud-site/issues/151), whose bot opened pull
       request [#152](https://github.com/lod-cloud/lod-cloud-site/pull/152) for a maintainer's
       review (on merge, read `https://lod-cloud.net/dataset/sstim` and add it to
-      the listing's §2).*
+      the listing's §2); Zazuko's prefix list,
+      [rdf-vocabularies#260](https://github.com/zazuko/rdf-vocabularies/pull/260),
+      opened the same day (once a release carries it, read
+      `https://prefix.zazuko.com/prefix/sstim:` and move the row to the
+      listing's §2.1).*
 
-      *Ours to do: the Claude directory's public page, which the weekly adoption snapshot
+      *Ours to do: find how AberOWL's new site takes an ontology (it answered
+      again on 2026-12-13, without SSTIM), and add it if it takes one. And
+      the Claude directory's public page, which the weekly adoption snapshot
       now checks: when `claude.com/marketplace/plugins/sstim-reference`
       reads as listed, record the URL in
       [`ANTHROPIC_PLUGIN_SUBMISSION.md`](docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md)
@@ -2232,7 +2238,13 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       *Needs Renato's own sign-in: claiming the two Claude Plugin Hub listings
       on its "For plugin authors" page, if the email goes unanswered; and the
       SNOMED usage declaration for 2027, between 1 and 15
-      January 2027 (§2; 2026's was filed with the application).*
+      January 2027 (§2; 2026's was filed with the application); and four new
+      listings, each written out step by step in
+      `~/sstim-drafts/2026-12-13-new-listings/README.md`: Context7 (paste the
+      repository, which now carries `context7.json`), the TIB Terminology
+      Service (signed-in suggestion form), bio.tools (account) and
+      identifiers.org (requester name and email). Record each in the listing's
+      §5 when sent.*
 
 ---
 

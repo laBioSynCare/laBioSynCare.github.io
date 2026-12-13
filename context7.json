@@ -1,0 +1,44 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "SSTIM",
+  "description": "SSTIM, the Sensory Stimulation Vocabulary and Ontology of the W3C Sensory Stimulation Vocabulary Community Group: RDF terms, SHACL shapes and JSON contracts for describing stimuli, protocols, sessions and evidence, with the sstim Python client, the @sstim/core JavaScript client and the @sstim/mcp server.",
+  "branch": "main",
+  "folders": [
+    "packages",
+    "examples",
+    "docs/manual",
+    "docs/technical",
+    "docs/ontology",
+    "docs/concept",
+    "static/ontology"
+  ],
+  "excludeFolders": [
+    "packages/sstim/tests",
+    "docs/ontology/reviews",
+    "docs/ontology/raw-notes",
+    "docs/ontology/hed",
+    "static/ontology/0.*"
+  ],
+  "excludeFiles": [
+    "ADR_0027_MIGRATION_LEDGER.md",
+    "ADR_0031_MIGRATION_NOTES.md",
+    "IMPROVEMENT_PLAN.md",
+    "INBOUND_REFERENCES.md",
+    "PUBLICATION_AND_INTERLINKING_PLAN.md",
+    "REGISTRY_SUBMISSIONS.md",
+    "SENSORY_STIMULATION_SENSE_REVIEW.md",
+    "SENSORY_TAXONOMY_REVIEW.md",
+    "WIKIDATA_CONTRIBUTION.md",
+    "EVOLVING_REFERENCE_DIRECTION_PROPOSAL.md",
+    "TODO.md",
+    "ROADMAP.md",
+    "CHANGELOG.md"
+  ],
+  "rules": [
+    "Terms live in https://w3id.org/sstim# (prefix sstim:), vocabulary concepts in https://w3id.org/sstim/vocab# (sstim-v:) and shapes in https://w3id.org/sstim/shapes# (sstim-sh:).",
+    "Check docs/ontology/TERM_INDEX.md before assuming a term is missing; deprecated terms there name their replacement.",
+    "Never mint IRIs for user data (sessions, annotations, packages) under https://w3id.org/sstim; use urn:uuid or a base you control.",
+    "Validate RDF against the SSTIM shapes before publishing it, pinning a profile and a release: sstim validate my.ttl --profile core --version <release> (pip install sstim, or npx sstim from @sstim/core).",
+    "Frequency band values are the concepts' skos:notation in lowercase (alpha, low-alpha, gamma-40), not their camelCase local names."
+  ]
+}
