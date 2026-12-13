@@ -67,8 +67,8 @@ here could see that if it happened (§6).
 
 | Place | Reading, 2026-12-12 |
 |---|---|
-| Wikidata | No item for SSTIM Workbench or for BSC Lab; the only SSTIM item is `Q141325360`, for the vocabulary |
-| bio.tools | 0 tools for `sstim`; control query 609 |
+| Wikidata | No item for SSTIM Workbench or for BSC Lab; the only SSTIM item is `Q141325360`, for the vocabulary. An item is prepared, with the RRID, the site, Apache 2.0 and a link to `Q141325360`, and waits for Wikidata's lag to clear (§6) |
+| bio.tools | 0 tools for `sstim`; control query 609. An entry is prepared for the maintainer's account (SSTIM_PRESENCE.md §8) |
 | Hacker News | 0 for the exact phrase `"SSTIM Workbench"` |
 | Web search, `"SSTIM Workbench"` | Only the project's own pages, the W3C group pages, PyPI and a directory entry for the hosted MCP endpoint |
 | silentstars.dev | Reported by another check to list the legacy repository; not in its sitemap or in its server-rendered listings, so not confirmed |
@@ -104,3 +104,8 @@ Software Heritage row, and the SciCrunch record was read again in full.
 SSTIM_PRESENCE.md's follow-up touched the Workbench in one place: Software
 Heritage visited both repositories again (§2). Nothing else listed here needed
 a request.
+
+The new-listings round the same day (SSTIM_PRESENCE.md §8) prepared two places
+for the Workbench, both in §5: a Wikidata item, refused under `maxlag` while
+Wikidata's query service lagged, and a bio.tools entry, which needs the
+maintainer's account.

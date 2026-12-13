@@ -2227,8 +2227,15 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       `https://prefix.zazuko.com/prefix/sstim:` and move the row to the
       listing's §2.1).*
 
-      *Ours to do: find how AberOWL's new site takes an ontology (it answered
-      again on 2026-12-13, without SSTIM), and add it if it takes one. And
+      *Ours to do: create the Wikidata item for SSTIM Workbench with
+      `~/sstim-drafts/2026-12-13-new-listings/wikidata_workbench_item.py`
+      (dry run without `--write`; run inside `nix develop`), refused under
+      `maxlag` on 2026-12-13 while the query service lagged; search for
+      `haswbstatement:P9712=SCR_029394` first, so a late success is not
+      duplicated, and record the QID in WORKBENCH_PRESENCE.md §2 and
+      WIKIDATA_CONTRIBUTION.md. Find how AberOWL's new site takes an ontology
+      (it answered again on 2026-12-13, without SSTIM), and add it if it
+      takes one. And
       the Claude directory's public page, which the weekly adoption snapshot
       now checks: when `claude.com/marketplace/plugins/sstim-reference`
       reads as listed, record the URL in

@@ -432,8 +432,11 @@ the place suits it:
   which feeds `prefix.zazuko.com` and the `@zazuko/prefixes` package, with the
   `sstim:` prefix and the release's triples (§5).
 - **Added:** `context7.json` at the repository root, which tells Context7
-  which documentation to index. A Wikidata item for SSTIM Workbench is being
-  created ([WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md)).
+  which documentation to index.
+- **Prepared, not yet made:** a Wikidata item for SSTIM Workbench, holding its
+  RRID ([WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md) §5). Wikidata refused
+  the edit under `maxlag` that afternoon: its query service was more than two
+  hours behind.
 - **Waiting on the maintainer's own sign-in or name:** Context7, the TIB
   Terminology Service, bio.tools and identifiers.org
   ([TODO.md](../../TODO.md) §7).
