@@ -61,7 +61,7 @@ correspondence are left out, and no person is named.
 |---|---|---|---|
 | [github.com/w3c-cg/sstim](https://github.com/w3c-cg/sstim) | Source, issues and releases. 3 stars, 1 watcher, and 1 fork, made 2026-10-03 with no commits of its own | 2026-12-12, GitHub API | [USAGE_SIGNALS.md](USAGE_SIGNALS.md) |
 | [GitHub releases](https://github.com/w3c-cg/sstim/releases) | One per release since 0.19.0; v0.21.0 is the latest, of 2026-11-01 | 2026-12-12, `gh release list` | [CURRENT_STATE.md](../ontology/CURRENT_STATE.md) |
-| [github.com/laBioSynCare/laBioSynCare.github.io](https://github.com/laBioSynCare/laBioSynCare.github.io) | The legacy origin repository, kept identical by `make push`. 7 stars | 2026-12-12, GitHub API | CLAUDE.md §3.7 |
+| [github.com/laBioSynCare/laBioSynCare.github.io](https://github.com/laBioSynCare/laBioSynCare.github.io) | The legacy origin repository, kept identical by `make push`. 7 stars. Its description, changed 2026-12-13, names it the legacy origin and points to `w3c-cg/sstim` | 2026-12-12, GitHub API | CLAUDE.md §3.7 |
 | [PyPI `sstim`](https://pypi.org/project/sstim/) | The Python client; 0.5.1, of 2026-12-04 | 2026-12-12, PyPI JSON | [packages](../../packages/README.md) |
 | [npm `@sstim/core`](https://www.npmjs.com/package/@sstim/core) | The JavaScript client; 0.3.2, of 2026-12-04 | 2026-12-12, npm registry | [packages](../../packages/README.md) |
 | [npm `@sstim/mcp`](https://www.npmjs.com/package/@sstim/mcp) | The stdio MCP server; 0.4.2, of 2026-12-04 | 2026-12-12, npm registry | [MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md) |
@@ -120,7 +120,7 @@ correspondence are left out, and no person is named.
 
 | Place | What | Checked |
 |---|---|---|
-| [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/w3c-cg/sstim) | Both repositories archived, last visited 2026-11-25 (`w3c-cg/sstim`, whose archived snapshot holds every release tag, v0.2.0 to v0.21.0) and 2026-11-18 (legacy). The three packages are archived as origins of their own: PyPI `sstim` (visited 2026-12-04), npm `@sstim/core` (2026-12-02) and `@sstim/mcp` (2026-12-03). Zenodo's own deposits reached the archive for 6 of the 17 versions (0.8.0, 0.9.0, 0.10.0, 0.16.0, 0.17.0, 0.18.0), so a Zenodo record without an archive identifier is not missing source | 2026-12-12, Software Heritage API |
+| [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/w3c-cg/sstim) | Both repositories archived, visited again on 2026-12-13 at this project's request (save requests 2755987 and 2755988, both full visits). The archived snapshot of `w3c-cg/sstim` holds every release tag, v0.2.0 to v0.21.0. The three packages are archived as origins of their own: PyPI `sstim` (visited 2026-12-04), npm `@sstim/core` (2026-12-02) and `@sstim/mcp` (2026-12-03). Zenodo's own deposits reached the archive for 6 of the 17 versions (0.8.0, 0.9.0, 0.10.0, 0.16.0, 0.17.0, 0.18.0), so a Zenodo record without an archive identifier is not missing source | 2026-12-12, Software Heritage API |
 | [Internet Archive](https://web.archive.org/web/*/w3id.org/sstim*) | `w3id.org/sstim`: 223 captures of 97 URLs since 2026-08-01. `w3c-cg.github.io/sstim`: 538 of 307 since 2026-09-06. The legacy origin: 380 of 306. The group's W3C pages: 235 of 214 since 2026-06-14 | 2026-12-12, CDX API |
 
 ### 2.4 Package indexes and scanners
@@ -151,7 +151,7 @@ PublicMCPs and Awesome Copilot), and its ledger holds the others
 | [PublicMCPs](https://publicmcps.com/servers/sstim) and [its hosted entry](https://publicmcps.com/servers/sstim-reference) | Both servers | Automatic | 2026-12-12, 200 each |
 | [mcpservers.org](https://mcpservers.org/servers/w3c-cg/sstim) | The hosted endpoint, as "SSTIM Reference (hosted)" | Unknown | 2026-12-12, web search results only; the page refuses scripts |
 | [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference) and [its local entry](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-sensory-reference-plugins-claude-code-sstim) | Both Claude plugins, indexed from the legacy repository's plugin folders at 0.2.1 and 0.2.0, with a warning that the manifest and repository differ (§9) | Automatic | 2026-12-12, read with a page-reading tool; the pages refuse plain requests |
-| [Awesome Copilot](https://awesome-copilot.github.com/plugin/sstim-sensory-reference/) | The Copilot plugin, `sstim-sensory-reference` 0.2.0, pinned to commit `36f951b`; the source has since moved to 0.2.1 (§9). [Request #6908](https://github.com/github/awesome-copilot/issues/6908) approved, [catalog pull request #7005](https://github.com/github/awesome-copilot/pull/7005) merged 2026-12-10 | The maintainer | 2026-12-12, 200; GitHub API |
+| [Awesome Copilot](https://awesome-copilot.github.com/plugin/sstim-sensory-reference/) | The Copilot plugin, `sstim-sensory-reference` 0.2.0, pinned to commit `36f951b`; the source has since moved to 0.2.1 (§9). [Request #6908](https://github.com/github/awesome-copilot/issues/6908) approved, [catalog pull request #7005](https://github.com/github/awesome-copilot/pull/7005) merged 2026-12-10; the update to 0.2.1 is proposed in [#7118](https://github.com/github/awesome-copilot/pull/7118) | The maintainer | 2026-12-12, 200; GitHub API |
 | [The Gilde](https://github.com/bendyline/gilde) | `@sstim/mcp` 0.3.0, its only version, as a community toolset unreviewed by its maintainers (§9) | Automatic, from the registry | 2026-12-12, code search |
 
 ### 2.6 Other catalogs
@@ -229,6 +229,8 @@ SSTIM is in [WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md).
 |---|---|---|
 | [awesome-mcp-servers#21156](https://github.com/punkpeye/awesome-mcp-servers/pull/21156) | The stdio server | Open since 2026-11-29 |
 | [awesome-remote-mcp-servers#6479](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479) | The hosted endpoint | Open since 2026-11-29, its submission check passed |
+| [bartoc.org#426](https://github.com/gbv/bartoc.org/issues/426) | Refresh BARTOC's extent for 0.21.0 | Open since 2026-12-13 |
+| [awesome-copilot#7118](https://github.com/github/awesome-copilot/pull/7118) | Update the Copilot plugin's entry to 0.2.1 | Open since 2026-12-13 |
 | mcprush.com | A claim to this repository's listing, filed 2026-10-13 | No decision recorded ([MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md)) |
 | EBI OLS4 | [ols4#1351](https://github.com/EBISPOT/ols4/pull/1351) | Closed 2026-09-17, over maintenance and community concerns |
 | LovPortal (LIRMM) | Registration | Blocked on their side ([lovportal#3](https://github.com/lovportal/project-management/issues/3)) |
@@ -380,6 +382,30 @@ gh api repos/anthropics/claude-plugins-official/contents/.claude-plugin/marketpl
 curl -s -o /dev/null -w '%{http_code}' https://claude.com/marketplace/plugins/sstim-reference
 ```
 
+### Follow-up, 2026-12-13
+
+Acting on §9, on the maintainer's instruction to update every place that could
+be updated:
+
+- **Requested:** BARTOC's extent
+  ([bartoc.org#426](https://github.com/gbv/bartoc.org/issues/426); its edit
+  form cannot save changes from this account, so an issue is the route) and
+  Awesome Copilot's entry, through its version-update pull request
+  ([awesome-copilot#7118](https://github.com/github/awesome-copilot/pull/7118)).
+- **Done directly:** the legacy repository's description now names it the
+  legacy origin and points to `w3c-cg/sstim`, and Software Heritage visited
+  both repositories again (§2.3).
+- **Checked and already current:** Bioregistry (all four records name 0.21.0
+  and `w3c-cg/sstim`), Wikidata (repository, documentation, and 0.21.0 as the
+  preferred version) and FAIRsharing (its structured data names the `w3c-cg`
+  documentation, which an earlier check had found pointing to the legacy
+  origin).
+- **Left as they are:** LOV, whose two versions came from a file sent to its
+  curator ([REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md));
+  Claude Plugin Hub, where an author can claim the listing; The Gilde, which
+  updates in batches (§9); and directories that copy the MCP Registry, which
+  follow it on their own.
+
 ---
 
 ## 9. Entries that are out of date
@@ -393,14 +419,19 @@ here except the row.
   ([REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md)).
 - **BARTOC**'s extent describes 0.16.0. For 0.21.0 it would read 182 classes,
   372 properties, 645 concepts and 80 concept schemes, counted the way the
-  0.16.0 figures were (the method reproduces them exactly).
+  0.16.0 figures were (the method reproduces them exactly). Requested in
+  [bartoc.org#426](https://github.com/gbv/bartoc.org/issues/426).
 - **Awesome Copilot** pins `sstim-sensory-reference` 0.2.0, which runs
   `@sstim/mcp@latest`; the source's 0.2.1 pins `@sstim/mcp@0.4.2`. Today both
-  start the same server.
-- **The Gilde** holds only `@sstim/mcp` 0.3.0.
+  start the same server. The update is proposed in
+  [awesome-copilot#7118](https://github.com/github/awesome-copilot/pull/7118).
+- **The Gilde** holds only `@sstim/mcp` 0.3.0. It changes only in its
+  maintainer's periodic batches (the last to touch community toolsets was
+  2026-11-16), so there is nothing to request.
 - **Claude Plugin Hub** indexes both Claude plugins from the legacy
   repository's folders, at older versions, and warns that manifest and
-  repository differ.
+  repository differ. Its About page lets an author claim a listing; the site
+  answered 503 on 2026-12-13.
 - **BioPortal:** a search engine's cached result shows version 0.9.0. The page
   cannot be read by script, so whether BioPortal itself still shows it is
   unknown.
