@@ -334,9 +334,15 @@ indexed, examiner-searchable records.
       in `static/ontology/sstim-alignments.ttl` (line 349) still says the
       application "is awaiting approval"; the file is protected (`CLAUDE.md`
       §3.4) and changes only on an instruction naming it, and frozen releases
-      keep their text. (2) As the Affiliate in a non-Member territory, file
-      the annual Statement of Usage through MLDS; its due date is in the MLDS
-      account, which no instrument here can read.*
+      keep their text. (2) The yearly usage declaration. Read in the MLDS
+      account on 2026-12-13: the 2026 declaration (2026-01 to 2026-12) was
+      submitted with the application on 2026-09-04 and stands, with agreement
+      type "Affiliate - Public Good" and standing "In Good Standing". MLDS asks
+      for each year's declaration by 15 January, so between 1 and 15 January
+      2027 Renato signs in, opens Usage Reports, and if it offers a 2027 period,
+      clicks New Report, checks the text carried over from 2026 and clicks
+      Submit Declaration. A dashboard that loads with blank account fields
+      needs a sign-out and sign-in first; until then New Report spins.*
 
       *SNOMED International replied on 2026-09-04 offering a no-fee "public good"
       affiliate licence for the two mapping statements in the alignment module,
@@ -499,11 +505,13 @@ indexed, examiner-searchable records.
       group's URI on its publisher agent. BARTOC now describes 0.21.0, its
       extent refreshed through
       [gbv/bartoc.org#426](https://github.com/gbv/bartoc.org/issues/426) the
-      same day, so its publisher field, still "BSC Lab (Æterni Anima)" at
-      `https://github.com/laBioSynCare`, is due: ask on or after 2026-12-14,
-      unless the harvest of `sstim-namespace.ttl` that its maintainer described
-      has changed it first. The draft is
-      `~/sstim-drafts/2026-12-13-presence-followups/04-bartoc-publisher.md`.
+      same day. Its publisher field, still "BSC Lab (Æterni Anima)" at
+      `https://github.com/laBioSynCare`, was asked for in
+      [gbv/bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) that afternoon,
+      together with its download: the file its maintainer said BARTOC will
+      harvest, `ontology/sstim-namespace.ttl`, is the development head
+      (`0.22.0-dev` that day), so the issue proposes `https://w3id.org/sstim`,
+      which serves the latest release's Turtle to any client.
       FAIRsharing's organisation link needs a sign-in to read (item below).*
 
 - [!] **Submit SSTIM to LovPortal (LIRMM): closed to deposits for now** `P1`
@@ -2195,10 +2203,12 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       2026-12-13 (read its API record for new versions and the publisher
       agent's URI, and do not write again unless the curator does); Claude
       Plugin Hub, asked by email the same day to index `w3c-cg/sstim` (check
-      whether its two pages still link the legacy repository).*
+      whether its two pages still link the legacy repository); BARTOC
+      [#428](https://github.com/gbv/bartoc.org/issues/428), the publisher and
+      the download, asked the same day (read the record's `publisher` and
+      `distributions` in its JSKOS API).*
 
-      *Ours to do: BARTOC's publisher field (§2, on or after 2026-12-14); and
-      the Claude directory's public page, which the weekly adoption snapshot
+      *Ours to do: the Claude directory's public page, which the weekly adoption snapshot
       now checks: when `claude.com/marketplace/plugins/sstim-reference`
       reads as listed, record the URL in
       [`ANTHROPIC_PLUGIN_SUBMISSION.md`](docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md)
@@ -2207,7 +2217,8 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       *Needs Renato's own sign-in: claiming the two Claude Plugin Hub listings
       on its "For plugin authors" page, if the email goes unanswered; the LOD
       Cloud submission, whose form needs a Google login; the FAIRsharing edit
-      (§2); and the SNOMED Statement of Usage (§2).*
+      (§2); and the SNOMED usage declaration for 2027, between 1 and 15
+      January 2027 (§2; 2026's was filed with the application).*
 
 ---
 

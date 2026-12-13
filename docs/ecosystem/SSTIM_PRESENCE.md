@@ -101,7 +101,7 @@ correspondence are left out, and no person is named.
 | [Semantic Farm](https://semantic.farm/registry/sstim) | A front end to Bioregistry data, with a page per prefix | 2026-12-12, 200 | |
 | [BioPortal](https://bioportal.bioontology.org/ontologies/SSTIM) | The ontology, 35 submissions since 0.6.0; the current one is 0.21.0 (submission 35), Released 2026-11-01 since that field was corrected on 2026-12-13 | 2026-12-13, BioPortal API with the project's key; the web pages refuse scripts | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) | Listed since 2026-09-28, with only versions 0.17.0 and 0.18.0; the three later ones were requested on 2026-12-13 (§9). No other vocabulary in LOV declares a relation to it | 2026-12-13, LOV API | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
-| [BARTOC](https://bartoc.org/en/node/21154) | Node 21154; its extent describes 0.21.0 since 2026-12-13, its publisher is still the one before 0.19.0 (§9) | 2026-12-13, BARTOC API | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
+| [BARTOC](https://bartoc.org/en/node/21154) | Node 21154; its extent describes 0.21.0 since 2026-12-13, its publisher is still the one before 0.19.0, and its download is the development file (§9) | 2026-12-13, BARTOC API | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [FAIRsharing](https://fairsharing.org/FAIRsharing.660ff4) | Record 8494, with its own DOI, [10.25504/FAIRsharing.660ff4](https://doi.org/10.25504/FAIRsharing.660ff4) | 2026-12-12, page title and DataCite | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [DBpedia Databus](https://databus.dbpedia.org/knowledge-graph-catalog/sstim) and the [KG Catalog](https://kg-catalog.dbpedia.org/kg.html?id=sstim) | Seven versions, the latest of 2026-11-01 | 2026-12-12, Databus SPARQL | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [prefix.cc](http://prefix.cc/sstim) | Maps `sstim` to `https://w3id.org/sstim#`. Readable over plain HTTP; its HTTPS certificate has expired (§7) | 2026-12-12, `sstim.file.json` | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
@@ -232,6 +232,7 @@ SSTIM is in [WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md).
 | [awesome-copilot#7118](https://github.com/github/awesome-copilot/pull/7118) | Update the Copilot plugin's entry to 0.2.1 | Open since 2026-12-13 |
 | [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) | Add 0.19.0 to 0.21.0, and the group's URI for the publisher agent | Asked its curator by email, 2026-12-13 |
 | [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference) | Index both Claude plugins from `w3c-cg/sstim` | Asked by email, 2026-12-13 |
+| [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) | BARTOC's publisher, and a release file as its download | Open since 2026-12-13 |
 | mcprush.com | A claim to this repository's listing, filed 2026-10-13 | No decision recorded ([MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md)) |
 | EBI OLS4 | [ols4#1351](https://github.com/EBISPOT/ols4/pull/1351) | Closed 2026-09-17, over maintenance and community concerns |
 | LovPortal (LIRMM) | Registration | Closed to deposits by design: its maintainer answered [lovportal#3](https://github.com/lovportal/project-management/issues/3) on 2026-09-10 that the prototype takes none yet |
@@ -406,13 +407,15 @@ be updated:
 - **Left as they are:** The Gilde, which updates in batches (§9), and
   directories that copy the MCP Registry, which follow it on their own.
 - **Later the same day:** BARTOC applied #426 within hours (extent at 0.21.0,
-  the latest namespace document as its download; publisher unchanged, §9).
+  the unversioned namespace document as its download; publisher unchanged, §9).
   BioPortal, which the second sweep had recorded as unreadable, answered the
   project's API key: 0.21.0 is current, and the Released dates of the 0.19.0,
   0.20.0 and 0.21.0 rows and the current row's homepage and documentation were
   corrected ([REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md)).
   LovPortal's issue had been answered and closed on 2026-09-10, so §5 now says
-  what its maintainer said. What is still open is tracked in
+  what its maintainer said. BARTOC's publisher and download were asked for in
+  [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) that
+  afternoon. What is still open is tracked in
   [TODO.md](../../TODO.md) §7, "Presence follow-ups".
 
 ---
@@ -431,8 +434,10 @@ here except the row.
   ([bartoc.org#426](https://github.com/gbv/bartoc.org/issues/426)). Its
   publisher is still "BSC Lab (Æterni Anima)" at `https://github.com/laBioSynCare`,
   which the files name only through 0.18.0; from 0.19.0 they name the group
-  ([ADR 0059](../decisions/0059-community-group-publishes-sstim.md)). To be
-  asked.
+  ([ADR 0059](../decisions/0059-community-group-publishes-sstim.md)). Its
+  download is the development file, `0.22.0-dev` on 2026-12-13, not a release,
+  and its curator plans to harvest fields from it. Both asked in
+  [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) on 2026-12-13.
 - **Awesome Copilot** pins `sstim-sensory-reference` 0.2.0, which runs
   `@sstim/mcp@latest`; the source's 0.2.1 pins `@sstim/mcp@0.4.2`. Today both
   start the same server. The update is proposed in
