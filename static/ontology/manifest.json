@@ -85,7 +85,7 @@
       "source": {
         "path": "static/ontology/sstim-core.ttl",
         "mediaType": "text/turtle",
-        "sha256": "e9aea34450bccb55c4f82583aa5949b858f72fd0d4094773d0f2c664b6d9cd68"
+        "sha256": "92a638f1f2c3bf575dad32009eafe75f76874f15fb06584a09ab9a8b0fc66dd4"
       },
       "runtime": {
         "url": "sstim-core.ttl",
@@ -745,7 +745,7 @@
       "competencyQueries": [
         "test/competency/kernel.rq"
       ],
-      "sha256": "6392525f73abdd34ddfa38249720e20be7c1861291af94068de081523e3fec77"
+      "sha256": "e39cd45e03ab224a04176c5463ded452edd7c96822904a95b89ac0100d95c910"
     },
     {
       "id": "core",
@@ -796,7 +796,7 @@
       "competencyQueries": [
         "test/competency/core.rq"
       ],
-      "sha256": "bb6ce41547d40650ae34a1f1ecd77674fa04a28c86cfabaf44b521d66f17462a"
+      "sha256": "1f68f394140e192962de96821406c4fea74273d480f551d141661e3b331655e1"
     },
     {
       "id": "core-plus",
@@ -844,7 +844,7 @@
       "competencyQueries": [
         "test/competency/core-plus.rq"
       ],
-      "sha256": "abe0e4b1cf3557cb9cdaafe7db4de2c6187b75ba6b2f7f0efbf9a72ebfbb8b3c"
+      "sha256": "0f6abbd22e673dc7c0d553b4593349022f6908617961e7229b5656998b1d428d"
     },
     {
       "id": "full",
@@ -908,7 +908,7 @@
         "test/competency/full.rq",
         "test/competency/full-session-timeline.rq"
       ],
-      "sha256": "9cce667c8e749009bbdca79f2b0b6071c8adcd966ece4d3ca9ba8b60d7058bd8"
+      "sha256": "e27c2e6309be615b25c3cc4add670064863828894e7214618ecdcadca8e1ff54"
     }
   ]
 }

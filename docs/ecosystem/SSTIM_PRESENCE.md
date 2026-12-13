@@ -154,6 +154,8 @@ PublicMCPs and Awesome Copilot), and its ledger holds the others
 | [Awesome Copilot](https://awesome-copilot.github.com/plugin/sstim-sensory-reference/) | The Copilot plugin, `sstim-sensory-reference` 0.2.0, pinned to commit `36f951b`; the source has since moved to 0.2.1 (§9). [Request #6908](https://github.com/github/awesome-copilot/issues/6908) approved, [catalog pull request #7005](https://github.com/github/awesome-copilot/pull/7005) merged 2026-12-10; the update to 0.2.1 is proposed in [#7118](https://github.com/github/awesome-copilot/pull/7118) | The maintainer | 2026-12-12, 200; GitHub API |
 | [The Gilde](https://github.com/bendyline/gilde) | `@sstim/mcp` 0.3.0, its only version, as a community toolset unreviewed by its maintainers (§9) | Automatic, from the registry | 2026-12-12, code search |
 
+| [Context7](https://context7.com/w3c-cg/sstim) | The repository's documentation and public source API, scoped by `context7.json`, for coding agents | The maintainer, 2026-12-13 | 2026-12-13, its search API: `finalized`, 1,764 snippets, trust score 9, benchmark 91.8 |
+
 ### 2.6 Other catalogs
 
 | Place | What | Checked |
@@ -234,6 +236,7 @@ SSTIM is in [WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md).
 | [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference) | Index both Claude plugins from `w3c-cg/sstim` | Asked by email, 2026-12-13 |
 | [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) | BARTOC's publisher, and a release file as its download | Open since 2026-12-13 |
 | [zazuko/rdf-vocabularies#260](https://github.com/zazuko/rdf-vocabularies/pull/260) | The `sstim:` prefix and the release's triples, for `prefix.zazuko.com` and the `@zazuko/prefixes` package | Open since 2026-12-13 |
+| TIB Terminology Service | Index SSTIM from `https://w3id.org/sstim`, in its Miscellaneous collection | Suggested 2026-12-13 through its signed-in form; its metadata test could not run on TIB's side, so the suggestion went without a test report, and the decision comes by email |
 | mcprush.com | A claim to this repository's listing, filed 2026-10-13 | No decision recorded ([MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md)) |
 | EBI OLS4 | [ols4#1351](https://github.com/EBISPOT/ols4/pull/1351) | Closed 2026-09-17, over maintenance and community concerns |
 | LovPortal (LIRMM) | Registration | Closed to deposits by design: its maintainer answered [lovportal#3](https://github.com/lovportal/project-management/issues/3) on 2026-09-10 that the prototype takes none yet |
@@ -250,14 +253,14 @@ request for a known entry succeeded.
 |---|---|
 | identifiers.org | 404 for `sstim`; control `go` 200 |
 | EBI OLS4 | 404; control `go` 200 |
-| TIB Terminology Service | "Expected at least 1 result"; control `obi` 200 |
+| TIB Terminology Service | "Expected at least 1 result"; control `obi` 200. Suggested 2026-12-13 (§5) |
 | Ontobee, MatPortal | 500 and 404; controls UBERON and EMMO 200. Ontobee hosts OBO ontologies only |
 | bio.tools | 0 tools; control query 609 |
 | mcp.so | 0 results; it lists only for a fee |
 | Smithery | No page at the likely paths, while a known server's page answers 200; its search cannot be read |
 | Docker Hub | Only images of SSTImap, an unrelated tool |
 | Hugging Face | No models, datasets or spaces |
-| Context7 | "Library /w3c-cg/sstim not found" |
+| Context7 | "Library /w3c-cg/sstim not found". Listed since 2026-12-13 (§2.5) |
 | GitHub MCP registry | 0 results from its API |
 | OpenTools, MseeP, Toolhouse, mcp-get, Turbo MCP, Composio, mcp.pizza, llms.txt Hub, Muse Directory, MCP Server Finder, Claude Marketplaces, YouTube | No entry in the page served to a script; some of these search in the browser, which a script does not run |
 | Hacker News | 0 for the exact phrases `"w3id.org/sstim"`, `"sstim" ontology` and `"SSTIM Workbench"` |
@@ -437,8 +440,13 @@ the place suits it:
   RRID ([WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md) §5). Wikidata refused
   the edit under `maxlag` that afternoon: its query service was more than two
   hours behind.
-- **Waiting on the maintainer's own sign-in or name:** Context7, the TIB
-  Terminology Service, bio.tools and identifiers.org
+- **Done that evening from the maintainer's account:** Context7, which
+  indexed the repository within minutes (§2.5), and a suggestion to the TIB
+  Terminology Service (§5). TIB's metadata shape, run here, raised no
+  violations; the three warnings it did raise are fixed in `sstim-core.ttl`
+  for 0.22.0.
+- **Waiting on the maintainer's own sign-in or name:** bio.tools and
+  identifiers.org
   ([TODO.md](../../TODO.md) §7).
 - **Judged unsuitable** and left alone: EBI OLS4, which declined in September
   (§5); Ontobee and MatPortal, which serve OBO and materials-science

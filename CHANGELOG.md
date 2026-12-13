@@ -22,6 +22,16 @@ data that conformed stops conforming. Two rules are relaxed and one definition
 widens; no OWL axiom changes. Outside the ontology, the Workbench names users'
 annotations and exports differently (ADR 0074, below).
 
+### Added
+
+- **An abstract, an issue tracker and a documentation link in the ontology's
+  metadata.** `<https://w3id.org/sstim>` gains `dct:abstract` (under 500
+  characters), `doap:bug-database` and `premis:documentation`, the three
+  properties the TIB Terminology Service's ontology metadata shape
+  ([20240502](https://www.purl.org/ontologymetadata/shape/20240502)) warned
+  were missing when SSTIM was suggested to it on 2026-12-13. Annotations
+  only.
+
 ### Changed
 
 - **Users' data is never minted in SSTIM's namespace** (ADR 0074). The

@@ -30,6 +30,8 @@
 @prefix bibo:  <http://purl.org/ontology/bibo/> .
 @prefix foaf:  <http://xmlns.com/foaf/0.1/> .
 @prefix mod:   <https://w3id.org/mod#> .
+@prefix doap:  <http://usefulinc.com/ns/doap#> .
+@prefix premis: <http://www.loc.gov/premis/rdf/v3/> .
 
 @prefix bfo:   <http://purl.obolibrary.org/obo/BFO_> .
 @prefix obo:   <http://purl.obolibrary.org/obo/> .
@@ -61,6 +63,7 @@
               "Ontologia de Estimulação Sensorial (SSTIM)"@pt,
               "Ontología de Estimulación Sensorial (SSTIM)"@es ;
     dct:description "An OWL 2 ontology for describing parameter-specified delivery of structured sensory input, including techniques, protocols, implementations, exposure conditions, observations, safety metadata, and evidence-qualified claims."@en ;
+    dct:abstract "SSTIM describes sensory stimulation: structured auditory, visual, tactile and cross-modal input delivered under stated parameters. It names techniques, stimuli and their parameters, delivery media, exposure and safety limits, session records, observations and evidence assessments, so that protocols from research, clinical practice and consumer applications can be described, compared and validated in one vocabulary. The W3C Sensory Stimulation Vocabulary Community Group maintains it."@en ;
     dct:creator <https://orcid.org/0000-0002-9699-629X> ;
     dct:publisher <https://www.w3.org/community/sstim/> ;
     dct:created "2026-04-12"^^xsd:date ;
@@ -79,6 +82,8 @@
     cc:license <https://creativecommons.org/licenses/by/4.0/> ;
     mod:status "under development"@en ;
     foaf:logo <https://w3c-cg.github.io/sstim/icons/icon.svg> ;
+    doap:bug-database <https://github.com/w3c-cg/sstim/issues> ;
+    premis:documentation <https://w3c-cg.github.io/sstim/ontology/docs/> ;
     vann:preferredNamespacePrefix "sstim" ;
     vann:preferredNamespaceUri "https://w3id.org/sstim#" ;
     void:inDataset <https://w3id.org/sstim/void> ;
@@ -216,9 +221,10 @@ sstim:SensoryStimulation a owl:Class ;
 #                 28800. No xsd:duration reference remains in any closure.
 ###########################################################################
 
-# Annotation properties (43)
+# Annotation properties (46)
 bibo:doi a owl:AnnotationProperty .
 cc:license a owl:AnnotationProperty .
+dct:abstract a owl:AnnotationProperty .
 dct:created a owl:AnnotationProperty .
 dct:creator a owl:AnnotationProperty .
 dct:description a owl:AnnotationProperty .
@@ -233,9 +239,11 @@ dct:publisher a owl:AnnotationProperty .
 dct:requires a owl:AnnotationProperty .
 dct:source a owl:AnnotationProperty .
 dct:title a owl:AnnotationProperty .
+doap:bug-database a owl:AnnotationProperty .
 foaf:logo a owl:AnnotationProperty .
 foaf:name a owl:AnnotationProperty .
 mod:status a owl:AnnotationProperty .
+premis:documentation a owl:AnnotationProperty .
 skos:altLabel a owl:AnnotationProperty .
 skos:broader a owl:AnnotationProperty .
 skos:broadMatch a owl:AnnotationProperty .
