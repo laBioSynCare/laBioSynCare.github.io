@@ -185,7 +185,7 @@
     {
       "affects": "pypi:sstim",
       "github_repository": "ttm/music",
-      "what": "First-party CI: the music package's sstim extra installs sstim on Python 3.10 to 3.14. Measured 2026-11-29, daily PyPI downloads tracked its CI runs at r = 0.99.",
+      "what": "First-party CI: the music package's sstim extra installs sstim on Python 3.10 to 3.14, and since 2026-12-12 a weekly workflow (sstim-latest.yml, Mondays 06:17 UTC) installs SSTIM's newest release. Measured 2026-11-29, daily PyPI downloads tracked its CI runs at r = 0.99.",
       "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
     }
   ],

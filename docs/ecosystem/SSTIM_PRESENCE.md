@@ -178,7 +178,7 @@ parties unless marked first-party.
 | [yimeng2026/garden-templates#1](https://github.com/yimeng2026/garden-templates/pull/1) | A Zenodo publishing runbook cites a `w3c-cg/sstim` commit as evidence about Zenodo's user-agent blocking | 2026-12-11 | 2026-12-12, GitHub API |
 | Hosted endpoint: ChatGPT's connector and Claude Code | From 2026-11-29 to 2026-12-12, ChatGPT's connector made 177 calls and Claude Code 5; between them, 18 were tool calls such as term lookups | 2026-11-29 | 2026-12-12, [`/usage`](https://sstim-mcp.netlify.app/usage) |
 | Hosted endpoint: directory crawlers | About 60 directory and catalog crawlers name themselves in the endpoint's counts. A crawl is not a listing, and their names are not repeated here ([ADOPTION_SNAPSHOT.md](ADOPTION_SNAPSHOT.md), Privacy) | 2026-11-29 | 2026-12-12, `/usage` |
-| [`music`](https://pypi.org/project/music/) (first-party) | An optional `[sstim]` extra writes SSTIM descriptions of its stimuli; its main branch allows `sstim >= 0.2.0, < 0.5`. Its CI accounts for most `sstim` downloads from PyPI | 2026-10-10 | 2026-12-12, `pyproject.toml` |
+| [`music`](https://pypi.org/project/music/) (first-party) | An optional `[sstim]` extra writes SSTIM descriptions of its stimuli. Since music 2.3.1 (PyPI, 2026-12-13) it allows `sstim >= 0.2.0` with no upper bound, and a weekly workflow tests against SSTIM's newest release; 2.3.0 accepted only 0.2.x. Its CI accounts for most `sstim` downloads from PyPI | 2026-10-10 | 2026-12-13, PyPI metadata and `pyproject.toml` |
 | [biosyncare.com](https://biosyncare.com/) (first-party) | The home page's structured data names BioSynCare's SSTIM implementation IRI | not dated | 2026-12-12, page source |
 
 The SvelteKit analyser that studies the Workbench is in
@@ -365,6 +365,10 @@ What changed:
   nothing by themselves, since the site answers 200 for any path; its page
   titles confirm both entries. prefix.cc is readable over plain HTTP, and
   its mapping is correct.
+- **Changed since (2026-12-13):** `music` dropped its upper bound on `sstim`
+  (§3). The first sweep's `< 0.5` was right when read; the cap left its
+  default branch at 22:28 UTC on 2026-12-12, and 2.3.1 reached PyPI the next
+  morning.
 
 ```bash
 curl -s "https://packages.ecosyste.ms/api/v1/registries/pypi.org/packages/sstim"   # dependent_packages_count
