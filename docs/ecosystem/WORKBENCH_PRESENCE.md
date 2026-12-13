@@ -38,7 +38,7 @@ they concern the application.
 | [DataCite](https://api.datacite.org/dois/10.5281/zenodo.21286974) | The concept DOI's metadata; no citations | 2026-12-12, DataCite API | |
 | [OpenAIRE Graph](https://api.openaire.eu/graph/v2/researchProducts?search=sstim) | Records under both titles, harvested from Zenodo; some are in the EOSC community | 2026-12-12, Graph API | |
 | BioPortal project `SSTIMWB` | "SSTIM Workbench", with the `w3c-cg` site as its homepage, declaring SSTIM, MESH, UBERON and SNOMEDCT; listed among MESH's 16 projects and UBERON's 7 since 2026-09-06 | 2026-12-13, BioPortal API with the project's key | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §2.3 |
-| [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/w3c-cg/sstim) | Both repositories archived, last visited 2026-11-25 and 2026-11-18 (legacy); the archived snapshot of `w3c-cg/sstim` holds every release tag | 2026-12-12, Software Heritage API | |
+| [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/w3c-cg/sstim) | Both repositories archived, last visited 2026-12-13 at this project's request (full visits of both); the archived snapshot of `w3c-cg/sstim` holds every release tag | 2026-12-13, Software Heritage API | [SSTIM_PRESENCE.md](SSTIM_PRESENCE.md) §2.3 |
 | [Internet Archive](https://web.archive.org/web/*/w3c-cg.github.io/sstim/*) | 538 captures of 307 URLs of `w3c-cg.github.io/sstim` since 2026-09-06; 380 of 306 of the legacy origin since 2026-08-01 | 2026-12-12, CDX API | |
 
 ---
@@ -98,3 +98,9 @@ Repeat the sweep as SSTIM_PRESENCE.md §8 describes, adding the search terms
 The instruments of SSTIM_PRESENCE.md's second sweep found nothing new for the
 Workbench either. They added the absences in §5 and the release tags in the
 Software Heritage row, and the SciCrunch record was read again in full.
+
+### Follow-up, 2026-12-13
+
+SSTIM_PRESENCE.md's follow-up touched the Workbench in one place: Software
+Heritage visited both repositories again (§2). Nothing else listed here needed
+a request.

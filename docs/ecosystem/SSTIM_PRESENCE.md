@@ -264,7 +264,7 @@ request for a known entry succeeded.
 | Mastodon | The `#sstim` hashtag exists with no use in the last week |
 | Dev.to | 0 results from its API |
 | Bing and DuckDuckGo, `"w3id.org/sstim"` | Only the project's own pages |
-| LOD Cloud, AberOWL, Zazuko prefixes | Absent on 2026-09-05 and 2026-09-06 ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3) |
+| LOD Cloud, AberOWL, Zazuko prefixes | Absent on 2026-09-05 and 2026-09-06 ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3). The LOD Cloud has since been asked (§5) |
 | Europe PMC | 0 for `"w3id.org/sstim"`, `"SCR_029394"` and `"sensory stimulation vocabulary"`; `SSTIM` alone returns 30 unrelated papers |
 | arXiv | 0 for `SSTIM` and `"sensory stimulation vocabulary"` |
 | Crossref, OpenCitations | No work names SSTIM; no citation of the concept DOI |
