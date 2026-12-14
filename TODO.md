@@ -2158,6 +2158,29 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       [`ADOPTION.md`](docs/ecosystem/ADOPTION.md) §6 identifies as the cheapest,
       which puts the labour on us: nominate a protocol and we will encode it.*
 
+- [ ] **Worked example for NCOR's BFO/CCO office hours** `P1`
+      *Invited 2026-12-14 (row in
+      [`OUTREACH_TARGETS.md`](docs/ecosystem/OUTREACH_TARGETS.md); the
+      thread is in `.private/correspondence/2026-12-14-ncor/`). Wanted: one
+      concrete case in which the specified stimulus, the stimulus actually
+      delivered and the recorded measurements diverge; the relation between
+      the stimulation process and the resulting signal; and the measurement
+      process kept apart from the information it produces. Send a
+      preliminary diagram or formalization ahead, so the session can judge
+      how much existing BFO/CCO covers.*
+
+      *Ours to do: draft the example and the diagram in `~/sstim-drafts/`,
+      starting from the terms SSTIM already has (`sstim:StimulusSpecification`,
+      `sstim:SensoryStimulation` as a BFO process, `sstim:StimulationSignal`,
+      `sstim:SignalRendering`, `sstim:ObservationInstrument`,
+      `sstim:ParticipantObservation`). A candidate case: 40 Hz sinusoidal
+      flicker specified for a 60 Hz display, where the sampled luminance
+      repeats every three frames and so is delivered at 20 Hz; the encoded
+      Wang 2017 speller (sinusoids sampled at a 60 Hz refresh, EEG
+      recorded) is the published neighbour. Renato's to do: the reply with
+      the draft, then the office-hours session. Once it has happened, record
+      what changes in the owning ADR, and publish the example openly.*
+
 - [~] **Exporter for whichever experiment tool the first engaged lab runs**
       (PsychoPy, jsPsych, OpenSesame, Lab Streaming Layer) `P2`
       *[`ADOPTION.md`](docs/ecosystem/ADOPTION.md) §3 D. The highest-leverage
