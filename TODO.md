@@ -513,7 +513,10 @@ indexed, examiner-searchable records.
       (`0.22.0-dev` that day), so the issue proposes `https://w3id.org/sstim`,
       which serves the latest release's Turtle to any client.
       FAIRsharing's organisations were updated the same day: the group now
-      leads them (item below). Left: LOV and BARTOC, both asked.*
+      leads them (item below). Left: LOV and BARTOC, both asked. 2026-12-14:
+      LOV's publisher agent carries the group's URI, and its curator will add
+      the three versions separately from one Turtle file each, sent that day
+      as assets of the w3c-cg releases.*
 
 - [!] **Submit SSTIM to LovPortal (LIRMM): closed to deposits for now** `P1`
       *Corrected 2026-12-13. LovPortal's maintainer answered and closed #3 on
@@ -2234,8 +2237,9 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       [#7118](https://github.com/github/awesome-copilot/pull/7118), every
       automated gate passed (on merge, record it in `plugins/README.md`); the
       two Awesome list pull requests (item above); LOV, asked by email on
-      2026-12-13 (read its API record for new versions and the publisher
-      agent's URI, and do not write again unless the curator does); Claude
+      2026-12-13, URI applied and the three versions' files sent 2026-12-14
+      (read its API record for v0.19.0 to v0.21.0, and do not write again
+      unless the curator does); Claude
       Plugin Hub, asked by email the same day to index `w3c-cg/sstim` (check
       whether its two pages still link the legacy repository); BARTOC
       [#428](https://github.com/gbv/bartoc.org/issues/428), the publisher and
