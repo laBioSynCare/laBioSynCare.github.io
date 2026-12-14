@@ -38,6 +38,7 @@ they concern the application.
 | [DataCite](https://api.datacite.org/dois/10.5281/zenodo.21286974) | The concept DOI's metadata; no citations | 2026-12-12, DataCite API | |
 | [OpenAIRE Graph](https://api.openaire.eu/graph/v2/researchProducts?search=sstim) | Records under both titles, harvested from Zenodo; some are in the EOSC community | 2026-12-12, Graph API | |
 | BioPortal project `SSTIMWB` | "SSTIM Workbench", with the `w3c-cg` site as its homepage, declaring SSTIM, MESH, UBERON and SNOMEDCT; listed among MESH's 16 projects and UBERON's 7 since 2026-09-06 | 2026-12-13, BioPortal API with the project's key | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §2.3 |
+| [bio.tools](https://bio.tools/sstim) | `biotools:sstim`, SSTIM's entry, which types it a web application among others and links the Workbench | 2026-12-14, bio.tools API | [SSTIM_PRESENCE.md](SSTIM_PRESENCE.md) §2.6 |
 | [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/w3c-cg/sstim) | Both repositories archived, last visited 2026-12-13 at this project's request (full visits of both); the archived snapshot of `w3c-cg/sstim` holds every release tag | 2026-12-13, Software Heritage API | [SSTIM_PRESENCE.md](SSTIM_PRESENCE.md) §2.3 |
 | [Internet Archive](https://web.archive.org/web/*/w3c-cg.github.io/sstim/*) | 538 captures of 307 URLs of `w3c-cg.github.io/sstim` since 2026-09-06; 380 of 306 of the legacy origin since 2026-08-01 | 2026-12-12, CDX API | |
 
@@ -68,7 +69,7 @@ here could see that if it happened (§6).
 | Place | Reading, 2026-12-12 |
 |---|---|
 | Wikidata | No item for SSTIM Workbench or for BSC Lab; the only SSTIM item is `Q141325360`, for the vocabulary. An item is prepared, with the RRID, the site, Apache 2.0 and a link to `Q141325360`, and waits for Wikidata's lag to clear (§6) |
-| bio.tools | 0 tools for `sstim`; control query 609. An entry is prepared for the maintainer's account (SSTIM_PRESENCE.md §8) |
+| bio.tools | 0 tools for `sstim`; control query 609. Listed since 2026-12-14, within SSTIM's entry (§2) |
 | Hacker News | 0 for the exact phrase `"SSTIM Workbench"` |
 | Web search, `"SSTIM Workbench"` | Only the project's own pages, the W3C group pages, PyPI and a directory entry for the hosted MCP endpoint |
 | silentstars.dev | Reported by another check to list the legacy repository; not in its sitemap or in its server-rendered listings, so not confirmed |
@@ -108,4 +109,5 @@ a request.
 The new-listings round the same day (SSTIM_PRESENCE.md §8) prepared two places
 for the Workbench, both in §5: a Wikidata item, refused under `maxlag` while
 Wikidata's query service lagged, and a bio.tools entry, which needs the
-maintainer's account.
+maintainer's account. The bio.tools entry was made on 2026-12-14, as one
+entry for SSTIM that names the Workbench as its web application (§2).

@@ -161,6 +161,7 @@ PublicMCPs and Awesome Copilot), and its ledger holds the others
 | Place | What | Checked |
 |---|---|---|
 | [Open Knowledge Graphs](https://openknowledgegraphs.com/resource/sstim/) | A catalog rebuilt daily from Wikidata. A review on 2026-11-16 ([issue #274](https://github.com/openknowledgegraphs/open-knowledge-graphs/issues/274)) kept SSTIM as one of six retained resources | 2026-12-12, GitHub API |
+| [bio.tools](https://bio.tools/sstim) | `biotools:sstim`, added from the maintainer's account on 2026-12-14: SSTIM as ontology, web application, command-line tool, library and web API, under the EDAM topics Ontology and terminology and Neurobiology, with the operations Validation, Ontology visualisation, and Query and retrieval, the concept DOI, and credits to the Community Group, the maintainer and BioSynCare's support | 2026-12-14, bio.tools API; every link in the entry answered 200 except npm's pages, which refuse scripts (the npm registry answered 200) |
 | [W3C community groups visualisation](https://mnot.github.io/w3c-community/) | An outside dataset of W3C community groups; its `data.json` names the repository | 2026-12-12, code search |
 
 ---
@@ -255,7 +256,7 @@ request for a known entry succeeded.
 | EBI OLS4 | 404; control `go` 200 |
 | TIB Terminology Service | "Expected at least 1 result"; control `obi` 200. Suggested 2026-12-13 (§5) |
 | Ontobee, MatPortal | 500 and 404; controls UBERON and EMMO 200. Ontobee hosts OBO ontologies only |
-| bio.tools | 0 tools; control query 609 |
+| bio.tools | 0 tools; control query 609. Listed since 2026-12-14 (§2.6) |
 | mcp.so | 0 results; it lists only for a fee |
 | Smithery | No page at the likely paths, while a known server's page answers 200; its search cannot be read |
 | Docker Hub | Only images of SSTImap, an unrelated tool |
@@ -444,9 +445,10 @@ the place suits it:
   indexed the repository within minutes (§2.5), and a suggestion to the TIB
   Terminology Service (§5). TIB's metadata shape, run here, raised no
   violations; the three warnings it did raise are fixed in `sstim-core.ttl`
-  for 0.22.0.
-- **Waiting on the maintainer's own sign-in or name:** bio.tools and
-  identifiers.org
+  for 0.22.0. Past midnight, the bio.tools entry (§2.6). Its editor's topic
+  and operation pickers draw no expand control, so only top-level terms can be
+  chosen by clicking; the branches were opened from the browser console.
+- **Waiting on the maintainer's own name:** identifiers.org
   ([TODO.md](../../TODO.md) §7).
 - **Judged unsuitable** and left alone: EBI OLS4, which declined in September
   (§5); Ontobee and MatPortal, which serve OBO and materials-science

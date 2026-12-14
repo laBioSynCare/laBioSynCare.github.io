@@ -2249,11 +2249,11 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       *Needs Renato's own sign-in: claiming the two Claude Plugin Hub listings
       on its "For plugin authors" page, if the email goes unanswered; and the
       SNOMED usage declaration for 2027, between 1 and 15
-      January 2027 (§2; 2026's was filed with the application); and two new
-      listings, each written out step by step in
-      `~/sstim-drafts/2026-12-13-new-listings/README.md`: bio.tools (account)
-      and identifiers.org (requester name and email). Record each in the
-      listing's §5 when sent. (Context7 and TIB were done the same evening.)*
+      January 2027 (§2; 2026's was filed with the application); and the
+      identifiers.org prefix request (requester name and email), written out
+      in `~/sstim-drafts/2026-12-13-new-listings/README.md`; record it in the
+      listing's §5 when sent. (Context7, TIB and bio.tools were done
+      2026-12-13 and 14.)*
 
 ---
 
