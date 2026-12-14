@@ -2229,7 +2229,11 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       its decision comes to Renato by email, and once indexed
       `https://api.terminology.tib.eu/api/ontologies/sstim` answers 200
       (500 while absent; control `obi` 200); then move the row to the
-      listing's §2.1.*
+      listing's §2.1. The identifiers.org prefix request, 2026-12-14: its
+      curators answer Renato by email, and once registered
+      `https://resolver.api.identifiers.org/sstim:SensoryStimulation`
+      answers 200 (400 while absent; control `GO:0008150` 200); then move
+      the row to the listing's §2.1.*
 
       *Ours to do: create the Wikidata item for SSTIM Workbench with
       `~/sstim-drafts/2026-12-13-new-listings/wikidata_workbench_item.py`
@@ -2249,11 +2253,8 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       *Needs Renato's own sign-in: claiming the two Claude Plugin Hub listings
       on its "For plugin authors" page, if the email goes unanswered; and the
       SNOMED usage declaration for 2027, between 1 and 15
-      January 2027 (§2; 2026's was filed with the application); and the
-      identifiers.org prefix request (requester name and email), written out
-      in `~/sstim-drafts/2026-12-13-new-listings/README.md`; record it in the
-      listing's §5 when sent. (Context7, TIB and bio.tools were done
-      2026-12-13 and 14.)*
+      January 2027 (§2; 2026's was filed with the application). (Context7,
+      TIB, bio.tools and identifiers.org were done 2026-12-13 and 14.)*
 
 ---
 

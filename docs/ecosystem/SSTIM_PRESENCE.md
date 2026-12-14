@@ -238,6 +238,7 @@ SSTIM is in [WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md).
 | [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) | BARTOC's publisher, and a release file as its download | Open since 2026-12-13 |
 | [zazuko/rdf-vocabularies#260](https://github.com/zazuko/rdf-vocabularies/pull/260) | The `sstim:` prefix and the release's triples, for `prefix.zazuko.com` and the `@zazuko/prefixes` package | Open since 2026-12-13 |
 | TIB Terminology Service | Index SSTIM from `https://w3id.org/sstim`, in its Miscellaneous collection | Suggested 2026-12-13 through its signed-in form; its metadata test could not run on TIB's side, so the suggestion went without a test report, and the decision comes by email |
+| identifiers.org | Register the prefix `sstim`, sample `SensoryStimulation`, resolved through `https://w3id.org/sstim#{$id}`, with the Community Group as institution | Requested 2026-12-14 through its prefix form, which showed "Prefix registration request sent"; it sends no confirmation, and its curators answer by email. The resolver answered 400 for `sstim:SensoryStimulation` that night |
 | mcprush.com | A claim to this repository's listing, filed 2026-10-13 | No decision recorded ([MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md)) |
 | EBI OLS4 | [ols4#1351](https://github.com/EBISPOT/ols4/pull/1351) | Closed 2026-09-17, over maintenance and community concerns |
 | LovPortal (LIRMM) | Registration | Closed to deposits by design: its maintainer answered [lovportal#3](https://github.com/lovportal/project-management/issues/3) on 2026-09-10 that the prototype takes none yet |
@@ -252,7 +253,7 @@ request for a known entry succeeded.
 
 | Place | Reading, 2026-12-12 unless dated |
 |---|---|
-| identifiers.org | 404 for `sstim`; control `go` 200 |
+| identifiers.org | 404 for `sstim`; control `go` 200. Requested 2026-12-14 (§5) |
 | EBI OLS4 | 404; control `go` 200 |
 | TIB Terminology Service | "Expected at least 1 result"; control `obi` 200. Suggested 2026-12-13 (§5) |
 | Ontobee, MatPortal | 500 and 404; controls UBERON and EMMO 200. Ontobee hosts OBO ontologies only |
@@ -448,8 +449,9 @@ the place suits it:
   for 0.22.0. Past midnight, the bio.tools entry (§2.6). Its editor's topic
   and operation pickers draw no expand control, so only top-level terms can be
   chosen by clicking; the branches were opened from the browser console.
-- **Waiting on the maintainer's own name:** identifiers.org
-  ([TODO.md](../../TODO.md) §7).
+  Then the identifiers.org prefix request (§5), citing the Community Group's
+  report, the concept DOI, and three registries that already list SSTIM:
+  Bioregistry, BioPortal and FAIRsharing.
 - **Judged unsuitable** and left alone: EBI OLS4, which declined in September
   (§5); Ontobee and MatPortal, which serve OBO and materials-science
   ontologies only; mcp.so, which lists only for a fee; Docker Hub and Hugging
