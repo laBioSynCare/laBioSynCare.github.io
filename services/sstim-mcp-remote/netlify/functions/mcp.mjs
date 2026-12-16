@@ -5,15 +5,23 @@ import { createConceptClient } from '@sstim/mcp/client'
 import { getStore } from '@netlify/blobs'
 import { z } from 'zod'
 import { STORE, recordUsage, usageEvents } from '../../src/usage.mjs'
+import { createDirectoryClient } from '../../src/directory.mjs'
 
 const serverInfo = { name: 'sstim-reference', version: '0.3.1' }
 const source = createConceptClient()
+const directorySource = createDirectoryClient()
+// Directory search is built and tested but not yet offered by the public
+// endpoint. ChatGPT and the Claude directory reviewed four tools; a fifth
+// reaches their users only through a new reviewed version, so this switch
+// turns on together with those uploads (README, "Directory search").
+export const DIRECTORY_TOOL_LIVE = false
 // Human-readable titles support Anthropic directory review and other MCP clients.
 const TOOL_TITLES = {
   sstim_list_releases: 'List SSTIM releases',
   sstim_search_concepts: 'Search SSTIM concepts',
   sstim_get_concept: 'Get an SSTIM concept',
   sstim_prepare_feedback: 'Prepare SSTIM feedback link',
+  sstim_search_directory: 'Search the SSTIM directory',
 }
 const readAnnotations = {
   readOnlyHint: true,
@@ -40,7 +48,9 @@ function register(server, name, description, inputSchema, run) {
     }
   })
 }
-export function buildServer(client = source) {
+export function buildServer(client = source, {
+  directory = directorySource, directoryTool = DIRECTORY_TOOL_LIVE,
+} = {}) {
   const server = new McpServer(serverInfo)
   register(server, 'sstim_list_releases',
     'Read-only: list frozen SSTIM ontology releases and their provenance. Queries the public Concept Reference API; never modifies data.',
@@ -73,6 +83,17 @@ export function buildServer(client = source) {
       url.searchParams.set('release', feedback.release)
       return { ...feedback, url: url.href }
     })
+  if (directoryTool) {
+    register(server, 'sstim_search_directory',
+      'Read-only: search SSTIM\'s public directory of the sensory stimulation field (companies, products, laboratories, people, societies, standards, open tools) and its implementation records, each with a profile page. A listing is not endorsement, ranking or conformance; results are ordered by match, then name. A record identifies a product; it does not state what the product delivers or how well it works.',
+      {
+        query: z.string().max(160).optional().describe('Words to match in names and summaries, e.g. "40 Hz light" or "binaural app"; omit to list'),
+        kind: z.string().max(40).optional().describe('Optional: company, product, lab, person, organization, standard or project'),
+        modality: z.string().max(40).optional().describe('Optional: auditory, visual, tactile, olfactory, vestibular, multisensory, electrical, magnetic, light or feedback'),
+        withRecord: z.boolean().default(false).describe('Only items with a committed SSTIM implementation record'),
+        limit: z.number().int().min(1).max(20).default(10),
+      }, (args) => directory.searchDirectory(args))
+  }
   return server
 }
 
@@ -87,6 +108,7 @@ function netlifyUsageStore() {
 
 export function createHandler({
   usageStore = netlifyUsageStore, conceptClient = source, clock = () => performance.now(),
+  directoryClient = directorySource, directoryTool = DIRECTORY_TOOL_LIVE,
 } = {}) {
   return async function handler(request, context) {
     if (request.method !== 'POST') {
@@ -105,7 +127,7 @@ export function createHandler({
     }
     // A copy for counting: the transport reads the original body.
     const requestText = await request.clone().text().catch(() => '')
-    const server = buildServer(conceptClient)
+    const server = buildServer(conceptClient, { directory: directoryClient, directoryTool })
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,

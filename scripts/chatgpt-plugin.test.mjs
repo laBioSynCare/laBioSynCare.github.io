@@ -12,7 +12,12 @@ const plugin = JSON.parse(read('plugins/chatgpt-remote/plugin.json'))
 const mcp = JSON.parse(read('plugins/chatgpt-remote/mcp.json'))
 const skill = read('plugins/chatgpt-remote/skills/sstim-sensory-reference/SKILL.md')
 const hosted = read('services/sstim-mcp-remote/netlify/functions/mcp.mjs')
-const hostedTools = [...hosted.matchAll(/register\(server, '(sstim_[a-z_]+)'/g)].map(m => m[1])
+// A tool behind a switch that is off is not on the public endpoint (ADR 0076),
+// so it is not among the tools the uploaded plugin may name. Switching
+// DIRECTORY_TOOL_LIVE on makes the list below fail until the plugin is updated.
+const directoryLive = /export const DIRECTORY_TOOL_LIVE = true\b/.test(hosted)
+const offered = directoryLive ? hosted : hosted.slice(0, hosted.indexOf('if (directoryTool)'))
+const hostedTools = [...offered.matchAll(/register\(server, '(sstim_[a-z_]+)'/g)].map(m => m[1])
 const openai = plugin.extensions['com.openai']
 const MANIFEST = new URL('static/ontology/0.21.0/manifest.json', root).pathname
 

@@ -2101,22 +2101,29 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
         `node scripts/record-reference-calls.mjs`, and re-run the code examples
         to update the profile's `exampleOutputs` in `productProfiles.js`.*
       - *Point the implementation IRIs' HTML at `/implementation/{id}/`
-        instead of the graph: change the rules mirror in
-        `docs/ecosystem/w3id/sstim/` and `scripts/w3id-negotiation.test.mjs`,
-        deploy, verify the target, then one upstream w3id.org pull request
-        with its template. Instrument: `curl -sI -H 'Accept: text/html'
-        https://w3id.org/sstim/implementation/biosyncare` shows the profile
-        path.*
-      - *Product records in SSTIM Reference: a read-only search over
-        implementation records in `services/sstim-mcp-remote/`, a change to
-        the hosted boundary that needs review (CLAUDE.md §2), then the
-        registry and plugin version steps in MCP_DISTRIBUTION.md. Instrument:
-        `sstim_search_concepts` or a new tool returns BioSynCare for
-        "BioSynCare". Then move the showcase's "techniques" question from
-        partial to live.*
-      - *Decide whether SSTIM Reference should answer a browser's CORS
-        preflight (405 on 2026-12-16), so the showcase could call it live
-        instead of showing recorded calls. Same review boundary as above.*
+        instead of the graph: the rules mirror and its checks changed on
+        2026-12-17; the upstream w3id.org pull request is
+        perma-id/w3id.org#7564, opened 2026-12-17.
+        Waits on the w3id maintainers. Instrument: `curl -sI -H 'Accept:
+        text/html' https://w3id.org/sstim/implementation/biosyncare` shows
+        `/sstim/implementation/biosyncare/`; then update the row in
+        `docs/ecosystem/w3id/sstim/README.md` and PRODUCT_PROFILES.md.*
+      - *Switch on directory search in SSTIM Reference (ADR 0076, proposed):
+        built and tested 2026-12-17 with `DIRECTORY_TOOL_LIVE = false`. Renato
+        decides; switching it on is one commit together with the steps in
+        `services/sstim-mcp-remote/README.md` ("Directory search"): a new
+        ChatGPT version and scan, the Claude listing text and portal check, the
+        privacy notice, live smoke, `server.json` and registry entry, CLAUDE.md.
+        Instrument: `tools/list` on the live endpoint names
+        `sstim_search_directory`, and a search for "BioSynCare" returns its
+        record. Then move the showcase's product questions from planned to
+        live.*
+      - *Give the `@sstim/mcp` stdio package the same directory search, from
+        the same feed, at its next release (npm, Renato's two-factor approval).*
+      - *Browser calls to SSTIM Reference: the endpoint refuses a foreign
+        `Origin` on purpose (403, `mcp.mjs`) and answers OPTIONS with 405, so
+        the showcase shows recorded calls. Changing that is a decision about
+        the hosted boundary (CLAUDE.md §2), not a fix.*
 
 ### Phase 1 community tasks
 - [ ] Personal message to each named partner (not mass email) with

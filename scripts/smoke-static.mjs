@@ -120,6 +120,17 @@ async function main() {
       else ok(`GET ${route}`, `compatibility redirect to ${mountedTarget}`)
     }
 
+    // The directory as JSON, written beside its page by gen-directory-feed.mjs
+    // and read by SSTIM Reference's directory search.
+    {
+      const r = await fetch(`${base}/ecosystem/directory/index.json`)
+      const feed = r.ok ? await r.json().catch(() => null) : null
+      if (!r.ok) bad('GET /ecosystem/directory/index.json', `status ${r.status}`)
+      else if (feed?.model !== 'sstim-ecosystem-directory-v1' || !feed.items?.some(item => item.record)) {
+        bad('GET /ecosystem/directory/index.json', 'not a directory feed with records')
+      } else ok('GET /ecosystem/directory/index.json', `${feed.items.length} items, ${feed.counts.records} records`)
+    }
+
     // 2. The server is honest: an unknown path must not return 200. Without this
     //    a fallback-everything host would make every assertion above vacuous.
     const missing = await fetch(`${base}/definitely-not-a-route-${Date.now()}/`)

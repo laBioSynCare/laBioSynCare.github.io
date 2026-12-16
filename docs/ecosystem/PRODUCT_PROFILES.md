@@ -67,7 +67,8 @@ date they were run; re-run the examples and update them at the same time.
 
 ## What works end to end
 
-The path a product's information takes, as measured on 2026-12-16.
+The path a product's information takes, as measured on 2026-12-16, with the
+rows changed on 2026-12-17 marked.
 
 | Step | State | Instrument or reason |
 |---|---|---|
@@ -80,13 +81,14 @@ The path a product's information takes, as measured on 2026-12-16.
 | Search-engine metadata | Operational | Title, description, canonical, Open Graph, schema.org JSON-LD, sitemap |
 | Knowledge graph | Operational | Graph Navigator `#biosyncare:`; SPARQL example `catalog-implementations` |
 | Persistent identifier | Operational | `https://w3id.org/sstim/implementation/biosyncare` negotiates HTML, Turtle and JSON-LD |
-| Identifier's HTML target is the profile page | Dependent on external changes | It is the graph today; needs the w3id rules mirror and an upstream w3id.org pull request |
+| Identifier's HTML target is the profile page | Dependent on external changes | Rules mirror and checks changed 2026-12-17; live once the upstream w3id.org pull request ([#7564](https://github.com/perma-id/w3id.org/pull/7564)) merges. The graph until then |
 | Code against the record (curl, JavaScript, Python) | Demonstrated | Each example ran against the live identifier on 2026-12-16; outputs shown dated |
 | Live answer in the visitor's browser | Operational | "Run it now" fetches the identifier (CORS open) and released terms |
 | Concept Reference API | Operational for concepts | Product records are not in it; they are served as documents at their identifier |
+| Directory and records as data | Operational (2026-12-17) | `/ecosystem/directory/index.json`, written at build; linked from the directory page and llms.txt |
 | SSTIM Reference (MCP) answers about terms | Operational | Recorded calls, 2026-12-16 |
-| SSTIM Reference answers about products | Planned | A search for "BioSynCare" returns no match; needs a change to the hosted service and its review boundary |
-| Browser calls to SSTIM Reference | Dependent on external changes | The endpoint answers a CORS preflight with 405; the deployed service would need to allow it |
+| SSTIM Reference answers about products | Built, switched off (2026-12-17) | `sstim_search_directory` passes its tests against the feed; switched on with the ChatGPT and Claude directory updates ([ADR 0076](../decisions/0076-sstim-reference-searches-the-directory.md)) |
+| Browser calls to SSTIM Reference | Not offered, by design | The endpoint refuses a foreign `Origin` on purpose (403) and answers a preflight with 405; changing that is a decision about the hosted boundary |
 | ChatGPT | Published listing | Recorded as public, version 0.2.3, on 2026-12-12; the page cannot be checked by script |
 | Claude directory | Partially operational | Published 2026-12-12; its public page answers 404; installs from this repository |
 | Owner review of the worked example | Pending | Self review, because the owner's group maintains SSTIM |

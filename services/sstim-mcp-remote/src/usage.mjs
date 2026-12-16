@@ -9,7 +9,7 @@
 //   method   initialize | tools-list | tools-call, another MCP method from a
 //            fixed list with `/` written as `-` (resources-list, prompts-list,
 //            ping, ...), or other
-//   tool     one of the four tool names, `unknown`, or `-` for other methods
+//   tool     one of the tool names below, `unknown`, or `-` for other methods
 //   outcome  ok | error
 //   client   the name the client software gives itself: MCP clientInfo.name on
 //            initialize, otherwise the first word of its User-Agent header;
@@ -17,10 +17,12 @@
 //   country  ISO 3166-1 alpha-2 code Netlify's geolocation gives the
 //            connection, or `-`; the address itself never reaches this code
 //   speed    how long the endpoint took: under-0.25s | 0.25-1s | 1-3s | over-3s
-//   matches  searches only: how many terms matched, 0 | 1-4 | 5-19 | 20-or-more
+//   matches  searches only: how many terms matched, 0 | 1-4 | 5-19 | 20-or-more;
+//            for a directory search, how many items
 //   term     the SSTIM term that a successful lookup, feedback link or search
 //            (its top hit) returned, as the catalog names it (CURIE, else IRI),
-//            URI-encoded; never what the user typed
+//            URI-encoded; never what the user typed. A directory search
+//            records none: which entry came up is not counted
 //
 // Nothing else is kept: no IP address, no User-Agent string, no tool
 // arguments, no search text, no other part of a result, no session or request
@@ -30,6 +32,7 @@
 export const STORE = 'sstim-mcp-usage'
 export const TOOLS = new Set([
   'sstim_list_releases', 'sstim_search_concepts', 'sstim_get_concept', 'sstim_prepare_feedback',
+  'sstim_search_directory',
 ])
 const ADR = 'https://github.com/w3c-cg/sstim/blob/main/docs/decisions/'
 export const ABOUT = {
@@ -162,6 +165,9 @@ function toolFacts(tool, data) {
   }
   if (tool === 'sstim_get_concept') return { matches: '-', term: catalogTerm(data?.term) }
   if (tool === 'sstim_prepare_feedback') return { matches: '-', term: catalogTerm(data?.iri ? { iri: data.iri } : null) }
+  if (tool === 'sstim_search_directory') {
+    return { matches: Number.isInteger(data?.total) ? matchBand(data.total) : '-', term: '-' }
+  }
   return { matches: '-', term: '-' }
 }
 

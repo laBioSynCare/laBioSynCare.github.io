@@ -103,6 +103,10 @@ test('every link llms.txt publishes has a file behind it', () => {
     if (path === '/api/v1/index.json') {
       return [resolve(ROOT, 'scripts/gen-concept-reference.mjs')]
     }
+    // Likewise written after the build, from the directory and the records.
+    if (path === '/ecosystem/directory/index.json') {
+      return [resolve(ROOT, 'scripts/gen-directory-feed.mjs')]
+    }
     // The SvelteKit manual is a prerendered dynamic route. Resolve only the
     // chapters actually declared by the tutorial inventory, never arbitrary slugs.
     const manualRoute = path.match(/^\/manual\/([^/]+)\/$/)

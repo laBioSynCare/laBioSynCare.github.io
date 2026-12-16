@@ -1,7 +1,7 @@
 <script>
   import { onMount, tick } from 'svelte'
   import { afterNavigate, replaceState } from '$app/navigation'
-  import { applicationRoute, canonicalPageUrl } from '../../../config/applicationUrls.js'
+  import { applicationAsset, applicationRoute, canonicalPageUrl } from '../../../config/applicationUrls.js'
   import { DOMAIN_REVIEW_STATUSES } from '../../../ui/ecosystem/architecture.js'
   import {
     DIRECTORY_SORTS,
@@ -364,6 +364,10 @@
     <p class="how-note">
       Entries are listed in the order you choose; none is promoted. Different entries show different detail
       only because SSTIM holds different records for them.
+    </p>
+    <p class="how-note">
+      Software can read the whole directory as <a href={applicationAsset('/ecosystem/directory/index.json')} rel="external">one JSON document</a>,
+      in name order, with each implementation record and its profile page.
     </p>
   </section>
 

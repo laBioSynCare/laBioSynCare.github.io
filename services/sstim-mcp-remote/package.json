@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test verification/remote-mcp.check.mjs verification/usage.check.mjs"
+    "test": "node --test verification/remote-mcp.check.mjs verification/usage.check.mjs verification/directory.check.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.27.0",

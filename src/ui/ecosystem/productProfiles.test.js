@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { Parser } from 'n3'
 import { describe, expect, it } from 'vitest'
-import { BIOSYNCARE_IRI, BSCLAB_IRI, SCHEMA } from '../../rdf/namespaces.js'
+import { BIOSYNCARE_IRI, BSCLAB_IRI, SCHEMA, SSTIM, SSTIM_ORGANIZATION } from '../../rdf/namespaces.js'
 import { IMPLEMENTATION_BASE, implementationPath, parseImplementationRecords, recordTurtle } from './implementationRecords.js'
 import { mappedTerms, PRODUCT_PROFILES, reportedProfile, SHOWCASE_PROFILE } from './productProfiles.js'
 import {
@@ -188,6 +188,28 @@ describe('profiles built from the repository', async () => {
     // No reported technique, rating, offer or claim reaches structured data.
     const text = JSON.stringify(jsonLd)
     for (const absent of ['aggregateRating', 'offers', 'review', 'Binaural', 'featureList']) expect(text).not.toContain(absent)
+  })
+
+  it('describes a device as a product, never as software', () => {
+    // ADR 0073: any device can be an implementation. A record typed
+    // schema:Product gets Product metadata, a manufacturer and no operating system.
+    const maker = SSTIM_ORGANIZATION('example-maker').value
+    const device = parseImplementationRecords(`
+      @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+      @prefix dct: <http://purl.org/dc/terms/> .
+      @prefix schema: <https://schema.org/> .
+      <${IMPLEMENTATION_BASE}example-device> a <${SSTIM('SensoryStimulationImplementation').value}>, schema:Product ;
+        rdfs:label "Example device" ; dct:description "A wearable." ;
+        dct:contributor <${maker}> ;
+        schema:operatingSystem "iOS" ; schema:url <https://device.example/> .`)[0]
+    const profile = buildProfile(device, null, { labels: { [maker]: 'Example Maker' } })
+    expect(profile.kind).toBe('Product or device')
+    const node = profileJsonLd(profile, '/implementation/example-device/')['@graph']
+      .find(entry => entry['@id'] === device.iri)
+    expect(node['@type']).toBe('Product')
+    expect(node.manufacturer.name).toBe('Example Maker')
+    expect(node).not.toHaveProperty('operatingSystem')
+    expect(node).not.toHaveProperty('author')
   })
 
   it('flattens the profile with the basis of each statement', () => {

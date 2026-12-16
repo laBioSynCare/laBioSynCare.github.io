@@ -176,6 +176,7 @@ export const LLMS_SECTIONS = [
       ['Ecosystem directory', { site: '/ecosystem/' }, 'applications and initiatives, and how ecosystem membership is defined'],
       ['Sensory stimulation directory', { site: '/ecosystem/directory/' }, 'companies, products, laboratories, people, societies, standards and projects of the field, from public sources, filterable by kind and sense, and which are in the live graph'],
       ['Product example', { site: '/ecosystem/showcase/' }, 'one product followed through SSTIM: profile, persistent identifier, structured record, graph links, code, and what AI assistants can and cannot answer about it, each statement labelled by its source'],
+      ['Directory data (JSON)', { site: '/ecosystem/directory/index.json' }, 'the same directory as one JSON document, in name order, with each implementation record\'s identity facts and profile page; a listing, not a ranking or endorsement'],
       ['Product records', { site: '/implementation/' }, 'every product SSTIM holds a record for, each with a profile page: SSTIM\'s identity record beside the owner\'s quoted documentation mapped to SSTIM terms, and what has been checked'],
       ['Integration and resources', { site: '/ecosystem/integration/' }, 'what representing a technology in SSTIM offers, the steps, and the AI, developer and registry infrastructure behind it'],
       ['Patch Studio conformance and neutrality', { repo: 'docs/ecosystem/PATCH_STUDIO_CONFORMANCE_AND_NEUTRALITY.md' }, 'which Workbench behaviour is SSTIM and which is not'],

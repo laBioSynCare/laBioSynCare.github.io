@@ -14,6 +14,18 @@ A public, **read-only** Streamable HTTP MCP adapter for SSTIM's existing release
 
 `sstim_list_releases`, `sstim_search_concepts`, `sstim_get_concept`, and `sstim_prepare_feedback`. All are read-only. The local stdio package retains additional contribution draft/read/submit tools, but `sstim_submit_contribution` is intentionally **not exposed** here. Use the human-reviewed [Contribution Bridge](https://w3c-cg.github.io/sstim/contribute/) instead.
 
+## Directory search (built, not yet offered)
+
+`sstim_search_directory` searches SSTIM's [sensory stimulation directory](https://w3c-cg.github.io/sstim/ecosystem/directory/) and its implementation records, from the JSON the Workbench build writes beside that page (`ecosystem/directory/index.json`). It is read-only, orders results by match strength and then name, never by record or maintainer, and returns each item's source, directory entry and, where there is one, its record and profile page, with the listing notice ([ADR 0076](../../docs/decisions/0076-sstim-reference-searches-the-directory.md), proposed). The code is [`src/directory.mjs`](src/directory.mjs) and its tests are in [`verification/directory.check.mjs`](verification/directory.check.mjs).
+
+The public endpoint does not offer it yet: `DIRECTORY_TOOL_LIVE` in [`netlify/functions/mcp.mjs`](netlify/functions/mcp.mjs) is `false`, because ChatGPT and the Claude directory reviewed four tools. Switch it on in one commit together with:
+
+1. a new ChatGPT plugin version and tool scan ([publishing a new version](../../docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md#publishing-a-new-version));
+2. the Claude listing's tool list and data-source line, then the portal check ([Anthropic checklist](../../docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md));
+3. the [privacy notice](../../docs/ecosystem/SSTIM_MCP_PRIVACY.md), which then names the directory as a second public source;
+4. [`live-smoke.mjs`](verification/live-smoke.mjs), [`server.json`](server.json) and the hosted registry entry, the tool map in `scripts/adoption-snapshot.mjs`, and the tool count in this README and in CLAUDE.md;
+5. ADR 0076's status.
+
 ## Usage counts
 
 Since 29 November 2026 every JSON-RPC request is counted by UTC day, method, tool, outcome (`ok` or `error`) and the name the client software reports for itself ([ADR 0069](../../docs/decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md)), with the country Netlify geolocates the connection to, a response-time band, for searches a band of how many terms matched, and the SSTIM term a successful lookup, feedback link or search returned, as the catalog names it ([ADR 0070](../../docs/decisions/0070-usage-counts-record-terms-matches-speed-and-country.md)). Nothing else is stored: no IP address, user agent string, search text, other tool input or result, or identifier. The records are keys in the site's Netlify Blobs store `sstim-mcp-usage`, written by [`src/usage.mjs`](src/usage.mjs) after each response, and need no token.

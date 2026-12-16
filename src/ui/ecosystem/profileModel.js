@@ -74,6 +74,16 @@ function resolveItems(items, terms) {
  *   frameworks, protocols and parts, the build-time validation result, and the
  *   directory entry naming this product, if any
  */
+// The schema.org type a record states, for its kind label and its JSON-LD.
+// Any product, device or engine can be an implementation (ADR 0073), so a
+// device must not be described to search engines as software.
+const KIND_LABELS = { SoftwareApplication: 'Software application', Product: 'Product or device', Thing: 'Implementation' }
+export function schemaType(record) {
+  if (record.types.includes(SCHEMA('SoftwareApplication').value)) return 'SoftwareApplication'
+  if (record.types.includes(SCHEMA('Product').value)) return 'Product'
+  return 'Thing'
+}
+
 export function buildProfile(record, reported, { terms = {}, labels = {}, validation = null, directoryEntry = null } = {}) {
   const label = (iri) => labels[iri] ?? terms[iri]?.label ?? toCurie(iri)
   const stores = record.sameAs.map(url => ({ url, label: storeLabel(url) }))
@@ -86,7 +96,8 @@ export function buildProfile(record, reported, { terms = {}, labels = {}, valida
     path: record.path,
     label: record.label,
     description: record.description,
-    kind: record.types.includes(SCHEMA('SoftwareApplication').value) ? 'Software application' : 'Implementation',
+    kind: KIND_LABELS[schemaType(record)],
+    schemaType: schemaType(record),
     organization: organization && { ...organization, graph: graphHref(organization.iri, { layer: 'ecosystem' }) },
     website: record.website,
     stores,
@@ -203,18 +214,21 @@ export function relationshipGraph(profile) {
 /** Schema.org JSON-LD for the profile page: identity from the record only. */
 export function profileJsonLd(profile, pathname) {
   const pageUrl = canonicalPageUrl(pathname)
+  const software = profile.schemaType === 'SoftwareApplication'
+  const maker = profile.organization?.name
+    ? { '@type': 'Organization', '@id': profile.organization.iri, name: profile.organization.name }
+    : null
   const application = {
-    '@type': 'SoftwareApplication',
+    '@type': profile.schemaType,
     '@id': profile.iri,
     name: profile.label,
     description: profile.description,
     identifier: profile.iri,
     ...(profile.website ? { url: profile.website } : {}),
     ...(profile.stores.length ? { sameAs: profile.stores.map(store => store.url) } : {}),
-    ...(profile.platforms.length ? { operatingSystem: profile.platforms.join(', ') } : {}),
-    ...(profile.organization?.name
-      ? { author: { '@type': 'Organization', '@id': profile.organization.iri, name: profile.organization.name } }
-      : {}),
+    ...(software && profile.platforms.length ? { operatingSystem: profile.platforms.join(', ') } : {}),
+    // schema.org gives software an author and a product a manufacturer.
+    ...(maker ? { [software || profile.schemaType === 'Thing' ? 'author' : 'manufacturer']: maker } : {}),
     ...(profile.license ? { license: profile.license } : {}),
     ...(profile.partOf ? { isPartOf: { '@id': profile.partOf.iri } } : {}),
   }
