@@ -92,12 +92,16 @@ export const PINNED_ROOT_ONTOLOGY = 'https://labiosyncare.github.io/ontology/'
 // `make export-records` writes beside each Turtle document. Total 110 -> 122,
 // ontology 61 -> 73. A client the routes served before gets what it got,
 // except one that asks for JSON-LD and not for Turtle.
+//
+// 2026-12-17, implementation records open their profile pages (ADR 0075): the
+// three records' six browser rules leave the graph for /implementation/{id}/.
+// Graph 36 -> 30, application 10 -> 16.
 export const EXPECTED_RULE_COUNTS = Object.freeze({
   total: 122,
   ontology: 73,
   pinnedOntology: 1,
-  graph: 36,
-  application: 10,
+  graph: 30,
+  application: 16,
   external: 2,
   statusOnly: 0,
 })
@@ -124,11 +128,11 @@ const fallbackFamilies = [
   ['namespace', [['', `${app}namespace/`]]],
   ['programme', [['ecosystem/biosyncare', `${graph}#sstim-ecosystem:biosyncare`]]],
   ['framework', [['framework/bsc', `${graph}#bsc-fw:`]]],
+  // Implementation records open their profile page (ADR 0075), not the graph.
   ['implementation', [
-    ['implementation/bsclab', `${graph}#bsclab:`],
-    ['implementation/biosyncare', `${graph}#biosyncare:`],
-    ['implementation/bsclab/component/patch-studio', `${graph}#bsclab:component/patch-studio`],
-  ]],
+    'implementation/bsclab', 'implementation/biosyncare',
+    'implementation/bsclab/component/patch-studio',
+  ].map(path => [path, `${app}${path}/`])],
   ['record', [
     ['preset', 'heal-theta-breathing-seed'],
     ['protocol', 'chan-2022-40hz-audiovisual-daily-home-use'],

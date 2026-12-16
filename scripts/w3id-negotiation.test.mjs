@@ -295,10 +295,12 @@ test('an entity IRI deep-links to that entity, never to the entrance', () => {
 
   expect(graph('ecosystem/biosyncare')).toBe('#sstim-ecosystem:biosyncare')
   expect(graph('framework/bsc')).toBe('#bsc-fw:')
-  expect(graph('implementation/bsclab')).toBe('#bsclab:')
-  expect(graph('implementation/biosyncare')).toBe('#biosyncare:')
-  expect(graph('implementation/bsclab/component/patch-studio'))
-    .toBe('#bsclab:component/patch-studio')
+  // Implementation records are the exception: each opens its own profile
+  // page, which mirrors the IRI's path (ADR 0075). Still that entity's page.
+  for (const path of ['implementation/bsclab', 'implementation/biosyncare',
+    'implementation/bsclab/component/patch-studio']) {
+    expect(go(path, BROWSER).doc).toBe(`${APP}${path}/`)
+  }
 
   // Originated techniques → their framework node.
   expect(graph('framework/bsc/technique/martigli-breathing-oscillation'))
@@ -520,7 +522,9 @@ test('records and the catalog negotiate JSON-LD, after an explicit Turtle reques
   ]
   for (const [path, document] of cases) {
     const browser = go(path, BROWSER).doc
-    expect(browser, path).toMatch(/\/graph\/#/)
+    // Implementation records open their profile page (ADR 0075).
+    expect(browser, path).toMatch(/^implementation\/[^/]+(?:\/component\/[^/]+)?$/.test(path)
+      ? /\/sstim\/implementation\/.+\/$/ : /\/graph\/#/)
     for (const accept of ['application/ld+json', rdflibJsonLd, 'text/turtle;q=0, application/ld+json']) {
       expect(go(path, accept), `${path} ${accept}`).toEqual({ status: 303, doc: `${document}.jsonld` })
     }

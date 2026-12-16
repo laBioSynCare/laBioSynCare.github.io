@@ -96,3 +96,13 @@ work, unchanged and on the same terms, for a product SSTIM has no tie to.
 - Adding a profile, the owner's part in it, and the capability matrix of what
   works end to end are kept in
   [PRODUCT_PROFILES.md](../ecosystem/PRODUCT_PROFILES.md).
+
+## Update, 2026-12-17
+
+The three implementation identifiers now send a browser to the profile page
+instead of the graph node: the w3id rules mirror, its negotiation and staging
+tests and the quality audit changed together, and the upstream w3id.org pull
+request is [perma-id/w3id.org#7564](https://github.com/perma-id/w3id.org/pull/7564), opened 2026-12-17. Turtle and JSON-LD are unchanged. The directory and
+the records are also published as JSON for software, with the record layer
+only, as this ADR decided for JSON-LD
+([ADR 0076](0076-sstim-reference-searches-the-directory.md)).

@@ -73,11 +73,13 @@ test('every production target belongs to an explicit reviewed category', () => {
   // redirects, preserving the different destinations in combined path groups.
   // +12 on 2026-12-02: the three record families and the three catalog groups
   // each gained an explicit Turtle and a JSON-LD rule, all ontology targets.
+  // 2026-12-17: six graph rules became application rules, the three
+  // implementation records' browser targets moving to their profile pages.
   expect(ruleCounts(productionRules)).toEqual({
     total: 122,
     ontology: 73,
-    graph: 36,
-    application: 10,
+    graph: 30,
+    application: 16,
     external: 2,
     pinnedOntology: 1,
     statusOnly: 0,

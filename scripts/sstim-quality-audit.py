@@ -105,10 +105,13 @@ CATALOG_PUBLIC_ROUTES = {
 CATALOG_HTML_ROUTES = {
     "ecosystem/biosyncare": "https://w3c-cg.github.io/sstim/graph/#sstim-ecosystem:biosyncare",
     "framework/bsc": "https://w3c-cg.github.io/sstim/graph/#bsc-fw:",
-    "implementation/bsclab": "https://w3c-cg.github.io/sstim/graph/#bsclab:",
-    "implementation/biosyncare": "https://w3c-cg.github.io/sstim/graph/#biosyncare:",
+    # Implementation records open their profile page (ADR 0075).
+    "implementation/bsclab": "https://w3c-cg.github.io/sstim/implementation/bsclab/",
+    "implementation/biosyncare": (
+        "https://w3c-cg.github.io/sstim/implementation/biosyncare/"
+    ),
     "implementation/bsclab/component/patch-studio": (
-        "https://w3c-cg.github.io/sstim/graph/#bsclab:component/patch-studio"
+        "https://w3c-cg.github.io/sstim/implementation/bsclab/component/patch-studio/"
     ),
 }
 # BSC framework technique identities (ADR 0033). The three BSC originated
