@@ -41,3 +41,13 @@ export const VOCAB_DOCS_URL = applicationAsset('/ontology/docs/vocab/')
 // no longer linked as current project architecture; docs/funding/documents/
 // records that the binary must not be rewritten in place.
 export const ECOSYSTEM_BRIEF_URL = applicationAsset('/docs/BioSynCare_Ecosystem_Brief_EN.pdf')
+
+// SSTIM Reference, the hosted read-only MCP service (services/sstim-mcp-remote)
+// and its public listings. Status and dates live in
+// docs/ecosystem/MCP_DISTRIBUTION.md; these are only the destinations. The
+// ChatGPT listing answers 200 to any plugin id when fetched without signing in,
+// so its liveness is read from that record, not from a fetch.
+export const SSTIM_MCP_ENDPOINT = 'https://sstim-mcp.netlify.app/mcp'
+export const CHATGPT_PLUGIN_URL = 'https://chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6'
+export const MCP_REGISTRY_URL = 'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim'
+export const CONTEXT7_URL = 'https://context7.com/w3c-cg/sstim'

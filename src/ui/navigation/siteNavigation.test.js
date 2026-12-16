@@ -21,6 +21,9 @@ const NOT_IN_MENU = {
   '/profile/': 'account control',
   // Namespace detail page, linked from the namespace overview and w3id.
   '/namespace/exposure/': 'linked from the namespace overview',
+  // Product records and their profiles, linked from the directory, the product
+  // example and the integration page; the Menu carries the product example.
+  '/implementation/': 'linked from the directory and the product example',
 }
 
 function pageRoutes(dir = ROUTES) {

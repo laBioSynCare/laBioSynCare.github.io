@@ -81,3 +81,11 @@ rather than per product.
 
 The three founding records receive the same self-review `skos:editorialNote`
 in that first batch, so that every record states its review the same way.
+
+Since 2026-12-16 every record has a profile page at
+`/implementation/{id}/`, and BioSynCare, until then missing from step 1, is
+listed in the directory. BioSynCare's page also carries an owner-published
+layer, quoted and marked as reported, whose owner review is a pending self
+review ([ADR 0075](../decisions/0075-product-profiles-quote-their-owner.md),
+[PRODUCT_PROFILES.md](PRODUCT_PROFILES.md)). A profile changes nothing in the
+record and does not count toward the batch rule.

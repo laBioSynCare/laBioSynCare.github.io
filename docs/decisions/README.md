@@ -98,6 +98,7 @@ annotations lives here.
 | [0072](0072-scoped-positive-delivery-status.md) | Scoped positive delivery status for implementation capability discovery | Proposed |
 | [0073](0073-any-product-device-or-engine-is-an-implementation.md) | Any product, device or engine can be an implementation; a framework may only incorporate techniques | Accepted |
 | [0074](0074-users-data-is-never-minted-in-sstims-namespace.md) | Users' data is never minted in SSTIM's namespace: it is named by `urn:uuid` or a base its holder controls | Accepted |
+| [0075](0075-product-profiles-quote-their-owner.md) | Product profiles quote their owner and never become SSTIM assertions: record and reported layers kept apart, six levels shown separately | Accepted |
 
 ## ADR lifecycle and revision policy
 

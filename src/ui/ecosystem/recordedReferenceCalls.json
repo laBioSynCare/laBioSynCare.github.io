@@ -1,0 +1,111 @@
+{
+  "endpoint": "https://sstim-mcp.netlify.app/mcp",
+  "server": {
+    "name": "sstim-reference",
+    "version": "0.3.1"
+  },
+  "recorded": "2026-12-16",
+  "calls": [
+    {
+      "id": "search-binaural",
+      "tool": "sstim_search_concepts",
+      "arguments": {
+        "query": "binaural beats",
+        "limit": 3
+      },
+      "response": {
+        "release": "0.21.0",
+        "query": "binaural beats",
+        "totalMatches": 5,
+        "results": [
+          {
+            "curie": "sstim-v:techBinauralBeats",
+            "label": "Binaural Beat Stimulation",
+            "kind": "concept",
+            "definition": "Two sine tones at slightly different frequencies presented dichotically (one per ear), producing a perceived beat at their difference frequency that arises centrally rather than in the air."
+          },
+          {
+            "curie": "sstim-v:claimC0Descriptive",
+            "label": "C0 — Descriptive",
+            "kind": "concept",
+            "definition": "A mechanical fact about what the product does (e.g. \"plays binaural beats and isochronic tones; guides paced breathing\"). Permitted on every surface."
+          },
+          {
+            "curie": "sstim:incorporatesTechnique",
+            "label": "incorporates technique",
+            "kind": "property",
+            "definition": "Links a sensory stimulation framework to a pre-existing, vendor-neutral technique that it uses but did not originate. Distinct from sstim:definesTechnique, which is reserved for techniques the framework itself defines or governs; a framework that merely applies binaural beats or photic driving incorporates them rather than defining them."
+          }
+        ]
+      }
+    },
+    {
+      "id": "search-isochronic",
+      "tool": "sstim_search_concepts",
+      "arguments": {
+        "query": "isochronic",
+        "limit": 3
+      },
+      "response": {
+        "release": "0.21.0",
+        "query": "isochronic",
+        "totalMatches": 10,
+        "results": [
+          {
+            "curie": "sstim-v:techIsochronicTones",
+            "label": "Isochronic Tone Stimulation",
+            "kind": "concept",
+            "definition": "A single tone switched on and off at evenly spaced intervals (a gated pulse train) at a target rate; a monaural, single-channel entrainment stimulus."
+          },
+          {
+            "curie": "sstim-v:mechanismAmplitudeModulation",
+            "label": "Amplitude modulation",
+            "kind": "concept",
+            "definition": "The signal modulates the amplitude of a carrier. The isochronic case: a 10 Hz signal on an audible tone."
+          },
+          {
+            "curie": "sstim:AudioTrack",
+            "label": "Audio Track",
+            "kind": "class",
+            "definition": "A track whose output is audible: an isochronic tone, a binaural carrier pair, a plain carrier, noise, a drone, or a sample."
+          }
+        ]
+      }
+    },
+    {
+      "id": "search-product",
+      "tool": "sstim_search_concepts",
+      "arguments": {
+        "query": "BioSynCare",
+        "limit": 3
+      },
+      "response": {
+        "release": "0.21.0",
+        "query": "biosyncare",
+        "totalMatches": 0,
+        "results": []
+      }
+    },
+    {
+      "id": "search-breathing-cue",
+      "tool": "sstim_search_concepts",
+      "arguments": {
+        "query": "respiratory cue",
+        "limit": 3
+      },
+      "response": {
+        "release": "0.21.0",
+        "query": "respiratory cue",
+        "totalMatches": 1,
+        "results": [
+          {
+            "curie": "sstim-ex:mediumRespiratoryCue",
+            "label": "respiratory cue",
+            "kind": "concept",
+            "definition": "A visual, auditory, haptic, or other cue used to guide breathing behavior."
+          }
+        ]
+      }
+    }
+  ]
+}

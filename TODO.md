@@ -2081,9 +2081,42 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       has. The `music` record is drafted, held outside the repository
       until its batch, and still needs Renato's self review of its exact text.
       One w3id.org pull request per batch. Once independent implementations
-      are published, expand the examples on `/ecosystem/integration/` (now
-      only the Workbench's own artifacts) to show SSTIM across different
-      technologies and sensory modalities.*
+      are published, give the first one a product profile (ADR 0075,
+      `docs/ecosystem/PRODUCT_PROFILES.md`) and consider featuring it on
+      `/ecosystem/showcase/` in BioSynCare's place, so the worked example is
+      no longer the maintainer's own product.*
+
+- [ ] Product profiles: follow-ups from the 2026-12-16 showcase (ADR 0075) `P2`
+      *Procedure and capability matrix: `docs/ecosystem/PRODUCT_PROFILES.md`.*
+      - *Owner review of BioSynCare's profile: Renato, as the owner, reviews
+        the exact text of `src/ui/ecosystem/productProfiles.js` and the page
+        `/implementation/biosyncare/`; then set `review.state` to `reviewed`
+        and record the self review in IMPLEMENTATION_PUBLICATION.md's
+        register. Instrument: the "What has been checked" ladder reads "Yes"
+        for owner information.*
+      - *Re-read BioSynCare's quoted pages after each BioSynCare site release
+        and update `checked`: every `source` must still answer 200 and still
+        contain its quote (`curl -s` the page and grep the quote).*
+      - *Re-record the SSTIM Reference calls after each SSTIM release with
+        `node scripts/record-reference-calls.mjs`, and re-run the code examples
+        to update the profile's `exampleOutputs` in `productProfiles.js`.*
+      - *Point the implementation IRIs' HTML at `/implementation/{id}/`
+        instead of the graph: change the rules mirror in
+        `docs/ecosystem/w3id/sstim/` and `scripts/w3id-negotiation.test.mjs`,
+        deploy, verify the target, then one upstream w3id.org pull request
+        with its template. Instrument: `curl -sI -H 'Accept: text/html'
+        https://w3id.org/sstim/implementation/biosyncare` shows the profile
+        path.*
+      - *Product records in SSTIM Reference: a read-only search over
+        implementation records in `services/sstim-mcp-remote/`, a change to
+        the hosted boundary that needs review (CLAUDE.md §2), then the
+        registry and plugin version steps in MCP_DISTRIBUTION.md. Instrument:
+        `sstim_search_concepts` or a new tool returns BioSynCare for
+        "BioSynCare". Then move the showcase's "techniques" question from
+        partial to live.*
+      - *Decide whether SSTIM Reference should answer a browser's CORS
+        preflight (405 on 2026-12-16), so the showcase could call it live
+        instead of showing recorded calls. Same review boundary as above.*
 
 ### Phase 1 community tasks
 - [ ] Personal message to each named partner (not mass email) with

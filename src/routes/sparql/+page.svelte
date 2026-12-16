@@ -101,7 +101,17 @@ LIMIT 100`
   )
   let hasWikidataLinks = $derived(columns.includes('wikidataId'))
 
-  onMount(loadStaticData)
+  // `?example=<id>` opens a verified example and runs it once the graph has
+  // loaded, so another page can link to a working query rather than describe
+  // one (the product showcase links `catalog-implementations`). An unknown id
+  // is ignored and the page opens as usual.
+  onMount(async () => {
+    const requested = new URLSearchParams(window.location.search).get('example')
+    const example = EXAMPLE_QUERIES.find(item => item.id === requested)
+    if (example) chooseExample(example.id)
+    await loadStaticData()
+    if (example && store && !example.requiresLive) await run()
+  })
   onDestroy(() => {
     clearTimeout(copyTimer)
     runController?.abort()

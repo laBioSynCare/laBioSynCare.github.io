@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { DOMAIN_REVIEW_STATUSES } from './architecture.js'
+import { parseImplementationRecords } from './implementationRecords.js'
 import { parseLiveAgents } from './liveAgents.js'
 import {
   DIRECTORY_ERAS,
@@ -62,6 +63,14 @@ describe('stakeholder directory (ADR 0062)', () => {
       expect(paths.has(entry.agent), entry.agent).toBe(false)
       paths.add(entry.agent)
     }
+  })
+
+  it('links a product only to a committed implementation record', () => {
+    const turtle = readFileSync(new URL('../../../static/ontology/instances/implementations/implementations.ttl', import.meta.url), 'utf-8')
+    const committed = new Set(parseImplementationRecords(turtle).map(record => record.iri))
+    const linked = STAKEHOLDERS.filter(entry => entry.implementation)
+    expect(linked.length).toBeGreaterThan(0)
+    for (const entry of linked) expect(committed.has(entry.implementation), entry.id).toBe(true)
   })
 
   it('dates the source check', () => {

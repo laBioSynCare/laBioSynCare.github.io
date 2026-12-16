@@ -143,6 +143,7 @@ of `static/favicon.svg` and `static/icons/`.
 - [`IMPLEMENTATION_CANDIDATE_CHECK.md`](ecosystem/IMPLEMENTATION_CANDIDATE_CHECK.md): validating an implementation candidate with explicit context and supplemental identity checks (`sstim` 0.4.0), and showing that a tool works with SSTIM descriptions.
 - [SSTIM discoverability and adoption plan](ecosystem/DISCOVERABILITY_PLAN.md) covers package listings, runnable workflows, the Workbench manual and publication checks.
 - [`IMPLEMENTATION_PUBLICATION.md`](ecosystem/IMPLEMENTATION_PUBLICATION.md): the one procedure for publishing any implementation record, the batch rule that keeps the catalog neutral, and the register of owner reviews.
+- [`PRODUCT_PROFILES.md`](ecosystem/PRODUCT_PROFILES.md): the profile page each implementation record gets, how to add the owner's quoted layer, re-recording the AI answers, and what works end to end from product information to AI retrieval (ADR 0075).
 
 - [`MCP_DISTRIBUTION.md`](ecosystem/MCP_DISTRIBUTION.md): every channel the MCP server reaches users through (npm, the official MCP Registry, the hosted endpoint, the ChatGPT and Claude plugin directories, community directories) with its state; attribution and verification.
 - [`AGENT_PLUGINS_AND_CONTRIBUTIONS.md`](ecosystem/AGENT_PLUGINS_AND_CONTRIBUTIONS.md): the plugin packages and the operator-gated GitHub proposal workflow.

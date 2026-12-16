@@ -61,7 +61,14 @@ async function main() {
       ['/protocols/', 'Published protocols'],
       ['/logbook/', 'Logbook'],
       ['/ecosystem/', 'SSTIM ecosystem'],
-      ['/ecosystem/directory/', 'Stakeholder directory'],
+      ['/ecosystem/directory/', 'Sensory stimulation directory'],
+      // Linked from external documents as "See a product example" and
+      // "Explore integration possibilities"; a product profile page, whose
+      // path mirrors its persistent identifier (ADR 0075).
+      ['/ecosystem/showcase/', 'One description of a sensory technology'],
+      ['/ecosystem/integration/', 'Make a sensory technology easier to find'],
+      ['/implementation/', 'Product records'],
+      ['/implementation/biosyncare/', 'BioSynCare'],
       // What https://w3id.org/sstim answers a browser (ADR 0055). It is a
       // published persistent-identifier target, so a build that stopped emitting
       // it would break the namespace IRI itself, not merely a menu entry.

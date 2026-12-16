@@ -46,8 +46,10 @@ the rule it carries. Only non-obvious entries are listed.
 | `ui/entrance/` | The public landing: doors, conversion bar, cite/contribute modals. |
 | `ui/safety/` | Photosensitivity advisory + visual-stimulation policy. Gates all flashing output. |
 | `ui/pwa/` | Service-worker registration and the session-safe update banner. |
+| `ui/ecosystem/` | Ecosystem architecture, the sensory stimulation directory and its URL state, and product profiles: one canonical profile object per implementation record, built and SHACL-validated at prerender time, and every view of it (profile, showcase, JSON-LD, relationship map, code). → [`PRODUCT_PROFILES.md`](../docs/ecosystem/PRODUCT_PROFILES.md) |
 | `ui/navigation/`, `ui/theme/`, `ui/auth/` | Chrome, skins, sign-in form. |
-| `routes/` | `/` entrance, `/graph`, `/creator`, `/presets`, `/protocols`, `/sparql`, `/logbook`, `/profile`, `/settings`, `/ecosystem`, `/about`, plus four `/field/*` compatibility redirects into Studio starters. |
+| `ui/seo/` | `PageMeta`: title, description, Open Graph and JSON-LD for pages linked from outside. |
+| `routes/` | `/` entrance, `/graph`, `/creator`, `/presets`, `/protocols`, `/sparql`, `/logbook`, `/profile`, `/settings`, `/ecosystem` (with `/ecosystem/directory`, `/ecosystem/showcase` and `/ecosystem/integration`), `/implementation` (one profile per implementation record), `/about`, plus four `/field/*` compatibility redirects into Studio starters. |
 
 Tests live beside the code they cover (`*.test.js`, `*.test.mjs`) and run under
 `make test`.

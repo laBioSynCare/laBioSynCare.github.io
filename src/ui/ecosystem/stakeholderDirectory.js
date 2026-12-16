@@ -12,11 +12,19 @@
 // The qualified, retractable record of an agent lives in the external live
 // store (ADR 0031). `agent` names the path an entry would have there, and the
 // page asks the live graph whether it does; this file never claims it.
+//
+// `implementation` is different: it names a committed, released implementation
+// record (static/ontology/instances/implementations/), which the test checks
+// exists. Only such an entry links to a product profile (ADR 0075), so the
+// extra detail it shows follows a published record, never a preference.
+
+import { BIOSYNCARE_IRI } from '../../rdf/namespaces.js'
 
 export const DIRECTORY_REVIEWED = '2026-10-08'
 
 export const DIRECTORY_KINDS = [
   { id: 'company', label: 'Company' },
+  { id: 'product', label: 'Product or application' },
   { id: 'lab', label: 'Laboratory or research centre' },
   { id: 'person', label: 'Person' },
   { id: 'organization', label: 'Society or nonprofit' },
@@ -967,6 +975,20 @@ export const STAKEHOLDERS = [
     // Added 2026-12-02, when this page was fetched and checked.
     url: 'https://ttm.github.io/music/sstim.html',
     summary: 'Open-source Python sound-synthesis library, developed by Renato Fabbri and contributors, that renders auditory stimulation patterns and reads and writes SSTIM stimulus descriptions. Fabbri also maintains SSTIM.',
+  },
+  {
+    id: 'biosyncare',
+    name: 'BioSynCare',
+    kind: 'product',
+    modalities: ['auditory', 'visual'],
+    review: 'reviewed',
+    era: 'active',
+    // Added 2026-12-16, when this page and the product's llms-full.txt were
+    // fetched and checked. The review status matches the ecosystem page's
+    // application directory (architecture.js).
+    url: 'https://biosyncare.com/',
+    implementation: BIOSYNCARE_IRI.value,
+    summary: 'Commercial application for web, iOS and Android that combines rhythmic audio and guided breathing in structured wellness sessions. It is developed by Æterni Anima, the group of SSTIM’s maintainer, and supports the development of SSTIM.',
   },
   {
     id: 'sbagen',
