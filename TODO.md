@@ -2111,13 +2111,12 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       - *Directory search is live (ADR 0076, 2026-12-17; endpoint 0.4.0, live
         smoke passes, MCP Registry hosted entry published the same day).
         Plugins: ChatGPT 0.3.0 submitted for review 2026-12-17 (five tools
-        scanned, no findings); Claude 0.3.1 passed its scan at `c110571` and
-        goes live by itself the same day. Left: OpenAI's review decision
-        (instrument: the public directory page's data names 0.3.0), and a
-        look at the Claude portal's Listing tab once 0.3.1 is live: its short
-        description should be the one in `plugin.json` (a plugin listing
-        follows the live version's files; a reviewer's earlier edit would
-        stay). Record both in the submission records.*
+        scanned, no findings); Claude 0.3.1 (`c110571`) published the same
+        day. Left: OpenAI's review decision (instrument: the public directory
+        page's data names 0.3.0); and, within the hour the portal allows the
+        catalog, Renato confirming the Claude listing shows the short
+        description in `plugin.json` (the public plugin page needs his
+        sign-in). Record both in the submission records.*
       - *Give the `@sstim/mcp` stdio package the same directory search, from
         the same feed, at its next release (npm, Renato's two-factor approval).*
       - *Browser calls to SSTIM Reference: the endpoint refuses a foreign
@@ -2265,6 +2264,39 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       deprecated, pointing to `@sstim/mcp@latest`. (6) Ideas for further
       tools, starting with one that returns a `#draft=` proposal link, are in
       [`MCP_TOOL_IDEAS.md`](docs/ecosystem/MCP_TOOL_IDEAS.md).*
+
+- [ ] **Register SSTIM Reference's server in the Claude directory** `P1`
+      *Opened 2026-12-17. The plugin's Content tab in the Claude developer
+      portal lists its connector `sstim` (`sstim-mcp.netlify.app`) as
+      "Unregistered · Installs will ask the user to trust this server", with
+      the buttons "Register server" and "Link existing listing". Anthropic's
+      documentation says a remote server should always be submitted as its
+      own MCP connector, even when a plugin references it, and that a
+      connector and a plugin from the same organization can then be paired
+      ([publish](https://claude.com/docs/directory/publish),
+      [connector submission](https://claude.com/docs/connectors/building/submission.md)).
+      It does not say what either button does, or whether registering
+      removes the trust prompt: open the form to find out.*
+
+      *Ready: no authentication, which the rules allow for public data; all
+      five tools carry a `title` and `readOnlyHint: true` (live `tools/list`,
+      2026-12-17); the privacy notice and terms
+      (`docs/ecosystem/SSTIM_MCP_PRIVACY.md`, `SSTIM_MCP_TERMS.md`); a
+      description (687 characters, limit 2,000) under "Listing details" in
+      [`ANTHROPIC_PLUGIN_SUBMISSION.md`](docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md).
+      Ours to prepare: a one-line summary (up to 200 characters), one to five
+      categories, the URL slug (permanent once published; propose
+      `sstim-reference`), use cases, data-handling answers taken from the
+      privacy notice, and a run of every tool in Claude as a custom
+      connector, which the form asks to confirm.*
+
+      *Needs Renato's sign-in: "Register server" on the plugin's Content tab,
+      the form, and its compliance acknowledgments. Anthropic scans it and by
+      default lists it as a Community connector; some submissions also get a
+      person's review, with no stated time. Then pair it with the plugin.
+      Instrument: the Content tab no longer reads "Unregistered". Record the
+      result in `ANTHROPIC_PLUGIN_SUBMISSION.md` ("Standalone MCP connector")
+      and `MCP_DISTRIBUTION.md`.*
 
 - [ ] **Presence follow-ups: entries waiting on outside maintainers** `P1`
       *State, with the date and instrument of each check, is in

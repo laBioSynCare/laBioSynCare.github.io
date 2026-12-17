@@ -23,7 +23,12 @@ itself, a HEAD request that answers 200 for a listed plugin and 404 for ours and
 for an invented name, so its status turns to listed when the page appears;
 record the public URL here then.
 
-**Version 0.3.1 (17 December 2026), passed.** After the publisher selected
+**Version 0.3.1 (17 December 2026), published.** The portal showed it
+"Live in the directory" the same day, a few minutes after the scan, and
+warned that the catalog can take up to an hour to show an update.
+Its Content tab lists the bundled server `sstim` as "Unregistered · Installs
+will ask the user to trust this server"; registering it is a TODO item.
+ After the publisher selected
 "Submit latest version", the portal scanned `c110571`, passed its security
 scan, and set it to replace 0.2.2 by itself after 04:42 that day (publisher's
 browser time) unless published earlier with "Publish update". There is no
