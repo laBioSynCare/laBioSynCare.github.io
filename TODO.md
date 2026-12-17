@@ -2113,11 +2113,11 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
         Plugins: ChatGPT 0.3.0 submitted for review 2026-12-17 (five tools
         scanned, no findings); Claude 0.3.1 passed its scan at `c110571` and
         goes live by itself the same day. Left: OpenAI's review decision
-        (instrument: the public directory page's data names 0.3.0), and
-        Renato pasting the listing description from
-        `docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md` into the Claude
-        portal's Listing tab (instrument: the portal's Listing tab). Record
-        both in the submission records.*
+        (instrument: the public directory page's data names 0.3.0), and a
+        look at the Claude portal's Listing tab once 0.3.1 is live: its short
+        description should be the one in `plugin.json` (a plugin listing
+        follows the live version's files; a reviewer's earlier edit would
+        stay). Record both in the submission records.*
       - *Give the `@sstim/mcp` stdio package the same directory search, from
         the same feed, at its next release (npm, Renato's two-factor approval).*
       - *Browser calls to SSTIM Reference: the endpoint refuses a foreign

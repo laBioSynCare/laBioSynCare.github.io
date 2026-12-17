@@ -26,8 +26,13 @@ record the public URL here then.
 **Version 0.3.1 (17 December 2026), passed.** After the publisher selected
 "Submit latest version", the portal scanned `c110571`, passed its security
 scan, and set it to replace 0.2.2 by itself after 04:42 that day (publisher's
-browser time) unless published earlier with "Publish update". The listing
-description below is pasted separately, in the Listing tab. The automatic
+browser time) unless published earlier with "Publish update". There is no
+listing text to paste: a plugin listing's name and short description follow
+`plugin.json` and the README of the live version ([Anthropic, after
+publishing](https://claude.com/docs/connectors/building/after-publishing.md);
+the portal's editable tagline and description are for MCP connectors), unless
+a reviewer edited them during review, in which case the reviewer's text
+stays. The automatic
 policy check refused 0.3.0 (scanned at `a36d94f`) the same day with "Text
 changed in a plugin with commands", naming the skill's code block: the
 validated Turtle example, kept since 0.2.2. The rule now refuses any text
@@ -48,9 +53,8 @@ passes; it suggests a one-step install line in the README, left out for that
 reason. An MCP client reads the tool list when it connects, so Claude users of
 0.2.2 probably see the fifth tool already (not checked from a Claude account);
 0.3.0 brings the skill and listing text in line.
-In the portal: check for new commits, confirm 0.3.0 passes the scan, publish
-it, and replace the listing description with the one under **Listing
-details**.
+In the portal: check for new commits, confirm 0.3.0 passes the scan, and
+publish it.
 
 **Version 0.2.2 (11 December 2026).** On 11
 December the portal's automatic directory policy check refused 0.2.1, scanned
@@ -143,7 +147,7 @@ listing can be paired with the bundle in the same organization.
 
 - Display name: **SSTIM Reference**
 - Tagline: **Sensory stimulation terms, and who works with them**
-- Description (from 0.3.0; paste it in the portal): **Who works with 40 Hz light and sound stimulation? Where do the two tones go in binaural and monaural beats? Look up published SSTIM definitions for sound, light, touch and other sensory stimuli, and search SSTIM's directory of the companies, products, laboratories, standards and open tools that work with them, each listed from a public source. Cite a term and its release, compare versions, describe a product or study in SSTIM terms for separate validation, or find out how a product gets its own SSTIM record. A listing is not an endorsement or a ranking. Claude can also prepare a link for you to propose a correction. The connector reads public SSTIM records without its own login.**
+- Description drafted for a connector listing (a plugin's listing takes its text from `plugin.json` and the README instead): **Who works with 40 Hz light and sound stimulation? Where do the two tones go in binaural and monaural beats? Look up published SSTIM definitions for sound, light, touch and other sensory stimuli, and search SSTIM's directory of the companies, products, laboratories, standards and open tools that work with them, each listed from a public source. Cite a term and its release, compare versions, describe a product or study in SSTIM terms for separate validation, or find out how a product gets its own SSTIM record. A listing is not an endorsement or a ranking. Claude can also prepare a link for you to propose a correction. The connector reads public SSTIM records without its own login.**
 - Earlier tagline and description (0.2.2): *Find and compare sensory-stimulation terms*; *Where do the two tones go in binaural and monaural beats? What does Alpha mean, and what terms does it link to? Look up published SSTIM definitions for sound, light, touch and other sensory stimuli. Cite a term and its release, compare versions, or draft a stimulus description for separate validation. Claude can also prepare a link for you to propose a correction. The connector reads the public SSTIM reference without its own login.*
 - Website: https://w3c-cg.github.io/sstim/
 - Documentation: https://w3c-cg.github.io/sstim/manual/mcp/
