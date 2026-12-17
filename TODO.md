@@ -2108,16 +2108,21 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
         text/html' https://w3id.org/sstim/implementation/biosyncare` shows
         `/sstim/implementation/biosyncare/`; then update the row in
         `docs/ecosystem/w3id/sstim/README.md` and PRODUCT_PROFILES.md.*
-      - *Switch on directory search in SSTIM Reference (ADR 0076, proposed):
-        built and tested 2026-12-17 with `DIRECTORY_TOOL_LIVE = false`. Renato
-        decides; switching it on is one commit together with the steps in
-        `services/sstim-mcp-remote/README.md` ("Directory search"): a new
-        ChatGPT version and scan, the Claude listing text and portal check, the
-        privacy notice, live smoke, `server.json` and registry entry, CLAUDE.md.
-        Instrument: `tools/list` on the live endpoint names
-        `sstim_search_directory`, and a search for "BioSynCare" returns its
-        record. Then move the showcase's product questions from planned to
-        live.*
+      - *Directory search is live (ADR 0076, 2026-12-17; endpoint 0.4.0, live
+        smoke passes, MCP Registry hosted entry published the same day).
+        Plugin 0.3.0 waits on Renato in two portals:
+        (1) OpenAI: upload
+        `~/sstim-drafts/2026-12-17-plugins-0.3.0/SSTIM_Reference_ChatGPT_0.3.0.zip`
+        as a new version of SSTIM Reference, scan tools (five), give the
+        justification for `sstim_search_directory` listed in
+        `docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md`, check the imported
+        prompts, cases and translations, submit. Instrument: the public
+        directory page's data names version 0.3.0.
+        (2) Claude: in the developer portal, check for new commits, confirm
+        0.3.0 passes the scan, publish it, and paste the description under
+        "Listing details" in `docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md`.
+        Instrument: the portal's Versions tab. Then record both in the two
+        submission records.*
       - *Give the `@sstim/mcp` stdio package the same directory search, from
         the same feed, at its next release (npm, Renato's two-factor approval).*
       - *Browser calls to SSTIM Reference: the endpoint refuses a foreign

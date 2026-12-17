@@ -28,7 +28,7 @@
     { label: 'Machine-readable record', state: 'operational', note: 'Turtle and JSON-LD' },
     { label: 'Knowledge graph links', state: 'operational', note: 'To SSTIM terms and records' },
     { label: 'AI assistants: shared terms', state: 'operational', note: 'Through SSTIM Reference' },
-    { label: 'AI assistants: product records', state: 'planned', note: 'Not yet in SSTIM Reference' },
+    { label: 'AI assistants: product records', state: 'operational', note: 'Directory search in SSTIM Reference' },
     { label: 'Search across products by technique', state: 'planned', note: 'Awaits ADR 0072' },
   ]
   const STATE_LABELS = { operational: 'Works today', planned: 'Planned' }
@@ -103,7 +103,7 @@
     <p class="kicker">AI discovery</p>
     <h2 id="ask-heading">What AI assistants can answer today</h2>
     <p class="section-lede">
-      Five questions a buyer, clinician or developer might ask an assistant. Each is marked as live (run it
+      Six questions a buyer, partner, clinician or developer might ask an assistant. Each is marked as live (run it
       here), recorded (a real call, with its date), partly answerable, or not yet answerable. None of the text
       is an assistant’s reply, and no assistant is claimed to recommend any product.
     </p>
@@ -127,8 +127,9 @@
         </li>
       </ul>
       <p class="note">
-        SSTIM Reference answers with SSTIM’s released definitions. Product records are not among its tools yet;
-        until they are, assistants learn about a product from its profile page and from the product’s own sources.
+        SSTIM Reference answers with SSTIM’s released definitions, and searches SSTIM’s directory of the field,
+        returning product records and profile pages where they exist. A record identifies a product; what the
+        product delivers, assistants learn from its profile page and its own sources.
       </p>
     </div>
   </section>

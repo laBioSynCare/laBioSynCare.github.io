@@ -59,7 +59,7 @@
   }
 
   const aiEntries = [
-    ['SSTIM Reference', SSTIM_MCP_ENDPOINT, 'service', 'A public, read-only MCP endpoint: search and explain SSTIM concepts and releases, and prepare feedback. No account, key or installation.', ghBlob('services/sstim-mcp-remote/README.md')],
+    ['SSTIM Reference', SSTIM_MCP_ENDPOINT, 'service', 'A public, read-only MCP endpoint: search and explain SSTIM concepts and releases, search the directory of the field and its product records, and prepare feedback. No account, key or installation.', ghBlob('services/sstim-mcp-remote/README.md')],
     ['ChatGPT', CHATGPT_PLUGIN_URL, 'listing', 'SSTIM Reference in ChatGPT’s plugin directory, recorded as public on 12 December 2026.', ghBlob('docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md')],
     ['Claude', ghBlob('plugins/README.md#install-from-this-repository'), 'listing', 'SSTIM Reference, published in the Claude directory for the Claude apps, Cowork and Claude Code on 12 December 2026. Its public directory page is not live yet; it installs from this repository today.', ghBlob('docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md')],
     ['Official MCP Registry', MCP_REGISTRY_URL, 'listing', 'Both servers, the hosted endpoint and the installable @sstim/mcp, registered under io.github.w3c-cg.', ghBlob('docs/ecosystem/MCP_DISTRIBUTION.md')],
@@ -119,7 +119,7 @@
     ['Map its capabilities to SSTIM', 'Each technique, sense and capability you document is matched to an SSTIM term and marked as the same, related, framework-specific or unmapped. You see and correct the mapping.', 'Works today'],
     ['Validate the representation', 'The identity record is checked against SSTIM’s published SHACL shapes; the site does not build if it fails.', 'Works today'],
     ['Publish and connect', 'After your review, the record gets a persistent identifier and a profile page, and is listed in the directory and graph. Publication follows a written procedure that treats every owner alike.', 'Works today, in batches'],
-    ['Enable discovery and reuse', 'People, developers and AI systems that fetch URLs reach the same record. Search of product records inside SSTIM Reference is planned.', 'In part'],
+    ['Enable discovery and reuse', 'People, developers and AI systems that fetch URLs reach the same record, and SSTIM Reference finds it by directory search. Search by the techniques a product delivers awaits ADR 0072.', 'In part'],
   ]
 </script>
 
@@ -170,7 +170,7 @@
     <p class="eyebrow">1 · AI visibility &amp; interoperability</p>
     <h2 id="ai-title">Reach AI assistants and agents through open interfaces</h2>
     <p>SSTIM’s reference knowledge is available to AI systems through the Model Context Protocol (MCP), plugin directories and documentation indexes. An assistant connected to SSTIM Reference can look up what a technique is, how terms relate and which release defines them, and quote the source.</p>
-    <p class="boundary"><strong>What it does not do yet:</strong> SSTIM Reference searches SSTIM’s concepts, not product records. A product’s own record is reachable today at its persistent identifier, which any assistant that fetches web pages can read. The <a href={applicationRoute('/ecosystem/showcase/') + '#ask'}>product example</a> shows which questions are answered today and which are planned.</p>
+    <p class="boundary"><strong>What it does not do yet:</strong> SSTIM Reference finds organizations and products in SSTIM’s directory, with a product’s record and profile page where one exists, but it cannot say which techniques a product delivers: SSTIM makes no such statements until ADR 0072 is decided. A product’s own record is also reachable at its persistent identifier, which any assistant that fetches web pages can read. The <a href={applicationRoute('/ecosystem/showcase/') + '#ask'}>product example</a> shows which questions are answered today and which are planned.</p>
     <ul class="cards">
       {#each aiEntries as [name, href, kind, text, record] (name)}
         <li>
@@ -251,7 +251,7 @@
       <div><dt>What is produced</dt><dd>An identity record (name, organization, website, platforms, sources) in Turtle and JSON-LD, and a profile page that quotes your documentation and maps it to SSTIM terms.</dd></div>
       <div><dt>What stays yours</dt><dd>Your name, brand, namespace, data and documentation. SSTIM links to your pages; it does not copy private data or require an API.</dd></div>
       <div><dt>What becomes public</dt><dd>Only what your public pages already say, each statement labelled as your own words or as SSTIM’s record. SSTIM’s records are published under CC BY 4.0.</dd></div>
-      <div><dt>What developers and AI can access</dt><dd>The record at its persistent identifier, the graph, SPARQL and schema.org metadata. Search inside SSTIM Reference is planned.</dd></div>
+      <div><dt>What developers and AI can access</dt><dd>The record at its persistent identifier, the graph, SPARQL, schema.org metadata, and directory search in SSTIM Reference.</dd></div>
       <div><dt>How updates work</dt><dd>Ask for a correction or removal at any time. The forms open a prefilled public issue on GitHub (a free account is needed); the change is reviewed there and published with the next site update.</dd></div>
     </dl>
 

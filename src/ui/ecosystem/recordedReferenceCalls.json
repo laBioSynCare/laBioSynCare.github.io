@@ -2,9 +2,9 @@
   "endpoint": "https://sstim-mcp.netlify.app/mcp",
   "server": {
     "name": "sstim-reference",
-    "version": "0.3.1"
+    "version": "0.4.0"
   },
-  "recorded": "2026-12-16",
+  "recorded": "2026-12-17",
   "calls": [
     {
       "id": "search-binaural",
@@ -73,20 +73,6 @@
       }
     },
     {
-      "id": "search-product",
-      "tool": "sstim_search_concepts",
-      "arguments": {
-        "query": "BioSynCare",
-        "limit": 3
-      },
-      "response": {
-        "release": "0.21.0",
-        "query": "biosyncare",
-        "totalMatches": 0,
-        "results": []
-      }
-    },
-    {
       "id": "search-breathing-cue",
       "tool": "sstim_search_concepts",
       "arguments": {
@@ -103,6 +89,70 @@
             "label": "respiratory cue",
             "kind": "concept",
             "definition": "A visual, auditory, haptic, or other cue used to guide breathing behavior."
+          }
+        ]
+      }
+    },
+    {
+      "id": "directory-product",
+      "tool": "sstim_search_directory",
+      "arguments": {
+        "query": "BioSynCare",
+        "limit": 5
+      },
+      "response": {
+        "totalMatches": 1,
+        "matched": "every word",
+        "listingChecked": "2026-10-08",
+        "notice": [
+          "A listing of the sensory stimulation field, not a set of SSTIM records. An entry says only that its subject is relevant to the field, from the public source it links.",
+          "Listing is not endorsement, certification or conformance, and implies no W3C endorsement. There is no ranking and no paid placement: entries are in name order.",
+          "A `record` is a committed SSTIM implementation record, validated against SSTIM's shapes. It identifies the product; it does not state which techniques the product delivers or how well it works."
+        ],
+        "results": [
+          {
+            "name": "BioSynCare",
+            "kind": "Product or application",
+            "source": "https://biosyncare.com/",
+            "entry": "https://w3c-cg.github.io/sstim/ecosystem/directory/#biosyncare",
+            "record": {
+              "iri": "https://w3id.org/sstim/implementation/biosyncare",
+              "profile": "https://w3c-cg.github.io/sstim/implementation/biosyncare/"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "directory-40hz",
+      "tool": "sstim_search_directory",
+      "arguments": {
+        "query": "40 Hz light sound",
+        "limit": 5
+      },
+      "response": {
+        "totalMatches": 2,
+        "matched": "every word",
+        "listingChecked": "2026-10-08",
+        "notice": [
+          "A listing of the sensory stimulation field, not a set of SSTIM records. An entry says only that its subject is relevant to the field, from the public source it links.",
+          "Listing is not endorsement, certification or conformance, and implies no W3C endorsement. There is no ranking and no paid placement: entries are in name order.",
+          "A `record` is a committed SSTIM implementation record, validated against SSTIM's shapes. It identifies the product; it does not state which techniques the product delivers or how well it works."
+        ],
+        "results": [
+          {
+            "name": "Cognito Therapeutics",
+            "kind": "Company",
+            "source": "https://www.cognitotx.com",
+            "entry": "https://w3c-cg.github.io/sstim/ecosystem/directory/#cognito-therapeutics",
+            "record": null
+          },
+          {
+            "name": "Tsai Laboratory, Picower Institute, MIT",
+            "kind": "Laboratory or research centre",
+            "source": "https://picower.mit.edu/li-huei-tsai",
+            "entry": "https://w3c-cg.github.io/sstim/ecosystem/directory/#tsai-laboratory",
+            "record": null
           }
         ]
       }

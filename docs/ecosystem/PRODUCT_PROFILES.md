@@ -87,7 +87,7 @@ rows changed on 2026-12-17 marked.
 | Concept Reference API | Operational for concepts | Product records are not in it; they are served as documents at their identifier |
 | Directory and records as data | Operational (2026-12-17) | `/ecosystem/directory/index.json`, written at build; linked from the directory page and llms.txt |
 | SSTIM Reference (MCP) answers about terms | Operational | Recorded calls, 2026-12-16 |
-| SSTIM Reference answers about products | Built, switched off (2026-12-17) | `sstim_search_directory` passes its tests against the feed; switched on with the ChatGPT and Claude directory updates ([ADR 0076](../decisions/0076-sstim-reference-searches-the-directory.md)) |
+| SSTIM Reference answers about products | Operational (2026-12-17) | `sstim_search_directory` is live in SSTIM Reference 0.4.0 and passes the live smoke; a search for "BioSynCare" returns its record and profile page ([ADR 0076](../decisions/0076-sstim-reference-searches-the-directory.md)). It cannot answer which techniques a product delivers (ADR 0072) |
 | Browser calls to SSTIM Reference | Not offered, by design | The endpoint refuses a foreign `Origin` on purpose (403) and answers a preflight with 405; changing that is a decision about the hosted boundary |
 | ChatGPT | Published listing | Recorded as public, version 0.2.3, on 2026-12-12; the page cannot be checked by script |
 | Claude directory | Partially operational | Published 2026-12-12; its public page answers 404; installs from this repository |

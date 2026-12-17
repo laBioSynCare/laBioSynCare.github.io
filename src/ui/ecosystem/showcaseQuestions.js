@@ -83,11 +83,24 @@ export function showcaseQuestions(profile, { catalogSize = null } = {}) {
       id: 'techniques',
       prompt: `What stimulation techniques does ${profile.label} support?`,
       kind: 'partial',
-      recorded: ['search-product'],
+      recorded: ['directory-product'],
       answer:
-        `SSTIM Reference does not index products yet: the recorded search for “${profile.label}” returns no match. ` +
-        `What an assistant can use instead is the product’s own documentation, which this profile quotes and maps ` +
-        `to ${techniqueTerms.length} SSTIM or framework terms, and any access the product operates for AI systems.`,
+        `SSTIM Reference finds ${profile.label} in SSTIM’s directory, with its record and this profile page (the ` +
+        `recorded search below). The record identifies the product; it does not say which techniques it delivers, ` +
+        `because SSTIM makes no such statements until ADR 0072 is decided. For techniques an assistant uses the ` +
+        `product’s own documentation, which this profile quotes and maps to ${techniqueTerms.length} SSTIM or ` +
+        `framework terms, and any access the product operates for AI systems.`,
+    },
+    {
+      id: 'field',
+      prompt: 'Who works with 40 Hz light and sound stimulation?',
+      kind: 'recorded',
+      recorded: ['directory-40hz'],
+      answer:
+        'SSTIM Reference searches SSTIM’s directory of the field: companies, products, laboratories, standards and ' +
+        'open tools, each listed from a public source. The recorded search below is what an assistant receives, ' +
+        'in the order the directory returns it.',
+      caveat: 'A listing is not an endorsement or a ranking, and says nothing about safety or effectiveness.',
     },
     {
       id: 'combined',

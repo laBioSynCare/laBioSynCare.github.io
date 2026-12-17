@@ -29,8 +29,10 @@ const ENDPOINT = 'https://sstim-mcp.netlify.app/mcp'
 export const CALLS = [
   { id: 'search-binaural', tool: 'sstim_search_concepts', arguments: { query: 'binaural beats', limit: 3 } },
   { id: 'search-isochronic', tool: 'sstim_search_concepts', arguments: { query: 'isochronic', limit: 3 } },
-  { id: 'search-product', tool: 'sstim_search_concepts', arguments: { query: 'BioSynCare', limit: 3 } },
   { id: 'search-breathing-cue', tool: 'sstim_search_concepts', arguments: { query: 'respiratory cue', limit: 3 } },
+  // Directory search (ADR 0076): the product by name, and a question about the field.
+  { id: 'directory-product', tool: 'sstim_search_directory', arguments: { query: 'BioSynCare', limit: 5 } },
+  { id: 'directory-40hz', tool: 'sstim_search_directory', arguments: { query: '40 Hz light sound', limit: 5 } },
 ]
 
 // The endpoint's usage counts name a client by its User-Agent, and leave
@@ -55,7 +57,18 @@ async function rpc(id, method, params) {
 }
 
 /** Keep what a reader needs to see; drop detail URLs that change per build. */
-function summarize(structured) {
+function summarize(tool, structured) {
+  if (tool === 'sstim_search_directory') {
+    return {
+      totalMatches: structured.total,
+      matched: structured.matched,
+      listingChecked: structured.listingChecked,
+      notice: structured.notice,
+      results: (structured.items ?? []).map(({ name, kind, source, entry, record }) => ({
+        name, kind, source, entry, record: record ? { iri: record.iri, profile: record.profile } : null,
+      })),
+    }
+  }
   return {
     release: structured.release,
     query: structured.query,
@@ -74,7 +87,7 @@ async function main() {
   for (const [index, call] of CALLS.entries()) {
     const result = await rpc(10 + index, 'tools/call', { name: call.tool, arguments: call.arguments })
     if (result.isError) throw new Error(`${call.id}: the tool reported an error`)
-    calls.push({ ...call, response: summarize(result.structuredContent) })
+    calls.push({ ...call, response: summarize(call.tool, result.structuredContent) })
   }
   const record = {
     endpoint: ENDPOINT,

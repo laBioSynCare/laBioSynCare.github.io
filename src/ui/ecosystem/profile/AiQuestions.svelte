@@ -93,7 +93,29 @@
 
       {#each question.recorded ?? [] as id (id)}
         {@const call = recordedCall(id)}
-        {#if call}
+        {@const directory = call?.tool === 'sstim_search_directory'}
+        {#if call && directory}
+          <details class="recorded">
+            <summary>
+              Recorded call: <code>{call.tool}</code> with “{call.arguments.query}”, {call.response.totalMatches}
+              {call.response.totalMatches === 1 ? 'entry' : 'entries'}
+            </summary>
+            <pre><code>{JSON.stringify({ name: call.tool, arguments: call.arguments }, null, 2)}</code></pre>
+            <ul class="hits">
+              {#each call.response.results as hit (hit.name)}
+                <li>
+                  <strong>{hit.name}</strong>{#if hit.kind} <span>{hit.kind}</span>{/if}
+                  {#if hit.source}<a href={hit.source} rel="external">source</a>{/if}
+                  {#if hit.record}<a href={hit.record.profile} rel="external">SSTIM record</a>{/if}
+                </li>
+              {:else}
+                <li>No entry matched.</li>
+              {/each}
+            </ul>
+            {#if call.response.notice?.[1]}<p class="caveat">{call.response.notice[1]}</p>{/if}
+            <p class="trace"><span>{RECORDED.server.name} {RECORDED.server.version}, {RECORDED.endpoint}, {RECORDED.recorded}, matched {call.response.matched}, listing checked {call.response.listingChecked}</span></p>
+          </details>
+        {:else if call}
           <details class="recorded">
             <summary>
               Recorded call: <code>{call.tool}</code> with “{call.arguments.query}”, {call.response.totalMatches}

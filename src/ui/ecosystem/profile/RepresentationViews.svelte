@@ -99,7 +99,7 @@
         <pre class="digest"><code>{digest}</code></pre>
         <ul class="notes">
           <li>Every page here is prerendered HTML, listed in the Workbench’s <a href={applicationRoute('/llms.txt')} rel="external">llms.txt</a>, so assistants that read the web meet these statements with their labels.</li>
-          <li>SSTIM Reference gives assistants SSTIM’s definitions for each mapped term. It does not yet return product records.</li>
+          <li>SSTIM Reference gives assistants SSTIM’s definitions for each mapped term, and its directory search returns a recorded product with its record and profile page.</li>
           {#if profile.reported?.aiAccess.length}
             <li>Separately, the product operates its own access for assistants: {#each profile.reported.aiAccess as item, index (item.url)}{index ? ', ' : ''}<a href={item.url} rel="external">{item.label}</a>{/each}.</li>
           {/if}

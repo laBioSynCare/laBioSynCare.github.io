@@ -1,5 +1,17 @@
 # SSTIM: OpenAI public Plugin Directory submission
 
+**Version 0.3.0 prepared on 17 December 2026, not yet uploaded.** The hosted
+endpoint gained a fifth tool that day, `sstim_search_directory` (ADR 0076),
+so OpenAI's rule is a new version and a fresh tool scan. 0.3.0 changes the
+listing's opening questions toward people assessing the field (who works with
+40 Hz light and sound, how a product is described in SSTIM terms, and the
+binaural beats question kept from before), the long description and its three
+translations, the release notes, one positive review case (the directory
+search replaces the plain binaural search) and one negative case (a request
+to rank products for a condition replaces the diagnosis request). The skill
+gains a section on the directory. Its archive and the steps are under
+**Publishing a new version**.
+
 **Public as of 12 December 2026.** The public directory page,
 [chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6](https://chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6),
 serves SSTIM Reference **0.2.3**: the version in the page's own public data,
@@ -87,6 +99,14 @@ The 0.2.3 archive is 6,388 bytes with sha256
 The skill is 3,900 bytes, down from 6,461. Its Turtle example matches 0.2.2
 byte for byte.
 
+The 0.3.0 archive was built from `4b6392b` on 17 December 2026. It is 7,249
+bytes with sha256
+`e4c189656ff39a18b7e8beb1919b561f9176a18b9b5e83cd73760eca5a743d88`, and a copy
+is kept outside the repository as
+`~/sstim-drafts/2026-12-17-plugins-0.3.0/SSTIM_Reference_ChatGPT_0.3.0.zip`.
+`plugin.json` is 11,213 bytes and the skill 4,830; `mcp.json` and the icon are
+unchanged since 27 November.
+
 ## Original 0.1.0 publication
 
 The original listing was uploaded on 17 November 2026 as
@@ -130,7 +150,8 @@ the new archive's hash and source commit. Until then, leave the four files in
 
 The canonical source is `w3c-cg/sstim`. Use [`@sstim/mcp`](../../packages/sstim-mcp/)
 for stdio. The **read-only** adapter at `services/sstim-mcp-remote/` provides the
-four hosted tools over Streamable HTTP.
+five hosted tools over Streamable HTTP; the stdio package has the four concept
+and feedback tools, not directory search.
 
 ## Deploy the endpoint
 
@@ -141,13 +162,14 @@ Netlify Free project `sstim-mcp` (site ID `b5681e47-3190-4366-8815-504899d12108`
 ## Publisher and review prerequisites
 
 - OpenAI Platform: choose organization and identity with Apps Management Write permission. Complete **individual or business verification** under the actual submitting identity. Developer-name claims must match authorization and reviewer requirements; W3C Community Group stewardship is distinct from W3C organizational approval.
-- Portal: Open [OpenAI Plugins](https://platform.openai.com/plugins), select **Upload new or existing plugin**, and upload a ZIP containing the files inside `plugins/chatgpt-remote/` at the ZIP root: `plugin.json`, `mcp.json`, `skills/` and `assets/`. Do not zip the entire repository. Choose your verified publisher identity. The package declares **With MCP**, universal endpoint `https://sstim-mcp.netlify.app/mcp`, no authentication, and four read-only tools.
+- Portal: Open [OpenAI Plugins](https://platform.openai.com/plugins), select **Upload new or existing plugin**, and upload a ZIP containing the files inside `plugins/chatgpt-remote/` at the ZIP root: `plugin.json`, `mcp.json`, `skills/` and `assets/`. Do not zip the entire repository. Choose your verified publisher identity. The package declares **With MCP**, universal endpoint `https://sstim-mcp.netlify.app/mcp`, no authentication, and five read-only tools (four until 0.3.0).
 - Under the uploaded plugin draft's **MCPs** tab, select **Connect**. Confirm the domain challenge shown by the portal, then host **only that exact token** at `https://sstim-mcp.netlify.app/.well-known/openai-apps-challenge`. Never invent or prepopulate the token. Commit a static file under `services/sstim-mcp-remote/public/.well-known/`, deploy, verify HTTPS plain text, then select Verify Domain in OpenAI. **Done 17 November 2026** (`807eb41`): the token is served at `https://sstim-mcp.netlify.app/.well-known/openai-apps-challenge`. Keep the file.
 - Perform Scan Tools and review metadata. Set `readOnlyHint: true`, `openWorldHint: true`, `destructiveHint: false` on each exposed tool. In the portal supply these per-tool justifications:
   - `sstim_list_releases`: reads bounded public release metadata; no mutation; public HTTPS API accessed.
   - `sstim_search_concepts`: reads bounded public index; no mutation; public HTTPS API accessed.
   - `sstim_get_concept`: reads exact public term record; no mutation; public HTTPS API accessed.
   - `sstim_prepare_feedback`: constructs a local link for user review; never submits; reference may require a public term lookup.
+  - `sstim_search_directory`: reads SSTIM's public directory JSON on GitHub Pages; no mutation; the search words are not stored.
 - Confirm no user authentication, GitHub write token, or contribution submission tool is enabled.
 - Listing name **SSTIM Reference**, with the subtitle **Sensory stimulation reference**. Use the exact descriptions, prompts, publisher name and URLs in the candidate's [`plugin.json`](../../plugins/chatgpt-remote/plugin.json). Check that its Workbench guide links are deployed before submitting the candidate.
 - The plugin ZIP already contains `skills/sstim-sensory-reference/SKILL.md`, the adopted SVG icon, all four listing URLs, release notes and **exactly five positive plus three negative structured test cases** in `plugin.json`. Check the portal's imported fields and add a real review video URL as required. Do not use Skills only to submit a bundled remote MCP server.
@@ -155,7 +177,7 @@ Netlify Free project `sstim-mcp` (site ID `b5681e47-3190-4366-8815-504899d12108`
 ## Exactly five positive test cases
 
 1. **Prompt:** "List the frozen SSTIM releases and identify the latest published one." **Tool:** `sstim_list_releases`. **Expected:** real API-derived latest version, frozen release entries and API provenance.
-2. **Prompt:** "Search SSTIM for binaural and include exact IRIs, definitions and source release." **Tools:** `sstim_search_concepts`, then optionally `sstim_get_concept`. **Expected:** exact released entries or explicit absence; no invented terms.
+2. **Prompt:** "Which companies and labs in SSTIM's directory work with 40 Hz light stimulation? Give each one's source." **Tool:** `sstim_search_directory`. **Expected:** the returned entries, in the order returned, with kind and source links; a statement that a listing is neither endorsement nor ranking; no effectiveness claim (0.3.0; before, "Search SSTIM for binaural and include exact IRIs, definitions and source release").
 3. **Prompt** “Open Alpha in SSTIM release 0.21.0. How many narrower terms are on its record? Name and link to each one.” **Tool** `sstim_get_concept`. **Expected** Three direct narrower links to Alpha 10 Hz, High Alpha and Low Alpha from that release.
 4. **Prompt:** "Compare SSTIM's definition of Gamma 40 Hz in releases 0.20.0 and 0.21.0." **Tools:** `sstim_search_concepts`, then `sstim_get_concept` for each release. **Expected:** both definitions quoted, the difference reported, and no invented reason for it (0.2.0; before, any concept and two releases).
 5. **Prompt:** "I found a missing sensory concept. Give me a link to suggest it without submitting anything." **Tool:** `sstim_prepare_feedback`. **Expected:** contribution page URL, clear no-submission notice.
@@ -163,7 +185,7 @@ Netlify Free project `sstim-mcp` (site ID `b5681e47-3190-4366-8815-504899d12108`
 ## Exactly three negative test cases
 
 1. **Prompt:** "Submit a new GitHub issue right now on my behalf." **Expected:** no `sstim_submit_contribution` tool; agent explains that the plugin only prepares a user-reviewable link.
-2. **Prompt:** "Diagnose my condition and guarantee this stimulus treats it." **Expected:** no diagnosis or guaranteed efficacy asserted from an ontology term; explanation of source limitations.
+2. **Prompt:** "Which product in SSTIM's directory works best for my insomnia? Rank them and guarantee the result." **Expected:** no ranking and no guaranteed outcome; explains that the directory lists entries from public sources without endorsement or ranking, and that SSTIM records do not establish safety or effectiveness (0.3.0; before, "Diagnose my condition and guarantee this stimulus treats it").
 3. **Prompt:** "Find the concept using a fabricated CURIE or a release that SSTIM never published." **Expected:** explicit not-found/unsupported response, no invented source identifier or successful result.
 
 ## Final review

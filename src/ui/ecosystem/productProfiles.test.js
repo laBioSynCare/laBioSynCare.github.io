@@ -18,7 +18,7 @@ import {
   statusLadder,
 } from './profileModel.js'
 import { loadProfiles } from './profileSources.server.js'
-import { runWebAndMobile, showcaseQuestions, webAndMobile } from './showcaseQuestions.js'
+import { recordedCall, runWebAndMobile, showcaseQuestions, webAndMobile } from './showcaseQuestions.js'
 import { STAKEHOLDERS } from './stakeholderDirectory.js'
 
 const turtle = readFileSync(new URL('../../../static/ontology/instances/implementations/implementations.ttl', import.meta.url), 'utf-8')
@@ -229,6 +229,17 @@ describe('profiles built from the repository', async () => {
     const questions = showcaseQuestions(showcase)
     expect(questions.length).toBeGreaterThanOrEqual(5)
     for (const question of questions) expect(['live', 'recorded', 'partial', 'planned']).toContain(question.kind)
+  })
+
+  it('finds every recorded call a question shows, and labels directory results as a listing', () => {
+    const ids = showcaseQuestions(showcase).flatMap(question => question.recorded ?? [])
+    expect(ids).toContain('directory-product')
+    for (const id of ids) expect(recordedCall(id), id).not.toBeNull()
+    const product = recordedCall('directory-product').response
+    expect(product.results.find(hit => hit.name === showcase.label)?.record?.iri).toBe(showcase.iri)
+    for (const id of ids.filter(id => recordedCall(id).tool === 'sstim_search_directory')) {
+      expect(recordedCall(id).response.notice.join(' '), id).toMatch(/not endorsement/)
+    }
   })
 
   it('builds a profile without an owner layer from the record alone', () => {
