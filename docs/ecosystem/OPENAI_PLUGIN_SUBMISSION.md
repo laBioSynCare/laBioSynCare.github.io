@@ -1,6 +1,16 @@
 # SSTIM: OpenAI public Plugin Directory submission
 
-**Version 0.3.0 prepared on 17 December 2026, not yet uploaded.** The hosted
+**Version 0.3.0 submitted for review on 17 December 2026.** The publisher
+uploaded the archive below as a new version. The portal showed no metadata
+findings, the skill's checks passed, and a tool rescan listed all five tools
+as published with no findings. The submission carried a private note for the
+reviewer: the one new read-only tool, its public source, that it writes
+nothing and stores no search text, that results are never ranked and carry
+the non-endorsement notice, and the new negative case. Version 0.2.3 stays
+public until the review decides. The portal's new analytics (seen the same
+day) showed 26 installs in 90 days, 7 with a successful first use.
+
+**What 0.3.0 changes.** The hosted
 endpoint gained a fifth tool that day, `sstim_search_directory` (ADR 0076),
 so OpenAI's rule is a new version and a fresh tool scan. 0.3.0 changes the
 listing's opening questions toward people assessing the field (who works with

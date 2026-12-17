@@ -23,7 +23,11 @@ itself, a HEAD request that answers 200 for a listed plugin and 404 for ours and
 for an invented name, so its status turns to listed when the page appears;
 record the public URL here then.
 
-**Version 0.3.1 (17 December 2026), awaiting the portal.** The automatic
+**Version 0.3.1 (17 December 2026), passed.** After the publisher selected
+"Submit latest version", the portal scanned `c110571`, passed its security
+scan, and set it to replace 0.2.2 by itself after 04:42 that day (publisher's
+browser time) unless published earlier with "Publish update". The listing
+description below is pasted separately, in the Listing tab. The automatic
 policy check refused 0.3.0 (scanned at `a36d94f`) the same day with "Text
 changed in a plugin with commands", naming the skill's code block: the
 validated Turtle example, kept since 0.2.2. The rule now refuses any text

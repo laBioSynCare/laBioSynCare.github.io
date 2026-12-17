@@ -2110,20 +2110,14 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
         `docs/ecosystem/w3id/sstim/README.md` and PRODUCT_PROFILES.md.*
       - *Directory search is live (ADR 0076, 2026-12-17; endpoint 0.4.0, live
         smoke passes, MCP Registry hosted entry published the same day).
-        Plugin 0.3.0 waits on Renato in two portals:
-        (1) OpenAI: upload
-        `~/sstim-drafts/2026-12-17-plugins-0.3.0/SSTIM_Reference_ChatGPT_0.3.0.zip`
-        as a new version of SSTIM Reference, scan tools (five), give the
-        justification for `sstim_search_directory` listed in
-        `docs/ecosystem/OPENAI_PLUGIN_SUBMISSION.md`, check the imported
-        prompts, cases and translations, submit. Instrument: the public
-        directory page's data names version 0.3.0.
-        (2) Claude: in the developer portal, check for new commits, confirm
-        0.3.1 passes the scan (0.3.0 was refused for the skill's code block),
-        publish it, and paste the description under
-        "Listing details" in `docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md`.
-        Instrument: the portal's Versions tab. Then record both in the two
-        submission records.*
+        Plugins: ChatGPT 0.3.0 submitted for review 2026-12-17 (five tools
+        scanned, no findings); Claude 0.3.1 passed its scan at `c110571` and
+        goes live by itself the same day. Left: OpenAI's review decision
+        (instrument: the public directory page's data names 0.3.0), and
+        Renato pasting the listing description from
+        `docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md` into the Claude
+        portal's Listing tab (instrument: the portal's Listing tab). Record
+        both in the submission records.*
       - *Give the `@sstim/mcp` stdio package the same directory search, from
         the same feed, at its next release (npm, Renato's two-factor approval).*
       - *Browser calls to SSTIM Reference: the endpoint refuses a foreign
