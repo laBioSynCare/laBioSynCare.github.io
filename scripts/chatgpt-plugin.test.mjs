@@ -14,7 +14,8 @@ const skill = read('plugins/chatgpt-remote/skills/sstim-sensory-reference/SKILL.
 const hosted = read('services/sstim-mcp-remote/netlify/functions/mcp.mjs')
 // A tool behind a switch that is off is not on the public endpoint (ADR 0076),
 // so it is not among the tools the uploaded plugin may name. Switching
-// DIRECTORY_TOOL_LIVE on makes the list below fail until the plugin is updated.
+// DIRECTORY_TOOL_LIVE changes the list below, which fails until the plugin is
+// updated with it.
 const directoryLive = /export const DIRECTORY_TOOL_LIVE = true\b/.test(hosted)
 const offered = directoryLive ? hosted : hosted.slice(0, hosted.indexOf('if (directoryTool)'))
 const hostedTools = [...offered.matchAll(/register\(server, '(sstim_[a-z_]+)'/g)].map(m => m[1])
@@ -26,7 +27,12 @@ describe('the ChatGPT plugin', () => {
     expect(mcp.mcpServers.sstim.url).toBe('https://sstim-mcp.netlify.app/mcp')
     expect(hostedTools).toEqual([
       'sstim_list_releases', 'sstim_search_concepts', 'sstim_get_concept', 'sstim_prepare_feedback',
+      'sstim_search_directory',
     ])
+    // The listing's version moves with the tools it describes (0.3.0 added
+    // directory search, ADR 0076).
+    expect(directoryLive).toBe(true)
+    expect(plugin.version).toBe('0.3.0')
     const named = new Set([...skill.matchAll(/\bsstim_[a-z_]+\b/g)].map(m => m[0]))
     expect(named.size).toBeGreaterThan(0)
     for (const name of named) expect(hostedTools, name).toContain(name)

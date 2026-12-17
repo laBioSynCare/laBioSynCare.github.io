@@ -35,12 +35,12 @@ test('initializes using stateless Streamable HTTP JSON response', async () => {
   assert.equal(data.result.serverInfo.name, 'sstim-reference')
   assert.ok(data.result.capabilities.tools)
 })
-test('advertises four read-only, source-aware tools', async () => {
+test('advertises five read-only, source-aware tools', async () => {
   const { response, data } = await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} })
   assert.equal(response.status, 200)
   assert.deepEqual(data.result.tools.map(t => t.name).sort(), [
     'sstim_get_concept', 'sstim_list_releases',
-    'sstim_prepare_feedback', 'sstim_search_concepts'])
+    'sstim_prepare_feedback', 'sstim_search_concepts', 'sstim_search_directory'])
   for (const tool of data.result.tools) {
     assert.ok(tool.title && tool.title.length > 5)
     assert.equal(tool.annotations.title, tool.title)

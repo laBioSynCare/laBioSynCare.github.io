@@ -17,10 +17,26 @@ const MAX_BYTES = 2_000_000
 const fold = (value) => String(value ?? '')
   .normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
 
-/** Query words: letters or digits, folded; single letters dropped, digits kept. */
+// Words an assistant's question carries that say nothing about an entry.
+const STOP = new Set(['and', 'or', 'the', 'of', 'for', 'with', 'in', 'on', 'to', 'by', 'from', 'at',
+  'who', 'which', 'what', 'that', 'are', 'is', 'do', 'does', 'any', 'all', 'use', 'uses', 'using',
+  'work', 'works', 'working', 'sstim', 'directory'])
+
+/** A plural reduced to the form an entry's text contains: companies, devices. */
+function singular(token) {
+  if (token.length > 4 && token.endsWith('ies')) return token.slice(0, -3) + 'y'
+  if (token.length > 3 && token.endsWith('s') && !token.endsWith('ss')) return token.slice(0, -1)
+  return token
+}
+
+/**
+ * Query words: letters or digits, folded and singular; single letters and
+ * function words dropped, digits kept.
+ */
 export function queryTokens(query) {
   return [...new Set(fold(query).split(/[^\p{L}\p{N}]+/u)
-    .filter(token => token.length > 1 || /\d/.test(token)))]
+    .filter(token => (token.length > 1 || /\d/.test(token)) && !STOP.has(token))
+    .map(singular))]
 }
 
 function directoryUrl(value) {
@@ -95,7 +111,9 @@ export function createDirectoryClient({
     const tokens = queryTokens(query ?? '')
     if (query?.trim() && !tokens.length) throw new Error('query must contain a word of two or more characters, or a number')
 
-    const matches = []
+    // Every word must match. When no item matches them all, items matching
+    // some are returned instead, most words first, and the answer says so.
+    const scored = []
     for (const item of feed.items) {
       if (kind !== undefined && item.kind !== kind) continue
       if (modality !== undefined && !item.modalities?.includes(modality)) continue
@@ -107,21 +125,25 @@ export function createDirectoryClient({
         item.record?.description, ...(item.record?.operatingSystems ?? []),
       ].filter(Boolean).join(' '))
       let score = 0
-      let all = true
+      let hits = 0
       for (const token of tokens) {
-        if (name.includes(token)) score += 3
-        else if (rest.includes(token)) score += 1
-        else { all = false; break }
+        if (name.includes(token)) { score += 3; hits++ } else if (rest.includes(token)) { score += 1; hits++ }
       }
-      if (all) matches.push({ item, score })
+      scored.push({ item, score, hits })
     }
-    matches.sort((a, b) => b.score - a.score ||
+    const every = scored.filter(entry => entry.hits === tokens.length)
+    const partial = !every.length && tokens.length > 1
+    const matches = partial ? scored.filter(entry => entry.hits > 0) : every
+    matches.sort((a, b) => b.hits - a.hits || b.score - a.score ||
       a.item.name.localeCompare(b.item.name, 'en', { sensitivity: 'base' }))
 
     return {
       total: matches.length,
       returned: Math.min(limit, matches.length),
-      order: tokens.length ? 'match strength, then name' : 'name',
+      matched: !tokens.length ? 'no words given' : partial ? 'some of the words' : 'every word',
+      order: !tokens.length ? 'name' : partial
+        ? 'words matched, then match strength, then name'
+        : 'match strength, then name',
       items: matches.slice(0, limit).map(({ item }) => ({
         name: item.name,
         listed: item.listed,
@@ -136,6 +158,8 @@ export function createDirectoryClient({
         record: item.record,
       })),
       directory: feed.page,
+      // Feeds written before 2026-12-17 lack the field; the page sits beside it.
+      participate: feed.participate ?? new URL('../integration/#process', feed.page).href,
       listingChecked: feed.listingChecked,
       notice: feed.notice,
       source: target.href,

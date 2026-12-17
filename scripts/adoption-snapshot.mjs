@@ -515,6 +515,7 @@ const SUBSTANTIVE = {
   sstim_search_concepts: 'term_searches',
   sstim_prepare_feedback: 'feedback_links_prepared',
   sstim_list_releases: 'release_listings',
+  sstim_search_directory: 'directory_searches',
 }
 
 /** Weekly class totals from /usage `byDay`, for days the counter was running. */
@@ -569,7 +570,7 @@ async function hostedMcpUse({ get, inventory, windows, now }) {
     id: 'hosted-mcp-usage',
     subject: 'mcp_hosted',
     metric: 'JSON-RPC requests to the hosted MCP endpoint, by client class',
-    definition: `Requests counted by the endpoint itself (ADR 0069 to 0071), per UTC day, summed over the week. listing_calls are ${LISTING_METHODS_NOTE}; tool_calls are tools/call requests, of which term_lookups, term_searches, feedback_links_prepared and release_listings succeeded, failed_tool_calls did not, and unknown_tool_calls named no published tool. probable_people are clients whose software name is on the endpoint's list of interactive assistants (ChatGPT, Claude, Claude Code, Cursor and others); automated is every other outside client. SSTIM's own checks (clients named sstim-*) are excluded and counted separately.`,
+    definition: `Requests counted by the endpoint itself (ADR 0069 to 0071), per UTC day, summed over the week. listing_calls are ${LISTING_METHODS_NOTE}; tool_calls are tools/call requests, of which term_lookups, term_searches, feedback_links_prepared, release_listings and directory_searches (from 2026-12-17) succeeded, failed_tool_calls did not, and unknown_tool_calls named no published tool. probable_people are clients whose software name is on the endpoint's list of interactive assistants (ChatGPT, Claude, Claude Code, Cursor and others); automated is every other outside client. SSTIM's own checks (clients named sstim-*) are excluded and counted separately.`,
     data_through: dataThrough,
     counting_since: HOSTED_COUNTING_SINCE,
     current_week: week(windows.current),

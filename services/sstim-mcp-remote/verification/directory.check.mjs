@@ -44,13 +44,27 @@ const fakeFetch = (body = FEED, counter = { n: 0 }) => async () => {
   return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } })
 }
 
-test('the public endpoint does not offer directory search yet', () => {
-  // Turning this on is a release: new ChatGPT and Claude directory versions.
-  assert.equal(DIRECTORY_TOOL_LIVE, false)
+test('the public endpoint offers directory search', () => {
+  // Switched on with the ChatGPT and Claude plugin versions that describe it.
+  assert.equal(DIRECTORY_TOOL_LIVE, true)
 })
 
-test('query words fold case and accents and keep numbers', () => {
+test('query words fold case and accents, keep numbers, and drop function words and plurals', () => {
   assert.deepEqual(queryTokens('40 Hz Lumière, a'), ['40', 'hz', 'lumiere'])
+  assert.deepEqual(queryTokens('Which companies work with light and sound?'), ['company', 'light', 'sound'])
+  assert.deepEqual(queryTokens('glass process labs'), ['glass', 'process', 'lab'])
+})
+
+test('falls back to items matching some words, and says so', async () => {
+  const client = createDirectoryClient({ fetchImpl: fakeFetch() })
+  const strict = await client.searchDirectory({ query: '40 Hz light' })
+  assert.equal(strict.matched, 'every word')
+  const loose = await client.searchDirectory({ query: 'light vestibular' })
+  assert.equal(loose.matched, 'some of the words')
+  assert.equal(loose.order, 'words matched, then match strength, then name')
+  assert.deepEqual(loose.items.map(item => item.name), ['Light Tool', 'Aurora Labs', 'Beat App'])
+  const none = await client.searchDirectory({ query: 'vestibular' })
+  assert.equal(none.total, 0)
 })
 
 test('ranks by match strength, then name, and never by record', async () => {
@@ -68,7 +82,6 @@ test('ranks by match strength, then name, and never by record', async () => {
 test('every word must match, and filters narrow', async () => {
   const client = createDirectoryClient({ fetchImpl: fakeFetch() })
   assert.equal((await client.searchDirectory({ query: '40 hz light' })).total, 1)
-  assert.equal((await client.searchDirectory({ query: 'light vestibular' })).total, 0)
   assert.deepEqual((await client.searchDirectory({ kind: 'product' })).items.map(i => i.name), ['Beat App'])
   assert.deepEqual((await client.searchDirectory({ modality: 'visual' })).items.map(i => i.name), ['Aurora Labs'])
   assert.deepEqual((await client.searchDirectory({ withRecord: true })).items.map(i => i.name), ['Beat App', 'Light Tool'])
@@ -84,6 +97,8 @@ test('returns labels, the notice and the record layer only', async () => {
   assert.equal(items[0].record.profile, 'https://w3c-cg.github.io/sstim/implementation/beat/')
   assert.deepEqual(notice, FEED.notice)
   assert.equal(directory, FEED.page)
+  const { participate } = await client.searchDirectory({ query: 'beat' })
+  assert.equal(participate, 'https://w3c-cg.github.io/sstim/ecosystem/integration/#process')
   assert.match(source, /ecosystem\/directory\/index\.json$/)
 })
 
@@ -122,7 +137,7 @@ test('when switched on, the tool is listed read-only and answers', async () => {
   assert.equal(result.result.isError, undefined)
   assert.equal(result.result.structuredContent.items[0].name, 'Beat App')
 
-  const off = createHandler({ usageStore: () => null, directoryClient })
+  const off = createHandler({ usageStore: () => null, directoryClient, directoryTool: false })
   const offList = await call(off, { jsonrpc: '2.0', id: 3, method: 'tools/list', params: {} })
   assert.equal(offList.result.tools.some(entry => entry.name === 'sstim_search_directory'), false)
 })

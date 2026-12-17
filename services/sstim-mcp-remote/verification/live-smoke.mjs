@@ -51,9 +51,18 @@ const initialized = await invoke('initialize', {
   clientInfo: { name: 'sstim-live-smoke', version: '1.0.0' },
 }, 1)
 assert.equal(initialized.serverInfo.name, 'sstim-reference')
-const listed = await invoke('tools/list', {}, 2)
+const EXPECTED_TOOLS = ['sstim_get_concept', 'sstim_list_releases', 'sstim_prepare_feedback',
+  'sstim_search_concepts', 'sstim_search_directory']
+// Right after a push Netlify may still serve the previous function: wait up to
+// five minutes for the published tool list before failing on it.
+let listed = await invoke('tools/list', {}, 2)
+for (let attempt = 0; attempt < 30 &&
+    listed.tools.map(x => x.name).sort().join() !== EXPECTED_TOOLS.join(); attempt++) {
+  await new Promise(resolve => setTimeout(resolve, 10000))
+  listed = await invoke('tools/list', {}, 2)
+}
 const names = listed.tools.map(x => x.name).sort()
-assert.deepEqual(names, ['sstim_get_concept', 'sstim_list_releases', 'sstim_prepare_feedback', 'sstim_search_concepts'])
+assert.deepEqual(names, EXPECTED_TOOLS)
 assert.ok(listed.tools.every(x => x.annotations?.readOnlyHint === true && x.annotations?.destructiveHint === false))
 assert.ok(listed.tools.every(x => typeof x.title === 'string' && x.title.length > 5 &&
   x.annotations?.title === x.title), 'Anthropic requires a readable title for every tool')
@@ -86,6 +95,18 @@ for (const release of ['0.20.0', '0.21.0']) {
   assert.equal(new URL(qualified.url).searchParams.get('release'), release)
 }
 
+// Directory search (ADR 0076): the published directory, with its records.
+const directory = jsonText(await invoke('tools/call', {
+  name: 'sstim_search_directory', arguments: { withRecord: true, limit: 20 },
+}, 9))
+assert.ok(directory.total > 0 && directory.items.every(x => x.record?.iri?.startsWith('https://w3id.org/sstim/implementation/')),
+  'Directory search returned no implementation records')
+assert.ok(directory.notice?.some(x => /not endorsement/.test(x)), 'Directory search lost its listing notice')
+const field = jsonText(await invoke('tools/call', {
+  name: 'sstim_search_directory', arguments: { query: 'light', limit: 5 },
+}, 10))
+assert.ok(field.total > 0, 'Directory search for "light" found nothing')
+
 const rejected = await fetch(url, {
   method:'POST', headers, signal:AbortSignal.timeout(20000),
   body:JSON.stringify({ jsonrpc:'2.0', id:7, method:'tools/call',
@@ -94,7 +115,7 @@ const rejected = await fetch(url, {
 assert.equal(rejected.status, 200)
 const noWrite = await rejected.json()
 assert.ok(noWrite.error || noWrite.result?.isError, 'Write tool should not be callable')
-console.log('SSTIM remote MCP live smoke PASS: HTTP, initialization, read-only inventory, API lookups, term provenance, feedback, and no-write boundary')
+console.log('SSTIM remote MCP live smoke PASS: HTTP, initialization, read-only inventory, API lookups, term provenance, feedback, directory search, and no-write boundary')
 console.log('Latest release:', releases.latestRelease, 'Concept:', first.curie || first.iri)
 
 // The public usage read-out (ADR 0069). Right after a push the new function may

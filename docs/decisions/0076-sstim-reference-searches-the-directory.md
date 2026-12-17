@@ -1,9 +1,10 @@
 # ADR 0076: SSTIM Reference can search the directory, switched on with its directory reviews
 
-**Status:** Proposed · 2026-12-17 · built and tested in the hosted service with
-the tool switched off (`DIRECTORY_TOOL_LIVE = false`). It becomes Accepted when
-the maintainer switches it on together with the ChatGPT and Claude directory
-updates listed below. Changes no term, shape or release. Builds on
+**Status:** Accepted · 2026-12-17 · built and tested with the tool switched
+off, then switched on the same day at the maintainer's request ("also enable
+this functionality"), together with ChatGPT and Claude plugin versions 0.3.0
+that describe it and the hosted endpoint's version 0.4.0. Their directory
+reviews follow the uploads. Changes no term, shape or release. Builds on
 [ADR 0062](0062-sensory-stimulation-ecosystem-contributor.md),
 [ADR 0069](0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md),
 [ADR 0070](0070-usage-counts-record-terms-matches-speed-and-country.md) and
@@ -38,7 +39,10 @@ through a new reviewed version, and the Claude listing states four tools.
    stay on the profile page, as ADR 0075 decided for JSON-LD.
 
 2. **One read-only tool, `sstim_search_directory`,** searches it by words, kind,
-   sense, or "has a record". Every word must match. Order is match strength
+   sense, or "has a record". Function words (and, with, which) and plurals are
+   reduced first, because assistants send questions, not keywords. Every word
+   must match; when nothing matches them all, items matching some are
+   returned, most words first, and the result says so. Order is match strength
    (a word in the name counts more than one in the summary), then name. Nothing
    else moves an item: not having a record, not being a product, not who
    maintains it. Each result carries its source, its directory entry and, when
@@ -85,12 +89,14 @@ through a new reviewed version, and the Claude listing states four tools.
 
 ## Consequences
 
-- An assistant using SSTIM Reference will be able to answer "who works with
-  40 Hz light stimulation?" or "which products have an SSTIM record?" from
-  SSTIM's own listing, with sources, once the tool is switched on.
+- An assistant using SSTIM Reference can answer "who works with 40 Hz light
+  stimulation?" or "which products have an SSTIM record?" from SSTIM's own
+  listing, with sources. Until an independently owned product is recorded,
+  every record it returns belongs to a project of SSTIM's maintainer, and the
+  entries say so.
 - Every answer it gives about a product comes with the listing notice, and a
   record never reads as a statement of what a product delivers.
 - The directory becomes reusable by anyone: the JSON is public, linked from
   the directory page and from llms.txt, with no key.
-- Until it is switched on, the showcase keeps answering "planned" for product
-  questions to SSTIM Reference, which is true.
+- The showcase's product questions to SSTIM Reference change from planned to
+  recorded calls of the live tool.

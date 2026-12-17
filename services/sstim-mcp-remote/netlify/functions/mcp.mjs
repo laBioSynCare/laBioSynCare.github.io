@@ -7,14 +7,15 @@ import { z } from 'zod'
 import { STORE, recordUsage, usageEvents } from '../../src/usage.mjs'
 import { createDirectoryClient } from '../../src/directory.mjs'
 
-const serverInfo = { name: 'sstim-reference', version: '0.3.1' }
+// The hosted entry's own version: 0.4.0 added directory search. The concept
+// tools still come from the pinned @sstim/mcp 0.3.1 client.
+const serverInfo = { name: 'sstim-reference', version: '0.4.0' }
 const source = createConceptClient()
 const directorySource = createDirectoryClient()
-// Directory search is built and tested but not yet offered by the public
-// endpoint. ChatGPT and the Claude directory reviewed four tools; a fifth
-// reaches their users only through a new reviewed version, so this switch
-// turns on together with those uploads (README, "Directory search").
-export const DIRECTORY_TOOL_LIVE = false
+// Directory search (ADR 0076), switched on 2026-12-17 together with new
+// ChatGPT and Claude plugin versions that describe it. Turning it off again
+// is this one line; the live smoke checks the public tool list either way.
+export const DIRECTORY_TOOL_LIVE = true
 // Human-readable titles support Anthropic directory review and other MCP clients.
 const TOOL_TITLES = {
   sstim_list_releases: 'List SSTIM releases',

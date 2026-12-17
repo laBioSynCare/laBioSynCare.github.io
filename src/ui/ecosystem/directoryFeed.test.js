@@ -37,6 +37,7 @@ describe('directory feed', () => {
     const biosyncare = feed.items.find(item => item.id === 'biosyncare')
     expect(biosyncare.listed).toBe(true)
     expect(biosyncare.entry).toBe(`${SITE}ecosystem/directory/#biosyncare`)
+    expect(feed.participate).toBe(`${SITE}ecosystem/integration/#process`)
     expect(biosyncare.record.iri).toBe(BIOSYNCARE_IRI.value)
     expect(biosyncare.record.profile).toBe(`${SITE}implementation/biosyncare/`)
   })

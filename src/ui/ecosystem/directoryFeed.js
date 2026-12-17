@@ -108,6 +108,8 @@ export function buildDirectoryFeed({ records, siteRoot, entries = STAKEHOLDERS }
     model: DIRECTORY_FEED_MODEL,
     title: 'SSTIM sensory stimulation directory',
     page,
+    // How an organization or product is listed, corrected or recorded.
+    participate: `${siteRoot}ecosystem/integration/#process`,
     listingChecked: DIRECTORY_REVIEWED,
     notice: DIRECTORY_FEED_NOTICE,
     vocabulary: {

@@ -1,8 +1,8 @@
 {
   "name": "sstim-reference",
   "displayName": "SSTIM Reference",
-  "version": "0.2.2",
-  "description": "Look up terms for sound, light, touch and other sensory stimuli. Follow published links, cite definitions, and compare SSTIM releases.",
+  "version": "0.3.0",
+  "description": "Look up terms for sound, light, touch and other sensory stimuli, and who works with them. Follow published links, cite definitions, and compare SSTIM releases.",
   "author": {
     "name": "SSTIM Community Group contributors",
     "url": "https://www.w3.org/community/sstim/"
@@ -20,7 +20,8 @@
     "psychoacoustics",
     "linked-data",
     "rdf",
-    "provenance"
+    "provenance",
+    "directory"
   ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://w3c-cg.github.io/sstim/manual/mcp/",

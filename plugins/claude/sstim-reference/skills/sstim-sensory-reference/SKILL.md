@@ -1,6 +1,6 @@
 ---
 name: sstim-sensory-reference
-description: Look up public SSTIM definitions for sound, light, touch and other sensory stimuli. Use when someone asks what a term means, which terms it links to, how a definition changed, how to describe a stimulus, or how to suggest a correction. Cite the published term and release.
+description: Look up public SSTIM definitions for sound, light, touch and other sensory stimuli, and who works with them. Use when someone asks what a term means, which terms it links to, how a definition changed, who in the field works with a kind of stimulation, how to describe a stimulus or product, or how to suggest a correction. Cite the published term and release.
 ---
 
 # SSTIM sensory stimulation reference
@@ -13,6 +13,7 @@ SSTIM is an open, versioned vocabulary for describing a stimulus, how it is deli
 - `sstim_get_concept` returns one term's full record, by the exact IRI or CURIE a search returned, optionally from a given `release`. A record holds labels (for many terms in English, Italian, Portuguese and Spanish), definitions (mostly English), scope notes, notations such as `gamma-40`, relationships and source provenance.
 - `sstim_list_releases` lists the frozen releases and names the latest.
 - `sstim_prepare_feedback` returns a link the user can open to suggest a correction or a missing term. It submits nothing.
+- `sstim_search_directory` searches SSTIM's directory of the sensory stimulation field (companies, products, laboratories, people, societies, standards and open tools, each listed from a public source) and its implementation records. Use one to three distinctive words, such as `40 Hz light` or `vibration`, and narrow with `kind`, `modality` or `withRecord`. It is not release-pinned: it follows the current directory.
 
 ## Answering
 
@@ -32,6 +33,10 @@ To answer “How many narrower terms does Alpha have in SSTIM 0.21.0?”, look u
 ## Comparing releases
 
 Call `sstim_list_releases`, then `sstim_get_concept` for the same identifier with each `release`. Report only the differences the two records show (labels, definitions, notations, relationships, deprecation), say "unchanged" when they match, and say when a term is absent from one release. Do not guess why something changed.
+
+## Who works in the field
+
+List directory results in the order the tool returns them, with each entry's kind, country, `source` link and `entry` link, and say when `matched` reports that only some of the words matched. A listing says only that an entry is relevant to the field, from its public source: never rank entries, recommend one, or infer safety or effectiveness from a listing, and keep any affiliation an entry's summary states. A `record` is SSTIM's identity record for a product, with a persistent `iri` and a `profile` page; it does not state which techniques the product delivers. For someone who wants a product listed or recorded, give the `participate` link the search returns.
 
 ## Describing a stimulus in SSTIM terms
 

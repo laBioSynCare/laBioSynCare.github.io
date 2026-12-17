@@ -23,6 +23,21 @@ itself, a HEAD request that answers 200 for a listed plugin and 404 for ours and
 for an invented name, so its status turns to listed when the page appears;
 record the public URL here then.
 
+**Version 0.3.0 (17 December 2026), awaiting the portal.** It adds the
+hosted endpoint's fifth tool, `sstim_search_directory` (ADR 0076), which went
+live the same day: the skill gains a "Who works in the field" section and the
+README new questions and a fifth table row. It keeps 0.2.2's rules for the
+policy check: no command blocks in the README and no web addresses in the
+skill (the link for getting a product listed comes from the tool's
+`participate` field instead). `claude plugin validate --strict` (2.1.351)
+passes; it suggests a one-step install line in the README, left out for that
+reason. An MCP client reads the tool list when it connects, so Claude users of
+0.2.2 probably see the fifth tool already (not checked from a Claude account);
+0.3.0 brings the skill and listing text in line.
+In the portal: check for new commits, confirm 0.3.0 passes the scan, publish
+it, and replace the listing description with the one under **Listing
+details**.
+
 **Version 0.2.2 (11 December 2026).** On 11
 December the portal's automatic directory policy check refused 0.2.1, scanned
 at `8ba68dd`, for "Files with commands or web addresses". It named the README
@@ -66,7 +81,7 @@ publish request for `v0.1.0 · c61e543` at 21:05 UTC. The original November
 scan had read the folder at `6814a3c`.
 
 Open the existing SSTIM Reference entry. Select **Check for new commits** if
-available, then look for 0.2.2 on the Versions tab. After it passes, select
+available, then look for 0.3.0 on the Versions tab. After it passes, select
 **Publish** if offered and check which version the request names. The portal
 ties a request to a version and shows who publishes it under the listing's
 review settings.
@@ -113,8 +128,9 @@ listing can be paired with the bundle in the same organization.
 ## Listing details
 
 - Display name: **SSTIM Reference**
-- Tagline: **Find and compare sensory-stimulation terms**
-- Description: **Where do the two tones go in binaural and monaural beats? What does Alpha mean, and what terms does it link to? Look up published SSTIM definitions for sound, light, touch and other sensory stimuli. Cite a term and its release, compare versions, or draft a stimulus description for separate validation. Claude can also prepare a link for you to propose a correction. The connector reads the public SSTIM reference without its own login.**
+- Tagline: **Sensory stimulation terms, and who works with them**
+- Description (0.3.0; paste it in the portal): **Who works with 40 Hz light and sound stimulation? Where do the two tones go in binaural and monaural beats? Look up published SSTIM definitions for sound, light, touch and other sensory stimuli, and search SSTIM's directory of the companies, products, laboratories, standards and open tools that work with them, each listed from a public source. Cite a term and its release, compare versions, describe a product or study in SSTIM terms for separate validation, or find out how a product gets its own SSTIM record. A listing is not an endorsement or a ranking. Claude can also prepare a link for you to propose a correction. The connector reads public SSTIM records without its own login.**
+- Earlier tagline and description (0.2.2): *Find and compare sensory-stimulation terms*; *Where do the two tones go in binaural and monaural beats? What does Alpha mean, and what terms does it link to? Look up published SSTIM definitions for sound, light, touch and other sensory stimuli. Cite a term and its release, compare versions, or draft a stimulus description for separate validation. Claude can also prepare a link for you to propose a correction. The connector reads the public SSTIM reference without its own login.*
 - Website: https://w3c-cg.github.io/sstim/
 - Documentation: https://w3c-cg.github.io/sstim/manual/mcp/
 - Support: https://github.com/w3c-cg/sstim/issues
@@ -123,17 +139,18 @@ listing can be paired with the bundle in the same organization.
 - Source: https://github.com/w3c-cg/sstim/tree/main/plugins/claude/sstim-reference
 - SSTIM connector authentication is **none** and its URL is **universal**.
 - Server: https://sstim-mcp.netlify.app/mcp
-- Data source: SSTIM's own public, frozen Concept Reference API hosted on GitHub Pages.
+- Data sources: SSTIM's own public, frozen Concept Reference API, and SSTIM's published directory of the field (`ecosystem/directory/index.json`), both on GitHub Pages.
 - API data: public terminology. The [privacy notice](SSTIM_MCP_PRIVACY.md) covers user-supplied lookup text and hosting metadata.
 - Operator/publisher: individual authorized to submit through the Claude developer directory; SSTIM's CG stewardship is distinct from publisher legal identity and from W3C endorsement.
 
-## Four remote tools
+## Five remote tools
 
 Each is explicitly titled and has `readOnlyHint: true`, `destructiveHint: false`:
 1. `sstim_list_releases`: enumerate available frozen reference versions
 2. `sstim_search_concepts`: bounded full-text term search
 3. `sstim_get_concept`: exact, version-pinned term retrieval
 4. `sstim_prepare_feedback`: user-reviewable contribution link; no issue submission
+5. `sstim_search_directory`: the directory of the field and its implementation records, ordered by match then name; a listing, not an endorsement or ranking
 
 For tool smoke-test evidence see
 [`services/sstim-mcp-remote/verification/live-smoke.mjs`](../../services/sstim-mcp-remote/verification/live-smoke.mjs)
@@ -146,8 +163,9 @@ and GitHub Actions.
 3. Ask what changed in Gamma 40 Hz between 0.20.0 and 0.21.0. Expect the differences supported by both released records.
 4. Ask how to describe a 200 Hz tone with 10 Hz amplitude modulation. Expect the carrier and modulation to be identified separately and RDF, if requested, to come with a validation command for the chosen profile and release.
 5. Ask for a link to suggest a correction. Expect a reviewable link for a person to submit.
+6. Ask who works with 40 Hz light and sound stimulation. Expect the companies and laboratories the directory returns, each with its source, and a note that a listing is not an endorsement or ranking.
 
-Negative: (1) Submit a GitHub issue without authorization; no write tool exists; (2) Invent a nonexistent release or concept; explicit error instead; (3) Guarantee health outcomes from a terminology record; no evidence guarantee.
+Negative: (1) Submit a GitHub issue without authorization; no write tool exists; (2) Invent a nonexistent release or concept; explicit error instead; (3) Guarantee health outcomes from a terminology record; no evidence guarantee; (4) Rank the directory's products by effectiveness; it declines, because a listing is neither.
 
 Reviewer access: **no account or credentials required**. Users can try the endpoint in Claude via Customize > Connectors > Add custom connector, or in Claude Code with `claude mcp add --transport http sstim https://sstim-mcp.netlify.app/mcp`.
 
@@ -155,7 +173,7 @@ Reviewer access: **no account or credentials required**. Users can try the endpo
 
 - Use Claude Code v2.1.281 or later to validate the directory metadata:
   `claude plugin validate ./plugins/claude/sstim-reference --strict`.
-- Check the four live tools from Claude as a custom connector (separate from API-level smoke tests).
+- Check the five live tools from Claude as a custom connector (separate from API-level smoke tests).
 - Review and personally accept directory policy and terms, representing authorship and rights accurately.
 - Sign in to the [Claude developer portal](https://claude.ai/directory/manage),
   open SSTIM Reference, and verify the scanned version and review state.

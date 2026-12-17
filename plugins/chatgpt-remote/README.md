@@ -2,13 +2,14 @@
 
 This standalone portable plugin is OpenAI's **With MCP** ZIP upload of SSTIM Reference. Its transport is the read-only HTTPS endpoint deployed from `services/sstim-mcp-remote/`.
 
-The publisher's dashboard showed **SSTIM Reference 0.2.0** as public on
-4 December 2026. The 0.2.1 draft and 0.2.2 retry show the same skill check
-error. The 0.2.3 package is prepared for a fresh scan with a shorter skill.
-It covers plain-language lookup, following and counting published links,
-comparing releases, and drafting Turtle for validation in the SSTIM clients.
-The listing includes Portuguese, Spanish and Italian translations. The skill
-uses the hosted server's four public tools.
+**SSTIM Reference 0.2.3** was public in ChatGPT's plugin directory on
+12 December 2026. The **0.3.0** package (17 December 2026) adds the hosted
+server's fifth tool, directory search, with new starter questions for people
+assessing the field: who works with a kind of stimulation, how a product is
+described in SSTIM terms, and binaural beats. It keeps plain-language lookup,
+following and counting published links, comparing releases, and drafting
+Turtle for validation in the SSTIM clients, with Portuguese, Spanish and
+Italian listing translations.
 
 [`scripts/chatgpt-plugin.test.mjs`](../../scripts/chatgpt-plugin.test.mjs) checks
 the listing fields, tool references and Core template. The upload ZIP contains

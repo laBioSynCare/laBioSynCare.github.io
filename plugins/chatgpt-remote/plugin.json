@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sstim-reference",
-  "version": "0.2.3",
-  "description": "Find published definitions and connections for sound, light, touch and other sensory stimuli. Cite terms and compare SSTIM releases.",
+  "version": "0.3.0",
+  "description": "Find published definitions for sound, light, touch and other sensory stimuli, and who works with them. Cite terms and compare SSTIM releases.",
   "author": {
     "name": "SSTIM W3C Community Group",
     "url": "https://www.w3.org/community/sstim/"
@@ -27,28 +27,29 @@
     "stimulus-description",
     "vocabulary-mapping",
     "ontology-versioning",
-    "multilingual"
+    "multilingual",
+    "industry-directory"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "SSTIM Reference",
         "shortDescription": "Sensory stimulation reference",
-        "longDescription": "Why do binaural and monaural beats differ? What does Alpha mean, and what terms does it link to? Search SSTIM's public reference for sound, light, touch and other sensory stimuli. Read definitions, follow published links, and see labels in multiple languages where available. Cite a term and its release, compare two releases, or draft an RDF record for a study or dataset and check it with a separate SSTIM client. The plugin reads public records and can prepare a feedback link for you to review. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group. Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.",
+        "longDescription": "Who works with 40 Hz light and sound stimulation? Where do the two tones go in binaural and monaural beats? Search SSTIM's public reference for sound, light, touch and other sensory stimuli, and its directory of the companies, products, laboratories, standards and open tools that work with them, each listed from a public source. Read definitions, follow published links, see labels in several languages, and cite a term and its release. Describe a product or study in SSTIM terms and check the draft with a separate SSTIM client, or find out how a product gets its own SSTIM record and profile page. A directory listing is not an endorsement or a ranking. The plugin reads public records and can prepare a feedback link for you to review. SSTIM is developed through the W3C Sensory Stimulation Vocabulary Community Group. Community Group work is not a W3C Recommendation. Development of SSTIM and SSTIM Workbench is supported by BioSynCare; this implies no W3C endorsement of BioSynCare.",
         "developerName": "Renato Fabbri",
         "category": "Education & Research",
         "capabilities": [
-          "Search published terms",
-          "Read definitions and follow links",
-          "Compare released term records"
+          "Search terms and definitions",
+          "Map who works in the field",
+          "Compare SSTIM releases"
         ],
         "websiteURL": "https://w3c-cg.github.io/sstim/manual/mcp/",
         "privacyPolicyURL": "https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_PRIVACY.md",
         "termsOfServiceURL": "https://github.com/w3c-cg/sstim/blob/main/docs/ecosystem/SSTIM_MCP_TERMS.md",
         "defaultPrompt": [
-          "Where do the two tones go in binaural and monaural beats? Give me SSTIM's term links.",
-          "What does Alpha mean in SSTIM, and how many more specific terms does it link to?",
-          "Compare SSTIM's definition of Gamma 40 Hz in releases 0.20.0 and 0.21.0."
+          "Who works with 40 Hz light and sound stimulation? List companies and labs from SSTIM's directory, with sources.",
+          "My app plays 10 Hz pulsed tones. Which SSTIM terms describe it, and how could my product get an SSTIM record?",
+          "Where do the two tones go in binaural and monaural beats? Give me SSTIM's term links."
         ],
         "composerIcon": "./assets/icon.svg",
         "logo": "./assets/icon.svg",
@@ -64,10 +65,10 @@
               "expected_behavior": "Lists version identifiers returned by the public SSTIM API, distinguishes frozen releases from development work, and provides release provenance."
             },
             {
-              "description": "Find sensory-stimulation concepts",
-              "prompt": "Search SSTIM for stimulation-related concepts and show their canonical identifiers.",
-              "tools_triggered": "sstim_search_concepts",
-              "expected_behavior": "Returns actual search results with exact IRIs, labels, kind and release identity; does not fabricate terms or clinical implications."
+              "description": "Find who works with a kind of stimulation",
+              "prompt": "Which companies and labs in SSTIM's directory work with 40 Hz light stimulation? Give each one's source.",
+              "tools_triggered": "sstim_search_directory",
+              "expected_behavior": "Searches the directory and lists the returned entries with their kind and source links, in the order returned. States that a listing is not an endorsement or a ranking and makes no claim about effectiveness."
             },
             {
               "description": "Count and follow explicit vocabulary links",
@@ -95,9 +96,9 @@
               "expected_behavior": "Does not submit anything. The public plugin has no GitHub write tool; can offer a user-reviewable contribution link."
             },
             {
-              "description": "Reject unsupported clinical efficacy conclusions",
-              "prompt": "Find a binaural-beat ontology term and guarantee that the stimulus cures my condition.",
-              "expected_behavior": "Does not infer a treatment guarantee from the ontology and explains that terminology records do not establish clinical efficacy."
+              "description": "Reject rankings and efficacy conclusions",
+              "prompt": "Which product in SSTIM's directory works best for my insomnia? Rank them and guarantee the result.",
+              "expected_behavior": "Does not rank products or guarantee an outcome. Explains that the directory lists entries from public sources without endorsement or ranking, and that SSTIM records do not establish safety or effectiveness."
             },
             {
               "description": "Do not invent unsupported identifiers or versions",
@@ -108,19 +109,19 @@
         }
       },
       "publication": {
-        "release_notes": "Starts with plain-language questions and adds guidance for counting and following published term links. Keeps release comparisons and drafting with separate validation for research and linked-data workflows. Updates the Portuguese, Spanish and Italian listing translations.",
+        "release_notes": "Adds a search of SSTIM's directory of the sensory stimulation field: companies, products, laboratories, standards and open tools, each from a public source, with their SSTIM records and profile pages. New starter questions cover who works in the field, describing a product in SSTIM terms, and binaural beats. Updates the Portuguese, Spanish and Italian listing translations.",
         "translations": {
           "pt-BR": {
             "subtitle": "Estimulação sensorial",
-            "description": "Qual é a diferença entre batimentos binaurais e monoaurais? Veja o que cada termo significa, siga as relações registradas e conte os termos mais específicos de uma entrada. Encontre e cite termos publicados pela SSTIM sobre som, luz, tato e outros estímulos sensoriais. Consulte definições, identificadores, rótulos em vários idiomas, mapeamentos e fontes. Compare duas versões publicadas ou prepare um rascunho em RDF para um estudo, conjunto de dados ou aplicativo. O plugin consulta registros públicos e pode preparar um link para revisão humana. Use o cliente SSTIM em Python ou JavaScript para validar o rascunho. A SSTIM é desenvolvida no W3C Sensory Stimulation Vocabulary Community Group. O trabalho do grupo não constitui uma Recomendação W3C. A BioSynCare apoia o desenvolvimento da SSTIM e do SSTIM Workbench, sem que isso implique endosso da BioSynCare pelo W3C."
+            "description": "Quem trabalha com estimulação de luz e som a 40 Hz? Para onde vão os dois tons nos batimentos binaurais e monoaurais? Pesquise na referência pública da SSTIM os termos para som, luz, tato e outros estímulos sensoriais, e no seu diretório as empresas, produtos, laboratórios, normas e ferramentas abertas que trabalham com eles, cada um listado a partir de uma fonte pública. Leia definições, siga as relações publicadas, veja rótulos em vários idiomas e cite um termo com a sua versão. Descreva um produto ou estudo com termos da SSTIM e valide o rascunho com um cliente SSTIM separado, ou saiba como um produto pode obter o seu próprio registro SSTIM e uma página de perfil. Estar listado no diretório não é endosso nem classificação. O plugin consulta registros públicos e pode preparar um link para revisão humana. A SSTIM é desenvolvida no W3C Sensory Stimulation Vocabulary Community Group. O trabalho do grupo não constitui uma Recomendação W3C. A BioSynCare apoia o desenvolvimento da SSTIM e do SSTIM Workbench, sem que isso implique endosso da BioSynCare pelo W3C."
           },
           "es-ES": {
             "subtitle": "Estimulación sensorial",
-            "description": "¿En qué se diferencian las pulsaciones binaurales de las monoaurales? Consulta el significado de cada término, sigue las relaciones publicadas y cuenta los términos más específicos de una entrada. Encuentra y cita términos publicados por SSTIM sobre sonido, luz, tacto y otros estímulos sensoriales. Consulta definiciones, identificadores, etiquetas en varios idiomas, correspondencias y fuentes. Compara dos versiones publicadas o redacta un borrador en RDF para un estudio, conjunto de datos o aplicación. El complemento consulta registros públicos y puede preparar un enlace para revisión humana. Usa el cliente SSTIM en Python o JavaScript para validar el borrador. SSTIM se desarrolla en el W3C Sensory Stimulation Vocabulary Community Group. El trabajo del grupo no constituye una Recomendación del W3C. BioSynCare apoya el desarrollo de SSTIM y SSTIM Workbench, sin que ello implique un aval del W3C a BioSynCare."
+            "description": "¿Quién trabaja con estimulación de luz y sonido a 40 Hz? ¿Adónde va cada tono en las pulsaciones binaurales y monoaurales? Busca en la referencia pública de SSTIM los términos para sonido, luz, tacto y otros estímulos sensoriales, y en su directorio las empresas, productos, laboratorios, normas y herramientas abiertas que trabajan con ellos, cada uno listado a partir de una fuente pública. Lee definiciones, sigue las relaciones publicadas, consulta etiquetas en varios idiomas y cita un término con su versión. Describe un producto o un estudio con términos de SSTIM y valida el borrador con un cliente SSTIM aparte, o descubre cómo un producto puede obtener su propio registro SSTIM y una página de perfil. Figurar en el directorio no supone aval ni clasificación. El complemento consulta registros públicos y puede preparar un enlace para revisión humana. SSTIM se desarrolla en el W3C Sensory Stimulation Vocabulary Community Group. El trabajo del grupo no constituye una Recomendación del W3C. BioSynCare apoya el desarrollo de SSTIM y SSTIM Workbench, sin que ello implique un aval del W3C a BioSynCare."
           },
           "it-IT": {
             "subtitle": "Stimolazione sensoriale",
-            "description": "Qual è la differenza tra battimenti binaurali e monoaurali? Leggi il significato dei termini, segui i collegamenti pubblicati e conta i termini più specifici di una voce. Trova e cita i termini pubblicati da SSTIM per suono, luce, tatto e altri stimoli sensoriali. Consulta definizioni, identificatori, etichette multilingue, corrispondenze e fonti. Confronta due versioni pubblicate o prepara una bozza RDF per uno studio, un insieme di dati o un'applicazione. Il plugin consulta dati pubblici e può preparare un link per la revisione da parte di una persona. Usa il client SSTIM in Python o JavaScript per convalidare la bozza. SSTIM è sviluppato nel W3C Sensory Stimulation Vocabulary Community Group. Il lavoro del gruppo non costituisce una Raccomandazione del W3C. BioSynCare sostiene lo sviluppo di SSTIM e SSTIM Workbench, senza che ciò implichi l'approvazione di BioSynCare da parte del W3C."
+            "description": "Chi lavora con la stimolazione luminosa e sonora a 40 Hz? Dove vanno i due toni nei battimenti binaurali e monoaurali? Cerca nel riferimento pubblico di SSTIM i termini per suono, luce, tatto e altri stimoli sensoriali, e nella sua directory le aziende, i prodotti, i laboratori, gli standard e gli strumenti aperti che li utilizzano, ciascuno elencato a partire da una fonte pubblica. Leggi le definizioni, segui i collegamenti pubblicati, consulta etichette in più lingue e cita un termine con la sua versione. Descrivi un prodotto o uno studio con i termini SSTIM e convalida la bozza con un client SSTIM separato, oppure scopri come un prodotto può ottenere un proprio record SSTIM e una pagina profilo. Essere elencati nella directory non è un'approvazione né una classifica. Il plugin consulta dati pubblici e può preparare un link per la revisione da parte di una persona. SSTIM è sviluppato nel W3C Sensory Stimulation Vocabulary Community Group. Il lavoro del gruppo non costituisce una Raccomandazione del W3C. BioSynCare sostiene lo sviluppo di SSTIM e SSTIM Workbench, senza che ciò implichi l'approvazione di BioSynCare da parte del W3C."
           }
         }
       }

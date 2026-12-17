@@ -1,8 +1,8 @@
 # SSTIM remote MCP privacy notice
 
-Updated 1 December 2026. Applies only to the public read-only SSTIM MCP endpoint at `https://sstim-mcp.netlify.app/mcp`, which the SSTIM Reference plugins for ChatGPT and Claude use. It does not cover other SSTIM Workbench features, or the AI client you use it from: OpenAI, Anthropic and other MCP clients process your conversations under their own terms and privacy notices.
+Updated 17 December 2026. Applies only to the public read-only SSTIM MCP endpoint at `https://sstim-mcp.netlify.app/mcp`, which the SSTIM Reference plugins for ChatGPT and Claude use. It does not cover other SSTIM Workbench features, or the AI client you use it from: OpenAI, Anthropic and other MCP clients process your conversations under their own terms and privacy notices.
 
-The endpoint is run by Renato Fabbri, SSTIM's maintainer and the plugins' developer, and hosted on Netlify. It needs no login, account, personal profile or user identifier, and it answers from public SSTIM ontology releases: browsing releases, searching terms, retrieving individual concepts, and building a voluntary contribution-page link.
+The endpoint is run by Renato Fabbri, SSTIM's maintainer and the plugins' developer, and hosted on Netlify. It needs no login, account, personal profile or user identifier, and it answers from public SSTIM ontology releases and SSTIM's public directory of the field: browsing releases, searching terms, retrieving individual concepts, searching the directory, and building a voluntary contribution-page link.
 
 ## What the endpoint receives
 
@@ -13,9 +13,9 @@ Do not put confidential research data, health information, credentials or other 
 
 ## What it does with them, and what it keeps
 
-- It uses tool inputs only to answer the request, from public files of the SSTIM Concept Reference API on GitHub Pages. Those fetches come from the endpoint and carry nothing about you.
+- It uses tool inputs only to answer the request, from public files on GitHub Pages: the SSTIM Concept Reference API and, for directory searches, the published directory. Those fetches come from the endpoint and carry nothing about you.
 - Apart from the count record below, it keeps nothing from a request: no tool inputs such as search text, no IP addresses, user-agent strings, conversations or identifiers. It does not submit GitHub issues.
-- Since 29 November 2026 it counts its use, to learn which tools and terms are used and how well it performs, so that SSTIM can be improved. For each request it stores one record of: the UTC day, the MCP method, the tool name, whether the request succeeded, the name the client software reports for itself, the country our host's geolocation gives the connection (not the IP address), how long the request took (in bands), for searches how many terms matched (in bands), and the SSTIM term that a lookup, feedback link or search returned, as the published catalogue names it. No record holds anything that links it to a person.
+- Since 29 November 2026 it counts its use, to learn which tools and terms are used and how well it performs, so that SSTIM can be improved. For each request it stores one record of: the UTC day, the MCP method, the tool name, whether the request succeeded, the name the client software reports for itself, the country our host's geolocation gives the connection (not the IP address), how long the request took (in bands), for searches how many terms or directory entries matched (in bands), and the SSTIM term that a lookup, feedback link or term search returned, as the published catalogue names it. Which directory entry a search returned is not recorded. No record holds anything that links it to a person.
 
 ## Who receives data
 

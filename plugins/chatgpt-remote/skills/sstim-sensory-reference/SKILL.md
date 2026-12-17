@@ -1,6 +1,6 @@
 ---
 name: sstim-sensory-reference
-description: Use SSTIM to explain sensory-stimulation terms, follow their links, compare published releases, draft a stimulus description, or suggest a correction.
+description: Use SSTIM to explain sensory-stimulation terms, follow their links, compare published releases, find who works in the field, draft a stimulus description, or suggest a correction.
 ---
 
 # SSTIM sensory stimulation reference
@@ -37,6 +37,23 @@ vocabulary and cite the release you used.
   identifier with `sstim_get_concept` for each release. Report the differences
   the records show, or state that the term is unchanged or absent from one
   release where the tool establishes that.
+
+## Find who works in the field
+
+Use `sstim_search_directory` with one to three distinctive words, such as
+`40 Hz light` or `vibration`. Narrow with `kind` (company, product, lab,
+person, organization, standard, project), `modality` or `withRecord`.
+
+- List entries in the order returned, each with its kind, country, `source`
+  link and `entry` link. Say so when `matched` is "some of the words".
+- A listing says only that an entry is relevant to the field, from its public
+  source. Never rank entries, recommend one, or infer safety or effectiveness.
+  Keep any affiliation an entry's summary states.
+- A `record` is SSTIM's identity record for a product, with a persistent `iri`
+  and a `profile` page. It does not state which techniques the product
+  delivers. Link the profile page when there is one.
+- To list a product or ask for its record, give the `participate` link the
+  search returns.
 
 ## Describe a stimulus
 

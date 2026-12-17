@@ -1,11 +1,17 @@
 # SSTIM Reference for Claude
 
-Look up how SSTIM defines sound, light, touch and other sensory stimuli. Claude
-can explain a term in everyday language and link to the published definition
-and the release it came from.
+Look up how SSTIM defines sound, light, touch and other sensory stimuli, and
+who works with them. Claude can explain a term in everyday language, link to
+the published definition and the release it came from, and search SSTIM's
+directory of the field: companies, products, laboratories, standards and open
+tools, each listed from a public source.
 
 ## Try a question
 
+- **Who works with 40 Hz light and sound stimulation?** Ask Claude for the
+  companies and laboratories in SSTIM's directory, with their sources.
+- **My app plays 10 Hz pulsed tones. Which SSTIM terms describe it?** Ask
+  Claude how the product could also get its own SSTIM record.
 - **Where do the two tones go in binaural and monaural beats?** Ask Claude for
   the two definitions and their source links.
 - **What does Alpha mean here, and which terms are more specific?** Ask Claude
@@ -35,7 +41,7 @@ describes, along with how to check a local copy.
   SSTIM client. [Worked example](https://w3c-cg.github.io/sstim/manual/first-example/)
 - Suggest a correction by requesting a link you can review and submit yourself.
 
-The public MCP endpoint exposes four tools.
+The public MCP endpoint exposes five tools.
 
 | Tool | What it returns |
 |---|---|
@@ -43,6 +49,7 @@ The public MCP endpoint exposes four tools.
 | `sstim_get_concept` | A released term record with definitions, relationships and provenance |
 | `sstim_list_releases` | Available frozen releases |
 | `sstim_prepare_feedback` | A contribution link for human review |
+| `sstim_search_directory` | Directory entries of the field, in name order or by match, with each product's SSTIM record and profile page; a listing, not an endorsement or ranking |
 
 ## Privacy and project
 
