@@ -2263,7 +2263,17 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       (`MCP_DISTRIBUTION.md`). (5) Done 2026-11-30: `@sstim/mcp@0.0.0-stage` is
       deprecated, pointing to `@sstim/mcp@latest`. (6) Ideas for further
       tools, starting with one that returns a `#draft=` proposal link, are in
-      [`MCP_TOOL_IDEAS.md`](docs/ecosystem/MCP_TOOL_IDEAS.md).*
+      [`MCP_TOOL_IDEAS.md`](docs/ecosystem/MCP_TOOL_IDEAS.md).
+      (7) The Claude directory's check on plugin 0.3.1 (2026-12-17) passed
+      with warnings: "Unrecognized field in plugin.json", 4 findings, named
+      only inside the finding; `claude plugin validate --strict` (2.1.351)
+      accepts the manifest. Next step: Renato opens the finding (portal
+      sign-in) and sends the four names. Keep the fields the directory reads
+      for the listing (`documentationUrl`, `supportUrl`, `privacyPolicyUrl`
+      and `termsOfServiceUrl` fill its Listing tab, and the warning itself
+      exempts `privacyPolicyUrl`); drop any other (candidates
+      `displayName`, `defaultEnabled`) in the next plugin version, not in a
+      version of its own. The `icon` warning says no action is needed.*
 
 - [ ] **Register SSTIM Reference's server in the Claude directory** `P1`
       *Opened 2026-12-17. The plugin's Content tab in the Claude developer
