@@ -124,7 +124,7 @@ are the frozen, public Concept Reference API on GitHub Pages and, since
 replacement for Workbench hosting. The Netlify service at `https://sstim-mcp.netlify.app/mcp` passed live
 end-to-end MCP smoke tests in [CI](https://github.com/w3c-cg/sstim/actions/runs/44186545274).
 Both directory plugins are published: OpenAI's (0.2.3 public at the
-2026-12-12 check) and Anthropic's (0.2.2, live 2026-12-12); 0.3.0 of both adds
+2026-12-12 check) and Anthropic's (0.2.2, live 2026-12-12); 0.3.0 (Claude: 0.3.1) adds
 directory search. Both use this endpoint: four knowledge/feedback-link tools,
 `sstim_search_directory` (live 2026-12-17), and **never** `sstim_submit_contribution`, no
 credentials, and no way to mutate canonical RDF. Since ADRs 0069 and 0070 the

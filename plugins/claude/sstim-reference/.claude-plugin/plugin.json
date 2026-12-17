@@ -1,7 +1,7 @@
 {
   "name": "sstim-reference",
   "displayName": "SSTIM Reference",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Look up terms for sound, light, touch and other sensory stimuli, and who works with them. Follow published links, cite definitions, and compare SSTIM releases.",
   "author": {
     "name": "SSTIM Community Group contributors",

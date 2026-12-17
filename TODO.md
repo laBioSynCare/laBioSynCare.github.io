@@ -2119,7 +2119,8 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
         prompts, cases and translations, submit. Instrument: the public
         directory page's data names version 0.3.0.
         (2) Claude: in the developer portal, check for new commits, confirm
-        0.3.0 passes the scan, publish it, and paste the description under
+        0.3.1 passes the scan (0.3.0 was refused for the skill's code block),
+        publish it, and paste the description under
         "Listing details" in `docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md`.
         Instrument: the portal's Versions tab. Then record both in the two
         submission records.*

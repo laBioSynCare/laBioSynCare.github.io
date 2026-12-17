@@ -23,7 +23,17 @@ itself, a HEAD request that answers 200 for a listed plugin and 404 for ours and
 for an invented name, so its status turns to listed when the page appears;
 record the public URL here then.
 
-**Version 0.3.0 (17 December 2026), awaiting the portal.** It adds the
+**Version 0.3.1 (17 December 2026), awaiting the portal.** The automatic
+policy check refused 0.3.0 (scanned at `a36d94f`) the same day with "Text
+changed in a plugin with commands", naming the skill's code block: the
+validated Turtle example, kept since 0.2.2. The rule now refuses any text
+change in a plugin that holds a code block, whatever the block contains.
+0.3.1 states the same example as a list of its four nodes and their
+properties and asks Claude to write it as Turtle, so the plugin holds no code
+block and later text changes do not meet that rule. The live version stayed
+0.2.2 (`c7c83a3`). An appeal was open until 17 June 2027 but was not used.
+
+**Version 0.3.0 (17 December 2026), refused.** It adds the
 hosted endpoint's fifth tool, `sstim_search_directory` (ADR 0076), which went
 live the same day: the skill gains a "Who works in the field" section and the
 README new questions and a fifth table row. It keeps 0.2.2's rules for the
@@ -81,7 +91,7 @@ publish request for `v0.1.0 · c61e543` at 21:05 UTC. The original November
 scan had read the folder at `6814a3c`.
 
 Open the existing SSTIM Reference entry. Select **Check for new commits** if
-available, then look for 0.3.0 on the Versions tab. After it passes, select
+available, then look for 0.3.1 on the Versions tab. After it passes, select
 **Publish** if offered and check which version the request names. The portal
 ties a request to a version and shows who publishes it under the listing's
 review settings.
@@ -129,7 +139,7 @@ listing can be paired with the bundle in the same organization.
 
 - Display name: **SSTIM Reference**
 - Tagline: **Sensory stimulation terms, and who works with them**
-- Description (0.3.0; paste it in the portal): **Who works with 40 Hz light and sound stimulation? Where do the two tones go in binaural and monaural beats? Look up published SSTIM definitions for sound, light, touch and other sensory stimuli, and search SSTIM's directory of the companies, products, laboratories, standards and open tools that work with them, each listed from a public source. Cite a term and its release, compare versions, describe a product or study in SSTIM terms for separate validation, or find out how a product gets its own SSTIM record. A listing is not an endorsement or a ranking. Claude can also prepare a link for you to propose a correction. The connector reads public SSTIM records without its own login.**
+- Description (from 0.3.0; paste it in the portal): **Who works with 40 Hz light and sound stimulation? Where do the two tones go in binaural and monaural beats? Look up published SSTIM definitions for sound, light, touch and other sensory stimuli, and search SSTIM's directory of the companies, products, laboratories, standards and open tools that work with them, each listed from a public source. Cite a term and its release, compare versions, describe a product or study in SSTIM terms for separate validation, or find out how a product gets its own SSTIM record. A listing is not an endorsement or a ranking. Claude can also prepare a link for you to propose a correction. The connector reads public SSTIM records without its own login.**
 - Earlier tagline and description (0.2.2): *Find and compare sensory-stimulation terms*; *Where do the two tones go in binaural and monaural beats? What does Alpha mean, and what terms does it link to? Look up published SSTIM definitions for sound, light, touch and other sensory stimuli. Cite a term and its release, compare versions, or draft a stimulus description for separate validation. Claude can also prepare a link for you to propose a correction. The connector reads the public SSTIM reference without its own login.*
 - Website: https://w3c-cg.github.io/sstim/
 - Documentation: https://w3c-cg.github.io/sstim/manual/mcp/

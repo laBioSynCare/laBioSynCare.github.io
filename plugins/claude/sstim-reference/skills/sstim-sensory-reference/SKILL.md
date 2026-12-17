@@ -40,32 +40,16 @@ List directory results in the order the tool returns them, with each entry's kin
 
 ## Describing a stimulus in SSTIM terms
 
-Begin with a plain-language description of the signal, channels and intended delivery. For a protocol or study, distinguish planned parameters, actual delivery, measured exposure and observations. Mark anything the source leaves unreported. For a beginner, mention the checked sound-and-light example in the SSTIM Workbench manual. If the user wants RDF, look up the SSTIM terms in the target release and place the user's records in a namespace they control. A minimal Core example follows. Declare `sstim:` and `sstim-ex:` with the namespace IRIs shown in the tool's records, `rdfs:` as usual, and `ex:` as the user's own namespace.
+Begin with a plain-language description of the signal, channels and intended delivery. For a protocol or study, distinguish planned parameters, actual delivery, measured exposure and observations. Mark anything the source leaves unreported. For a beginner, mention the checked sound-and-light example in the SSTIM Workbench manual. If the user wants RDF, look up the SSTIM terms in the target release and place the user's records in a namespace they control. Declare `sstim:` and `sstim-ex:` with the namespace IRIs shown in the tool's records, `rdfs:` as usual, and `ex:` as the user's own namespace.
 
-```turtle
-ex:alpha-tone a sstim:StimulusSpecification ;
-    rdfs:label "Ten minutes of a 10 Hz amplitude-modulated tone"@en ;
-    sstim:stimulusRegime "determinate" ;
-    sstim:hasSignal ex:alpha-signal ;
-    sstim:hasStimulusChannel ex:audio-channel .
+A minimal Core description of ten minutes of a 10 Hz amplitude-modulated tone over headphones has four nodes, each with an English `rdfs:label`:
 
-ex:alpha-signal a sstim:StimulationSignal ;
-    rdfs:label "10 Hz modulation"@en ;
-    sstim:hzMin 10.0 ;
-    sstim:hzMax 10.0 .
+- the specification, a `sstim:StimulusSpecification` with `sstim:stimulusRegime` "determinate", `sstim:hasSignal` pointing to the signal, and `sstim:hasStimulusChannel` pointing to the channel;
+- the signal, a `sstim:StimulationSignal` with `sstim:hzMin` and `sstim:hzMax` both 10.0;
+- the channel, a `sstim-ex:StimulusChannel` with `sstim:channelDurationSeconds` 600.0 and `sstim:hasSignalRendering` pointing to the rendering;
+- the rendering, a `sstim:SignalRendering` with `sstim:rendersSignal` pointing to the signal and `sstim:renderingCarrierHz` 200.0.
 
-ex:audio-channel a sstim-ex:StimulusChannel ;
-    rdfs:label "Audio channel, headphones"@en ;
-    sstim:channelDurationSeconds 600.0 ;
-    sstim:hasSignalRendering ex:audio-rendering .
-
-ex:audio-rendering a sstim:SignalRendering ;
-    rdfs:label "10 Hz amplitude modulation of a 200 Hz tone"@en ;
-    sstim:rendersSignal ex:alpha-signal ;
-    sstim:renderingCarrierHz 200.0 .
-```
-
-The modulation rate belongs to the signal and the carrier to the rendering. In the example, `hzMin` and `hzMax` are both 10, and `renderingCarrierHz` is 200. Present the RDF as a draft. Give the profile and exact release to use for validation: Core at 0.21.0 for the template above, checked in a separate SSTIM client. Calibrated levels need Core Plus, and the profile comparison example in the same manual explains why.
+Write it as Turtle for the user, with decimal numbers as above. The modulation rate belongs to the signal and the carrier to the rendering. Present the RDF as a draft. Give the profile and exact release to use for validation: Core at 0.21.0 for this pattern, checked in a separate SSTIM client. Calibrated levels need Core Plus, and the profile comparison example in the same manual explains why.
 
 ## Suggesting a correction
 
