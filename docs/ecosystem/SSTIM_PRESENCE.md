@@ -106,6 +106,7 @@ correspondence are left out, and no person is named.
 | [DBpedia Databus](https://databus.dbpedia.org/knowledge-graph-catalog/sstim) and the [KG Catalog](https://kg-catalog.dbpedia.org/kg.html?id=sstim) | Seven versions, the latest of 2026-11-01 | 2026-12-12, Databus SPARQL | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [prefix.cc](http://prefix.cc/sstim) | Maps `sstim` to `https://w3id.org/sstim#`. Readable over plain HTTP; its HTTPS certificate has expired (§7) | 2026-12-12, `sstim.file.json` | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | DBpedia Archivo | Listed by the records; unreadable today (§7) | 2026-12-12 | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
+| [LOD Cloud](https://lod-cloud.net/dataset/sstim) | Dataset `sstim`, "Sensory Stimulation Ontology (SSTIM)", Life Sciences; submitted 2026-12-13 as [issue #151](https://github.com/lod-cloud/lod-cloud-site/issues/151), its [PR #152](https://github.com/lod-cloud/lod-cloud-site/pull/152) merged 2026-12-15 and the issue closed as completed 2026-12-18 | 2026-12-18, the dataset page answers 200 with that title (control `dbpedia` 200) | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3 |
 
 ### 2.2 Scholarly records
 
@@ -242,7 +243,6 @@ SSTIM is in [WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md).
 | mcprush.com | A claim to this repository's listing, filed 2026-10-13 | No decision recorded ([MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md)) |
 | EBI OLS4 | [ols4#1351](https://github.com/EBISPOT/ols4/pull/1351) | Closed 2026-09-17, over maintenance and community concerns |
 | LovPortal (LIRMM) | Registration | Closed to deposits by design: its maintainer answered [lovportal#3](https://github.com/lovportal/project-management/issues/3) on 2026-09-10 that the prototype takes none yet |
-| [LOD Cloud](https://github.com/lod-cloud/lod-cloud-site/issues/151) | Add SSTIM as dataset `sstim`, Life Sciences | Submitted 2026-12-13 through its GitHub issue form; its bot opened [PR #152](https://github.com/lod-cloud/lod-cloud-site/pull/152), whose `validate` check passed, for a maintainer's review ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3) |
 
 ---
 
@@ -270,7 +270,7 @@ request for a known entry succeeded.
 | Mastodon | The `#sstim` hashtag exists with no use in the last week |
 | Dev.to | 0 results from its API |
 | Bing and DuckDuckGo, `"w3id.org/sstim"` | Only the project's own pages |
-| LOD Cloud, AberOWL, Zazuko prefixes | Absent on 2026-09-05 and 2026-09-06 ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3). The LOD Cloud and Zazuko have since been asked (§5). AberOWL answered again on 2026-12-13, with 971 ontologies and not SSTIM (its `listOntologies` API) |
+| LOD Cloud, AberOWL, Zazuko prefixes | Absent on 2026-09-05 and 2026-09-06 ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3). The LOD Cloud has listed it since 2026-12-15 (§2.1); Zazuko has been asked (§5). AberOWL answered again on 2026-12-13, with 971 ontologies and not SSTIM (its `listOntologies` API) |
 | Europe PMC | 0 for `"w3id.org/sstim"`, `"SCR_029394"` and `"sensory stimulation vocabulary"`; `SSTIM` alone returns 30 unrelated papers |
 | arXiv | 0 for `SSTIM` and `"sensory stimulation vocabulary"` |
 | Crossref, OpenCitations | No work names SSTIM; no citation of the concept DOI |

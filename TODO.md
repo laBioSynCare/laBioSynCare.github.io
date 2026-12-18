@@ -2326,11 +2326,9 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       whether its two pages still link the legacy repository); BARTOC
       [#428](https://github.com/gbv/bartoc.org/issues/428), the publisher and
       the download, asked the same day (read the record's `publisher` and
-      `distributions` in its JSKOS API); the LOD Cloud, submitted the same day
-      as [lod-cloud-site#151](https://github.com/lod-cloud/lod-cloud-site/issues/151), whose bot opened pull
-      request [#152](https://github.com/lod-cloud/lod-cloud-site/pull/152) for a maintainer's
-      review (on merge, read `https://lod-cloud.net/dataset/sstim` and add it to
-      the listing's §2); Zazuko's prefix list,
+      `distributions` in its JSKOS API); (the LOD Cloud: done, PR #152 merged
+      2026-12-15, `https://lod-cloud.net/dataset/sstim` answers 200, in the
+      listing's §2.1); Zazuko's prefix list,
       [rdf-vocabularies#260](https://github.com/zazuko/rdf-vocabularies/pull/260),
       opened the same day (once a release carries it, read
       `https://prefix.zazuko.com/prefix/sstim:` and move the row to the
