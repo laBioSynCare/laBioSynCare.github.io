@@ -30,7 +30,7 @@ BioSynCare catalog and real participant records are not present.
 |---|---|
 | `programmes/` | The BioSynCare Ecosystem programme identity and its `dct:hasPart` membership ([ADR 0047](../../../docs/decisions/0047-programme-identity-path.md)). Kept out of `ecosystem/`, whose subdirectories are a reserved contract path for agent records |
 | `frameworks/` | BSC framework identity and the three techniques it originated (generic techniques it applies are incorporated from the vocabulary — [ADR 0033](../../../docs/decisions/0033-framework-scope-and-generic-technique-deduplication.md)) |
-| `implementations/` | Public identity records for BSC Lab, the BioSynCare application, and the Patch Studio component |
+| `implementations/` | Public identity records for BSC Lab, the BioSynCare application, the Patch Studio component, and the `music` Python library |
 | `protocols/` | One file per protocol: two narrow, non-clinical BSC Lab reference protocols, and nine published protocols encoded from their papers, which describe the method and assert no effect (ADR 0064) |
 | `presets/` | One file per public reference preset, one per catalog group |
 | `evidence/` | Scoped technique-level evidence assessments |
@@ -66,6 +66,7 @@ The BSC catalog is a typed relationship graph, not a containment tree:
 | `https://w3id.org/sstim/implementation/bsclab` | reference implementation, presented publicly as SSTIM Workbench | `sstim:implementsFramework` BSC |
 | `https://w3id.org/sstim/implementation/biosyncare` | commercial application implementation | `sstim:implementsFramework` BSC; distinct from any BioSynCare organization agent |
 | `https://w3id.org/sstim/implementation/bsclab/component/patch-studio` | BSC Lab software component | Part of BSC Lab and implements BSC |
+| `https://w3id.org/sstim/implementation/ttm-music` | software library | Names no framework (ADR 0073); identity only |
 | `https://w3id.org/sstim/patch-studio` | ontology module | Part of SSTIM and documents Patch Studio parameters; distinct from the running component |
 
 People and organizations connect to these resources through qualified ecosystem

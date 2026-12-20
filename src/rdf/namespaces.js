@@ -28,13 +28,14 @@ export const SSTIM_ECOSYSTEM_RECORD = ns('https://w3id.org/sstim/ecosystem-recor
 //                          projection, which is mutable and never committed.
 export const SSTIM_ECOSYSTEM = ns('https://w3id.org/sstim/ecosystem/')
 export const BIOSYNCARE_ECOSYSTEM_IRI = namedNode('https://w3id.org/sstim/ecosystem/biosyncare')
-// These three bare-root IRIs (no sub-path) each have a matching per-entity
+// These bare-root IRIs (no sub-path) each have a matching per-entity
 // browser redirect in the external w3id.org registry — sstim/.htaccess's
 // "BEGIN audited BSC catalog routes" block (local clone: ~/rep/w3id.org).
 // If one of these ever changes, that block needs a matching PR there too.
 export const BSC_FRAMEWORK_IRI = namedNode('https://w3id.org/sstim/framework/bsc')
 export const BIOSYNCARE_IRI = namedNode('https://w3id.org/sstim/implementation/biosyncare')
 export const BSCLAB_IRI = namedNode('https://w3id.org/sstim/implementation/bsclab')
+export const TTM_MUSIC_IRI = namedNode('https://w3id.org/sstim/implementation/ttm-music')
 export const ECOSYSTEM_AGENTS_GRAPH_IRI = namedNode('https://w3id.org/sstim/graph/ecosystem-agents')
 export const ECOSYSTEM_FIXTURE_GRAPH_IRI = namedNode('https://w3id.org/sstim/graph/ecosystem-fixture')
 // The named graph a proposal carried in a Graph Navigator link is parsed into

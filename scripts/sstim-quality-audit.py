@@ -101,6 +101,9 @@ CATALOG_PUBLIC_ROUTES = {
     "implementation/bsclab/component/patch-studio": (
         "https://w3c-cg.github.io/sstim/ontology/instances/implementations/implementations.ttl"
     ),
+    "implementation/ttm-music": (
+        "https://w3c-cg.github.io/sstim/ontology/instances/implementations/implementations.ttl"
+    ),
 }
 CATALOG_HTML_ROUTES = {
     "ecosystem/biosyncare": "https://w3c-cg.github.io/sstim/graph/#sstim-ecosystem:biosyncare",
@@ -113,6 +116,7 @@ CATALOG_HTML_ROUTES = {
     "implementation/bsclab/component/patch-studio": (
         "https://w3c-cg.github.io/sstim/implementation/bsclab/component/patch-studio/"
     ),
+    "implementation/ttm-music": "https://w3c-cg.github.io/sstim/implementation/ttm-music/",
 }
 # BSC framework technique identities (ADR 0033). The three BSC originated
 # resolve to the framework document that defines them; the four retired ones

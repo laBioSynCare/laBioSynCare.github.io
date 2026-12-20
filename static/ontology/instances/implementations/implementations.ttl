@@ -4,6 +4,7 @@
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix schema: <https://schema.org/> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 
 @prefix bsclab-protocol: <https://w3id.org/sstim/implementation/bsclab/protocol/> .
 
@@ -13,11 +14,12 @@
     dct:creator <https://orcid.org/0000-0002-9699-629X> ;
     dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
     dct:created "2026-06-17"^^xsd:date ;
-    dct:modified "2026-12-02"^^xsd:date ;
+    dct:modified "2026-12-19"^^xsd:date ;
     dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dct:hasPart <https://w3id.org/sstim/implementation/bsclab/component/patch-studio> ;
     schema:url <https://w3c-cg.github.io/sstim/> ;
     schema:operatingSystem "Web" ;
+    skos:editorialNote "Written by SSTIM's maintainer, whose project this is, before the owner review of ADR 0062 existed: no owner review is recorded, and his would be a self review, which checks accuracy but is not an independent check."@en ;
     sstim:implementsFramework <https://w3id.org/sstim/framework/bsc> ;
     sstim:implementsProtocol bsclab-protocol:auditory-observation-reference,
         bsclab-protocol:guided-breathing-observation-reference .
@@ -30,11 +32,12 @@
     dct:creator <https://orcid.org/0000-0002-9699-629X> ;
     dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
     dct:created "2026-07-17"^^xsd:date ;
-    dct:modified "2026-12-02"^^xsd:date ;
+    dct:modified "2026-12-19"^^xsd:date ;
     dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dct:isPartOf <https://w3id.org/sstim/implementation/bsclab> ;
     schema:url <https://w3c-cg.github.io/sstim/creator/> ;
     schema:operatingSystem "Web" ;
+    skos:editorialNote "Written by SSTIM's maintainer, whose project this is, before the owner review of ADR 0062 existed: no owner review is recorded, and his would be a self review, which checks accuracy but is not an independent check."@en ;
     sstim:implementsFramework <https://w3id.org/sstim/framework/bsc> ;
     rdfs:seeAlso <https://w3id.org/sstim/patch-studio>,
         <https://github.com/w3c-cg/sstim/blob/v0.18.0/docs/technical/PATCH_STUDIO.md> .
@@ -45,7 +48,7 @@
     dct:creator <https://orcid.org/0000-0002-9699-629X> ;
     dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
     dct:created "2026-06-17"^^xsd:date ;
-    dct:modified "2026-12-02"^^xsd:date ;
+    dct:modified "2026-12-19"^^xsd:date ;
     dct:source <https://biosyncare.com/llms-full.txt>,
         <https://play.google.com/store/apps/details?id=com.biosyncare.app>,
         <https://apps.apple.com/app/id6754856451> ;
@@ -53,4 +56,25 @@
     schema:sameAs <https://play.google.com/store/apps/details?id=com.biosyncare.app>,
         <https://apps.apple.com/app/id6754856451> ;
     schema:operatingSystem "Android", "iOS", "iPadOS", "Web" ;
+    skos:editorialNote "Written by SSTIM's maintainer, whose project this is, before the owner review of ADR 0062 existed: no owner review is recorded, and his would be a self review, which checks accuracy but is not an independent check."@en ;
     sstim:implementsFramework <https://w3id.org/sstim/framework/bsc> .
+
+<https://w3id.org/sstim/implementation/ttm-music>
+    a sstim:SensoryStimulationImplementation, prov:SoftwareAgent,
+        schema:SoftwareSourceCode ;
+    rdfs:label "music (Python library)"@en ;
+    dct:description "Open-source Python library for sound synthesis, based on MASS (Music and Audio in Sample Sequences). It renders auditory stimulation patterns and reads and writes SSTIM stimulus and session descriptions. Maintained by Renato Fabbri, who also maintains SSTIM, and developed within the Æterni Anima group; BioSynCare supports its development."@en ;
+    dct:creator <https://orcid.org/0000-0002-9699-629X> ;
+    dct:contributor <https://w3id.org/sstim/organization/aeterni-anima> ;
+    dct:created "2026-12-19"^^xsd:date ;
+    dct:modified "2026-12-19"^^xsd:date ;
+    dct:license <https://spdx.org/licenses/MIT> ;
+    dct:source <https://pypi.org/project/music/>,
+        <https://github.com/ttm/music>,
+        <https://ttm.github.io/music/sstim.html>,
+        <https://doi.org/10.5281/zenodo.22151793> ;
+    schema:url <https://ttm.github.io/music/> ;
+    schema:codeRepository <https://github.com/ttm/music> ;
+    schema:programmingLanguage "Python" ;
+    schema:sameAs <https://pypi.org/project/music/> ;
+    skos:editorialNote "Drafted by SSTIM's maintainer, who also maintains this library, and reviewed by him as its owner: a self review under ADR 0062, which checks accuracy but is not an independent check."@en .

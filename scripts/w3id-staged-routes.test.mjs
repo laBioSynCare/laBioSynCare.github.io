@@ -75,11 +75,13 @@ test('every production target belongs to an explicit reviewed category', () => {
   // each gained an explicit Turtle and a JSON-LD rule, all ontology targets.
   // 2026-12-17: six graph rules became application rules, the three
   // implementation records' browser targets moving to their profile pages.
+  // +2 on 2026-12-19 for the music library's implementation record: its
+  // browser rule and its fallback, both to its profile page.
   expect(ruleCounts(productionRules)).toEqual({
-    total: 122,
+    total: 124,
     ontology: 73,
     graph: 30,
-    application: 16,
+    application: 18,
     external: 2,
     pinnedOntology: 1,
     statusOnly: 0,

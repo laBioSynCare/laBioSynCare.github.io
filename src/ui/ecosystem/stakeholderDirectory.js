@@ -18,7 +18,7 @@
 // exists. Only such an entry links to a product profile (ADR 0075), so the
 // extra detail it shows follows a published record, never a preference.
 
-import { BIOSYNCARE_IRI } from '../../rdf/namespaces.js'
+import { BIOSYNCARE_IRI, TTM_MUSIC_IRI } from '../../rdf/namespaces.js'
 
 export const DIRECTORY_REVIEWED = '2026-10-08'
 
@@ -974,6 +974,7 @@ export const STAKEHOLDERS = [
     era: 'active',
     // Added 2026-12-02, when this page was fetched and checked.
     url: 'https://ttm.github.io/music/sstim.html',
+    implementation: TTM_MUSIC_IRI.value,
     summary: 'Open-source Python sound-synthesis library, developed by Renato Fabbri and contributors, that renders auditory stimulation patterns and reads and writes SSTIM stimulus descriptions. Fabbri also maintains SSTIM.',
   },
   {

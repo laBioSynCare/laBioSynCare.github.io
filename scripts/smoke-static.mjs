@@ -69,6 +69,9 @@ async function main() {
       ['/ecosystem/integration/', 'Make a sensory technology easier to find'],
       ['/implementation/', 'Product records'],
       ['/implementation/biosyncare/', 'BioSynCare'],
+      // The first record that names no framework (ADR 0073): its page must
+      // render from identity alone.
+      ['/implementation/ttm-music/', 'music (Python library)'],
       // What https://w3id.org/sstim answers a browser (ADR 0055). It is a
       // published persistent-identifier target, so a build that stopped emitting
       // it would break the namespace IRI itself, not merely a menu entry.

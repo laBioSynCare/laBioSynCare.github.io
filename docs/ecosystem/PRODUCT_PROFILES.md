@@ -28,7 +28,8 @@ and it keeps the two apart on every surface.
 1. **The product has a committed record.** That follows the
    [implementation publication procedure](IMPLEMENTATION_PUBLICATION.md),
    including its batch rule: until an independently owned record is
-   published, no further record affiliated with SSTIM's maintainer is.
+   published, no further record affiliated with SSTIM's maintainer is (the
+   procedure records one exception, `music`, on 2026-12-19).
    Without a record, a product stays a directory entry.
 2. **Link the directory entry** by setting its `implementation` to the
    record's IRI. The test in `stakeholderDirectory.test.js` refuses an IRI

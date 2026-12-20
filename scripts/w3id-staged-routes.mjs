@@ -96,12 +96,16 @@ export const PINNED_ROOT_ONTOLOGY = 'https://labiosyncare.github.io/ontology/'
 // 2026-12-17, implementation records open their profile pages (ADR 0075): the
 // three records' six browser rules leave the graph for /implementation/{id}/.
 // Graph 36 -> 30, application 10 -> 16.
+//
+// 2026-12-19, the music library's implementation record: its browser rule and
+// fallback open its profile page, and its RDF joins the catalog's shared
+// implementations document. Total 122 -> 124, application 16 -> 18.
 export const EXPECTED_RULE_COUNTS = Object.freeze({
-  total: 122,
+  total: 124,
   ontology: 73,
   pinnedOntology: 1,
   graph: 30,
-  application: 16,
+  application: 18,
   external: 2,
   statusOnly: 0,
 })
@@ -131,7 +135,7 @@ const fallbackFamilies = [
   // Implementation records open their profile page (ADR 0075), not the graph.
   ['implementation', [
     'implementation/bsclab', 'implementation/biosyncare',
-    'implementation/bsclab/component/patch-studio',
+    'implementation/bsclab/component/patch-studio', 'implementation/ttm-music',
   ].map(path => [path, `${app}${path}/`])],
   ['record', [
     ['preset', 'heal-theta-breathing-seed'],

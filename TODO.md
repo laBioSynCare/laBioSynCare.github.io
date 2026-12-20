@@ -2072,15 +2072,15 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       a time with technique targets and specific roles. Next candidates come
       from the [stakeholder directory](https://w3c-cg.github.io/sstim/ecosystem/directory/).*
 
-- [ ] Publish the first independently owned implementation records, with
-      `music` in the same batch `P2`
+- [ ] Publish the first independently owned implementation records `P2`
       *Procedure and register: `docs/ecosystem/IMPLEMENTATION_PUBLICATION.md`.
       Draft an identity record for a product of an independently owned
       organization already in the live graph (the first ecosystem batch above
       is the obvious source) and ask the company to review it; publish once one
-      has. The `music` record is drafted, held outside the repository
-      until its batch, and still needs Renato's self review of its exact text.
-      One w3id.org pull request per batch. Once independent implementations
+      has. `music` was published alone on 2026-12-19, at its owner's
+      instruction, as an exception the procedure records; every further
+      affiliated record waits for this batch. One w3id.org pull request per
+      batch; `implementation/ttm-music` needs its own upstream rule until then. Once independent implementations
       are published, give the first one a product profile (ADR 0075,
       `docs/ecosystem/PRODUCT_PROFILES.md`) and consider featuring it on
       `/ecosystem/showcase/` in BioSynCare's place, so the worked example is

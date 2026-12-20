@@ -70,6 +70,13 @@ reader would be right to discount it.
 Batches also have a practical reason: one upstream w3id pull request per batch
 rather than per product.
 
+**One exception, 2026-12-19.** The `music` library's owner, who is SSTIM's
+maintainer, had its record published alone, ahead of any independently owned
+record. It is recorded as an exception, not as a change of the rule: every
+further affiliated record still waits for a batch with an independently owned
+one, and until then the catalog's four records are all his projects, which
+the directory and every record's editorial note say.
+
 ## Register
 
 | Implementation | Owner | Owner review | Relationship to SSTIM's maintainer | State |
@@ -77,10 +84,11 @@ rather than per product.
 | BSC Lab | Æterni Anima | None recorded: a founding record, written by the maintainer before this procedure | His project | Published |
 | Patch Studio | Æterni Anima | None recorded: a founding record, as above | Component of BSC Lab | Published |
 | BioSynCare | Æterni Anima | None recorded: a founding record, as above | His product | Published |
-| music (Python library) | Renato Fabbri | Self review, pending: the owner also maintains SSTIM and drafted the record | He maintains it; BioSynCare supports its development | Drafted 2026-12-03, held for the first batch with an independently owned implementation |
+| music (Python library) | Renato Fabbri | Self review, 2026-12-19: the owner, who also maintains SSTIM and is the curator, reviewed the exact text before it was committed | He maintains it; it is developed within Æterni Anima, and BioSynCare supports its development | Drafted 2026-12-03; published 2026-12-19, alone, as the exception above |
 
-The three founding records receive the same self-review `skos:editorialNote`
-in that first batch, so that every record states its review the same way.
+Since 2026-12-19 every record states its review in a `skos:editorialNote`:
+the three founding records that no owner review is recorded, and `music` its
+self review.
 
 Since 2026-12-16 every record has a profile page at
 `/implementation/{id}/`, and BioSynCare, until then missing from step 1, is

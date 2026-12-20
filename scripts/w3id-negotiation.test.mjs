@@ -298,7 +298,7 @@ test('an entity IRI deep-links to that entity, never to the entrance', () => {
   // Implementation records are the exception: each opens its own profile
   // page, which mirrors the IRI's path (ADR 0075). Still that entity's page.
   for (const path of ['implementation/bsclab', 'implementation/biosyncare',
-    'implementation/bsclab/component/patch-studio']) {
+    'implementation/bsclab/component/patch-studio', 'implementation/ttm-music']) {
     expect(go(path, BROWSER).doc).toBe(`${APP}${path}/`)
   }
 
@@ -512,6 +512,7 @@ test('records and the catalog negotiate JSON-LD, after an explicit Turtle reques
     ['implementation/bsclab', 'instances/implementations/implementations'],
     ['implementation/biosyncare', 'instances/implementations/implementations'],
     ['implementation/bsclab/component/patch-studio', 'instances/implementations/implementations'],
+    ['implementation/ttm-music', 'instances/implementations/implementations'],
     ['implementation/bsclab/preset/heal-theta-breathing-seed', 'instances/presets/heal-theta-breathing-seed'],
     ['implementation/bsclab/protocol/chan-2022-40hz-audiovisual-daily-home-use',
       'instances/protocols/chan-2022-40hz-audiovisual-daily-home-use'],
