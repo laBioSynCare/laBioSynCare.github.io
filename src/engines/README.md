@@ -151,14 +151,12 @@ divergence rather than failing. Settle it and delete the entry from
 
 ### Stopping a voice
 
-`stopVoice(handle, t)` should fade the voice out over 50 ms, starting at `t`; the
-three sounding engines share `audio/voiceRelease.js` for it. In Chrome it does
-not at present: the fade starts at the end of the attack, so a voice that has
-played for a second is cut to 5% of its level at the stop, with a click. The
-correction is the first task under "Documentation review of 2026-12-22" in
-[`TODO.md`](../../TODO.md). In a new engine, fade with `setTargetAtTime`, which
-starts at the stop itself, and let the audio clock, not a timer, decide when the
-voice can be removed.
+`stopVoice(handle, t)` fades the voice out from `t`: half its level after 5 ms, a
+thousandth after 50 ms. The three sounding engines share `audio/voiceRelease.js`
+for it. A new engine should use it too, or keep its two rules: fade with
+`setTargetAtTime`, which starts at the stop itself (a linear ramp starts at the
+previous automation event, and cuts the voice), and let the audio clock, not a
+timer, decide when the voice can be removed.
 
 ### `NullAudioEngine` (`silent`)
 

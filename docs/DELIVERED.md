@@ -359,6 +359,18 @@ what a working task list cannot.
       WASM oscillator variant. Recorded in
       [`AUDIO_ENGINE_ARCHITECTURE.md`](../docs/technical/AUDIO_ENGINE_ARCHITECTURE.md).
 
+### Sound, 2026-12-23
+- [x] **A voice fades again when it stops** `P2`
+      *Since 2026-08-10 (`42f5d785`) the release was a linear ramp after
+      `cancelAndHoldAtTime`. Such a ramp starts at the previous event, here the
+      end of the attack, so a voice that had played for a second dropped to 5% at
+      once: a click, in every engine, and neither the unit test nor
+      `make audio-verify` looked at the level. The fade now starts at the stop
+      (`setTargetAtTime`), a stopped voice is removed by the audio clock, and the
+      sound check asserts the level before each step and a stop at the current
+      time. Chrome 159: 101 of 101 assertions pass, where the old engines fail
+      12.*
+
 ### UI — Patch Studio (`src/ui/creator/`)
 - [x] ~~`PresetCreator.svelte` — add/remove control/audio/visual/haptic
       tracks, per-param knobs, modulation links, tempo sync, live engine

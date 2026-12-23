@@ -99,7 +99,8 @@ async function runBrowser(key) {
   def.prepareProfile?.(profile)
   const done = new Promise((res, rej) => {
     resolveResult = res
-    setTimeout(() => rej(new Error(`${def.label} produced no results within 300s`)), 300_000)
+    // The captures alone take three minutes, and a slow audio start adds more.
+    setTimeout(() => rej(new Error(`${def.label} produced no results within 600s`)), 600_000)
   })
   const proc = spawn(bin, def.args(url, profile), { stdio: 'ignore' })
   try { return await done } finally {
@@ -181,7 +182,9 @@ for (const [key, res] of collected) {
   console.log('\n-- tremolo (4 Hz, depth 0.6, exp) --')
   table(c.tremolo, ['engine', 'depthRatio', 'rateHz'])
   console.log('\n-- continuity: step size at start / gain change / stop, relative to steady state --')
-  table(c.continuity, ['engine', 'preStartRms', 'steadyStep', 'startRatio', 'changeRatio', 'stopRatio', 'tailRms'])
+  table(c.continuity, ['engine', 'preStartRms', 'steadyStep', 'startRatio', 'changeRatio', 'stopRatio', 'tailRms', 'heldLevel', 'levelBeforeStop'])
+  console.log('\n-- release: level after a stop at the current time, relative to just before --')
+  table(c.release, ['engine', 'stoppedAfter', 'at5ms', 'at20ms', 'at60ms', 'stepRatio'])
 
   console.log('\n-- assertions --')
   for (const r of c.purity ?? []) {
@@ -256,6 +259,15 @@ for (const [key, res] of collected) {
     check(`${r.engine} no click on gain change`, r.changeRatio < 3, `${r.changeRatio}x steady step`)
     check(`${r.engine} no click at release`, r.stopRatio < 3, `${r.stopRatio}x steady step`)
     check(`${r.engine} release reaches silence`, r.tailRms < 0.001, `tail rms ${r.tailRms}`)
+    check(`${r.engine} holds its level until the gain change`, Math.abs(r.heldLevel - 1) < 0.05,
+      `${r.heldLevel} of its early level`)
+    check(`${r.engine} holds its level until the stop`, Math.abs(r.levelBeforeStop - 0.3) < 0.03,
+      `${r.levelBeforeStop} of its early level, expected 0.3`)
+  }
+  for (const r of c.release ?? []) {
+    check(`${r.engine} fades when stopped`, r.at5ms > 0.2, `${r.at5ms} of its level after 5 ms`)
+    check(`${r.engine} no click when stopped`, r.stepRatio < 3, `${r.stepRatio}x steady step`)
+    check(`${r.engine} silent 60 ms after the stop`, r.at60ms < 0.01, `${r.at60ms} of its level`)
   }
   for (const r of c.glide ?? []) {
     check(`${r.engine} glide deficit matches prediction`,

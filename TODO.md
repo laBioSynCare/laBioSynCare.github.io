@@ -372,27 +372,14 @@ care, one at a time.
 A review of the documentation against the code, the live services and the
 registries, on 2026-12-22 and 2026-12-23. What was wrong was corrected in place,
 including the lines the review above had listed. What a text edit could not
-settle is below, none of it started. Two items come first: a fault that listeners
-hear, and a decision to take before any trademark is filed.
+settle is below. The decision about trademarks comes before anything is filed.
 
-- [ ] **Make a voice fade again when it stops** `P2`
-      *In Chrome, a stop cuts the sound where it should fade it over 50 ms.
-      After one second of playing the level drops to 5% at once, after a minute
-      to 0.1%, and the jump, 33 times the tone's normal step, is a click. The
-      code is shared by the three sounding engines, so it affects every stop in
-      the Patch Studio and the Sensory Field, and every change that rebuilds a
-      voice. Since 2026-08-10 (`42f5d785`) the fade is a linear ramp after
-      `cancelAndHoldAtTime`, and by the Web Audio specification such a ramp
-      starts at the previous event, here the end of the attack. The unit test
-      checks which function is called, and `make audio-verify` compared steps but
-      never the level, so both passed. Next step: apply
-      `~/sstim-drafts/2026-12-23-voice-release/release.patch`, which starts the
-      fade at the stop, lets the audio clock decide when a voice is removed, and
-      gives both checks the assertions they lacked; then listen in Safari, which
-      has the same function and was not measured. Instrument:
-      `release-probe.mjs` in that folder, three seconds, fails at `16ac6b6` and
-      passes with the patch. Ours, once Renato agrees: every patch will sound
-      different when it stops.*
+- [ ] **Listen to a stop in Safari** `P2`
+      *Since 2026-08-10 a stop had cut the sound with a click instead of fading
+      it over 50 ms; corrected on 2026-12-23 and measured in Chrome 159. Safari
+      has the same Web Audio function and no headless mode, so it was not
+      measured. Next step: play a `Carrier` in the Patch Studio in Safari, stop
+      it, and listen for a click. Instrument: by ear. Renato, one minute.*
 
 - [?] **Settle the trademark plan before filing anything** `P1`
       *Two documents disagree. `docs/ecosystem/IP_STRATEGY.md` says "Sensory
@@ -461,16 +448,12 @@ hear, and a decision to take before any trademark is filed.
       *`make audio-verify`, `make migrate-test` and `make session-conformance`
       are in no workflow; of the browser checks, only the Studio's is
       (`pages.yml`). The first is the only check that renders sound and measures
-      it. By hand on 2026-12-23, the other two passed in under five seconds each;
-      the first failed 3 of its 87 assertions, two of them through a fault of its
-      own, which the patch in the first task corrects. Next step: after that
-      task, let `scripts/migration-two-origin.mjs` and
-      `scripts/session-conformance.mjs` find Chrome through
-      `scripts/chrome-session.mjs` instead of a macOS path, then run all three in
-      a scheduled workflow, apart from the push gate. Propose with it a line for
-      `CLAUDE.md` §10: run `make audio-verify` after changing an audio engine or
-      a worklet. Instrument: a scheduled run passes, and fails when a worklet is
-      broken on purpose. Ours; Renato accepts the `CLAUDE.md` line.*
+      it. All three passed by hand on 2026-12-23. Next step: let
+      `scripts/migration-two-origin.mjs` and `scripts/session-conformance.mjs`
+      find Chrome through `scripts/chrome-session.mjs` instead of a macOS path,
+      then run all three in a scheduled workflow, apart from the push gate.
+      Instrument: a scheduled run passes, and fails when a worklet is broken on
+      purpose. Ours.*
 
 - [ ] **Run the two newer example tests in a gate** `P2`
       *`examples/tools/psychopy-tone-log/test_convert.py` and

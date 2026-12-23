@@ -140,10 +140,7 @@ their own, in seconds, while you work on a preset or a session.
 - Tests: a new audio engine must be registered in
   `src/engines/audio/audioEngines.js` with its required capability flags, and
   must pass `make audio-verify`, which renders every engine in a real browser
-  and measures what comes out. Two `glide` assertions about the existing engines
-  fail on current Chrome, for a reason
-  [its guide](scripts/audio-verify/README.md#what-it-does-not-hear-yet) explains.
-  A suite that checks each engine implements the
+  and measures what comes out. A suite that checks each engine implements the
   whole interface is planned; do not block on it
 - PixiJS is planned and not installed. When it arrives, use the v8 API only —
   `app.canvas`, `graphics.circle()`, async `app.init()`

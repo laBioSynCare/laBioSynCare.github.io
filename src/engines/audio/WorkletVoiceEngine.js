@@ -1,6 +1,6 @@
 import { IAudioEngine } from './IAudioEngine.js'
 import { loadSample, sampleUrl } from './sampleLoader.js'
-import { holdThenRelease, teardownDelayMs } from './voiceRelease.js'
+import { afterRelease, holdThenRelease } from './voiceRelease.js'
 import { applicationAsset } from '../../config/applicationUrls.js'
 
 const PARAM_RAMP = 0.02
@@ -184,12 +184,12 @@ export class WorkletVoiceEngine extends IAudioEngine {
     const tEnd = t + releaseSeconds
     holdThenRelease(handle._outGain.gain, t, tEnd)
     handle.isActive = false
-    setTimeout(() => {
+    afterRelease(this._ctx, tEnd, () => {
       try { handle._node.disconnect() } catch (_) {}
       try { handle._outGain.disconnect() } catch (_) {}
       try { handle._node.port.close?.() } catch (_) {}
       this._voices.delete(handle.id)
-    }, teardownDelayMs(this._ctx, tEnd))
+    })
   }
 
   setVoiceParameter(handle, paramName, value, atTime, curve = 'step') {

@@ -30,6 +30,8 @@ class Rec extends AudioWorkletProcessor {
     if(this._sent) return true;
     if(this._first<0){ this._first=currentFrame; this.port.postMessage({type:'start',frame:currentFrame}); }
     const I=inputs[0]; const L=I&&I[0]?I[0]:null; const R=I&&I[1]?I[1]:L;
+    // By frame number, not by count: Chrome skips quanta after the first one.
+    this._i=currentFrame-this._first;
     for(let k=0;k<128&&this._i<this._n;k++,this._i++){
       this._L[this._i]=L?L[k]:0; this._R[this._i]=R?R[k]:0; }
     if(this._i>=this._n){ this._sent=true;
@@ -482,6 +484,11 @@ await guard('continuity', async () => {
     const atChange = maxStep(cap.L, cap.at(cap.t0 + 0.88), cap.at(cap.t0 + 0.96))
     const atStop = maxStep(cap.L, cap.at(cap.t0 + 1.48), cap.at(cap.t0 + 1.62))
     const tail = levels(cap.L, cap.at(cap.t0 + 1.7), cap.at(cap.t0 + 1.9))
+    // A step can only be judged against a tone that is still there, and still at
+    // its level: a voice cut early puts its own click into the reference.
+    const early = levels(cap.L, cap.at(cap.t0 + 0.2), cap.at(cap.t0 + 0.3)).rms
+    const held = levels(cap.L, cap.at(cap.t0 + 0.78), cap.at(cap.t0 + 0.88)).rms
+    const beforeStop = levels(cap.L, cap.at(cap.t0 + 1.38), cap.at(cap.t0 + 1.48)).rms
     // Nothing may sound before the scheduled start. An AudioWorkletNode renders
     // from construction, so this is the direct guard on that.
     const pre = levels(cap.L, cap.at(cap.t0 - 0.15), cap.at(cap.t0 - 0.01))
@@ -489,7 +496,36 @@ await guard('continuity', async () => {
       startRatio: +(atStart / steady).toFixed(2),
       changeRatio: +(atChange / steady).toFixed(2),
       stopRatio: +(atStop / steady).toFixed(2),
+      heldLevel: +(held / early).toFixed(3), levelBeforeStop: +(beforeStop / early).toFixed(3),
       tailRms: +tail.rms.toFixed(6) })
+  }
+  return rows
+})
+
+// The stop the application asks for: at the current time, some seconds into the
+// voice. Peaks in 5 ms windows, relative to the level just before.
+await guard('release', async () => {
+  const rows = []
+  for (const id of SOUNDING) {
+    let stopAt = null
+    const cap = await run(id, 2.4, (ctx, engine, t0) => {
+      const handle = engine.scheduleVoice({ type: 'Carrier',
+        params: { gain: 0.5, frequency: 220, pan: 0 } }, t0)
+      const poll = setInterval(() => {
+        if (ctx.currentTime < t0 + 1.5) return
+        clearInterval(poll)
+        stopAt = ctx.currentTime
+        engine.stopVoice(handle, stopAt)
+      }, 2)
+      return []   // already stopped inside the case
+    })
+    const peak = (from) => levels(cap.L, cap.at(stopAt + from), cap.at(stopAt + from + 0.005)).peak
+    const before = levels(cap.L, cap.at(stopAt - 0.3), cap.at(stopAt - 0.1)).peak
+    const steady = maxStep(cap.L, cap.at(stopAt - 0.3), cap.at(stopAt - 0.1))
+    rows.push({ engine: id, stoppedAfter: +(stopAt - cap.t0).toFixed(3),
+      at5ms: +(peak(0.005) / before).toFixed(3), at20ms: +(peak(0.02) / before).toFixed(3),
+      at60ms: +(peak(0.06) / before).toFixed(4),
+      stepRatio: +(maxStep(cap.L, cap.at(stopAt - 0.002), cap.at(stopAt + 0.07)) / steady).toFixed(2) })
   }
   return rows
 })

@@ -50,7 +50,8 @@ confined to this harness.
 | `noiseColour` | Spectral slope of white / pink / brown noise against the expected 0 / −3 / −6 dB per octave |
 | `drone` | Level of the detuned stack, compared across engines |
 | `tremolo` | Modulation depth ratio and rate |
-| `continuity` | Silence before the scheduled start, and step size at start, at a mid-voice gain change, and through the release ramp |
+| `continuity` | Silence before the scheduled start, and step size at start, at a mid-voice gain change, and through the release ramp, with the level before each |
+| `release` | Level and step size after a stop at the current time, which is how the application stops a voice |
 
 Parity assertions compare every engine against the others on the same measure,
 because Settings presents them as interchangeable.
@@ -138,23 +139,20 @@ Adding the cases above immediately produced three, all now fixed except the last
 The first two are exactly the class of defect a spectrum cannot show and a unit
 test cannot reach.
 
-## What it does not hear yet
+## What it missed until 2026-12-23
 
-Found on 2026-12-23 with Chrome 159, and open until the first task under
-"Documentation review of 2026-12-22" in [`TODO.md`](../../TODO.md) is done:
-
-- **The release.** `continuity` compares steps and never looks at the level, so
-  it passes although, in Chrome, a stop cuts the voice where it should fade it
-  over 50 ms: after one second of playing the level drops to 5% at once.
-- **A voice that ends early.** The engines remove a stopped voice on a
-  wall-clock timer. When the audio clock starts late, a stop planned ahead is cut
-  before its time. If the cut falls in the stretch the other steps are compared
-  with, every step looks small beside it and the case passes. A ratio of 0
-  gives it away: nothing was sounding there.
+- **The release.** `continuity` compared steps and never looked at the level, so
+  it passed although every stop cut the voice: after one second of playing the
+  level dropped to 5% at once. It now asserts the level before each step, and
+  `release` measures the stop the application asks for.
+- **A voice that ended early.** Teardown waited on a wall-clock timer, so a stop
+  planned ahead was cut before its time when the audio clock started late. The cut
+  could fall in the stretch the other steps are compared with, and the case
+  passed. The engines now ask the audio clock.
 - **The blocks Chrome skips.** Chrome skips two blocks after the first one, and
-  the recorder counts the blocks it receives instead of reading their frame
-  numbers. Both `glide` assertions therefore fail on Chrome 157 and 159,
-  although the engines are right.
+  the recorder counted blocks instead of reading their frame numbers. Both
+  `glide` assertions failed on Chrome 157 and 159, although the engines were
+  right.
 
 ## Known limits
 

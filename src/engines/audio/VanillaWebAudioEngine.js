@@ -1,6 +1,6 @@
 import { IAudioEngine } from './IAudioEngine.js'
 import { loadSample, sampleUrl } from './sampleLoader.js'
-import { holdThenRelease, teardownDelayMs } from './voiceRelease.js'
+import { afterRelease, holdThenRelease } from './voiceRelease.js'
 
 const DEFAULT_RELEASE = 0.05
 const PARAM_RAMP = 0.02
@@ -209,12 +209,12 @@ export class VanillaWebAudioEngine extends IAudioEngine {
       try { node.stop(tEnd + 0.01) } catch (_) {}
     }
     handle.isActive = false
-    setTimeout(() => {
+    afterRelease(this._ctx, tEnd, () => {
       for (const node of v.sources) { try { node.disconnect() } catch (_) {} }
       for (const node of (v._extraNodes || [])) { try { node.disconnect() } catch (_) {} }
       try { v.outGain.disconnect() } catch (_) {}
       this._voices.delete(handle.id)
-    }, teardownDelayMs(this._ctx, tEnd))
+    })
   }
 
   setVoiceParameter(handle, paramName, value, atTime, curve = 'step') {
