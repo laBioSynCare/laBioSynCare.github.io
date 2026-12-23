@@ -42,7 +42,8 @@ documented domain relevance. Its executable reference environment is **SSTIM
 Workbench** (formerly presented publicly as BSC Lab), with two integrated layers:
 
 1. **Stimulation layer** — a precision multi-engine audiovisual stimulation application
-   (Web Audio API, PixiJS, haptics) that delivers sensory entrainment sessions
+   (Web Audio API, CSS and DOM visuals; PixiJS and haptic output are planned, §2)
+   that delivers sensory entrainment sessions
    via configurable preset parameter sets.
 
 2. **Knowledge layer** — an RDF knowledge graph browser, annotator, and SPARQL
@@ -827,7 +828,7 @@ server configured. Check every generated Svelte component for `export let` or `$
 **PixiJS v8 breaking changes from v7.** PixiJS v8 is a full rewrite. v7 examples
 and tutorials produce broken code in v8. The import path changed; the renderer init
 changed; `PIXI.Application` async init changed. Always verify against v8
-documentation at `pixijs.com/8.x/`.
+documentation at `pixijs.com/8.x/guides`.
 
 **SharedArrayBuffer requires COOP/COEP headers.** WASM audio with threading and
 ring buffers requires `Cross-Origin-Opener-Policy: same-origin` and
@@ -916,6 +917,10 @@ trips, the w3id route contract, `make truth-audit`, and `make release-dryrun`.
 
 For application changes, `make test` (Vitest, beside the source) and `make check`
 (SvelteKit sync + svelte-check).
+
+After changing an audio engine or a worklet, also run `make audio-verify`. It is
+the only check that renders sound and measures it, no CI workflow runs it, and it
+takes three to five minutes.
 
 `make preset-contract` is the preset gate and it exists: it holds
 `static/schemas/preset.schema.json`, `sstim-shapes.ttl` and the ranges in
