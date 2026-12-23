@@ -1685,6 +1685,22 @@ Turtle files are listed in section 1. After they exist:
       module still needs its `void:subset` and distribution written by hand, and
       the audit catches its absence rather than the manifest supplying it.*
 
+- [ ] **Let a record name the SSTIM release it follows** `P2`
+      *Measured 2026-12-22: `sstim validate` fails a valid record that states
+      `dct:conformsTo <https://w3id.org/sstim/0.21.0>`, listing that address as
+      "not in this profile". Profile addresses such as
+      `https://w3id.org/sstim/profile/core` fail the same way; the bare
+      `https://w3id.org/sstim` passes. Both clients do it
+      (`packages/sstim/src/sstim/_validate.py`,
+      `packages/sstim-js/src/validate.js`), because they accept an address
+      under `w3id.org/sstim` only when the profile's modules describe it.*
+
+      *Next step: in both clients, also accept the release, profile and file
+      addresses named by the manifest being checked. Instrument: one new test
+      per client, in which a record naming its release and its profile passes
+      and a misspelt term still fails. Adopters get it with each package's next
+      release. Ours.*
+
 - [~] `robot --strict` cannot load the closure — **diagnosed; upstream OWL API
       bug, not an SSTIM defect** `P3`
       *Investigated 2026-08-18 with a direct OWL API probe
@@ -1860,6 +1876,20 @@ Turtle files are listed in section 1. After they exist:
       remove an entailment 0.21.0 data has; ADR 0033 chose an additive property
       in the same position. Decide between an additive property and a widened
       range, and whether the class needs a neutral superclass.*
+- [?] Decide whether a duration can say how it is known, and whether a stimulus
+      can last until the response `P2`
+      *Found 2026-12-22 while describing four visual durations from published
+      studies. `sstim:valueBasis` (specified, measured, reported, modelled) is
+      defined for `sstim:StimulusMagnitude` only, so a
+      `sstim:channelDurationSeconds` cannot say which one applies; put on the
+      channel anyway, it passes Full 0.21.0 validation unnoticed. And no value
+      of `sstim:stimulusRegime` clearly fits a display that stays until the
+      participant responds.*
+
+      *Next step: none until an outside lab needs one of them, then an ADR,
+      since both touch protected files (`CLAUDE.md` §3.4). The NCOR example
+      (§7) also has to keep specified, delivered and measured apart, so check
+      there first. Renato decides.*
 - [ ] Record recognized **named methods / schools** (Snoezelen / MSE, Tomatis,
       Bérard AIT, Ayres Sensory Integration, vibroacoustic therapy, sound baths,
       …) as a neutral, evidence-scoped catalogue `P2`
@@ -2461,6 +2491,23 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       visual-only session, the 60 s planned minimum, no timing authority for a
       monotonic clock that timed audio, two modality schemes with no stated
       relation, and the mandatory preset.*
+
+- [?] **Decide whether to publish the CEDAR link example** `P2`
+      *Written and tested 2026-12-22, not in this repository: a record linked
+      from CEDAR's metadata form for human neuroscience data, which has a link
+      field but none for how long a stimulus was shown. The decision memo, the
+      patch and its tests are in
+      `~/sstim-drafts/2026-12-22-fair-workflows-review/`. The patch adds a
+      folder under `examples/tools/` and changes no dependency, ontology file
+      or Workbench code.*
+
+      *Settle one thing first: the example copies field names from CEDAR's
+      template, whose DOI record states no licence (`10.60745/k2wv-x835`,
+      `rightsList` empty at DataCite, 2026-12-22). Next step: Renato asks the
+      template's creators, named in that record, which licence applies. If it
+      allows reuse and the example is wanted, apply `cedar-link.patch` and add
+      its 18 tests to `make sstim-package`, which already tests the PsychoPy
+      and LSL examples; that part is ours. If not, mark this `[–]`.*
 
 - [ ] **MCP and package distribution: the open items** `P2`
       *State in [`MCP_DISTRIBUTION.md`](docs/ecosystem/MCP_DISTRIBUTION.md),
