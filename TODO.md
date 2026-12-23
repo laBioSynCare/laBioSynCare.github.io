@@ -74,6 +74,10 @@ stated in one of them is not restated in another.
 
 ## Current Focus (update when focus shifts)
 
+**Set 2026-12-20.** Work through the [review of 2026-12-20](#review-of-2026-12-20)
+first, its urgent items in order. The sequence below, set 2026-09-20, still
+stands; the review's outreach item points back at it.
+
 Phase 0 is complete; the repository is in Phase 1 with substantial Phase-2 work
 already shipped. Release facts are derived from
 [`void.ttl`](static/ontology/void.ttl) and
@@ -156,6 +160,219 @@ and independent per-eye flicker remain future work.
 
 **Still Phase 2, not to be built during Phase 1:** the `core/` orchestration
 layer and the GPU visual/haptic engines. Phase 3 infrastructure likewise waits.
+
+---
+
+## Review of 2026-12-20
+
+A whole-repository review on 2026-12-20, at `8abb8d0`. What it ran passed:
+`npm test` (1,372 Vitest tests), `make check` (no errors, no warnings),
+`make validate` (recorded in `.validation.log`), the hosted adapter's 28
+checks, and every CI workflow for that commit on both repositories, whose
+`main` matched the local one. Not run: `make migrate-test`,
+`make session-conformance` and the browser checks. The invariants of `CLAUDE.md` §3 held where they were checked: no Svelte 4
+syntax, no imported worklet, no wall clock in audio-visual timing, the service
+worker's three constraints intact, and the live Firestore ruleset identical to
+`firestore.rules`.
+
+What it found is below, in the order to do it. Where an item already exists in
+this file, the entry here points at it and restates nothing. Work these with
+care, one at a time.
+
+### Urgent
+
+- [ ] **Route the `music` implementation record, and stop publishing a record
+      the released shapes reject** `P1`
+      *Measured 2026-12-20. `https://w3id.org/sstim/implementation/ttm-music`,
+      published in `8abb8d0`, fails the released 0.21.0
+      `sstim-sh:ImplementationShape` ("must identify at least one implemented
+      framework"), checked with pySHACL 0.26.0 against
+      `static/ontology/0.21.0/sstim-shapes.ttl`, and conforms to the
+      development shapes, where ADR 0073 removed that rule. Anyone validating
+      against the current release, which is what `w3id.org/sstim/shapes`
+      serves, sees a violation in a record we publish. The IRI also answers
+      404 (`curl -sI -H 'Accept: text/turtle'
+      https://w3id.org/sstim/implementation/ttm-music`), and no upstream pull
+      request exists for it (`gh pr list -R perma-id/w3id.org --author ttm`).*
+
+      *Steps: (1) ours: prepare the perma-id/w3id.org pull request for
+      `implementation/ttm-music` on the upstream template, read fresh, with the
+      rule already staged in `docs/ecosystem/w3id/sstim/`; Renato approves the
+      exact text before it is submitted. Instrument: the `curl` above answers
+      303, then update the row in `docs/ecosystem/w3id/sstim/README.md`.
+      (2) Cut 0.22.0, the next item, which puts the relaxed rule in a release.*
+
+- [ ] **Cut SSTIM 0.22.0** `P1`
+      *The line reopened on 2026-11-01 holds ADR 0073, ADR 0074 and the TIB
+      metadata fields (`CHANGELOG.md`, [Unreleased]); the three cuts before it
+      came 9 to 13 days apart. Before the cut, the comment in
+      `static/ontology/sstim-alignments.ttl` must stop saying the SNOMED
+      application "is awaiting approval" (§2, the SNOMED item, left (1)),
+      because a frozen 0.22.0 would keep that text for good. The file is
+      protected (`CLAUDE.md` §3.4): it changes only on Renato's instruction
+      naming it, "modify static/ontology/sstim-alignments.ttl". Then the
+      procedure in `static/ontology/README.md` (versioning and publication),
+      with `ZENODO_TOKEN` loaded in the shell. Instrument: `make validate` and
+      `make release-dryrun` pass; after the cut, the music record conforms to
+      `latest/`'s shapes.*
+
+- [ ] **Vite 6.4.6: a critical dev-server advisory** `P1`
+      *GHSA-p4f5-76q4-ffq7, published 2026-12-16: a development server exposed
+      to the network permits remote code execution. Affected: vite 4.0.0 to
+      6.4.5; patched: 6.4.6 (`npm audit`, 2026-12-20; this repository has
+      6.4.5). `make dev` binds `127.0.0.1` (`DEV_HOST` in the Makefile), so
+      ordinary use is not exposed, while `--host 0.0.0.0` would be. The update
+      is in range and lockfile only; take `semver`'s moderate ReDoS
+      (`npm audit fix`) with it. Every lockfile change needs `flake.nix`'s
+      `npmDepsHash` refreshed (§9, the Dependabot item). Instrument:
+      `npm audit` no longer lists vite, the Nix build passes in CI, and the
+      advisory is recorded in `SECURITY.md` "Dependency advisories". Ours.*
+
+- [ ] **SNOMED usage declaration for 2027, between 1 and 15 January 2027**
+      *Steps and instrument: §2, the SNOMED item, left (2). Renato, with his
+      own MLDS sign-in.*
+
+- [ ] **One funding deadline, 2027-01-03**, tracked in the private
+      `docs/funding/` folder, not here. *Renato.*
+
+- [ ] **The two legal P0 items in §2**: the contributor agreement with
+      Riccardo Berti, and the EUIPO filing for "BioSynCare", which §2 marks
+      "Priority: do this". *Any outside due diligence on BioSynCare asks for
+      both first. Renato.*
+
+### Need to do
+
+- [ ] **Release `@sstim/mcp` with the feedback-draft fix, then move the hosted
+      adapter's pin** `P2`
+      *Measured 2026-12-20 by diffing `npm pack @sstim/mcp@0.4.2` against
+      `packages/sstim-mcp/`: only `client.mjs` differs, by the one line of
+      `7ed84bb` (2026-12-10) that keeps `release` in feedback drafts, while
+      `package.json` still names `@sstim/mcp@0.4.2`. `@sstim/core@0.3.2` matches
+      its source; the PyPI client's version equals `packages/sstim`'s, though
+      its files were not diffed. Bump the version, and ship the stdio
+      directory search planned in §7 (Product profiles) in the same release;
+      it ends with Renato's 2FA `npm stage approve`. Then move
+      `services/sstim-mcp-remote/package.json` off `@sstim/mcp@0.3.1` and drop
+      the adapter's local copy of the fix in `netlify/functions/mcp.mjs`,
+      following the adapter README's update steps. Instrument: the tarball
+      diff is empty, and the live smoke passes after the pin moves.*
+
+- [ ] **Firebase 13.5: the fix `SECURITY.md` waits for has shipped** `P2`
+      *`SECURITY.md` leaves the four high `@grpc/grpc-js` entries until "a
+      Firebase release depends on a fixed version". Firebase 13.5.0
+      (2026-12-09) depends on `@firebase/firestore` 4.21.0, which depends on
+      `@grpc/grpc-js ~1.14.7` (`npm view`, 2026-12-20); 13.5.1 is the latest.
+      This is a major bump from 12.19.0: read the release notes for
+      `firebase/app` and `firebase/firestore`, run `make test`,
+      `make firestore-rules-test` and `make migrate-test`, save and sync a
+      patch on a preview build, refresh `npmDepsHash`, then update
+      `SECURITY.md` and §11's monthly audit line, which still says "Last run
+      2026-11-01". Instrument: `npm audit` lists no `@grpc/grpc-js` entry. Ours.*
+
+- [ ] **A gate: committed records must conform to the latest release's shapes
+      too** `P2`
+      *`make validate` checks `static/ontology/instances/**` against the
+      development shapes only, which is how the music record passed while the
+      released shapes reject it. Add a check that also validates them against
+      `latest/`'s shapes, and either fails or lists each exception with the
+      CHANGELOG entry that relaxes the rule, until the next release carries it.
+      Instrument: the new check reports `implementation/ttm-music` at
+      `8abb8d0` and passes once 0.22.0 is cut. Ours.*
+
+- [ ] **Correct the status lines this review found out of date** `P2`
+      *Each was re-measured on 2026-12-20. Ours.*
+      - *§7, Product profiles, the w3id sub-bullet: perma-id/w3id.org#7564
+        merged on 2026-12-17, and `curl -sI -H 'Accept: text/html'
+        https://w3id.org/sstim/implementation/biosyncare` answers 303 to
+        `/sstim/implementation/biosyncare/`. Update the capability row in
+        `docs/ecosystem/PRODUCT_PROFILES.md` as well; the w3id README row is
+        already current.*
+      - *§2, Ontology namespace, "Serve committed records as JSON-LD": still
+        `[~]`, though perma-id/w3id.org#7386 merged on 2026-12-03 and the w3id
+        README rows record JSON-LD as live (measured 2026-12-19). Close it if
+        nothing else is left in it.*
+      - *§10, "UI framework final confirmation": it asks to confirm Svelte with
+        Riccardo before the Phase 1 scaffold is built, and the scaffold was
+        built long ago. Mark it `[–]` with that reason.*
+      - *§11, per new preset: `schemas/preset.schema.json` is
+        `static/schemas/preset.schema.json`.*
+      - *This file's phase tags (P1 May to Jul 2026, P2 Jul to Nov 2026) and
+        `ROADMAP.md`'s "Current phase (2026-10-28)": re-baseline them against
+        the calendar.*
+
+- [ ] **Decide draft pull request w3c-cg/sstim#24, and issue #23** `P2`
+      *#24 (documentation only, open since 2026-12-15, checks green): merge or
+      close. If it is merged on GitHub, run `make pull` before the next local
+      commit (`CLAUDE.md` §3.7). #23 (the Awesome Copilot candidate): the
+      approval is recorded in `e7a3943`, so close it if nothing is left.
+      Renato.*
+
+- [ ] **Decide ADR 0028 and ADR 0029, Proposed since 2026-07-13** `P2`
+      *Exact expression-level authorization of public claims, and the BSC Lab
+      publication profile. `docs/ontology/CURRENT_STATE.md` says the C0 to C5
+      check "does not authorize copy", so the
+      [product-claim review before launch](https://github.com/laBioSynCare/laBioSynCare.github.io/issues/14)
+      has nothing to authorize copy with until one of them is accepted or
+      replaced. Also still Proposed: ADR 0030 (2026-07-14) and ADR 0072
+      (2026-12-02). Renato.*
+
+### Should do
+
+- [ ] **Put the outreach before further listings** `P1`
+      *The item is §7, "Send the outreach that is already written"; this adds
+      the measurements of 2026-12-20. `docs/ecosystem/USAGE_SIGNALS.md`
+      (reading of 2026-11-28): no outside adoption, and the Community Group
+      has had four participants since 2026-06-17. `OUTREACH_TARGETS.md`: 7 of
+      10 rows read `not-contacted`. Of the 120 commits since 2026-11-20, 59
+      name a listing, registry, directory, plugin or MCP distribution in their
+      subject. The hosted endpoint's `/usage`, "probable people" view: 49 tool
+      calls in the 30 days to 2026-12-20, some of them our own sessions.
+      Proposal for Renato to decide: no new listings for a month unless a
+      maintainer asks for one, and one written message sent a week, starting
+      with the first ecosystem batch (§7, Immediate) and the
+      independent-implementation drafts in
+      `~/sstim-drafts/2026-12-17-first-independent-record/`. Instrument: rows
+      in `OUTREACH_TARGETS.md` leave `not-contacted`. Renato sends; drafting
+      is ours.*
+
+- [ ] **Update `flake.lock`** `P2`
+      *The shell's pySHACL is 0.26.0; PyPI's latest is 0.40.2 (2026-10-28).
+      `flake.lock` last changed on 2026-06-01. Run `nix flake update`, then
+      `make validate`; a shell build that dies in a dependency's own tests is
+      worth one retry before it is read as a failure. Satisfies §11's monthly
+      pySHACL check. Ours.*
+
+- [ ] **Literal SSTIM IRIs outside `src/rdf/namespaces.js` (`CLAUDE.md` §5.1)**
+      `P2`
+      *`src/rdf/graph.js:49-54` redefines namespaces that `namespaces.js`
+      already exports (`SSTIM`, `SSTIM_EX`, `SSTIM_ECO`, the BSC technique
+      namespace, the BioSynCare implementation and organization IRIs);
+      `src/ui/field/exposureProfile.js:177` writes the BSC framework IRI, which
+      is `BSC_FRAMEWORK_IRI`; also `src/portability/patchProjection.js:42`,
+      the graph names in `src/rdf/loader.js` (lines 309 to 329), the scheme
+      colours in `src/ui/graph/OntologyGraph.svelte` (lines 363 to 371), and
+      `IMPLEMENTATION_BASE` in `src/ui/ecosystem/implementationRecords.js:15`,
+      which needs a new export. SPARQL `PREFIX` lines and prose may stay. Then
+      add a test that fails on a new literal outside an allowlist. Instrument:
+      `grep -rnE "['\"]https://w3id\.org/sstim" src --include=*.js
+      --include=*.svelte`, less tests, fixtures, `PREFIX` lines and
+      `namespaces.js`. Ours.*
+
+- [ ] **Split the two largest components** `P2`
+      *`src/ui/creator/PresetCreator.svelte` is 5,011 lines; its extraction is
+      already tracked in §5 (Patch Studio). `src/ui/graph/OntologyGraph.svelte`
+      is 4,683 lines and has no item: split it along its existing seams
+      (loading, layout, rendering, panels) with tests on each extracted
+      module, one module per commit. Ours.*
+
+- [ ] **A lockfile for the hosted MCP adapter** `P2`
+      *`services/sstim-mcp-remote/` has no `package-lock.json`, so each Netlify
+      deploy resolves `@modelcontextprotocol/sdk ^1.27.0`,
+      `@netlify/blobs ^11.1.12` and `zod ^3.25.0` afresh, and `npm audit`
+      cannot run there. Commit one and confirm Netlify installs from it.
+      Separately, the zod 4 move that `SECURITY.md` tied to "the next plugin
+      upload" missed the uploads of 2026-12-17; plan it with the next one.
+      Ours; the plugin uploads are Renato's.*
 
 ---
 
