@@ -1,9 +1,11 @@
 # SSTIM MCP: practical AI-assistant cookbook
 
 The released [SSTIM MCP server](../../packages/sstim-mcp/README.md) gives
-compatible coding assistants *read-only* access to the
-[Concept Reference API](../technical/CONCEPT_REFERENCE_API.md). The server
-is published as [`@sstim/mcp@0.4.0`](https://www.npmjs.com/package/@sstim/mcp)
+compatible coding assistants access to the
+[Concept Reference API](../technical/CONCEPT_REFERENCE_API.md), checks Turtle
+against a published profile and compares a term between two releases. It is
+read-only unless its operator turns on issue submission. The server
+is published as [`@sstim/mcp@0.4.2`](https://www.npmjs.com/package/@sstim/mcp)
 and registered under `io.github.w3c-cg/sstim`.
 
 **User-facing tutorial:** [SSTIM Manual: MCP](https://w3c-cg.github.io/sstim/manual/mcp/).
@@ -29,7 +31,7 @@ in the reply. [ChatGPT and Claude setup](https://w3c-cg.github.io/sstim/manual/m
     "sstim": {
       "type": "stdio",
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.4.0"]
+      "args": ["--yes", "@sstim/mcp@0.4.2"]
     }
   }
 }
@@ -40,13 +42,13 @@ in the reply. [ChatGPT and Claude setup](https://w3c-cg.github.io/sstim/manual/m
 ```toml
 [mcp_servers.sstim]
 command = "npx"
-args = ["--yes", "@sstim/mcp@0.4.0"]
+args = ["--yes", "@sstim/mcp@0.4.2"]
 ```
 
 **Claude Code** CLI or extension:
 
 ```bash
-claude mcp add --transport stdio --scope user sstim -- npx --yes @sstim/mcp@0.4.0
+claude mcp add --transport stdio --scope user sstim -- npx --yes @sstim/mcp@0.4.2
 ```
 
 Use the [client-specific setup](../../packages/sstim-mcp/README.md) for
@@ -56,7 +58,9 @@ prerequisite.
 
 **No install, for clients that accept a remote MCP server:** use the hosted,
 read-only endpoint `https://sstim-mcp.netlify.app/mcp` (Streamable HTTP). It
-serves the four knowledge tools and none of the proposal tools. In VS Code:
+serves the four knowledge tools and a search of SSTIM's
+[directory of the field](https://w3c-cg.github.io/sstim/ecosystem/directory/).
+Validation, release comparison and proposals need the local server. In VS Code:
 
 ```json
 {
@@ -70,8 +74,9 @@ serves the four knowledge tools and none of the proposal tools. In VS Code:
 ```
 
 In Claude Code, `claude mcp add --transport http sstim https://sstim-mcp.netlify.app/mcp`.
-In ChatGPT, add **SSTIM Reference** from the plugin directory; in Claude, add
-the URL as a custom connector. See [the plugins](../../plugins/README.md).
+In ChatGPT, add **SSTIM Reference** from the plugin directory. In Claude, add it
+from the Claude directory, or add the URL as a custom connector. See
+[the plugins](../../plugins/README.md).
 
 ## Eight useful agent tasks
 
@@ -102,13 +107,14 @@ The mapping is a **proposal** that still needs manual review and SHACL checks.
 
 ### 3. Compare versions before a migration
 
-> Look up the same canonical term IRI in SSTIM releases 0.20.0 and 0.21.0
-> with `sstim_get_concept`. Compare definitions, labels, relations, external
-> mappings, deprecation flags and source hashes. Describe only differences
-> supported by the returned records. Flag a missing term explicitly.
+> Use `sstim_compare_releases` on this canonical term IRI, from SSTIM 0.20.0 to
+> 0.21.0. Report each changed field before and after, including labels,
+> definitions, relationships and deprecation. Describe only differences
+> supported by the result. Flag a missing term explicitly.
 
 **Use for:** reproducibility and migration notes. A fixed ontology version is
-not the same as the npm package version.
+not the same as the npm package version. The hosted endpoint has no comparison
+tool: there, ask for both records with `sstim_get_concept` and compare them.
 
 ### 4. Align with other controlled vocabularies
 
@@ -150,29 +156,35 @@ the link**, with the public identifier and term label, not an issue or a write.
 ### 8. Make a reproducible, release-pinned agent plan
 
 > For this sensory-stimulation dataset, only use SSTIM version 0.21.0.
-> Search for relevant terms, cite full IRIs and source modules, note what is
-> absent, and outline how I could validate the exported Turtle with Python
-> `sstim validate --profile full --version 0.21.0`. Do not claim that
-> calling MCP performs the validation.
+> Search for relevant terms, cite full IRIs and source modules, and note what is
+> absent. Check the exported Turtle with `sstim_validate` against the Full
+> profile at that release, and tell me which constraints it did not evaluate.
+> Then give me the Python command that checks all of them:
+> `sstim validate dataset.ttl --profile full --version 0.21.0`.
 
 **Use for:** integrating AI assistance with actual programmatic SHACL
 validation and traceable data provenance.
 
-## Four tools and limits
+## Tools and limits
 
-| Tool | Actual capability |
-|---|---|
-| `sstim_list_releases` | Discover supported frozen SSTIM ontology releases |
-| `sstim_search_concepts` | Search indexed released terms with query/kind/limit |
-| `sstim_get_concept` | Fetch exact IRI/CURIE term record and source provenance |
-| `sstim_prepare_feedback` | Produce a user-reviewable Contribution Bridge link |
+| Tool | Local `@sstim/mcp` | Hosted endpoint | Actual capability |
+|---|---|---|---|
+| `sstim_list_releases` | Yes | Yes | Discover supported frozen SSTIM ontology releases |
+| `sstim_search_concepts` | Yes | Yes | Search indexed released terms with query/kind/limit |
+| `sstim_get_concept` | Yes | Yes | Fetch exact IRI/CURIE term record and source provenance |
+| `sstim_prepare_feedback` | Yes | Yes | Produce a user-reviewable Contribution Bridge link |
+| `sstim_validate` | Yes | No | Check Turtle against a profile: conformance, terms outside it, IRIs minted under SSTIM |
+| `sstim_compare_releases` | Yes | No | Report what changed in one term between two frozen releases |
+| `sstim_draft_contribution`, `sstim_list_contributions`, `sstim_get_contribution` | Yes | No | Draft a proposal as text; read the public contribution issues |
+| `sstim_submit_contribution` | Yes | No | Open a public GitHub issue; refused unless the operator enables submission and approves the exact text |
+| `sstim_search_directory` | No | Yes | Search the directory of companies, laboratories, people, standards and tools; a listing is not an endorsement |
 
-The MCP server does **not** perform SPARQL queries, validate datasets against
-SHACL, generate/publish final research protocols, write to SSTIM, run an
-audio/visual stimulation engine, or prove outcomes. For actual validation use
-[`sstim` Python](../../packages/sstim/README.md), which performs complete
-Full-profile SHACL checks, or [`@sstim/core` JavaScript](../../packages/sstim-js/README.md),
-whose Full-profile `sh:sparql` result is **PARTIAL**. For a working
+`sstim_validate` runs [`@sstim/core` JavaScript](../../packages/sstim-js/README.md),
+which cannot evaluate `sh:sparql` constraints, so its Full-profile result is
+**PARTIAL**. For a complete Full-profile check use
+[`sstim` Python](../../packages/sstim/README.md). The server does **not** perform
+SPARQL queries, generate or publish final research protocols, write to SSTIM, run
+an audio/visual stimulation engine, or prove outcomes. For a working
 reference environment, use [SSTIM Workbench](https://w3c-cg.github.io/sstim/).
 
 **Project author/steward:** [SSTIM W3C Community Group](https://www.w3.org/community/sstim/).

@@ -10,9 +10,9 @@ previously published from the BSC Lab project. Community Group work is not a W3C
 Recommendation and is not W3C-endorsed technology.
 
 - **Base PID:** <https://w3id.org/sstim>
-- **Target:** <https://w3c-cg.github.io/sstim/ontology/>
-- **Exception:** the frozen manifests for 0.13.0 through 0.16.0 keep a target at
-  <https://labiosyncare.github.io/ontology/>. Those four files state
+- **Target:** files under `https://w3c-cg.github.io/sstim/ontology/`
+- **Exception:** the frozen manifests for 0.13.0 through 0.16.0 keep a target
+  under `https://labiosyncare.github.io/ontology/`. Those four files state
   root-absolute paths and are immutable, so served under a mount their own
   references escape the mount and 404. Measured on both origins rather than
   assumed. Every other route, including every other artifact in those same
@@ -36,8 +36,9 @@ exact Kernel and Exposure module endpoints, the four profile entry points, the
 extracted modules, `manifest`, `manifest-schema/1`, and the frozen snapshots all
 resolve as modelled, in Turtle, JSON-LD, and RDF/XML. Turtle is the default for
 an absent or wildcard `Accept`; a browser reaches human documentation; `q=0`
-makes a type unacceptable without suppressing the others; and an unknown version
-or filename returns `404` rather than redirecting to a missing target.
+makes a type unacceptable without suppressing the others; and an unknown filename
+returns `404`. Since the snapshot routes became patterns on 2026-08-17, an unknown
+version redirects first and GitHub Pages answers the `404`.
 
 **`Vary: Accept` is not emitted, and cannot be from here.** The directive is in
 this file and mod_headers is active — `Access-Control-Allow-Origin` from the
@@ -92,8 +93,8 @@ describe how BSC Lab produces the targets rather than how the redirects behave.
 | `/sstim/ecosystem-record/{relationship,activity,role}/{id}` namespaces (`synthetic-*` excluded) | Mutable live-only ecosystem projection | Live (measured 2026-12-02) |
 | `/sstim/void` | VoID + DCAT dataset description (Turtle only) | Live |
 | `/sstim/{major.minor.patch}` and `/sstim/{major.minor.patch}/{file.ttl}` | Versioned immutable snapshot root and Turtle files. The version IRI also negotiates: JSON-LD and RDF/XML of the release's version document, and an HTML page for a browser; any other request gets Turtle | Files live; negotiation live since [#6827](https://github.com/perma-id/w3id.org/pull/6827) merged on 2026-10-09 |
-| `/sstim/{major.minor.patch}/manifest` | The manifest frozen with a modular release | Generated only for snapshots containing `manifest.json`; absent from `0.12.0` and earlier |
-| `/sstim/{major.minor.patch}/manifest.schema.json` | The schema frozen beside a modular release manifest | Generated only for snapshots containing `manifest.schema.json`; absent from `0.12.0` and earlier |
+| `/sstim/{major.minor.patch}/manifest` | The manifest frozen with a modular release | Live for every release from `0.13.0`. Earlier ones froze no manifest, so the redirect ends at a `404` |
+| `/sstim/{major.minor.patch}/manifest.schema.json` | The schema frozen beside a modular release manifest | Live for the same versions as the manifest |
 
 The namespace, Kernel, module, and profile routes negotiate in this explicit
 precedence: Turtle when the client names it (`text/turtle` or
@@ -117,8 +118,8 @@ permanent identifier must not start answering `406`. Those three are derived at
 deploy (`make publish-releases`), never committed. `Header always set Vary "Accept"` is present but does not take
 effect on w3id.org redirects; see the note above for why that is bounded rather
 than ignored. HTML requests go to human-facing documentation or the
-application. The bare root namespace reaches `/namespace/`; the staged
-Exposure HTML target is `/namespace/exposure/`. Each explains its namespace
+application. The bare root namespace reaches `/namespace/`, and `/sstim/exposure`
+reaches `/namespace/exposure/`. Each explains its namespace
 without a fragment and forwards term fragments to the knowledge browser. The
 Exposure page qualifies a bare local name as `sstim-ex:` so it cannot select a
 term in another namespace that shares its name.
@@ -145,18 +146,17 @@ For modular releases, release preparation gives every profile exact versioned
 sibling `owl:imports` and makes `manifest.json` advertise immutable artifact
 URLs. `make snapshot` verifies those conditions and copies the prepared
 modules, profiles, manifest, and schema byte-for-byte. Thus a frozen profile
-cannot acquire later module changes. This applies to future modular snapshots;
-the already-published `0.12.0` snapshot remains unchanged and has no frozen
-manifest route. The checked snapshot-route region is generated only from files
-that actually exist under `static/ontology/<version>/`, including exact
-`manifest` and `manifest.schema.json` routes for future modular releases;
-unknown versions and artifact names remain 404.
+cannot acquire later module changes. This holds since `0.13.0`; `0.12.0` and
+earlier carry no manifest and stay as published. The snapshot routes are patterns
+that cover every version
+([ADR 0053](../../../decisions/0053-wildcard-snapshot-routes.md)), so a release
+adds no rule. A version nobody released, or an SSTIM Turtle file it does not
+contain, redirects and ends at a `404` from GitHub Pages; a path outside the
+patterns is a `404` here.
 
-All staged Pages targets—including the Exposure namespace page, both namespace
-catalogues, Kernel formats, the exact Exposure module formats, other modules,
-profiles, manifest, and schema—must be generated, deployed, and tested before
-the corresponding `.htaccess` update is submitted to perma-id. Verify the complete route ×
-`Accept` matrix and the `Vary: Accept` response header.
+A new Pages target must be generated, deployed, and tested before the `.htaccess`
+rule that names it is submitted to perma-id. After the merge, verify the complete
+route × `Accept` matrix.
 
 For the target inventory that existed on 2026-08-02, this gate was satisfied:
 each then-staged RDF target was confirmed
@@ -166,7 +166,7 @@ RDF/XML before the perma-id update was opened. It was satisfied again on
 project HTML, the Graph Navigator, Kernel Turtle, the manifest, generated
 reference documentation, a public preset instance, a frozen snapshot catalogue,
 and the generated JSON-LD and RDF/XML serializations. The negotiation
-matrix and `Vary: Accept` can only be checked once the registry rules are
+matrix can only be checked once the registry rules are
 merged, since w3id.org performs the negotiation; that verification belongs to
 the merge, not to this repository.
 
@@ -200,8 +200,8 @@ knowledge browser** — `/graph/#{prefix}:{local}` — not the project landing p
 an identifier that answers a browser with a landing page tells the reader
 nothing about the thing they asked for. Module and profile identifiers instead
 reach their generated reference documentation. The bare root namespace reaches
-its namespace page; the staged Exposure HTML target applies the same behavior
-to `/sstim/exposure`. All three behaviours are pinned in
+its namespace page, and `/sstim/exposure` behaves the same way. All three
+behaviours are pinned in
 [`scripts/w3id-negotiation.test.mjs`](../../../../scripts/w3id-negotiation.test.mjs),
 which models the rules the way Apache resolves them — the deep links were merged
 once (upstream #6393) and lost to a later full-file rewrite because nothing

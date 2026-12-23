@@ -54,6 +54,12 @@ grounded "expert agent" workflows. The agentic behaviour belongs to that combine
 system, never to the ontology file alone. Human review remains the authority for
 scientific, regulatory, and governance decisions.
 
+The retrieval and validation parts exist: the
+[`@sstim/mcp`](../../packages/sstim-mcp/README.md) server and a hosted endpoint
+let an AI assistant look up released terms, and the first also validates a
+description. [`MCP_DISTRIBUTION.md`](../ecosystem/MCP_DISTRIBUTION.md) lists where
+they are available.
+
 ---
 
 ## Proposed AI interoperability and evaluation work
@@ -67,7 +73,7 @@ still contains **candidate** architectural mechanisms that require review.
 
 For a **candidate, not yet adopted** workstream that tests the incremental
 value of SSTIM to independent AI systems, including an AI-to-SSTIM demonstration,
-comparative model evaluation, optional read-only tool interfaces, and external
+comparative model evaluation, further read-only tool interfaces, and external
 adoption gates, see the
 [AI Interoperability and Evaluation Proposal](../ecosystem/AI_INTEROPERABILITY_AND_EVALUATION_PROPOSAL.md).
 This does not change the canonical-data boundary or authorize autonomous

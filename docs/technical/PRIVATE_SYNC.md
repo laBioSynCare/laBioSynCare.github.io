@@ -106,8 +106,9 @@ A **record**:
 **There is no pagination.** `MAX_PAGE` caps a single `list` response; the
 protocol has no cursor, offset or continuation, so a scope holding more than 500
 records cannot be fully enumerated. Incremental synchronisation — a cursor, and a
-since-revision query so a device fetches only what changed — is unresolved, and
-is funded work rather than a detail left out of the document. The protocol is
+since-revision query so a device fetches only what changed — is unresolved. It was
+planned as funded work, and the application that would have paid for it was
+declined on 2026-10-09, so nobody is scheduled to do it. The protocol is
 specified and conformance-tested; it is not operationally complete.
 
 `revision` is **opaque**. The reference implementation uses a counter; a

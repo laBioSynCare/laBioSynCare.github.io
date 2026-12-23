@@ -37,9 +37,10 @@ For the **MCP use cases as text**, with copyable agent prompts, see
   SHACL-SPARQL constraints require Python/pySHACL for complete validation.
 - **Use `@sstim/mcp`** when an AI assistant needs canonical released term
   lookup, release comparison, RDF validation and a human-reviewed proposal
-  path. ChatGPT's SSTIM Reference plugin and Claude's custom connector use the
+  path. The SSTIM Reference plugins for ChatGPT and Claude use the
   hosted endpoint `https://sstim-mcp.netlify.app/mcp` for release listing, term
-  search, exact records and a feedback link. See the
+  search, exact records, a feedback link and a search of the directory of the
+  field. See the
   [AI setup guide](https://w3c-cg.github.io/sstim/manual/mcp/) for client options.
 - **Use the GitHub repository** for inspecting and contributing to reference
   code, validation fixtures, ontology modules and the Workbench. The source and
@@ -65,8 +66,13 @@ npm install @sstim/core
 npx sstim validate stimulus.ttl --profile core --version 0.21.0
 
 # MCP: the executable is a stdio server for an AI client, not a text CLI
-npx --yes @sstim/mcp@0.4.0
+npx --yes @sstim/mcp@0.4.2
 ```
+
+If the Python command stops with `CERTIFICATE_VERIFY_FAILED` on macOS, Python
+from python.org has no certificates set up yet. Run `Install Certificates.command`
+once, from the Python folder in Applications, or name a certificate bundle for
+the command: `SSL_CERT_FILE=/etc/ssl/cert.pem sstim validate ...`.
 
 For the MCP server command, configure the stdio client as shown in the
 [manual](https://w3c-cg.github.io/sstim/manual/mcp/) instead of running it

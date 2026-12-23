@@ -1,6 +1,6 @@
 # SSTIM Publication and External Interlinking Plan
 
-Status: active publication plan. Created 2026-06-30, last reviewed 2026-08-01.
+Status: active publication plan. Created 2026-06-30, last reviewed 2026-12-23.
 Maintainer: Renato Fabbri. Version facts are derived from
 [`void.ttl`](../../static/ontology/void.ttl) and
 [`manifest.json`](../../static/ontology/manifest.json), never restated here.
@@ -22,7 +22,11 @@ close mapping.
   the current one and its version DOI.
 - All-versions concept DOI:
   [`10.5281/zenodo.21286974`](https://doi.org/10.5281/zenodo.21286974).
-- The GitHub-Zenodo integration is enabled for future GitHub releases.
+- `make zenodo-deposit` archives each release on Zenodo from its tag and mints
+  the version DOI. GitHub's own Zenodo integration is disconnected on purpose,
+  so publishing a GitHub release archives nothing
+  ([release procedure](../../static/ontology/README.md#versioning-and-publication),
+  step 11).
 - The stable namespace is `https://w3id.org/sstim`.
 
 ### Implemented in the repository
@@ -32,8 +36,9 @@ close mapping.
   manifest-declared namespace catalogs.
 - The Pages build validates RDF before publishing generated serializations.
 - Module, profile, manifest, schema, and namespace-catalog routing rules are
-  maintained in `docs/ecosystem/w3id/sstim/.htaccess`, regenerated per release
-  by `scripts/sstim-w3id-snapshot-routes.mjs`.
+  maintained in `docs/ecosystem/w3id/sstim/.htaccess`. Cutting a release changes
+  none of them: the snapshot routes are patterns that already cover the next
+  version ([ADR 0053](../decisions/0053-wildcard-snapshot-routes.md)).
 - `static/ontology/manifest.json` is the authoritative module and profile bill
   of materials. It declares the persistent schema identifier
   `https://w3id.org/sstim/manifest-schema/1`, dependency and profile closures,
@@ -52,48 +57,44 @@ close mapping.
   JSON-LD/RDF/XML round trips. The weak Core SHACL contract keeps channel and
   target links optional but requires an asserted channel to be typed
   `sstim-ex:StimulusChannel` and an asserted target to be an IRI or blank node.
-- The post-release canonical FOOPS assessment scores 87.5%. Minimum metadata
-  and both version-IRI checks pass; the remaining failures depend on public
-  prefix and ontology registry discovery.
+- The last recorded FOOPS assessment, on 2026-07-11, scored 87.5%. Minimum
+  metadata and both version-IRI checks passed, and the remaining failures
+  depended on prefix and ontology registry discovery, which SSTIM has gained
+  since. No later run is recorded in this repository.
 - `make ontology-docs` generates WIDOCO reference documentation for the
   manifest-defined Full semantic profile (WIDOCO 1.4.25 pinned in the flake;
   the RDF closure is unioned before OWL translation; gap-filling metadata in
   `docs/ontology/widoco.properties`). `pages.yml` publishes it to
   `/ontology/docs/` in the deployed artifact only — never committed (ADR 0023).
-  Verified live at `https://labiosyncare.github.io/ontology/docs/` on
-  2026-07-11.
+  Live at `https://w3c-cg.github.io/sstim/ontology/docs/` (checked
+  2026-12-23).
 - The documentation and the knowledge browser cross-link per term: WIDOCO
   anchors are term local names, and the graph view resolves the same
   `#LocalName` fragments to nodes.
 
 ### Still external or deployment-dependent
 
-1. Deploy each release's generated catalogs and profile/schema artifacts, then
-   merge and verify the corresponding perma-id rules. The pre-modular route
-   matrix was deployed and verified on 2026-07-11 (PR #6337) and the modular one
-   on 2026-08-04 (PR #6480). In the finalized contract,
-   machine RDF at `/sstim` is the generated Full namespace catalog,
-   `/sstim/kernel` is the exact Kernel endpoint, and `/sstim/exposure` is the
-   generated Stimulus + Exposure namespace catalog. `/sstim/module/exposure`
-   is the separate exact Exposure semantic module distribution and live import
-   endpoint. The profile routes, `/sstim/manifest`, and
-   `/sstim/manifest-schema/1` must also dereference in their declared
-   representations.
-2. Submit the stable release URI to selected ontology registries
-   ([REGISTRY_SUBMISSIONS.md](REGISTRY_SUBMISSIONS.md)). DBpedia Archivo already
-   validates SSTIM ("accessible in 2 formats"); indexing is blocked only by a
-   DBpedia-side Databus outage — retry when their infrastructure recovers.
-3. Create conservative Wikidata links only after the ontology landing page and
-   registry metadata are stable.
+1. **Registry records.** Which registries hold SSTIM, at which version, and what
+   each one still waits for is kept in
+   [REGISTRY_SUBMISSIONS.md](REGISTRY_SUBMISSIONS.md).
+2. **New kinds of route.** A release needs no change at w3id.org (ADR 0053,
+   [ADR 0060](../decisions/0060-every-unversioned-iri-resolves-to-a-release.md)).
+   A new kind of identifier does, and its target must be deployed before the
+   rule is merged ([w3id guide](../ecosystem/w3id/README.md)).
+3. **Wikidata links for later terms.** The item for SSTIM exists
+   ([Q141325360](https://www.wikidata.org/wiki/Q141325360)), and 58 items for
+   related concepts link back. [WIKIDATA_CONTRIBUTION.md](WIKIDATA_CONTRIBUTION.md)
+   holds the rest.
 
-Browser requests for the ontology IRI keep resolving to the interactive
-knowledge browser, whose hash handling gives every SSTIM term a live graph
-view (ADR 0023). Revisit that routing only if a registry review requires
-static documentation at the IRI itself; the change is one `.htaccess` rule.
+A browser that opens the ontology IRI reaches `/namespace/`, a page that
+explains the bare namespace and forwards a term fragment to the knowledge
+browser ([ADR 0055](../decisions/0055-namespace-iri-resolves-to-a-release.md)).
+Revisit that routing only if a registry review requires static documentation at
+the IRI itself; the change is one `.htaccess` rule.
 
 A frozen term-space remains the citable release independently of mutable
-development work. Zenodo creates a version DOI from a published GitHub release;
-that process must never require rewriting an already published snapshot.
+development work. Depositing it on Zenodo, which mints the version DOI, must
+never require rewriting an already published snapshot.
 
 ### Ontology snapshot versus release archive
 
@@ -102,14 +103,11 @@ These are two different boundaries:
 - `make snapshot VERSION=X.Y.Z` copies the release-prepared, manifest-selected
   modules, shape graphs, profile entry points, manifest, and schema into
   `static/ontology/<version>/` as one byte-identical artifact set;
-- publishing the tag as a GitHub release lets the enabled Zenodo integration
-  archive the repository state associated with that release and mint its DOI.
+- `make zenodo-deposit VERSION=X.Y.Z` archives the whole repository at the
+  release tag (`git archive`), deposits it, and mints the version DOI.
 
 Excluding a file from `make snapshot` therefore does **not** prove that it is
-absent from the Zenodo release deposit. GitHub describes release source archives
-as snapshots of a repository at a tag, while Zenodo ingests enabled GitHub
-releases. See the official [GitHub release-archive documentation](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
-and [Zenodo GitHub integration documentation](https://help.zenodo.org/docs/github/archive-software/github-upload/).
+absent from the Zenodo deposit: every file committed at the tag is in it.
 
 Release rule: this repository may contain reusable terms, public non-personal
 implementation data, and explicitly synthetic contract fixtures. Real
@@ -144,8 +142,8 @@ Releases are versioned as one ontology set:
   the logical ontology identifier;
 - `static/ontology/<version>/` is the immutable, citable whole-set snapshot;
 - generated JSON-LD/RDF/XML files are serializations, not independent sources;
-- the Zenodo version DOI identifies the complete deposited GitHub release
-  archive, within which `static/ontology/<version>/` is the authoritative
+- the Zenodo version DOI identifies the complete deposited archive of the
+  release tag, within which `static/ontology/<version>/` is the authoritative
   term-set snapshot; and
 - the concept DOI identifies the continuing project.
 
@@ -162,11 +160,11 @@ targets are deployed and the matching perma-id rules are merged and verified.
 
 | Request | Machine-readable representation | HTML representation |
 |---|---|---|
-| `/sstim` | Generated Full semantic namespace catalog in negotiated Turtle, JSON-LD, or RDF/XML | Knowledge browser; term fragments select graph nodes |
+| `/sstim` | Generated Full semantic namespace catalog in negotiated Turtle, JSON-LD, or RDF/XML | Namespace page `/namespace/`; a term fragment goes on to its graph node |
 | `/sstim/kernel` | Exact Kernel (`sstim-core`) in the negotiated RDF syntax | WIDOCO documentation |
-| `/sstim/exposure` | Generated Stimulus + Exposure namespace catalog in the negotiated RDF syntax | Knowledge browser; term fragments select graph nodes |
-| `/sstim/vocab` | Exact vocabulary module in the negotiated RDF syntax | Knowledge browser; term fragments select graph nodes |
-| `/sstim/ecosystem` | Exact ecosystem module in the negotiated RDF syntax | Knowledge browser; term fragments select graph nodes |
+| `/sstim/exposure` | Generated Stimulus + Exposure namespace catalog in the negotiated RDF syntax | Namespace page `/namespace/exposure/`; a term fragment goes on to its graph node |
+| `/sstim/vocab` | Exact vocabulary module in the negotiated RDF syntax | Workbench home page; a term fragment goes on to its graph node |
+| `/sstim/ecosystem` | Exact ecosystem module in the negotiated RDF syntax | Workbench home page; a term fragment goes on to its graph node |
 | `/sstim/module/exposure` | Exact Exposure semantic module (`sstim-exposure`) in the negotiated RDF syntax | WIDOCO documentation |
 | `/sstim/profile/{kernel,core,core-plus,full}` | PROF-enabled profile entry point in the negotiated RDF syntax | WIDOCO documentation |
 | `/sstim/manifest` | JSON suite manifest | Not a separate HTML contract |
@@ -186,11 +184,13 @@ generator can. Measured 2026-08-23: WIDOCO anchors by full IRI
 (`id="Alpha"` for `sstim-v:alpha`, which is also the wrong case), while the
 browser carries the bare local name. Both left the reader at the top of an index
 with nothing selected, which is what
-[perma-id/w3id.org#6594](https://github.com/perma-id/w3id.org/pull/6594) fixes.
+[perma-id/w3id.org#6594](https://github.com/perma-id/w3id.org/pull/6594) fixed.
 
-Four namespaces qualify by the module-spanning test: `sstim#` (14 modules),
-`vocab#` (3: vocab, alignments, technique-exposure), `ecosystem#` (3: ecosystem,
-shapes, ecosystem-private-shapes) and `exposure#` (2: exposure, stimulus).
+Four namespaces take the browser route. Measured on 0.21.0 on 2026-12-23,
+`sstim#` is defined across ten modules and `exposure#` across two (exposure and
+stimulus). `vocab#` and `ecosystem#` turned out to be defined in one module each,
+so they do not meet the test as worded; they keep the route for the reason above,
+because their terms are nodes the browser can select.
 
 `shapes#` and `core-shapes#` deliberately do not. Each is defined by exactly one
 module, so its module file is already a complete namespace document, and SHACL
@@ -205,16 +205,16 @@ gain local-name anchors (see the two defects below).
 Both were found on 2026-08-23 while fixing the routing above. Neither is caused
 by it, and neither is fixed by it.
 
-**1. `vocab` and `ecosystem` serve incomplete namespace documents.** A namespace
-that spans modules needs a generated catalog, which is exactly why `sstim` and
-`exposure` have one. `vocab#` and `ecosystem#` span modules too and have none, so
-`/sstim/vocab` returns `sstim-vocab.ttl` alone: the `sstim-v:` terms defined in
-`alignments` and `technique-exposure` are simply absent from the document that
-claims to describe the namespace. `/sstim/ecosystem` has the same shape of gap.
-The fix is to generate catalogs for both, the way `sstim-exposure-namespace.ttl`
-is generated, and to point the RDF representations at them. Until then a consumer
-dereferencing either namespace for machine-readable data gets a partial answer
-with nothing marking it partial.
+**1. `vocab` serves its terms without what other modules say about them.**
+`/sstim/vocab` returns `sstim-vocab.ttl` alone. No term is missing from it: on
+0.21.0, measured 2026-12-23, all 501 `sstim-v:` terms are defined there. What is
+absent is the external mappings `alignments` states for 56 of them and the
+exposure links `technique-exposure` states for 39, and nothing marks the answer
+partial. The Full catalog at `/sstim` carries all of it. The fix is to generate a
+catalog for `vocab`, the way `sstim-exposure-namespace.ttl` is generated, and to
+point the RDF representations at it. *(This entry first said that terms were
+absent and that `/sstim/ecosystem` had the same gap. All 83 `sstim-eco:` terms
+are defined in `sstim-ecosystem.ttl`, and no other module describes them.)*
 
 **2. Neither documentation generator anchors by local name.** WIDOCO anchors by
 full IRI and pyLODE by label, so no term IRI has ever landed on its own entry in
@@ -232,7 +232,7 @@ versioned sibling Turtle file. A `dct:requires` reference to the
 logical `/sstim/exposure` ontology identifier is not a retrieval import.
 
 WIDOCO reference documentation is published at
-`https://labiosyncare.github.io/ontology/docs/` and cross-linked with the
+`https://w3c-cg.github.io/sstim/ontology/docs/` and cross-linked with the
 knowledge browser rather than being the redirect target (ADR 0023).
 
 The generated RDF targets must be deployed before the external w3id rule is
@@ -255,20 +255,22 @@ documentation should expose:
 ## Registry Strategy
 
 Registries should receive a released ontology URI, not a development branch.
-Submissions follow successful WIDOCO and w3id verification.
+Submissions follow successful WIDOCO and w3id verification. This table keeps the
+decisions; dates, record links and open requests are in
+[REGISTRY_SUBMISSIONS.md](REGISTRY_SUBMISSIONS.md).
 
 | Channel | Decision | Purpose / constraint |
 |---|---|---|
-| DBpedia Archivo | Submit | External archiving and automated ontology-quality feedback. |
-| LOV | Submit | Vocabulary discovery and term search; requires stable dereferencing and metadata. |
+| DBpedia Archivo | **Done** | External archiving and automated ontology-quality feedback. |
+| LOV | **Done** | Vocabulary discovery and term search; requires stable dereferencing and metadata. |
 | prefix.cc | **Done** | Public prefix-to-namespace lookup (`sstim` registered). |
-| BARTOC | Submit | Discovery for the SKOS terminology layer. |
-| DBpedia KG Catalog | Submit | New, actively developed, maintainer soliciting beta testers; ontologies in scope (domain 8) with CSO as precedent. |
-| BioPortal | Submit | Biomedical browsing, APIs, and candidate mapping discovery. |
-| OLS | Submit if accepted | OBO-adjacent browsing without changing SSTIM identifiers. |
-| FAIRsharing | Submit | FAIR standard/resource registration linked to the DOI. |
-| OpenAIRE | Submit after an accepted gateway record | Broader research-output discovery. |
-| Wikidata | Incremental | One ontology item, then conservative term links. |
+| BARTOC | **Done** | Discovery for the SKOS terminology layer. |
+| DBpedia KG Catalog | **Done** | New, actively developed, maintainer soliciting beta testers; ontologies in scope (domain 8) with CSO as precedent. |
+| BioPortal | **Done** | Biomedical browsing, APIs, and candidate mapping discovery. |
+| OLS | Submitted, not accepted (2026-09-17) | OBO-adjacent browsing without changing SSTIM identifiers. |
+| FAIRsharing | **Done** | FAIR standard/resource registration linked to the DOI. |
+| OpenAIRE | Nothing to submit | Broader research-output discovery. It harvests the Zenodo record. |
+| Wikidata | Incremental | One ontology item (done), then conservative term links. |
 | Wikipedia | Defer | Requires independent secondary-source notability. |
 | OBO Foundry membership | Decline for now | Current human-readable IRIs do not follow the OBO numeric identifier policy. |
 
@@ -282,9 +284,9 @@ the submission-status records live in
 
 ### Wikidata
 
-Create one item for SSTIM only after the HTML landing page is stable. Include
-the official website, ontology type, license, DOI, repository, and namespace
-using verified property/item identifiers.
+SSTIM has one item, [Q141325360](https://www.wikidata.org/wiki/Q141325360). Keep
+its official website, ontology type, license, DOI, repository, and namespace
+current, using verified property and item identifiers.
 
 Term-level mappings follow these rules:
 
@@ -354,15 +356,18 @@ per-release procedure is in
 [`static/ontology/README.md`](../../static/ontology/README.md#versioning-and-publication);
 it is not duplicated here.
 
-### Phase 4: registries and knowledge-graph links
+### Phase 4: registries and knowledge-graph links (mostly done)
 
-- Submit prefix.cc, LOV, BARTOC, BioPortal, OLS, and FAIRsharing records.
-- Submit to DBpedia Archivo and address actionable quality findings.
-- Register with OpenAIRE when an eligible gateway record is accepted.
-- Store submission URLs, dates, record identifiers, and status in the repo.
-- Create the SSTIM ontology item in Wikidata.
-- Add reciprocal mappings only for released terms with verified equivalence.
-- Review candidate biomedical mappings with a domain/ontology expert.
+The registry submissions, the SSTIM item in Wikidata and its reciprocal links
+are made, and [REGISTRY_SUBMISSIONS.md](REGISTRY_SUBMISSIONS.md) and
+[WIKIDATA_CONTRIBUTION.md](WIKIDATA_CONTRIBUTION.md) hold the record. What stays
+open:
+
+- the requests other maintainers have not answered yet, listed in the first of
+  those files;
+- a review of the biomedical mappings by a domain or ontology expert
+  ([ALIGNMENT_CANDIDATES.md](ALIGNMENT_CANDIDATES.md));
+- reciprocal links for terms released later, only where equivalence is verified.
 
 ## Publication Acceptance Criteria
 

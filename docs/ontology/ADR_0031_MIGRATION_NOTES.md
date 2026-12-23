@@ -2,7 +2,7 @@
 
 **Applies to:** SSTIM `0.7.0` ecosystem data
 **Decision:** [ADR 0031](../decisions/0031-qualified-ecosystem-records.md)
-**Status:** F1/F2 contract migration and stable term release complete; F3 external live-data path operational and first F4 aggregate activated; w3id namespace-route merge/discovery pending; no legacy instance conversion required
+**Status:** complete. The F1/F2 contract migration and the stable term release shipped in 0.7.0; the F3 external live-data path operates, the first F4 aggregate is active, and the w3id routes for agents and records have been live since [perma-id/w3id.org#6378](https://github.com/perma-id/w3id.org/pull/6378) merged on 2026-07-17. No legacy instance conversion was required
 
 ## Baseline
 

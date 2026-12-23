@@ -80,7 +80,7 @@ export const toolsChapter = {
       title: 'Connect an AI assistant to published definitions',
       goal: 'Give an assistant exact term identifiers, definitions, mappings and release information.',
       steps: [
-        'Use SSTIM Reference from ChatGPT’s plugin directory, add the hosted endpoint as a custom connector in Claude, or use the SSTIM marketplace in Claude Code.',
+        'Use SSTIM Reference from ChatGPT’s plugin directory or the Claude directory, add the hosted endpoint as a custom connector, or use the SSTIM marketplace in Claude Code.',
         'Install @sstim/mcp for a local stdio connection. Its tools include release comparison and Turtle validation. Public issue submission requires explicit approval of the text and operator configuration.',
         'Use the Concept Reference API directly if you need the same released term records in your own search or documentation tool.',
       ],

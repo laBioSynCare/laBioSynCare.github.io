@@ -96,13 +96,14 @@ flake, so "works on my machine" matches CI exactly:
 ```bash
 nix develop          # enter the pinned toolchain (or `direnv allow` once)
 npm install
-make validate
-make check
+make validate        # ontology, instances, contracts and documentation
+make test            # Vitest
+make check           # SvelteKit sync and svelte-check
 make build
 ```
 
-The future hook should wrap the same commands plus JSON Schema checks once the
-schemas exist.
+`make preset-contract` and `make session-contract` run the JSON Schema checks on
+their own, in seconds, while you work on a preset or a session.
 
 ---
 
@@ -111,7 +112,7 @@ schemas exist.
 ### Accepted contributions
 
 - Bug fixes in the audio, visual, or haptic engines
-- New `IAudioEngine` or `IVisualEngine` implementations
+- New `IAudioEngine` implementations (`IVisualEngine` is planned, not built)
 - UI components for the session player, preset browser, graph view, or
   annotation editor
 - RDF pipeline improvements (loader, exporter, query helpers)
@@ -131,19 +132,21 @@ schemas exist.
 
 - Svelte 5 runes syntax throughout: `$state()`, `$derived()`, `$props()`,
   `onclick`, `{@render children()}`
-- Engine implementations must implement the full `IAudioEngine` /
-  `IVisualEngine` interface, including `getCapabilities()` and all optional
-  methods
+- Audio engines must implement the full `IAudioEngine` interface, including
+  `getCapabilities()` and all optional methods
 - AudioWorklet processors: pre-allocate all state in `constructor()`, zero
   allocation in `process()`, return `true`
 - Namespaces: never hardcode IRI strings; import from `src/rdf/namespaces.js`
-- Tests: a new audio engine must render correctly under the deterministic
-  `OfflineAudioContext` harnesses (sine accuracy, binaural separation, noise
-  tilt, tremolo depth/rate, sample playback) and be registered in
-  `src/engines/audio/audioEngines.js` with its required capability flags. A
-  committed `tests/engines/` compliance suite is planned but does not exist yet —
-  do not block on it
-- PixiJS: use v8 API only — `app.canvas`, `graphics.circle()`, async `app.init()`
+- Tests: a new audio engine must be registered in
+  `src/engines/audio/audioEngines.js` with its required capability flags, and
+  must pass `make audio-verify`, which renders every engine in a real browser
+  and measures what comes out. Two `glide` assertions about the existing engines
+  fail on current Chrome, for a reason
+  [its guide](scripts/audio-verify/README.md#what-it-does-not-hear-yet) explains.
+  A suite that checks each engine implements the
+  whole interface is planned; do not block on it
+- PixiJS is planned and not installed. When it arrives, use the v8 API only —
+  `app.canvas`, `graphics.circle()`, async `app.init()`
 
 ### Setup
 
@@ -159,7 +162,7 @@ make build           # Production build
 make preview         # Preview production build (http://127.0.0.1:4174/)
 make test            # Vitest
 make check           # SvelteKit sync + svelte-check
-make validate        # SHACL validation (current ontology suite)
+make validate        # The ontology gate CI runs: SHACL, reasoning, contracts, docs
 make wasm            # Recompile static/worklets/bsc-osc.wasm from bsc-osc.wat
 ```
 
@@ -180,6 +183,13 @@ Anyone. Preset contributions are the most accessible entry point. A preset
 is a JSON object; no code changes are required. The design reference is
 `docs/technical/PRESET_FORMAT.md`.
 
+Two preset formats exist, and they are not interchangeable. The checklist below
+is for the **BSC catalog** format that `PRESET_FORMAT.md` describes (`header` and
+`voices`), which has no JSON Schema yet. **SSTIM's own preset contract** is
+engine-neutral, has a schema (`static/schemas/preset.schema.json`,
+[ADR 0051](docs/decisions/0051-sstim-preset-contract.md)) and is checked by
+`make preset-contract`.
+
 ### Preset contribution checklist
 
 Before submitting a new or revised preset:
@@ -197,8 +207,6 @@ Before submitting a new or revised preset:
 - [ ] `evidenceTier` assigned using criteria in `docs/concept/EVIDENCE_FRAMEWORK.md`
 - [ ] `cautionTags` complete and accurate
 - [ ] `techDesc*` contains no fabricated citations, numeric effect sizes without references, or treatment claims
-- [ ] JSON Schema validation passes once `schemas/preset.schema.json` lands
-      (planned): `npx ajv validate -s schemas/preset.schema.json -d your-preset.json`
 
 ### Evidence tier requirements by group
 
@@ -229,13 +237,14 @@ Prohibited in any language in any user-facing field:
 
 ### Protected files
 
-These files are protected from modification without maintainer approval:
+These files are protected from modification without maintainer approval
+([ADR 0004](docs/decisions/0004-protected-ontology-files.md)):
 
 ```
-static/ontology/sstim-core.ttl
-static/ontology/sstim-vocab.ttl
-static/ontology/sstim-shapes.ttl
-static/ontology/sstim-alignments.ttl
+static/ontology/*.ttl               ← every module, its shapes and profiles
+static/ontology/instances/**/*.ttl  ← public reference data
+static/ontology/frameworks/**/*.ttl ← framework vocabularies and shapes
+static/ontology/<version>/**        ← frozen releases, never edited
 docs/technical/BREATHING_MODEL.md   ← defensive publication, do not modify
 docs/technical/SYMMETRY_SYSTEM.md   ← defensive publication, do not modify
 docs/technical/MARTIGLI_BINAURAL.md ← defensive publication, do not modify
@@ -243,15 +252,26 @@ docs/technical/MARTIGLI_BINAURAL.md ← defensive publication, do not modify
 
 ### Adding a vocabulary term (frequency band, mechanism, modality, etc.)
 
-Open a GitHub Issue using the template `issue_templates/vocab_addition.md`.
-The issue must include:
+First grep the generated [term index](docs/ontology/TERM_INDEX.md): it lists
+every class, property and concept across all modules. If the term is not there,
+open a [term proposal](https://github.com/w3c-cg/sstim/issues/new?template=term-proposal.md)
+([template](.github/ISSUE_TEMPLATE/term-proposal.md)). Describing the gap in
+ordinary words is enough to start; no RDF is needed.
+
+Before a term is added, the issue has to settle:
 
 1. The proposed concept IRI (`sstim-v:proposedName`)
 2. English, Italian, Portuguese, and Spanish `skos:prefLabel` values
 3. `hzMin` and `hzMax` for frequency band additions
 4. The SKOS hierarchy position (`skos:broader` parent)
-5. At least one existing preset that would use this concept
+5. What would use it: a published protocol, dataset, device or tool. A term
+   belongs in SSTIM only if its meaning holds without any one framework,
+   product or catalog
+   ([ADR 0061](docs/decisions/0061-universal-namespaces-carry-no-framework-structure.md))
 6. Rationale for why existing concepts are insufficient
+
+You need not have all six when you open the issue. Maintainers help with the
+rest, and with the translations.
 
 Vocabulary additions to `sstim-vocab.ttl` require maintainer approval. Terms
 are permanent — IRIs cannot be deleted once published. Deprecated terms receive
@@ -325,8 +345,7 @@ first-commit hash as the prior disclosure date.
 Every PR must:
 
 1. Pass the applicable checked-in validation commands (`make validate`,
-   `make test`, `make check`, and `make build`); the planned pre-commit wrapper
-   and preset/session JSON Schemas are not present yet
+   `make test`, `make check`, and `make build`)
 2. Include a summary of what changed and why
 3. Reference the Issue it addresses (or explain why no Issue exists)
 4. Not modify protected files without explicit maintainer approval in the Issue
@@ -371,10 +390,9 @@ mechanisms, etc.) should follow the vocabulary term process in Section 4.
 
 ### Security issues
 
-Do not open public Issues for security vulnerabilities. Email
-`renato@junto.space` directly. SSTIM Workbench does not store user health data
-(session data is local by default; cloud sync is opt-in). The primary
-security surface is the preset catalog export pipeline.
+Do not open public Issues for security vulnerabilities. Report them privately,
+as [`SECURITY.md`](SECURITY.md) describes; it also says which data the project
+treats as sensitive and what is in scope.
 
 ---
 

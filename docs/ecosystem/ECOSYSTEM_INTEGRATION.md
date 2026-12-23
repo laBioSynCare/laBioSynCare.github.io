@@ -1,8 +1,8 @@
 # Ecosystem Integration — Working Plan & Tracker
 
 > **Status: living working document (not as-built).** This is the master tracker
-> for turning BSC Lab / SSTIM from founder-driven infrastructure into a populated
-> ecosystem. It holds five workstreams so none is lost. Update the status lines
+> for turning SSTIM and SSTIM Workbench (formerly BSC Lab) from founder-driven
+> infrastructure into a populated ecosystem. It holds five workstreams so none is lost. Update the status lines
 > in place; graduate finished content into the canonical docs it points to.
 >
 > **Provenance.** Seeded by an external strategy conversation, *"SSTIM BSC
@@ -54,10 +54,10 @@ open-BSC-Lab / closed-BioSynCare separation ([ADR 0007](../decisions/0007-framew
 
 **Guardrails / caveats (carry forward, do not lose):**
 
-- **Version discipline.** The citable release is **SSTIM 0.11.0**, identified by
-  `https://w3id.org/sstim/0.11.0` and archived under release DOI
-  `10.5281/zenodo.21536124` (per [`TODO.md`](../../TODO.md) current focus).
-  This line moves with each release — check `TODO.md` before quoting it.
+- **Version discipline.** Take the citable release, its version IRI and its DOI
+  from [`CITATION.cff`](../../CITATION.cff) or
+  [`CURRENT_STATE.md`](../ontology/CURRENT_STATE.md) each time. They change with
+  every release, and the copy that used to sit here fell ten releases behind.
 - **Do not hard-code live figures** (quad counts, concept counts, preset counts)
   from the source conversation into any doc — they drift; cite the live app instead.
 - **`01-Audiovisual_Entrainment.pdf`** (external, *not* in this repo) reportedly
@@ -105,7 +105,7 @@ governing home.
 | Function | Representation | Current state |
 |---|---|---|
 | IDs, onset/duration, execution state | Native session/event bundle | **Shipped 2026-08-13** — versioned schema, recorder, engine-clock event timeline, gated by `make session-contract` |
-| Experimental event meaning | Generated HED annotations | **Shipped and gated.** Mapping 0.5.0 covers all eleven native event types; three synthetic bundles assemble HED from categorical `event_id` levels while `sstim_event_id` preserves occurrence identity. This is the bounded system/transport profile, not the fuller stimulus-presentation bridge below. |
+| Experimental event meaning | Generated HED annotations | **Shipped and gated.** Mapping 0.6.0 covers all eleven native event types; three synthetic bundles assemble HED from categorical `event_id` levels while `sstim_event_id` preserves occurrence identity. This is the bounded system/transport profile, not the fuller stimulus-presentation bridge below. |
 | Stimulus, exposure, reports, provenance | SSTIM RDF/JSON-LD | Complete in both forms as of ADR 0048, except the privacy profile, which is native-only by choice |
 | Executable stimulus | BSC Lab patch/configuration + hashes | Patch export exists; the session bundle now records the configuration IRI and its content hash, so provenance closes from the session side |
 | Optional research packaging | Complete BIDS Behavioral binding | Not implemented |
@@ -122,7 +122,7 @@ only, and `sstim:SessionEvent` cannot reference a stimulus. Stimulus-presentatio
 participant-response and contextual events are all absent. See the measurement in
 [`HED_BIDS_INTEROP.md`](HED_BIDS_INTEROP.md). **Revised 2026-08-30:** the bounded
 mapping and three generated demonstrators now exist without pretending that gap
-closed. Mapping 0.5.0 projects the eleven existing native event types; categorical
+closed. The mapping projects the eleven existing native event types; categorical
 `event_id` sidecar levels assemble HED, and `sstim_event_id` keeps the occurrence
 join to the source graph. A fuller profile still needs the minimum event-model
 bridge above. HED annotations remain generated from the native bundle, not from
@@ -253,7 +253,7 @@ The additive 14-type visual model, shared composition stage, Field starters,
 report-producing legacy adapters, recursive projection-loss accounting, and
 public-route cutover are shipped. The integration remains partial under
 [`PATCH_STUDIO_FIELD_INTEGRATION.md`](../technical/PATCH_STUDIO_FIELD_INTEGRATION.md):
-runtime extraction, exact fidelity/lifecycle proof, unified delivered-state
+the rest of the runtime extraction, exact fidelity/lifecycle proof, unified delivered-state
 `ExposureProfile` plus producer-adjacent SHACL, acceptance gates, and legacy
 deprecation/removal are still architecture work, not entrance copy work.
 
@@ -289,6 +289,14 @@ agent is a person—self-publication or scoped-consent gate is satisfied. The gr
 "Stakeholders" scope serves the Researcher / Standards-peer personas (W4).
 
 ### SSTIM-wide prerequisite decision (2026-07-15)
+
+> **Superseded in part.** KR-02 and KR-03, named below as blocking session bundles
+> and participant observations, were closed by
+> [ADR 0048](../decisions/0048-session-events-and-qualified-observations.md)
+> (SSTIM 0.14.0), and KR-04 by
+> [ADR 0050](../decisions/0050-public-claim-applicability-contract.md) on
+> 2026-08-15. ADRs 0028 and 0029 are still Proposed. The table of closed findings is
+> in [`CURRENT_STATE.md`](../ontology/CURRENT_STATE.md).
 
 SSTIM is structurally healthy: the pinned validation suite passes SHACL,
 repository quality checks, HermiT consistency, SPARQL sanity queries, and all

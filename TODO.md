@@ -11,12 +11,13 @@
 > hardening the published ontology and the knowledge browser, which is deployed
 > and well past scaffold stage.
 >
-> Several Phase-2 artifacts shipped ahead of schedule — the Patch Studio, four
-> selectable audio engines, the Sensory Field and the PWA layer. What remains
-> deferred is not "the stimulation player" as a whole but three specific pieces:
-> the `core/` orchestration layer (three-clock scheduler, `StimulationOrchestrator`),
-> a player that takes a **catalogue preset** and plays it, and the
-> `SessionRecorder`. See `ROADMAP.md` for per-item status and
+> Several Phase-2 artifacts shipped ahead of schedule: the Patch Studio, four
+> selectable audio engines, the Sensory Field, the PWA layer and the session
+> recorder (`src/session/`). What remains deferred is not "the stimulation
+> player" as a whole but two specific pieces: the `core/` orchestration layer
+> (three-clock scheduler, `StimulationOrchestrator`), and a player that takes a
+> **catalogue preset** and plays it, which would also be the first caller of the
+> recorder. See `ROADMAP.md` for per-item status and
 > [`docs/technical/PORTABLE_DEPLOYMENT.md`](docs/technical/PORTABLE_DEPLOYMENT.md)
 > for the deployment and portability baseline.
 
@@ -48,12 +49,11 @@ Phase tags:
 
 **Who owns what.** Four documents carry forward-looking work, and they do not
 overlap: this one for operational tasks, [`ROADMAP.md`](ROADMAP.md) for strategy and phase
-sequencing, [`TODO.md`](TODO.md) for operational tasks, and
-[`docs/ontology/IMPROVEMENT_PLAN.md`](docs/ontology/IMPROVEMENT_PLAN.md) for the
-audit-driven ontology sequence and its release gates. What exists *now* is
-[`docs/ontology/CURRENT_STATE.md`](docs/ontology/CURRENT_STATE.md); where the
-model is going is
-[`docs/ontology/SSTIM_DIRECTIONS.md`](docs/ontology/SSTIM_DIRECTIONS.md). A fact
+sequencing, [`docs/ontology/IMPROVEMENT_PLAN.md`](docs/ontology/IMPROVEMENT_PLAN.md)
+for the audit-driven ontology sequence and its release gates, and
+[`docs/ontology/SSTIM_DIRECTIONS.md`](docs/ontology/SSTIM_DIRECTIONS.md) for where
+the model is going. What exists *now* is
+[`docs/ontology/CURRENT_STATE.md`](docs/ontology/CURRENT_STATE.md). A fact
 stated in one of them is not restated in another.
 
 ---
@@ -75,8 +75,10 @@ stated in one of them is not restated in another.
 ## Current Focus (update when focus shifts)
 
 **Set 2026-12-20.** Work through the [review of 2026-12-20](#review-of-2026-12-20)
-first, its urgent items in order. The sequence below, set 2026-09-20, still
-stands; the review's outreach item points back at it.
+first, its urgent items in order. The tasks of the
+[documentation review](#documentation-review-of-2026-12-22) come after them, except
+its first, a decision to take before any trademark is filed. The sequence below, set 2026-09-20, still stands; the review's
+outreach item points back at it.
 
 Phase 0 is complete; the repository is in Phase 1 with substantial Phase-2 work
 already shipped. Release facts are derived from
@@ -96,13 +98,13 @@ is left is repair, then recruiting, in that order.
    closed, and 0.18.0 (2026-09-23) put the fix on the served namespace. **LOV
    listed SSTIM on 2026-09-28** and corrected the record on 2026-09-29. Archivo cannot
    be repaired from outside at all, `/add` short-circuits for an indexed
-   ontology, but its crawler resumed on 2026-09-15 and is sweeping towards us.
-   Re-read its record rather than re-sending anything.
+   ontology, and its site has not served the record since 2026-12-12 (§2). Re-read
+   it once the site is back rather than re-sending anything.
 2. **Send the outreach that is already written** (§7), which is now the next
-   action rather than the one after it. Nine of the ten target
-   rows read `not-contacted` and the outreach log is still empty. The one
-   engaged target produced three maintainer replies inside 48 hours, a meeting
-   and a merged upstream fix, so the artifacts are not what is blocking.
+   action rather than the one after it. On 2026-12-23 seven of the eleven target
+   rows read `not-contacted`. The one engaged target, HED, produced three
+   maintainer replies inside 48 hours, a meeting and a merged upstream fix, so
+   the artifacts are not what is blocking.
 3. **The tool exporter** that would make adoption a side effect of work somebody
    was already doing (§7) stays gated on an engaged lab naming the tool. Picking
    one first is a guess with a large build attached. Its tool-neutral half was
@@ -257,17 +259,16 @@ care, one at a time.
       following the adapter README's update steps. Instrument: the tarball
       diff is empty, and the live smoke passes after the pin moves.*
 
-- [ ] **Firebase 13.5: the fix `SECURITY.md` waits for has shipped** `P2`
-      *`SECURITY.md` leaves the four high `@grpc/grpc-js` entries until "a
-      Firebase release depends on a fixed version". Firebase 13.5.0
+- [ ] **Firebase 13.5: the fix `SECURITY.md` waited for has shipped** `P2`
+      *Four high `@grpc/grpc-js` entries in `npm audit` come from Firebase
+      12.19.0 (`SECURITY.md`, "Dependency advisories"). Firebase 13.5.0
       (2026-12-09) depends on `@firebase/firestore` 4.21.0, which depends on
       `@grpc/grpc-js ~1.14.7` (`npm view`, 2026-12-20); 13.5.1 is the latest.
       This is a major bump from 12.19.0: read the release notes for
       `firebase/app` and `firebase/firestore`, run `make test`,
       `make firestore-rules-test` and `make migrate-test`, save and sync a
       patch on a preview build, refresh `npmDepsHash`, then update
-      `SECURITY.md` and §11's monthly audit line, which still says "Last run
-      2026-11-01". Instrument: `npm audit` lists no `@grpc/grpc-js` entry. Ours.*
+      `SECURITY.md` and §11's monthly audit line. Instrument: `npm audit` lists no `@grpc/grpc-js` entry. Ours.*
 
 - [ ] **A gate: committed records must conform to the latest release's shapes
       too** `P2`
@@ -279,33 +280,23 @@ care, one at a time.
       Instrument: the new check reports `implementation/ttm-music` at
       `8abb8d0` and passes once 0.22.0 is cut. Ours.*
 
-- [ ] **Correct the status lines this review found out of date** `P2`
-      *Each was re-measured on 2026-12-20. Ours.*
-      - *§7, Product profiles, the w3id sub-bullet: perma-id/w3id.org#7564
-        merged on 2026-12-17, and `curl -sI -H 'Accept: text/html'
-        https://w3id.org/sstim/implementation/biosyncare` answers 303 to
-        `/sstim/implementation/biosyncare/`. Update the capability row in
-        `docs/ecosystem/PRODUCT_PROFILES.md` as well; the w3id README row is
-        already current.*
-      - *§2, Ontology namespace, "Serve committed records as JSON-LD": still
-        `[~]`, though perma-id/w3id.org#7386 merged on 2026-12-03 and the w3id
-        README rows record JSON-LD as live (measured 2026-12-19). Close it if
-        nothing else is left in it.*
-      - *§10, "UI framework final confirmation": it asks to confirm Svelte with
-        Riccardo before the Phase 1 scaffold is built, and the scaffold was
-        built long ago. Mark it `[–]` with that reason.*
-      - *§11, per new preset: `schemas/preset.schema.json` is
-        `static/schemas/preset.schema.json`.*
-      - *This file's phase tags (P1 May to Jul 2026, P2 Jul to Nov 2026) and
-        `ROADMAP.md`'s "Current phase (2026-10-28)": re-baseline them against
-        the calendar.*
+- [?] **Give the phases new dates, or none** `P2`
+      *What is left of "Correct the status lines this review found out of
+      date"; the other lines it named were corrected in the documentation
+      review below. This file's phase tags (P1 May to Jul 2026, P2 Jul to Nov
+      2026) have passed with both phases open, and `ROADMAP.md` still reads
+      "Current phase (2026-10-28)". Next step: Renato gives the new dates, or
+      says to keep only the order of the phases; the edit is ours. Instrument:
+      no phase still open in either file ends before the day it is read.*
 
 - [ ] **Decide draft pull request w3c-cg/sstim#24, and issue #23** `P2`
       *#24 (documentation only, open since 2026-12-15, checks green): merge or
       close. If it is merged on GitHub, run `make pull` before the next local
       commit (`CLAUDE.md` §3.7). #23 (the Awesome Copilot candidate): the
-      approval is recorded in `e7a3943`, so close it if nothing is left.
-      Renato.*
+      approval is recorded in `e7a3943`, and the catalog has listed 0.2.1
+      since 2026-12-14, so its work is done. `plugins/README.md` still names
+      it as the place to record each tested update: keep it open for that, or
+      close it and change that line. Renato.*
 
 - [ ] **Decide ADR 0028 and ADR 0029, Proposed since 2026-07-13** `P2`
       *Exact expression-level authorization of public claims, and the BSC Lab
@@ -376,16 +367,158 @@ care, one at a time.
 
 ---
 
+## Documentation review of 2026-12-22
+
+A review of the documentation against the code, the live services and the
+registries, on 2026-12-22 and 2026-12-23. What was wrong was corrected in place,
+including the lines the review above had listed. What a text edit could not
+settle is below, none of it started. Two items come first: a fault that listeners
+hear, and a decision to take before any trademark is filed.
+
+- [ ] **Make a voice fade again when it stops** `P2`
+      *In Chrome, a stop cuts the sound where it should fade it over 50 ms.
+      After one second of playing the level drops to 5% at once, after a minute
+      to 0.1%, and the jump, 33 times the tone's normal step, is a click. The
+      code is shared by the three sounding engines, so it affects every stop in
+      the Patch Studio and the Sensory Field, and every change that rebuilds a
+      voice. Since 2026-08-10 (`42f5d785`) the fade is a linear ramp after
+      `cancelAndHoldAtTime`, and by the Web Audio specification such a ramp
+      starts at the previous event, here the end of the attack. The unit test
+      checks which function is called, and `make audio-verify` compared steps but
+      never the level, so both passed. Next step: apply
+      `~/sstim-drafts/2026-12-23-voice-release/release.patch`, which starts the
+      fade at the stop, lets the audio clock decide when a voice is removed, and
+      gives both checks the assertions they lacked; then listen in Safari, which
+      has the same function and was not measured. Instrument:
+      `release-probe.mjs` in that folder, three seconds, fails at `16ac6b6` and
+      passes with the patch. Ours, once Renato agrees: every patch will sound
+      different when it stops.*
+
+- [?] **Settle the trademark plan before filing anything** `P1`
+      *Two documents disagree. `docs/ecosystem/IP_STRATEGY.md` says "Sensory
+      Stimulation" is descriptive and gets no filing; §2 here has tasks to file
+      it in Brazil (`P1`) and in the EU (`P2`). The classes for "BioSynCare"
+      differ too (9 and 41 there; 9, 41 and 44 in §2), and §2 would file "BSC
+      Lab", a name the public application no longer uses. Next step: Renato
+      decides the names and the classes, with counsel where §2 asks for it; the
+      edits are ours. Instrument: both documents list the same marks and
+      classes.*
+
+- [ ] **Finish the credit for the interview of 2026-07-22** `P2`
+      *The live graph has named the interviewee as a contributor since
+      2026-07-23, at notified status. The steps that would confirm it
+      (`docs/ecosystem/INTERVIEW_PROTOCOL.md`, "Open remediation") were in no
+      task here, and that document holds back every interview that would add
+      public terms until they are done. Next step: Renato sends ADR 0035, ADR
+      0036 and the neuromodulation terms for review, and asks the three consents
+      named there; the record and the log then change to match. Instrument: the
+      log in `docs/ecosystem/INTERVIEW_TARGETS.md` records the answer.*
+
+- [ ] **Check the live persistent links on a schedule** `P2`
+      *`make w3id-routes` executes the rules in this repository's copy; nothing
+      asks w3id.org itself. A rewrite upstream once dropped the entity links,
+      and no check saw it. Next step: a script that requests each route family
+      with the `Accept` headers that matter, compares status, `Location`, final
+      status and media type with what `scripts/w3id-negotiation.mjs` predicts,
+      and runs weekly, apart from the push gate because it needs the network.
+      Instrument: it passes today except for `implementation/ttm-music`, which
+      is not submitted yet, and fails when the copy is edited on purpose. Ours.*
+
+- [ ] **Teach `make truth-audit` the facts that went stale unseen** `P2`
+      *It compares versions, DOIs, counts and relative links, and it passed while
+      each of these was wrong somewhere. Add, each with a fixture that fails:*
+      - *the documented `@sstim/mcp` and `@sstim/core` versions, against the
+        published ones in `packages/README.md` (the guides said 0.4.0 for 18 days
+        after 0.4.2);*
+      - *the number of tools the guides give the npm server and the hosted
+        endpoint, against the two servers' own lists;*
+      - *the `make` targets, `npm run` scripts, repository paths and heading
+        anchors a document names, and links broken across two lines, which
+        render as plain text (a working scan is in
+        `~/sstim-drafts/2026-12-22-docs-review/scan.py`);*
+      - *the "amended by" notes in `docs/decisions/README.md`, against the ADRs
+        that amend;*
+      - *`docs/ecosystem/ECOSYSTEM_INTEGRATION.md`, in the list of audited prose
+        (it named a superseded release, 0.11.0, as current).*
+
+      *Instrument: it fails at `16ac6b6` and passes once this review's changes
+      are in. Ours.*
+
+- [ ] **Check quotations and outside links on a schedule** `P2`
+      *A product page quotes its owner's public pages. One quotation, about an
+      MCP server, left its source within a week of being copied, and no check
+      noticed. Nor does any check request an outside link: the 88 addresses in
+      the directory, the listings on the Integration page, or the 295 in the
+      living documents. On 2026-12-23 two plugin pages had moved, and DBpedia
+      Archivo and SLTBR presented certificates a browser refuses. Next step:
+      let the weekly `make adoption-snapshot` compare each quotation with its
+      source, request each outside link, and list what changed; `quotes.mjs`,
+      `links.py` and `doclinks.py` in `~/sstim-drafts/2026-12-22-docs-review/`
+      do so in about a minute. Instrument: run on `16ac6b6`, it names the
+      quotation and the two plugin pages this review corrected. Ours.*
+
+- [ ] **Run the three browser checks CI leaves out** `P2`
+      *`make audio-verify`, `make migrate-test` and `make session-conformance`
+      are in no workflow; of the browser checks, only the Studio's is
+      (`pages.yml`). The first is the only check that renders sound and measures
+      it. By hand on 2026-12-23, the other two passed in under five seconds each;
+      the first failed 3 of its 87 assertions, two of them through a fault of its
+      own, which the patch in the first task corrects. Next step: after that
+      task, let `scripts/migration-two-origin.mjs` and
+      `scripts/session-conformance.mjs` find Chrome through
+      `scripts/chrome-session.mjs` instead of a macOS path, then run all three in
+      a scheduled workflow, apart from the push gate. Propose with it a line for
+      `CLAUDE.md` §10: run `make audio-verify` after changing an audio engine or
+      a worklet. Instrument: a scheduled run passes, and fails when a worklet is
+      broken on purpose. Ours; Renato accepts the `CLAUDE.md` line.*
+
+- [ ] **Run the two newer example tests in a gate** `P2`
+      *`examples/tools/psychopy-tone-log/test_convert.py` and
+      `examples/tools/nwb-template-assignment/test_assignment.py` passed by hand
+      on 2026-12-22, but no Makefile target, script or workflow names them. Next
+      step: add the first to `make sstim-package`, which already tests the other
+      PsychoPy example. The second needs PyNWB, which `flake.nix` does not
+      have: give it a small workflow of its own, or keep it a check by hand, as
+      `examples/tools/README.md` now says. Instrument: a mistake put into
+      `convert.py` on purpose fails `make sstim-package`. Ours.*
+
+- [ ] **Let the Python client explain a missing certificate store** `P2`
+      *Python from python.org on macOS has no certificates until its
+      `Install Certificates.command` is run, so `sstim validate` stops with
+      `CERTIFICATE_VERIFY_FAILED`. The guides now give the two remedies; the
+      message itself should. Next step: recognize that one error in `_fetch`
+      (`packages/sstim/src/sstim/_resolve.py`), in the client's next release.
+      Instrument: a test with a stubbed `ssl.SSLCertVerificationError` finds both
+      remedies in the message. Ours.*
+
+- [ ] **Check the use cases against the published protocols** `P2`
+      *`docs/ecosystem/USE_CASES_AND_REQUIREMENTS.md`, the Community Group's
+      draft, was written from one person's records. Nine protocols encoded from
+      other people's papers (ADR 0064) came after it. Next step: name, for each
+      use case, the published protocol that exercises it, or say that none does.
+      Instrument: every use case names a file under
+      `static/ontology/instances/protocols/` or says "none". Ours; the group
+      reviews.*
+
+- [ ] **Put the modality rule where a reader meets it** `P2`
+      *SSTIM has two modality classes: `sstim:SensoryModality`, for what a
+      technique or an assessment is about, and `sstim-ex:PerceivedModality`, for
+      what a channel engages. The rule is in the editorial note of
+      `sstim-ex:StimulusChannel`, first released in 0.15.0, but neither
+      modality class repeats it, and `TERM_INDEX.md` shows definitions only:
+      this review first filed the rule as missing. Next step: one scope note on
+      each class, in `static/ontology/sstim-common.ttl` and
+      `static/ontology/sstim-exposure.ttl`, once Renato names the two files
+      (`CLAUDE.md` §3.4); the draft is ours.
+      Instrument: both notes are in the next release, and `make validate`
+      passes.*
+
+---
+
 ## 1. Reference Documents
 
-Historical Phase-0 bootstrap inventory: these 31 reference files were planned
-before software construction and are retained here as the original checklist.
-
-### Already complete
-
-### Reference documents (Phase 0 — committed)
-
-### Generated artifacts (still to produce)
+Nothing left. Every reference file planned before the software was built exists;
+the original checklist is in [`docs/DELIVERED.md`](docs/DELIVERED.md) §1.
 
 ---
 
@@ -414,6 +547,8 @@ indexed, examiner-searchable records.
       submissions are actually filed.*
 
 ### Trademark filings — Brazil (INPI) — do in P1
+*Settle the plan first: this section and `IP_STRATEGY.md` disagree
+([documentation review](#documentation-review-of-2026-12-22), first item).*
 - [ ] File "BioSynCare" — Classes 9, 41, 44 — INPI-BR `P1`
       *Note: R$355–415 per class for small entity. File via e-INPI portal.
       24–36 month examination timeline. First-to-use jurisdiction.*
@@ -649,7 +784,11 @@ indexed, examiner-searchable records.
 
       *2026-12-12 and 2026-12-13: `archivo.dbpedia.org` refused connections
       both days, so the record could not be read; #58 has had no maintainer
-      comment since our 2026-09-20 report. Re-read before asking again.*
+      comment since our 2026-09-20 report. 2026-12-22 and 2026-12-23: the
+      address answers, but with a certificate for `data.dbpedia.io` and an
+      unrelated monitoring page, so the site itself is still away. Next step:
+      read `https://archivo.dbpedia.org/info?o=https://w3id.org/sstim` until
+      it shows a record again, then decide whether to write on #58. Ours.*
 
 - [x] **LOV: listed 2026-09-28, record corrected 2026-09-29**
       `P1`
@@ -708,14 +847,13 @@ indexed, examiner-searchable records.
       [ADR 0059](docs/decisions/0059-community-group-publishes-sstim.md) caught
       them up on 2026-09-29: every header names the group from 0.19.0.*
 
-- [ ] **After 0.19.0 ships, move registry publishers to the Community Group** `P2`
+- [~] **After 0.19.0 ships, move registry publishers to the Community Group** `P2`
       *[ADR 0059](docs/decisions/0059-community-group-publishes-sstim.md). Every
       header and `void.ttl` name `https://www.w3.org/community/sstim/` from
       0.19.0; releases through 0.18.0 name `https://github.com/laBioSynCare`.
       Update a registry only once it carries 0.19.0, so its publisher matches
       the files it holds: BARTOC's publisher field, FAIRsharing's organisation
-      link, and offer LOV the 0.19.0 file. Values in
-      [REGISTRY_SUBMISSIONS.md](docs/ontology/REGISTRY_SUBMISSIONS.md).* Record in
+      link, and offer LOV the 0.19.0 file. Values and record in
       [REGISTRY_SUBMISSIONS.md](docs/ontology/REGISTRY_SUBMISSIONS.md).*
 
       *2026-12-13: LOV was asked by email for 0.19.0 to 0.21.0 and for the
@@ -734,6 +872,12 @@ indexed, examiner-searchable records.
       LOV's publisher agent carries the group's URI, and its curator will add
       the three versions separately from one Turtle file each, sent that day
       as assets of the w3c-cg releases.*
+
+      *2026-12-23: BARTOC's curator had closed #428 as completed on 2026-12-14,
+      but bartoc.org timed out, so the record is unread; LOV still holds only
+      0.17.0 and 0.18.0. Next step: read `publisher` and `distributions` in
+      `https://bartoc.org/api/data?uri=http://bartoc.org/en/node/21154`. If the
+      group and a release file are there, only LOV is left. Ours.*
 
 - [!] **Submit SSTIM to LovPortal (LIRMM): closed to deposits for now** `P1`
       *Corrected 2026-12-13. LovPortal's maintainer answered and closed #3 on
@@ -768,37 +912,21 @@ indexed, examiner-searchable records.
       vocabulary, which is the only form in which the 551 concepts become
       searchable and mappable on an OntoPortal instance.*
 
-- [ ] **Keep going: the surfaces that still hold no SSTIM reference** `P1`
-      *2026-09-06: BioPortal project `SSTIMWB` created, which puts a record
-      naming SSTIM on the MESH and UBERON project lists (16 and 7 records
-      respectively, verified at `/ontologies/<acronym>/projects`). Zazuko was
-      measured and dropped for now: their bar is "commonly used" prefixes and
-      their `ontologies/` tree has taken no outside addition in a year.*
+- [–] **Keep going: the surfaces that still hold no SSTIM reference** `P1`
+      *Superseded 2026-12-23. Everything this item put in order is done: the
+      Wikidata links and the Community Group report (2026-09-07), the
+      schema.org markup (2026-09-06) and four Bioregistry prefixes
+      (2026-09-09). Of the surfaces it called absent, Zazuko and TIB were
+      asked on 2026-12-13, OLS4 declined, and AberOWL is in the presence
+      follow-ups (§7), which now hold every outside entry still open. What
+      each surface answered is in
+      [`INBOUND_REFERENCES.md`](docs/ontology/INBOUND_REFERENCES.md) and
+      [`SSTIM_PRESENCE.md`](docs/ecosystem/SSTIM_PRESENCE.md).*
 
-      *Every candidate, with what it answered when asked, is in
-      [`INBOUND_REFERENCES.md`](docs/ontology/INBOUND_REFERENCES.md). Wikidata is
-      done and the site now carries schema.org Dataset markup. Bioregistry was
-      requested 2026-09-06 as issue #2055, labelled and in their curation queue
-      (#2054, an unlabelled first attempt filed with `gh`, is closed as a
-      duplicate). Still absent as of
-      2026-09-05: EBI OLS4, TIB Terminology Service, AberOWL and the Zazuko
-      prefix registry. Unverifiable from here: SciCrunch and InterLex, which
-      answer 403 to this client and would be the best domain fit of any of them.*
-
-      *Ordered by reach per unit of effort: the Wikidata batch (blocked only on a
-      credential, see below), a W3C CG report (chairs may publish; the community
-      reports index has no SSTIM entry as of 2026-09-05), the namespace IRI on
-      `w3.org/community/sstim/` (which mentions the repositories and not the
-      namespace), a Bioregistry prefix request, and schema.org markup on our own
-      pages, which the deployed site has none of.*
-
-- [?] **Choose how Wikidata edits get made: bot password or QuickStatements**
+- [x] **Choose how Wikidata edits get made: bot password or QuickStatements**
       `P1`
-      *Not a technical question. `Special:BotPasswords` mints a scoped
-      `Rfabbri@<name>` login the Action API accepts, which would let the
-      generated batch and every later tranche be submitted from here; it lives in
-      the gitignored `docs/credentials/wikidata.md`. QuickStatements needs no
-      credential to leave the machine and is a browser paste each time. Detail in
+      *Decided 2026-09-07: a bot password, used by `make wikidata-submit`, which
+      does a dry run unless given `WRITE=1`. Detail in
       [`WIKIDATA_CONTRIBUTION.md`](docs/ontology/WIKIDATA_CONTRIBUTION.md).*
 
 - [x] **Publish a W3C Community Group report — done 2026-09-07** `P2`
@@ -970,7 +1098,7 @@ indexed, examiner-searchable records.
       participant-response and contextual events are absent.
       `eventPlaybackStart` is transport control, not stimulus onset, and HED
       annotates occurrences of stimuli. This, not the timeline or the clock, is
-      what blocks the **complete** event bridge. Mapping 0.5.0 now projects the
+      what blocks the **complete** event bridge. The mapping (0.6.0) projects the
       eleven existing native event types and gates three synthetic bundles; it
       deliberately does not pretend this prerequisite is closed.*
 
@@ -1517,7 +1645,7 @@ indexed, examiner-searchable records.
       reverse staged harness preserves the rollback proof. User origin-transition
       instructions shipped before the cutover.*
 
-- [~] Extend the existing `https://w3id.org/sstim` namespace rules for the BSC
+- [x] Extend the existing `https://w3id.org/sstim` namespace rules for the BSC
       framework and implementation instances under `/framework/bsc`,
       `/implementation/bsclab/{preset,session,annotation,evidence}/...`, and
       public-safe `/implementation/biosyncare/...` identity/metadata paths if
@@ -1526,9 +1654,13 @@ indexed, examiner-searchable records.
       BioSynCare application identity, and the Patch Studio component. The
       **preset and reference** routes went live 2026-08-17 in w3id PR #6561,
       after sitting prepared-but-unsubmitted through two earlier PRs — both IRI
-      families answered 404 in the meantime. **Session, annotation and evidence
-      routes remain**, and each needs its subject to be publicly resolvable
-      before it is worth routing. Versioned snapshot routes are no longer part
+      families answered 404 in the meantime. **Closed 2026-12-23:** evidence
+      records resolve since 2026-10-15
+      ([ADR 0065](docs/decisions/0065-committed-records-resolve-by-family-pattern.md)),
+      annotations and users' sessions are never minted under SSTIM
+      ([ADR 0074](docs/decisions/0074-users-data-is-never-minted-in-sstims-namespace.md)),
+      and the only committed session is synthetic and left unrouted on purpose
+      (`scripts/check-w3id-record-routes.mjs`). Versioned snapshot routes are no longer part
       of this task at all: [ADR 0053](docs/decisions/0053-wildcard-snapshot-routes.md)
       made them four patterns covering every release, cut or not.*
       *No second top-level w3id namespace. Keep room for future
@@ -1575,16 +1707,17 @@ indexed, examiner-searchable records.
       away is an id this build does not have, which is correct rather than a
       defect: the import validates that `skin` is a non-empty string, not that it
       names a skin that exists here.*
-- [ ] Generate namespace catalogs for `vocab#` and `ecosystem#`, and point their
-      RDF representations at them `P1`
-      *A namespace that spans modules needs a generated catalog; that is why
-      `sstim` and `exposure` have one. Measured 2026-08-23: `vocab#` is defined
-      across vocab, alignments and technique-exposure, and `ecosystem#` across
-      ecosystem, shapes and ecosystem-private-shapes, yet `/sstim/vocab` returns
-      `sstim-vocab.ttl` alone. The terms defined elsewhere are absent from the
-      document that claims to describe the namespace, and nothing marks the
-      answer partial. Generate both the way `sstim-exposure-namespace.ttl` is
-      generated. See the two-defects section in
+- [ ] Generate a namespace catalog for `vocab#`, and point its RDF
+      representations at it `P1`
+      *`/sstim/vocab` returns `sstim-vocab.ttl` alone. Corrected 2026-12-23 with
+      rdflib over the 18 modules of 0.21.0: no term is missing from it (all 501
+      are defined there), but the external mappings `alignments` states for 56 of
+      them and the exposure links `technique-exposure` states for 39 are, and
+      nothing marks the answer partial. `ecosystem#` needs no catalog: its 83
+      terms are defined and described in one module. `P1` was set when terms were
+      thought to be missing, so Renato may want to lower it. Ours: generate the
+      catalog the way `sstim-exposure-namespace.ttl` is generated. See the
+      two-defects section in
       [`docs/ontology/PUBLICATION_AND_INTERLINKING_PLAN.md`](docs/ontology/PUBLICATION_AND_INTERLINKING_PLAN.md).*
 - [ ] Add local-name anchors to the generated documentation `P1`
       *WIDOCO anchors by full IRI, pyLODE by label, so no term IRI has ever
@@ -1594,7 +1727,11 @@ indexed, examiner-searchable records.
       not drawable nodes. `scripts/fix-widoco-links.mjs` already post-processes
       WIDOCO output and is where the `id` aliases belong; pyLODE needs the
       equivalent. This is the real fix for the shape namespaces.*
-- [~] Serve committed records as JSON-LD by content negotiation `P2`
+- [x] Serve committed records as JSON-LD by content negotiation `P2`
+      *Closed 2026-12-23: perma-id/w3id.org#7386 merged on 2026-12-03, and a
+      preset, the BSC framework, both applications and the programme each answer
+      200 as `application/ld+json` through w3id.org.*
+
       *Kept when [w3c-cg/sstim#14](https://github.com/w3c-cg/sstim/pull/14)
       was closed on 2026-12-02. That PR proposed a JSON catalog of the committed
       implementations in a model of its own: it had no consumer, it added a
@@ -1667,9 +1804,6 @@ indexed, examiner-searchable records.
 ---
 
 ## 3. Ontology and Vocabulary
-
-### Phase 0 (done above in documents section)
-Turtle files are listed in section 1. After they exist:
 
 ### Phase 1 validation and publication
 - [~] Derive the VoID/DCAT record from the manifest `P1`
@@ -1918,9 +2052,9 @@ Turtle files are listed in section 1. After they exist:
       ledger, retention/removal runbook, and private-first publisher are now
       operational. The enriched F4 aggregate is live-only and atomic, with
       separate sourced or explicitly self-attested, approved person/organization
-      relationships. The exact real w3id
-      routes are staged locally but still need their
-      upstream merge and live verification. Human-readable discovery is now
+      relationships. Their w3id routes are live: on 2026-12-23
+      `organization/aeterni-anima` and `specialist/renato-fabbri` answered with
+      the live graph's Turtle and with the graph page. Human-readable discovery is now
       implemented in the unified Graph navigator; dedicated profile pages and
       canned competency queries remain optional. Replace the temporary
       leadership self-attestation exception with a canonical official-page or
@@ -2003,9 +2137,10 @@ Turtle files are listed in section 1. After they exist:
 
 *Staged plan with per-stage gates:
 [`docs/ontology/WIKIDATA_CONTRIBUTION.md`](docs/ontology/WIKIDATA_CONTRIBUTION.md).
-Stage 0 — multilingual labels and references on existing items — has no gate and
-is unblocked today; the Phase 4 deferral in `REGISTRY_SUBMISSIONS.md` governs
-publishing SSTIM into Wikidata, not contributing to it.*
+Stage 0 (labels and references on existing items) has no gate and can continue
+at any time. Stages 1 and 2, the ontology item and the links from every mapped
+item, were done on 2026-09-06 and 2026-09-07. Stages 3 to 5 (items for named
+methods, items for BSC techniques, a property) stay gated.*
 
 - [x] Create one Wikidata item for the released SSTIM ontology — **done
       2026-09-06: [`Q141325360`](https://www.wikidata.org/wiki/Q141325360)** `P1`
@@ -2084,33 +2219,36 @@ Do not start these until all Phase 0 documents are committed.
 ### Project scaffold
 - [ ] Configure Svelte 5 MCP server for AI tooling `P1`
       `npx @sveltejs/mcp` — add to `.cursor/mcp.json`
-- [~] Configure Vite/SvelteKit runtime headers and future PWA/WASM plugins `P1`
-      *Done: COOP/COEP in `vite.config.js` and `static/_headers`. Pending:
-      WASM/PWA plugin additions when those features land.*
-- [ ] Add pre-commit hook: Turtle syntax check + JSON preset schema
-      validation `P1`
+- [x] Configure Vite/SvelteKit runtime headers and future PWA/WASM plugins `P1`
+      *COOP/COEP are in `vite.config.js` and `static/_headers`. The PWA layer and
+      the WASM engine shipped without a Vite plugin, so none is needed.*
 
 ### RDF layer
 - [–] `src/rdf/store.js` — **absorbed into `loader.js`**, which already exports
       `parseIntoStore`, `loadMerged` and `mergeStores`. A separate module would
       add an indirection with no second caller.
 - [ ] `src/rdf/validate.js` — rdf-validate-shacl in browser `P1`
-- [ ] `src/rdf/export.js` — serialize public BSC Lab preset instances to JSON
-      for BSC Lab runtime use, serialize annotations as Turtle `P1`
 - [~] `src/rdf/annotations/AnnotationStore.js` — named graph per node,
       Firebase Auth/Firestore persistence `P1`
-      *Initial env-gated Firebase backend exists. Local IndexedDB fallback and
-      bulk annotation export UI are still pending.*
+      *Both stores exist: Firestore for an account, and this device without one
+      (`localAnnotationStore.js`, in the browser's local storage). Both can
+      write Turtle through `serialize()`, but no screen calls it, so a reader
+      takes annotations out only as JSON, in the Settings export. Left: that
+      screen.*
 
 ### UI — Preset browser
-- [~] `src/routes/presets/+page.svelte` — SPARQL query for all presets,
+- [x] `src/routes/presets/+page.svelte` — SPARQL query for all presets,
       filter by group / frequency band / evidence tier `P1`
-      *Initial table over committed RDF seed instances exists. Dedicated
-      reusable browser component can follow as public reference presets grow.*
-- [ ] `src/ui/browser/ProtocolCard.js` — display preset metadata,
+      *A library of cards with search, sorting and the three filters, over the
+      committed public presets.*
+- [x] `src/ui/browser/ProtocolCard.js` — display preset metadata,
       voice architecture summary, evidence tier badge `P1`
-- [ ] `src/ui/browser/EvidencePanel.js` — show evidence chain:
+      *Shipped inside the presets page rather than as this component: each card
+      shows the group, target band, voice model, breath guide and cautions.*
+- [x] `src/ui/browser/EvidencePanel.js` — show evidence chain:
       preset → claims → references → public-safe flag `P1`
+      *Shipped inside the same card: the assessment's tier and direction, its
+      sources, and the public claim level.*
 
 ### UI — Ontology graph
 - [ ] `src/ui/graph/EvidenceChainView.js` — force-directed graph of
@@ -2126,8 +2264,10 @@ Do not start these until all Phase 0 documents are committed.
 ### UI — SPARQL interface
 - [~] SPARQL route — textarea editor, lazy-loads Comunica, executes SELECT query `P1`
       *Dedicated CodeMirror component still pending.*
-- [ ] `src/ui/sparql/ResultsView.js` — render bindings as table,
+- [~] `src/ui/sparql/ResultsView.js` — render bindings as table,
       CONSTRUCT results as graph `P1`
+      *The page itself shows SELECT results as a table and copies them as TSV.
+      Left: CONSTRUCT, which it refuses with an explanation.*
 
 ### Deployment
 - [ ] Optional Netlify/custom-domain deployment: `lab.biosyncare.com`
@@ -2143,8 +2283,13 @@ Do not start these until all Phase 0 documents are committed.
 
 ### UI — Public entrance (`/` + `/graph`)
 **Shipped 2026-07-18.** Spec: [`docs/technical/PUBLIC_ENTRANCE.md`](docs/technical/PUBLIC_ENTRANCE.md).
-- [ ] Optional follow-up: create the `protocol-proposal` GitHub label
-      referenced in the new issue template's frontmatter `P3`
+- [ ] Create the four GitHub labels the issue templates name `P3`
+      *`protocol-proposal`, `vocabulary`, `term-proposal` and `use-case`. None
+      exists on `w3c-cg/sstim` (`gh label list -R w3c-cg/sstim`, 2026-12-22: the
+      nine defaults), so an issue opened from those templates carries no label.
+      Next step: `gh label create` for each, on Renato's OK, because it
+      changes live repository settings. Instrument: the same list shows all
+      four.*
 
 ### Engine interfaces and implementations
 - [–] `src/engines/audio/ToneJsEngine.js` — **abandoned.** Four engines already
@@ -2156,8 +2301,6 @@ Do not start these until all Phase 0 documents are committed.
 - [ ] `src/engines/haptic/IHapticEngine.js` `P2`
 - [ ] `src/engines/haptic/VibrationApiEngine.js` `P2`
 - [ ] `src/engines/haptic/NullHapticEngine.js` — silent fallback `P2`
-
-### AudioWorklet processors (in static/worklets/, never bundled)
 
 ### Core orchestration
 - [ ] `src/core/MasterClock.js` — wraps AudioContext.currentTime,
@@ -2186,7 +2329,7 @@ Do not start these until all Phase 0 documents are committed.
 ### UI — Patch Studio (`src/ui/creator/`)
 The real-time audiovisual designer shipped ahead of schedule (see Current Focus,
 May 2026). Spec: [`docs/technical/PATCH_STUDIO.md`](docs/technical/PATCH_STUDIO.md).
-The improvement backlog below is grounded in that spec's §10 and gated by
+The improvement backlog below is grounded in that spec's §11 and gated by
 [ADR 0026](docs/decisions/0026-patch-studio-catalog-bridge.md).
 
 
@@ -2220,10 +2363,13 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       (`group`, `targetBand`, `evidenceTier`, `cautionTags`, multilingual
       `desc*`/`med2*`/`techDesc*`, `headphonesMode`, …); no auto-derived
       evidence/claims (`CLAUDE.md` §3.5) `P2`
-- [ ] Add the currently missing `schemas/preset.schema.json`, validate locally,
-      obtain version-pinned BioSynCare consumer-contract acceptance, then—under
-      separate public-data approval—emit any BSC Lab reference preset/RDF
+- [ ] Write a JSON Schema for the BSC catalog format (`header` and `voices`,
+      `docs/technical/PRESET_FORMAT.md`), validate locally, obtain
+      version-pinned BioSynCare consumer-contract acceptance, then, under
+      separate public-data approval, emit any BSC Lab reference preset/RDF
       instance; private catalog data stays outside this repository `P2`
+      *Not `static/schemas/preset.schema.json`, which exists: that one is
+      SSTIM's own preset contract (ADR 0051) and rejects catalog JSON.*
 
 **Decompose the monolith (PATCH_STUDIO.md §11.2)**
 - [~] Extract `src/ui/creator/patchTransport.js` (engine lifecycle + `rafTick`,
@@ -2257,8 +2403,6 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
 - [ ] Split out Patch Studio subcomponents (cloud menu, help overlay,
       semantic-info panel, mix stage, track card) `P2`
 
-**Tests (PATCH_STUDIO.md §11.3)**
-
 ### RDF pipeline
 - [ ] `src/rdf/export.js` — optionally generate a public BSC Lab preset JSON
       bundle for the local player `P2`
@@ -2266,8 +2410,10 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       runtime JSON if enabled `P2`
 
 ### PWA
-- [ ] Service worker: cache preset JSONs, ontology TTL files,
+- [x] Service worker: cache preset JSONs, ontology TTL files,
       app assets for offline use `P2`
+      *`src/service-worker.js` (ADR 0009): the app is stored on install, and the
+      ontology files and audio clips on first use.*
 - [ ] Offline indicator in UI `P2`
 
 ---
@@ -2299,9 +2445,9 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
 ## 7. Community and Ecosystem
 
 ### Immediate — before any public launch
-- [ ] Contributor agreement / IP clarification with Riccardo Berti `P0`
-      *This is the most time-sensitive legal task — do before next
-      BioSynCare commit*
+*The contributor agreement with Riccardo Berti, the most time-sensitive legal
+task, is in §2 (Copyright registration).*
+
 - [ ] Role confirmation with Eva Castilho (Æterni Anima member; Head of
       Communication and Marketing, BioSynCare) `P0`
       *Notified 2026-07-18 with a request to review the knowledge graph
@@ -2347,14 +2493,10 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       - *Re-record the SSTIM Reference calls after each SSTIM release with
         `node scripts/record-reference-calls.mjs`, and re-run the code examples
         to update the profile's `exampleOutputs` in `productProfiles.js`.*
-      - *Point the implementation IRIs' HTML at `/implementation/{id}/`
-        instead of the graph: the rules mirror and its checks changed on
-        2026-12-17; the upstream w3id.org pull request is
-        perma-id/w3id.org#7564, opened 2026-12-17.
-        Waits on the w3id maintainers. Instrument: `curl -sI -H 'Accept:
-        text/html' https://w3id.org/sstim/implementation/biosyncare` shows
-        `/sstim/implementation/biosyncare/`; then update the row in
-        `docs/ecosystem/w3id/sstim/README.md` and PRODUCT_PROFILES.md.*
+      - *Done 2026-12-17: the implementation IRIs' HTML opens
+        `/implementation/{id}/` (perma-id/w3id.org#7564), checked live
+        2026-12-22 for `biosyncare` and `bsclab`. `ttm-music` waits for its own
+        pull request (review of 2026-12-20, first item).*
       - *Directory search is live (ADR 0076, 2026-12-17; endpoint 0.4.0, live
         smoke passes, MCP Registry hosted entry published the same day).
         Plugins: ChatGPT 0.3.0 submitted for review 2026-12-17 (five tools
@@ -2373,8 +2515,8 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
 
 ### Phase 1 community tasks
 - [ ] Personal message to each named partner (not mass email) with
-      the specific ask: advisory board + eventual W3C CG founding
-      member. Partners to contact:
+      the specific ask: advisory board, and joining the W3C Community
+      Group. Partners to contact:
   - [ ] Marco Fracasso (MD, Italy) `P1`
   - [ ] Rafael Reinhart (MD, Brazil, endocrinologist) `P1`
   - [ ] Theo F. Marins (PhD, neuroscience, Austria) `P1`
@@ -2431,11 +2573,12 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       none from the day it was written.*
 
 - [ ] **Send the outreach that is already written** `P1`
-      *Nine of the ten target rows in
+      *On 2026-12-23 seven of the eleven target rows in
       [`OUTREACH_TARGETS.md`](docs/ecosystem/OUTREACH_TARGETS.md) read
-      `not-contacted` (eight once the dropped events row is set aside), and the
-      outreach log below them still holds one placeholder line. The tenth row is
-      the entire evidence base: the HED approach drew three maintainer replies
+      `not-contacted`; HED is engaged, NCOR in dialogue, Clust-ER contacted and
+      one event dropped. The outreach since 2026-09-19 went to others, and by
+      2026-11-27 had brought no outside data. HED is the entire evidence
+      base: it drew three maintainer replies
       inside 48 hours, a meeting on 2026-08-25, and a merged upstream fix in
       another project's repository. The templates, the on-ramp, the starter set
       and both clients all exist, so nothing about the artifacts explains the
@@ -2515,7 +2658,7 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       PyPI's publish workflow, and `@sstim/core@0.3.0` and `@sstim/mcp@0.4.0`
       through npm's, all with provenance. The npm trusted publishers allow
       staging only, so each npm release ends with `npm stage approve <id>` and
-      the maintainer's 2FA (`packages/README.md`, Release step 4).
+      the maintainer's 2FA (`packages/README.md`, Release step 5).
       (2) Done 2026-12-12: Anthropic published the Claude plugin, version
       0.2.2 from `91686e9`, recorded in
       [`ANTHROPIC_PLUGIN_SUBMISSION.md`](docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md).
@@ -2579,22 +2722,17 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       listing names, and update the listing and this item in the same commit.
       Opened 2026-12-13.*
 
-      *Waiting, nothing to send: Awesome Copilot
-      [#7118](https://github.com/github/awesome-copilot/pull/7118), every
-      automated gate passed (on merge, record it in `plugins/README.md`); the
-      two Awesome list pull requests (item above); LOV, asked by email on
+      *Waiting, nothing to send (all read again 2026-12-23): the
+      two Awesome list pull requests (item above), both open; LOV, asked by email on
       2026-12-13, URI applied and the three versions' files sent 2026-12-14
       (read its API record for v0.19.0 to v0.21.0, and do not write again
-      unless the curator does); Claude
-      Plugin Hub, asked by email the same day to index `w3c-cg/sstim` (check
-      whether its two pages still link the legacy repository); BARTOC
+      unless the curator does; still 0.17.0 and 0.18.0); BARTOC
       [#428](https://github.com/gbv/bartoc.org/issues/428), the publisher and
-      the download, asked the same day (read the record's `publisher` and
-      `distributions` in its JSKOS API); (the LOD Cloud: done, PR #152 merged
-      2026-12-15, `https://lod-cloud.net/dataset/sstim` answers 200, in the
-      listing's §2.1); Zazuko's prefix list,
+      the download, closed as completed on 2026-12-14 (read the record's
+      `publisher` and `distributions` in its JSKOS API, which timed out); Zazuko's
+      prefix list,
       [rdf-vocabularies#260](https://github.com/zazuko/rdf-vocabularies/pull/260),
-      opened the same day (once a release carries it, read
+      open (once a release carries it, read
       `https://prefix.zazuko.com/prefix/sstim:` and move the row to the
       listing's §2.1). The TIB Terminology Service suggestion, 2026-12-13:
       its decision comes to Renato by email, and once indexed
@@ -2604,7 +2742,8 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       curators answer Renato by email, and once registered
       `https://resolver.api.identifiers.org/sstim:SensoryStimulation`
       answers 200 (400 while absent; control `GO:0008150` 200); then move
-      the row to the listing's §2.1.*
+      the row to the listing's §2.1. Done: the LOD Cloud (2026-12-15) and
+      Awesome Copilot at 0.2.1 (2026-12-14).*
 
       *Ours to do: create the Wikidata item for SSTIM Workbench with
       `~/sstim-drafts/2026-12-13-new-listings/wikidata_workbench_item.py`
@@ -2621,11 +2760,11 @@ PATCH_STUDIO.md §11.1, ADR 0026)**
       [`ANTHROPIC_PLUGIN_SUBMISSION.md`](docs/ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md)
       and the listing.*
 
-      *Needs Renato's own sign-in: claiming the two Claude Plugin Hub listings
-      on its "For plugin authors" page, if the email goes unanswered; and the
-      SNOMED usage declaration for 2027, between 1 and 15
-      January 2027 (§2; 2026's was filed with the application). (Context7,
-      TIB, bio.tools and identifiers.org were done 2026-12-13 and 14.)*
+      *Needs Renato's own sign-in: the SNOMED usage declaration for 2027,
+      between 1 and 15 January 2027 (§2; 2026's was filed with the
+      application). (Context7, TIB, bio.tools and identifiers.org were done
+      2026-12-13 and 14. Claude Plugin Hub needs no claim: it lists both
+      plugins from `w3c-cg/sstim`, read 2026-12-23.)*
 
 ---
 
@@ -2684,8 +2823,16 @@ because financial sustainability constrains everything else.
 
 ## 9. Infrastructure and DevOps
 
-- [ ] GitHub organization created: `bsc-lab` or `biosyncare-lab` `P0`
-- [ ] Branch protection: require PR for main, CI must pass `P1`
+- [–] GitHub organization created: `bsc-lab` or `biosyncare-lab` `P0`
+      *Superseded: the code lives in two organizations, `w3c-cg` (canonical) and
+      `laBioSynCare` (the legacy origin).*
+- [?] Branch protection: require PR for main, CI must pass `P1`
+      *Read 2026-12-23: `w3c-cg/sstim` refuses force pushes to `main` and its
+      deletion, and asks for no pull request or passing check; the legacy
+      repository has no protection. The maintainer commits straight to `main`
+      and pushes with `make push`, which required pull requests would stop.
+      Renato decides: keep direct pushes and mark this `[–]`, or require checks
+      on `w3c-cg/sstim` alone.*
 - [~] Dependabot configured for npm dependency updates `P1`
       *Alerts are on for both repositories (2026-11-08). GitHub's dependency
       graph had been disabled on both, so no alert had ever fired. Update pull
@@ -2695,6 +2842,8 @@ because financial sustainability constrains everything else.
 - [x] Secret scanning enabled `P1`
       *With push protection, on both repositories (2026-11-08).*
 - [ ] `hooks/pre-commit` — local validation mirror of CI `P1`
+      *Fast checks only: Turtle syntax, `make preset-contract`,
+      `make session-contract` and `make truth-audit`.*
 
 > **GitHub traffic snapshots run twice a week**, `17 6 * * 1,4`, from the
 > private `laBioSynCare/sstim-traffic` repository. A gap of up to three days
@@ -2711,10 +2860,9 @@ to prevent AI agents from making the decision implicitly by building
 something that assumes an answer.
 
 
-- [?] **UI framework final confirmation**: Svelte 5 is the stated
-  choice. Riccardo works in React Native (BioSynCare). If he
-  contributes to BSC Lab frontend, React may be more natural.
-  Confirm with Riccardo before Phase 1 scaffold is built.
+- [–] **UI framework final confirmation**: superseded. The question was to
+  be settled with Riccardo before the Phase 1 scaffold; the Workbench has
+  since been built and deployed in Svelte 5.
 
 
 - [?] **Juliana's advisory role**: does she want a named public role
@@ -2737,11 +2885,11 @@ Not project-specific — run on a schedule.
 
 **Monthly:**
 - [ ] Review npm audit output and update dependencies `recurring`
-      *Last run 2026-11-01: vitest 5 cleared both critical advisories, an
-      in-range update Vite's and source-map-js's, and Comunica 5 the eight
-      moderate ones, 24 to 10. What remains needs SvelteKit 3, or a Firebase
-      release with a fixed grpc-js; `SECURITY.md` "Dependency advisories"
-      says why each is left.*
+      *Last reviewed 2026-12-22, nothing updated yet: 22 entries (1 critical,
+      18 high, 1 moderate, 2 low). Vite 6.4.6 and Firebase 13.5 are items in
+      the review of 2026-12-20; six `domutils` advisories, 13 of the entries,
+      wait for a Comunica release that takes `domutils` 4.1.0; SvelteKit's need
+      version 3. `SECURITY.md` "Dependency advisories" says why each is left.*
 - [ ] Check pySHACL for new releases; update CI if needed `recurring`
 - [ ] Review BioSynCare user feedback and extract actionable items `recurring`
 - [ ] Record trademark filing progress in `TODO.md` §2 and `IP_STRATEGY.md` `recurring`
@@ -2754,7 +2902,8 @@ forget. The one item outside it: regenerate the public BSC Lab preset JSON bundl
 if the player uses it `recurring`.
 
 **Per new public BSC Lab reference preset added:**
-- [ ] Validate JSON against `schemas/preset.schema.json` `recurring`
+- [ ] If it also ships as SSTIM preset JSON, validate that against
+      `static/schemas/preset.schema.json` (`make preset-contract`) `recurring`
 - [ ] Create RDF instance in `static/ontology/instances/presets/` `recurring`
 - [ ] Run SHACL validation on new instance `recurring`
 - [ ] Verify `techDesc` cites only PUBLIC-SAFE references `recurring`

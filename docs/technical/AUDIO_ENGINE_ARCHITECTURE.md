@@ -191,15 +191,18 @@ the user, and offer to restart the session.
 
 ## 8. Verification
 
-As built, the engines are checked with deterministic `OfflineAudioContext`
-harnesses (sine accuracy, binaural L/R separation, noise spectral tilt, drone
-beating, tremolo depth and rate, sample playback) plus the unit tests beside the
-source, all run by `make test`.
+As built, `make audio-verify` renders every engine in a real browser and measures
+the sound: frequency accuracy, binaural channel isolation, pulse rate and jitter,
+noise slope, drone level, tremolo depth and rate, sample playback and continuity.
+The cases are in
+[`scripts/audio-verify/README.md`](../../scripts/audio-verify/README.md). It is
+run by hand, not in CI. `make test` covers the registry, capability gating and
+fallback, and never renders audio.
 
 Planned: a compliance suite run against every implementation (interface complete,
 `getCapabilities()` fields present, no throw on valid input, clean `dispose()`),
-and signal-level integration tests — beat frequency within ±0.1 Hz by FFT,
-breathing phase correct at t=30 s, Symmetry onsets within ±2 ms.
+and signal-level tests for what the orchestrator will schedule — breathing phase
+correct at t=30 s, Symmetry onsets within ±2 ms.
 
 Before a phase release, check by hand: 30 minutes without audible glitches;
 pause/resume preserving breathing phase; five minutes backgrounded and still in

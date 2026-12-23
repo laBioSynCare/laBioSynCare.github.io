@@ -14,9 +14,9 @@ The group is intended to help:
 2. software and hardware systems communicate using shared sensory stimulation terminology and metadata;
 3. researchers, developers, authorities, institutions, public-interest organizations, and the public discuss sensory stimulation technologies with clearer terminology and better evidence/safety boundaries.
 
-This is a vendor-neutral, community-led effort. BioSynCare/BSC Lab may provide early implementation examples, but the group is not a BioSynCare product specification.
+This is a vendor-neutral, community-led effort. SSTIM Workbench and BioSynCare may provide early implementation examples, but the group is not a BioSynCare product specification.
 
-BSC Lab has two roles in relation to `sstim`:
+SSTIM Workbench (formerly BSC Lab) has two roles in relation to `sstim`:
 
 - a navigation and annotation interface for the `sstim` vocabulary and ontology;
 - a reference implementation of sensory stimulation techniques and protocols described with `sstim`.
@@ -34,7 +34,9 @@ To join the group, participants need a (free) W3C account:
 
 https://www.w3.org/account/request/
 
-I can send the link to the group's W3C page so you can click "Join group."
+Then open the group's page and choose "Join group":
+
+https://www.w3.org/groups/cg/sstim/
 
 Best,
 [Name]

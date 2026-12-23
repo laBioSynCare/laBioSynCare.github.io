@@ -149,6 +149,17 @@ change how existing patches sound — so `make audio-verify` reports it as a kno
 divergence rather than failing. Settle it and delete the entry from
 `KNOWN_DIVERGENCES` in `scripts/audio-verify/run.mjs`.
 
+### Stopping a voice
+
+`stopVoice(handle, t)` should fade the voice out over 50 ms, starting at `t`; the
+three sounding engines share `audio/voiceRelease.js` for it. In Chrome it does
+not at present: the fade starts at the end of the attack, so a voice that has
+played for a second is cut to 5% of its level at the stop, with a click. The
+correction is the first task under "Documentation review of 2026-12-22" in
+[`TODO.md`](../../TODO.md). In a new engine, fade with `setTargetAtTime`, which
+starts at the stop itself, and let the audio clock, not a timer, decide when the
+voice can be removed.
+
 ### `NullAudioEngine` (`silent`)
 
 Implements the full contract but emits no sound. Its internal monotonic clock
@@ -285,12 +296,18 @@ the old engine — keeping the immutable session specification.
 
 ## Verification
 
-**As built:** the audio engines are validated with deterministic
-`OfflineAudioContext` harnesses (sine accuracy, binaural L/R separation, noise
-spectral tilt + filter modes, drone beating, tremolo depth/rate, sample
-playback) plus the `src/ui/creator/*.test.js` unit tests run by `make test`.
+**As built,** in two parts:
 
-**Planned:** a committed `tests/engines/` compliance suite asserting that every
-implementation presents all interface methods, returns the required
-`getCapabilities()` fields, never throws on valid input, and `dispose()`s
-cleanly.
+- `make audio-verify` renders every engine in a real browser and measures the
+  sound: frequency accuracy, channel isolation, pulse rate, noise slope, drone
+  level, tremolo, glide, headroom and continuity, with parity between engines.
+  The cases are listed in
+  [`scripts/audio-verify/`](../../scripts/audio-verify/README.md). It is run by
+  hand; no CI workflow runs it.
+- `make test` covers what needs no sound: the registry, capability gating,
+  fallback, resource URLs and voice release, in the tests beside this file, and
+  the Patch Studio's model. Vitest never renders audio.
+
+**Planned:** a suite asserting that every implementation presents all interface
+methods, returns the required `getCapabilities()` fields, never throws on valid
+input, and `dispose()`s cleanly.

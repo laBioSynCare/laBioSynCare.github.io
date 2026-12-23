@@ -6,6 +6,7 @@
 > project boundaries by [Scope](SCOPE.md) and [Non-Scope](NON_SCOPE.md), and
 > visual implementation safety by
 > [Photosensitivity & Visual-Stimulation Safety](../technical/PHOTOSENSITIVITY_SAFETY.md).
+> "BSC Lab" below is the earlier name of SSTIM Workbench.
 >
 > **Status:** Substantively reviewed 2026-07-13. This is a domain definition and
 > modeling guide, not a clinical guideline or a claim that any particular
@@ -115,14 +116,16 @@ The main entities are therefore distinct:
 
 This separation is the foundation of the SSTIM core and its
 [`sstim-ex:` exposure module](../../static/ontology/sstim-exposure.ttl).
-The current ontology has a consent-governed `sstim:SelfReport` class but no single
-generic observation class; a broader device-measurement model remains future
-work. The table describes the conceptual distinction, not an assertion that
-every row maps one-to-one to a current OWL class.
+The current ontology records what a participant reports, as
+`sstim:ParticipantObservation` inside a consent-governed `sstim:SelfReport`
+([ADR 0048](../decisions/0048-session-events-and-qualified-observations.md)). It
+has no class for a response measured by a device, such as an EEG result; that
+remains future work. The table describes the conceptual distinction, not an
+assertion that every row maps one-to-one to a current OWL class.
 
 An `sstim-ex:ExposureProfile` describes conditions; it is not the physical
-exposure event. The current `sstim-ex:hasExposureProfile` relation attaches a
-profile to a technique, protocol, or preset—not directly to a session instance.
+exposure event. `sstim-ex:hasExposureProfile` attaches a profile to a technique,
+a protocol, a preset, or a stimulation process, and a session instance is one.
 
 ## Sensory modalities and delivery paths
 
@@ -356,10 +359,13 @@ sensory stimulation, but the complete intervention also includes sensing,
 signal processing, feedback mapping, and a learning or control loop
 ([Sitaram et al., 2017](https://doi.org/10.1038/nrn.2016.164)).
 
-An open-loop prerecorded session is not neurofeedback. SSTIM already represents
-closed-loop auditory techniques and sensor/adaptive capabilities at a coarse
-level, but it does not yet model a complete EEG/BCI acquisition, processing,
-feedback, and learning stack.
+An open-loop prerecorded session is not neurofeedback. SSTIM represents
+neurofeedback, biofeedback and closed-loop auditory techniques, and the control
+law an adaptive stimulus follows: the signal it reads, the rhythm it tracks, its
+threshold and its delays
+([ADR 0064](../decisions/0064-published-protocols-schedules-arms-and-control-laws.md)).
+It does not model a complete EEG/BCI acquisition, processing, feedback, and
+learning stack.
 
 ### Direct neural stimulation
 
@@ -378,10 +384,11 @@ systems that remap information into an intact receptor-mediated channel remain
 sensory stimulation at the output stage, even when the information originated
 in another modality.
 
-For domain completeness, SSTIM currently catalogs focused-ultrasound
-neuromodulation as an explicit boundary entry with no perceived modality. That
-catalog entry does not make direct neuromodulation a core sensory-delivery
-example or a BSC Lab capability.
+For domain completeness, SSTIM catalogs eight techniques that act on neural
+tissue directly, among them transcranial magnetic stimulation, deep-brain
+stimulation, electroconvulsive therapy and focused ultrasound. They are boundary
+entries and name no sensory modality. Being cataloged does not make direct
+neuromodulation a core sensory-delivery example or a BSC Lab capability.
 
 ### Clinical and wellness uses
 
@@ -540,6 +547,10 @@ The full distinction is normative in
 - `https://w3id.org/sstim/framework/bsc` — the BSC framework resource.
 - `https://w3id.org/sstim/framework/bsc/technique/` — BSC framework technique
   identities.
+- `bsc-v:` and `bsc-sh:`, `https://w3id.org/sstim/framework/bsc/vocab#` and
+  `https://w3id.org/sstim/framework/bsc/shapes#`: the BSC framework's own
+  vocabulary and shapes, which no SSTIM release carries
+  ([ADR 0061](../decisions/0061-universal-namespaces-carry-no-framework-structure.md)).
 - `https://w3id.org/sstim/implementation/bsclab` — the open BSC Lab reference
   implementation.
 - `https://w3id.org/sstim/implementation/bsclab/{protocol,preset,evidence,session}/`
@@ -549,7 +560,9 @@ The full distinction is normative in
 - `https://w3id.org/sstim/ref/` — reusable public reference resources.
 
 Namespace IRIs identify resources; named-graph IRIs record module or provenance
-boundaries. They are not interchangeable.
+boundaries. They are not interchangeable. Records that people create, such as
+their sessions and annotations, are never named under `https://w3id.org/sstim`
+([ADR 0074](../decisions/0074-users-data-is-never-minted-in-sstims-namespace.md)).
 
 SSTIM is public and designed for reuse beyond BSC, with implementation-specific
 resources and data kept in their own paths. BSC Lab is an open reference
@@ -616,4 +629,5 @@ validate any BSC preset or product claim.
 with the established umbrella “Sensory Stimulation” in April 2026, before the
 first public ontology release.*
 
-*Maintained by: Renato Fabbri · Substantive review: 2026-07-13*
+*Maintained by: Renato Fabbri · Substantive review: 2026-07-13 · Model facts
+checked against 0.21.0: 2026-12-23*

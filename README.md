@@ -67,11 +67,15 @@ here** — `make truth-audit` fails when prose disagrees with the sources:
   release; use the manifest and explicit profile entry points rather than
   treating `sstim-core.ttl` as the whole suite.
 - **Public example data:** the BSC framework, nine framework techniques (three
-  originated by BSC, six vendor-neutral ones it incorporates — ADR 0033), two
-  implementations, protocols, reference presets, evidence assessments,
-  knowledge-status assertions, exposure hypotheses and profiles, DOI-identified
-  references, one explicitly synthetic session with pre/post reports, and one
-  synthetic ecosystem contract graph. No real ecosystem-agent record ships here.
+  originated by BSC, six vendor-neutral ones it incorporates — ADR 0033),
+  implementation records for BSC Lab, its Patch Studio, the BioSynCare
+  application and the `music` Python library, two BSC Lab protocols and nine
+  published protocols encoded from their papers, five reference presets,
+  evidence assessments, knowledge-status assertions, exposure hypotheses and
+  profiles, DOI-identified references, one explicitly synthetic session with
+  pre/post reports, and one synthetic ecosystem contract graph. No real
+  ecosystem-agent record ships here. The inventory is in the
+  [instance data guide](static/ontology/instances/README.md).
 - **Validation:** SHACL Core and SHACL-SPARQL, HermiT via ROBOT, repository-wide
   semantic integrity checks, and executable SPARQL competency queries run under
   the pinned Nix toolchain.
@@ -80,22 +84,22 @@ here** — `make truth-audit` fails when prose disagrees with the sources:
   is resolved, and the maintainer guided and accepted the ontology changes.
   Releases are accepted once the automated OWL, SHACL, quality, round-trip,
   runtime, and build gates pass; **independent human ontology review is not
-  claimed.** The deployed canonical FOOPS score is 87.5%, with the remaining
-  failures registry-dependent.
-- **Registry discoverability:** the `sstim` prefix resolves at prefix.cc and the
-  ontology is parsed and browsable in
-  [BioPortal](https://bioportal.bioontology.org/ontologies/SSTIM), and it is
-  catalogued in [BARTOC](https://bartoc.org/en/node/21154) (node 21154, entered
-  by a BARTOC editor on 2026-07-27) and in
-  [FAIRsharing](https://fairsharing.org/8494) (record 8494, curated 2026-08-06,
-  DOI pending) and in
-  [DBpedia Archivo](https://archivo.dbpedia.org/info?o=https://w3id.org/sstim),
-  and listed in [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) since
-  2026-09-28. Archivo's
-  rating is frozen at the state of first submission — its updater has not run
-  since February 2026, which is
-  [reported upstream](https://github.com/dbpedia/archivo/issues/58) — so treat
-  its star count as stale rather than current. Tracked in
+  claimed.** The FOOPS rerun of 2026-07-11 scored 87.5%. The failures left
+  depended on prefix and registry entries SSTIM has gained since, and no later
+  run is recorded.
+- **Registry discoverability:** the `sstim` prefix resolves at prefix.cc, and
+  SSTIM is catalogued in
+  [BioPortal](https://bioportal.bioontology.org/ontologies/SSTIM), where it can
+  be browsed, [BARTOC](https://bartoc.org/en/node/21154),
+  [FAIRsharing](https://doi.org/10.25504/FAIRsharing.660ff4),
+  [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim), the
+  [LOD Cloud](https://lod-cloud.net/dataset/sstim) and
+  [Wikidata](https://www.wikidata.org/wiki/Q141325360). DBpedia Archivo also
+  indexed it, but holds an old copy and its site cannot be read at present, so
+  do not rely on a star rating quoted from it. Every known listing, with the
+  date it was last checked, is in
+  [SSTIM_PRESENCE.md](docs/ecosystem/SSTIM_PRESENCE.md); how each was obtained
+  and what is still open is in
   [registry submissions](docs/ontology/REGISTRY_SUBMISSIONS.md).
 - **Web app:** ontology graph, SPARQL workbench, preset browser, Patch Studio
   with built-in Sensory Field starters, logbook, profile and settings are
@@ -188,15 +192,16 @@ dual-typed OWL individuals and SKOS concepts. See the
 
 ## SSTIM MCP: installable reference for AI agents
 
-**Published:** [`@sstim/mcp@0.4.0`](https://www.npmjs.com/package/@sstim/mcp),
+**Published:** [`@sstim/mcp@0.4.2`](https://www.npmjs.com/package/@sstim/mcp),
 official MCP Registry identity `io.github.w3c-cg/sstim`
 ([canonical OIDC registration](https://github.com/w3c-cg/sstim/actions/workflows/publish-mcp-registry.yml)).
-The local **stdio** MCP adapter exposes four read-only knowledge tools: list
-released versions, search concepts, retrieve exact terms with definitions/
-mappings/provenance, and prepare a human-reviewed feedback link. Since 0.3.0 it
-can also draft contribution proposals and read the public contribution issues;
-it opens a public GitHub issue only when its operator enables submission and
-approves the exact text. It consults the
+The local **stdio** MCP adapter has ten tools. Four look up knowledge: list
+released versions, search concepts, retrieve exact terms with definitions,
+mappings and provenance, and prepare a human-reviewed feedback link. Two check
+work: validate Turtle against a profile, and compare a term between two
+releases. Four handle contributions: draft a proposal, read the public
+contribution issues, and open a public GitHub issue, which happens only when its
+operator enables submission and approves the exact text. It consults the
 [release-pinned Concept Reference API](docs/technical/CONCEPT_REFERENCE_API.md);
 it never mutates the ontology. No source checkout, login or API key is required
 to run the published package with Node.js 20+.
@@ -209,21 +214,23 @@ to run the published package with Node.js 20+.
     "sstim": {
       "type": "stdio",
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.4.0"]
+      "args": ["--yes", "@sstim/mcp@0.4.2"]
     }
   }
 }
 ```
 
 For Codex use `[mcp_servers.sstim]` with `command = "npx"` and
-`args = ["--yes", "@sstim/mcp@0.4.0"]`.
+`args = ["--yes", "@sstim/mcp@0.4.2"]`.
 [Installation instructions for Codex, Claude Code, Gemini CLI, Cursor and
 Neovim](packages/sstim-mcp/README.md) include the appropriate client-specific
 configuration.
 
 **No install:** a hosted, read-only endpoint,
 `https://sstim-mcp.netlify.app/mcp` (Streamable HTTP), serves the four
-knowledge tools to any client that accepts a remote MCP server, for example
+knowledge tools and a search of the
+[ecosystem directory](https://w3c-cg.github.io/sstim/ecosystem/directory/) to any
+client that accepts a remote MCP server, for example
 `claude mcp add --transport http sstim https://sstim-mcp.netlify.app/mcp`.
 The SSTIM Reference plugins in ChatGPT's plugin directory and in the Claude
 directory use it, and Claude Code can also install either Claude plugin from
@@ -422,8 +429,15 @@ src/
   engines/                Audio implementation and planned engine boundaries
   ui/                     Knowledge browser, Patch Studio, field, safety, account UI
   routes/                 SvelteKit application routes
+packages/                 Published clients: sstim (PyPI), @sstim/core and @sstim/mcp (npm)
+plugins/                  Agent plugins for Claude, ChatGPT and Agent Plugins hosts
+services/                 The hosted, read-only MCP endpoint
+examples/                 Starter files, tool examples and a cookbook for adopters
+test/                     Competency queries, entailment checks and profile fixtures
 scripts/                  Export, snapshot, semantic audit, and competency tooling
-.github/workflows/        RDF validation, app checks, and Pages deployment
+nix/                      NixOS module, container image and deployment tests
+papers/                   Manuscripts about SSTIM
+.github/workflows/        RDF validation, app checks, package releases, and Pages deployment
 ```
 
 The full documentation map is [docs/README.md](docs/README.md).

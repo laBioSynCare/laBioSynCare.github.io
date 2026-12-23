@@ -9,7 +9,10 @@ recorded with the change, in an ADR when it touches one of the boundaries below.
 
 What exists is listed in the [package README](../../packages/sstim-mcp/README.md#tools):
 ten tools in the stdio package `@sstim/mcp`, four of them also on the hosted
-endpoint ([its README](../../services/sstim-mcp-remote/README.md#tools)). Both
+endpoint ([its README](../../services/sstim-mcp-remote/README.md#tools)), which
+adds `sstim_search_directory` since 2026-12-17
+([ADR 0076](../decisions/0076-sstim-reference-searches-the-directory.md));
+the stdio package does not have that one yet. Both
 servers offer tools only. Neither answers MCP resource or prompt requests, and
 no tool declares an output schema.
 
@@ -56,8 +59,8 @@ of `scripts/draft-link.mjs`, and what the link shows is described in
   browser keeps to itself (measured on 2026-11-30: none of 204 requests per load
   carried it).
 - **Where.** Both. It is pure computation, with no credential and no write, so
-  it fits the hosted boundary, but it would be a fifth hosted tool (point 2, and
-  CLAUDE.md's "four tools" sentence). An alternative that adds no tool to the
+  it fits the hosted boundary, but it would be a sixth hosted tool (point 2, and
+  the tool list in CLAUDE.md §2). An alternative that adds no tool to the
   stdio list: `sstim_draft_contribution` takes optional Turtle and returns the
   link beside its text. That tool is not on the hosted endpoint.
 - **Cost.** The format lives in the app (`src/portability/linkCodec.js`,

@@ -27,7 +27,7 @@ People should be able to find SSTIM through the problem they are trying to solve
 
 - Add a tool guide to the existing manual. Route by task to Graph Navigator, annotation, SPARQL, Patch Studio, reference presets and protocols, the Python and JavaScript clients, and local or hosted MCP. Link the generated OWL and SKOS references, released profiles, and Concept Reference API.
 - Give OpenAI and Anthropic readers the available connection path and its capabilities. Use the checked-in distribution records for listing status and link the public marketplace or installation instructions as appropriate.
-- Keep the shipping artifacts identifiable. The npm packages and the stdio MCP Registry entry have their own versions. ChatGPT's ZIP and the local Claude Code plugin are separate candidates. Coordinate new hosted-directory metadata with the existing Anthropic review record.
+- Keep the shipping artifacts identifiable. The npm packages and the stdio MCP Registry entry have their own versions. The published ChatGPT and Claude directory plugins share the hosted endpoint, and the local Claude Code plugin runs the stdio server. Coordinate new hosted-directory metadata with the [OpenAI](OPENAI_PLUGIN_SUBMISSION.md) and [Anthropic](ANTHROPIC_PLUGIN_SUBMISSION.md) submission records.
 - Add a registry and citation guide. Include the records in BioPortal, BARTOC, FAIRsharing, LOV, Wikidata and DBpedia, with Zenodo for citation and Software Heritage for source archives. Identify what each service catalogs. Use SSTIM's frozen release for the version cited or validated.
 - Link these paths from the manual index, project README and package descriptions. Verify that the static build emits readable pages and working links at the canonical `/sstim/` mount.
 

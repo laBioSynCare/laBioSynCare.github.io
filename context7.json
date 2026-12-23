@@ -38,7 +38,7 @@
     "Terms live in https://w3id.org/sstim# (prefix sstim:), vocabulary concepts in https://w3id.org/sstim/vocab# (sstim-v:) and shapes in https://w3id.org/sstim/shapes# (sstim-sh:).",
     "Check docs/ontology/TERM_INDEX.md before assuming a term is missing; deprecated terms there name their replacement.",
     "Never mint IRIs for user data (sessions, annotations, packages) under https://w3id.org/sstim; use urn:uuid or a base you control.",
-    "Validate RDF against the SSTIM shapes before publishing it, pinning a profile and a release: sstim validate my.ttl --profile core --version <release> (pip install sstim, or npx sstim from @sstim/core).",
+    "Validate RDF against the SSTIM shapes before publishing it, pinning a profile and a release: sstim validate my.ttl --profile core --version <release> after pip install sstim, or npx @sstim/core validate my.ttl --profile core --version <release>. There is no npm package called sstim.",
     "Frequency band values are the concepts' skos:notation in lowercase (alpha, low-alpha, gamma-40), not their camelCase local names."
   ]
 }

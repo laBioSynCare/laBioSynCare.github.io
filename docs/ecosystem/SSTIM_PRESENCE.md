@@ -1,7 +1,8 @@
 # Where SSTIM appears
 
 **Status:** listing; a first full sweep and a second, deeper one, both on
-2026-12-12 (UTC). Maintainer: Renato Fabbri.
+2026-12-12 (UTC). Rows read again since carry their own date, the latest
+2026-12-23. Maintainer: Renato Fabbri.
 
 This file lists every known place where SSTIM, the vocabulary and the tools
 built for it, is published, listed, used or mentioned, with the date each was
@@ -48,7 +49,7 @@ correspondence are left out, and no person is named.
 
 | Place | What | Checked | Record |
 |---|---|---|---|
-| [w3c-cg.github.io/sstim/ontology/](https://w3c-cg.github.io/sstim/ontology/) | Canonical release artifacts, served for the w3id routes | 2026-12-12, 200 | [ontology README](../../static/ontology/README.md) |
+| `w3c-cg.github.io/sstim/ontology/`, for example its [manifest](https://w3c-cg.github.io/sstim/ontology/manifest.json) | Canonical release artifacts, served for the w3id routes. The folder itself has no page | 2026-12-23, 200 for the manifest | [ontology README](../../static/ontology/README.md) |
 | [Reference documentation](https://w3c-cg.github.io/sstim/ontology/docs/) and [vocabulary documentation](https://w3c-cg.github.io/sstim/ontology/docs/vocab/) | Generated HTML for the Full profile and the SKOS vocabulary | 2026-12-12, 200 and 200 | [ADR 0023](../decisions/0023-ontology-docs-publication-path.md) |
 | [Concept Reference API](https://w3c-cg.github.io/sstim/api/v1/index.json) | Frozen, static JSON that the hosted MCP endpoint reads | 2026-12-12, 200 | [hosted adapter](../../services/sstim-mcp-remote/README.md) |
 | [`llms.txt`](https://w3c-cg.github.io/sstim/llms.txt) | A plain-text map of the site for language models | 2026-12-12, 200 | |
@@ -71,10 +72,10 @@ correspondence are left out, and no person is named.
 | Place | What | Checked | Record |
 |---|---|---|---|
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The stdio server; 0.4.2, published 2026-12-12 at 23:17 UTC after this sweep found the entry still at 0.4.0 | 2026-12-12, registry API | [MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md) |
-| Official MCP Registry, `io.github.w3c-cg/sstim-reference` | The hosted endpoint; 0.3.1 | 2026-12-12, registry API | [MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md) |
-| [`sstim-mcp.netlify.app/mcp`](https://sstim-mcp.netlify.app/mcp) | The hosted endpoint, which reports 0.3.1; aggregate use at [`/usage`](https://sstim-mcp.netlify.app/usage) | 2026-12-12, MCP `initialize` | [hosted adapter](../../services/sstim-mcp-remote/README.md) |
+| Official MCP Registry, `io.github.w3c-cg/sstim-reference` | The hosted endpoint; 0.4.0, published 2026-12-17 | 2026-12-23, registry API | [MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md) |
+| [`sstim-mcp.netlify.app/mcp`](https://sstim-mcp.netlify.app/mcp) | The hosted endpoint, which reports 0.4.0; aggregate use at [`/usage`](https://sstim-mcp.netlify.app/usage) | 2026-12-23, MCP `initialize` | [hosted adapter](../../services/sstim-mcp-remote/README.md) |
 | [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6), SSTIM Reference | The hosted endpoint plus a skill; 0.2.3 public | 2026-12-12, the page's public data | [OPENAI_PLUGIN_SUBMISSION.md](OPENAI_PLUGIN_SUBMISSION.md) |
-| Claude directory, SSTIM Reference | The hosted endpoint plus a skill, for Claude Code, Cowork and the Claude apps; 0.2.2 published. No public page yet: `claude.com/plugins/sstim-reference` redirects to `claude.com/marketplace/plugins/sstim-reference`, which answers 404 while a listed plugin's page answers 200. Every plugin that site serves is in Anthropic's [official marketplace file](https://github.com/anthropics/claude-plugins-official), which also holds outside plugins pinned to a commit; SSTIM Reference is not in it yet (316 plugins, last changed 2026-12-11) | 2026-12-12, Anthropic portal; public pages and the marketplace file by script | [ANTHROPIC_PLUGIN_SUBMISSION.md](ANTHROPIC_PLUGIN_SUBMISSION.md) |
+| Claude directory, SSTIM Reference | The hosted endpoint plus a skill, for Claude Code, Cowork and the Claude apps; 0.3.1 published 2026-12-17. No public page yet: `claude.com/plugins/sstim-reference` redirects to `claude.com/marketplace/plugins/sstim-reference`, which answers 404 while a listed plugin's page answers 200. Every plugin that site serves is in Anthropic's [official marketplace file](https://github.com/anthropics/claude-plugins-official), which also holds outside plugins pinned to a commit; SSTIM Reference is not in it yet (316 plugins, last changed 2026-12-15) | 2026-12-17, Anthropic portal; 2026-12-23, public pages and the marketplace file by script | [ANTHROPIC_PLUGIN_SUBMISSION.md](ANTHROPIC_PLUGIN_SUBMISSION.md) |
 | This repository's Claude Code marketplace | Both Claude plugins, hosted or stdio | 2026-12-12 | [plugins](../../plugins/README.md) |
 | VS Code and GitHub Copilot agent plugin | Installed from this repository, and listed in Awesome Copilot (§2.5) | 2026-12-12 | [plugins](../../plugins/README.md) |
 
@@ -105,7 +106,7 @@ correspondence are left out, and no person is named.
 | [FAIRsharing](https://fairsharing.org/FAIRsharing.660ff4) | Record 8494, with its own DOI, [10.25504/FAIRsharing.660ff4](https://doi.org/10.25504/FAIRsharing.660ff4); led by the Community Group as maintainer since 2026-12-13 | 2026-12-13, the signed-in editor (its API answers 401) | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [DBpedia Databus](https://databus.dbpedia.org/knowledge-graph-catalog/sstim) and the [KG Catalog](https://kg-catalog.dbpedia.org/kg.html?id=sstim) | Seven versions, the latest of 2026-11-01 | 2026-12-12, Databus SPARQL | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [prefix.cc](http://prefix.cc/sstim) | Maps `sstim` to `https://w3id.org/sstim#`. Readable over plain HTTP; its HTTPS certificate has expired (§7) | 2026-12-12, `sstim.file.json` | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
-| DBpedia Archivo | Listed by the records; unreadable today (§7) | 2026-12-12 | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
+| DBpedia Archivo | Listed by the records; unreadable at every try since 2026-12-12 (§7) | 2026-12-23 | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [LOD Cloud](https://lod-cloud.net/dataset/sstim) | Dataset `sstim`, "Sensory Stimulation Ontology (SSTIM)", Life Sciences; submitted 2026-12-13 as [issue #151](https://github.com/lod-cloud/lod-cloud-site/issues/151), its [PR #152](https://github.com/lod-cloud/lod-cloud-site/pull/152) merged 2026-12-15 and the issue closed as completed 2026-12-18 | 2026-12-18, the dataset page answers 200 with that title (control `dbpedia` 200) | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3 |
 
 ### 2.2 Scholarly records
@@ -151,8 +152,8 @@ PublicMCPs and Awesome Copilot), and its ledger holds the others
 | [plug.directory](https://plug.directory/servers/io.github.w3c-cg/sstim) and [its hosted entry](https://plug.directory/servers/io.github.w3c-cg/sstim-reference) | Both servers | Automatic | 2026-12-12, 200 each |
 | [PublicMCPs](https://publicmcps.com/servers/sstim) and [its hosted entry](https://publicmcps.com/servers/sstim-reference) | Both servers | Automatic | 2026-12-12, 200 each |
 | [mcpservers.org](https://mcpservers.org/servers/w3c-cg/sstim) | The hosted endpoint, as "SSTIM Reference (hosted)" | Unknown | 2026-12-12, web search results only; the page refuses scripts |
-| [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference) and [its local entry](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-sensory-reference-plugins-claude-code-sstim) | Both Claude plugins, indexed from the legacy repository's plugin folders at 0.2.1 and 0.2.0, with a warning that the manifest and repository differ; indexing from `w3c-cg/sstim` was requested on 2026-12-13 (§9) | Automatic | 2026-12-13, read with a page-reading tool; the pages refuse plain requests |
-| [Awesome Copilot](https://awesome-copilot.github.com/plugin/sstim-sensory-reference/) | The Copilot plugin, `sstim-sensory-reference` 0.2.0, pinned to commit `36f951b`; the source has since moved to 0.2.1 (§9). [Request #6908](https://github.com/github/awesome-copilot/issues/6908) approved, [catalog pull request #7005](https://github.com/github/awesome-copilot/pull/7005) merged 2026-12-10; the update to 0.2.1 is proposed in [#7118](https://github.com/github/awesome-copilot/pull/7118) | The maintainer | 2026-12-12, 200; GitHub API |
+| [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/w3c-cg-sstim-reference-plugins-claude-sstim-reference) and [its local entry](https://www.claudepluginhub.com/plugins/w3c-cg-sstim-sensory-reference-plugins-claude-code-sstim) | Both Claude plugins, indexed from `w3c-cg/sstim` at 0.3.1 and 0.2.0, the current versions. The earlier pages, made from the legacy repository, answer 410 | Automatic, then moved on our request of 2026-12-13 | 2026-12-23, 200 (control 404) |
+| [Awesome Copilot](https://awesome-copilot.github.com/plugin/sstim-sensory-reference/) | The Copilot plugin, `sstim-sensory-reference` 0.2.1, pinned to commit `8d6bb89`. [Request #6908](https://github.com/github/awesome-copilot/issues/6908) approved, [catalog pull request #7005](https://github.com/github/awesome-copilot/pull/7005) merged 2026-12-10, and the update from 0.2.0, [#7118](https://github.com/github/awesome-copilot/pull/7118), merged 2026-12-14 | The maintainer | 2026-12-23, the page and the catalog's `external.json` |
 | [The Gilde](https://github.com/bendyline/gilde) | `@sstim/mcp` 0.3.0, its only version, as a community toolset unreviewed by its maintainers (§9) | Automatic, from the registry | 2026-12-12, code search |
 
 | [Context7](https://context7.com/w3c-cg/sstim) | The repository's documentation and public source API, scoped by `context7.json`, for coding agents | The maintainer, 2026-12-13 | 2026-12-13, its search API: `finalized`, 1,764 snippets, trust score 9, benchmark 91.8 |
@@ -229,17 +230,16 @@ SSTIM is in [WORKBENCH_PRESENCE.md](WORKBENCH_PRESENCE.md).
 
 ## 5. Pending or declined
 
-| Place | What | State, checked 2026-12-12 |
+| Place | What | State, checked 2026-12-12 unless dated |
 |---|---|---|
 | [awesome-mcp-servers#21156](https://github.com/punkpeye/awesome-mcp-servers/pull/21156) | The stdio server | Open since 2026-11-29 |
 | [awesome-remote-mcp-servers#6479](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6479) | The hosted endpoint | Open since 2026-11-29, its submission check passed |
-| [awesome-copilot#7118](https://github.com/github/awesome-copilot/pull/7118) | Update the Copilot plugin's entry to 0.2.1 | Open since 2026-12-13 |
-| [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) | Add 0.19.0 to 0.21.0, and the group's URI for the publisher agent | Asked its curator by email, 2026-12-13. The URI was applied by 2026-12-14; the curator will record the three versions separately from the Turtle files sent that day |
-| [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference) | Index both Claude plugins from `w3c-cg/sstim` | Asked by email, 2026-12-13 |
-| [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) | BARTOC's publisher, and a release file as its download | Open since 2026-12-13 |
-| [zazuko/rdf-vocabularies#260](https://github.com/zazuko/rdf-vocabularies/pull/260) | The `sstim:` prefix and the release's triples, for `prefix.zazuko.com` and the `@zazuko/prefixes` package | Open since 2026-12-13 |
-| TIB Terminology Service | Index SSTIM from `https://w3id.org/sstim`, in its Miscellaneous collection | Suggested 2026-12-13 through its signed-in form; its metadata test could not run on TIB's side, so the suggestion went without a test report, and the decision comes by email |
-| identifiers.org | Register the prefix `sstim`, sample `SensoryStimulation`, resolved through `https://w3id.org/sstim#{$id}`, with the Community Group as institution | Requested 2026-12-14 through its prefix form, which showed "Prefix registration request sent"; it sends no confirmation, and its curators answer by email. The resolver answered 400 for `sstim:SensoryStimulation` that night |
+| [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) | Add 0.19.0 to 0.21.0, and the group's URI for the publisher agent | Asked its curator by email, 2026-12-13. The URI was applied by 2026-12-14; the curator will record the three versions separately from the Turtle files sent that day. Still 0.17.0 and 0.18.0 on 2026-12-23 |
+| [Claude Plugin Hub](https://www.claudepluginhub.com/plugins/w3c-cg-sstim-reference-plugins-claude-sstim-reference) | Index both Claude plugins from `w3c-cg/sstim` | Asked by email, 2026-12-13. Done when read on 2026-12-23 (§2.5) |
+| [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) | BARTOC's publisher, and a release file as its download | Closed as completed on 2026-12-14. The record itself is unread since: bartoc.org timed out on 2026-12-23, and so did gbv.de, its operator's site |
+| [zazuko/rdf-vocabularies#260](https://github.com/zazuko/rdf-vocabularies/pull/260) | The `sstim:` prefix and the release's triples, for `prefix.zazuko.com` and the `@zazuko/prefixes` package | Open since 2026-12-13, read again 2026-12-23 |
+| TIB Terminology Service | Index SSTIM from `https://w3id.org/sstim`, in its Miscellaneous collection | Suggested 2026-12-13 through its signed-in form; its metadata test could not run on TIB's side, so the suggestion went without a test report, and the decision comes by email. Not indexed on 2026-12-23 (500; control `obi` 200) |
+| identifiers.org | Register the prefix `sstim`, sample `SensoryStimulation`, resolved through `https://w3id.org/sstim#{$id}`, with the Community Group as institution | Requested 2026-12-14 through its prefix form, which showed "Prefix registration request sent"; it sends no confirmation, and its curators answer by email. The resolver answered 400 for `sstim:SensoryStimulation` that night, and still on 2026-12-23 (control `GO:0008150` 200) |
 | mcprush.com | A claim to this repository's listing, filed 2026-10-13 | No decision recorded ([MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md)) |
 | EBI OLS4 | [ols4#1351](https://github.com/EBISPOT/ols4/pull/1351) | Closed 2026-09-17, over maintenance and community concerns |
 | LovPortal (LIRMM) | Registration | Closed to deposits by design: its maintainer answered [lovportal#3](https://github.com/lovportal/project-management/issues/3) on 2026-09-10 that the prototype takes none yet |
@@ -288,12 +288,13 @@ request for a known entry succeeded.
 ## 7. What no instrument here can see
 
 - **Refuse scripts:** BioPortal's web pages (Cloudflare; its API answers with the project's key, §2.1),
-  mcpservers.org, Claude Plugin Hub, Socket, libraries.io and Trustpilot. MCP
-  Market and the Cursor directory sit behind a browser check, PulseMCP behind
-  Cloudflare, with its old API retired and the new one keyed, and LobeHub and
-  mcphub.io charge for automated access.
+  mcpservers.org, Socket, libraries.io and Trustpilot. MCP Market and the
+  Cursor directory sit behind a browser check, PulseMCP behind Cloudflare, with
+  its old API retired and the new one keyed, and LobeHub and mcphub.io charge
+  for automated access.
 - **Down or broken:** prefix.cc over HTTPS (expired certificate; plain HTTP
-  answers, §2.1), DBpedia Archivo (connection refused), AberOWL (502 for the
+  answers, §2.1), DBpedia Archivo (connection refused on 2026-12-12; on
+  2026-12-23 its address served an unrelated page), AberOWL (502 for the
   control too on 2026-12-12, back on 2026-12-13, §6), and several OntoPortal
   instances (timeouts).
 - **Literature:** Google Scholar and Google Dataset Search, Crossref Event Data
@@ -488,16 +489,9 @@ here except the row.
   ([ADR 0059](../decisions/0059-community-group-publishes-sstim.md)). Its
   download is the development file, `0.22.0-dev` on 2026-12-13, not a release,
   and its curator plans to harvest fields from it. Both asked in
-  [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) on 2026-12-13.
-- **Awesome Copilot** pins `sstim-sensory-reference` 0.2.0, which runs
-  `@sstim/mcp@latest`; the source's 0.2.1 pins `@sstim/mcp@0.4.2`. Today both
-  start the same server. The update is proposed in
-  [awesome-copilot#7118](https://github.com/github/awesome-copilot/pull/7118).
+  [bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) on 2026-12-13,
+  which its curator closed as completed on 2026-12-14. Read the record once
+  bartoc.org answers again (§5) and drop this entry if both changed.
 - **The Gilde** holds only `@sstim/mcp` 0.3.0. It changes only in its
   maintainer's periodic batches (the last to touch community toolsets was
   2026-11-16), so there is nothing to request.
-- **Claude Plugin Hub** indexes both Claude plugins from the legacy
-  repository's folders, at older versions, and warns that manifest and
-  repository differ (unchanged when read again on 2026-12-13). Asked by email
-  on 2026-12-13 to index `w3c-cg/sstim`; an author can also claim a listing on
-  the site.

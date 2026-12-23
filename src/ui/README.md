@@ -6,9 +6,7 @@
 > visual track types, shared visual composition, Field starters, and legacy-state
 > adapters; public `/field/*` aliases replace-navigate to those starters under
 > [`PATCH_STUDIO_FIELD_INTEGRATION.md`](../../docs/technical/PATCH_STUDIO_FIELD_INTEGRATION.md).
-> Legacy `field/` components remain during compatibility/deprecation. The
-> standalone session `player/` and preset `browser/` components in the target
-> design are still planned.
+> Legacy `field/` components remain during compatibility/deprecation.
 
 All UI components use Svelte 5 with **runes** syntax exclusively (`$state`,
 `$derived`, `$effect`, `$props`, `onclick`, `{@render ...}`). See `CLAUDE.md` §2
@@ -109,8 +107,10 @@ panel; clicking a qualified relationship exposes its provenance.
 `AnnotationPanel.svelte` lists and edits annotations for the selected ontology
 node. Persistence goes through [`../rdf/annotations/AnnotationStore.js`](../rdf/annotations/AnnotationStore.js),
 which writes to **named graphs only** (never the default graph — `CLAUDE.md`
-§5.5). Public vs private visibility is per annotation; authorship comes from the
-optional Firebase sign-in.
+§5.5). Public vs private visibility is per annotation. Without Firebase, notes are
+kept on the device and need no account. With it, a signed-in user's notes go to
+their account, and a visitor reads the public ones; a public note carries its
+author's name only when they choose to show it.
 
 ---
 
@@ -154,5 +154,5 @@ Never surface a raw N3.js parse error or SPARQL exception to the user.
 Interactive controls carry `aria-label`s; colour is never the sole information
 carrier; dialogs are dismissible with Esc.
 
-**Loading indicators.** Comunica (SPARQL, ~500 KB) and Cytoscape (graph,
+**Loading indicators.** Comunica (SPARQL, about 450 KB gzipped) and Cytoscape (graph,
 ~300 KB) are lazy-loaded; show a loading indicator the first time each opens.

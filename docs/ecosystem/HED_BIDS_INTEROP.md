@@ -2,7 +2,7 @@
 
 > **Status: bounded generated profile as built; complete bindings remain a
 > design target.** [ADR 0025](../decisions/0025-hed-bids-interoperability-crosswalk.md)
-> is accepted. Mapping 0.5.0 and three synthetic bundles generate and validate
+> is accepted. Mapping 0.6.0 and three synthetic bundles generate and validate
 > HED for all eleven current native event types. They are offline conformance
 > artifacts, not a Workbench runtime exporter or a complete BIDS/NWB binding.
 > The remaining dependencies and gates are in the
@@ -203,9 +203,10 @@ not `skos:exactMatch` or `skos:closeMatch` triples.
 ## Core demonstrator
 
 The bounded demonstrator is built as three synthetic bundles, one each for a
-fixed, explicitly segmented and continuously modulated stimulus. Mapping 0.5.0
+fixed, explicitly segmented and continuously modulated stimulus. The mapping
 uses categorical `event_id` values with HED assembled from the sidecar, while
-`sstim_event_id` preserves the join to each source `sstim:SessionEvent`.
+`sstim_event_id` preserves the join to each source `sstim:SessionEvent`. Since
+0.6.0 its annotations also name who acted.
 `make hed-crosswalk`, `make hed-bundle-check` and `make hed-roundtrip` gate the
 mapping, assembled annotations, source IDs and declared loss.
 
@@ -295,7 +296,7 @@ when that loss is explicit and tested.
 - No property relates a `SensoryStimulationProtocol` to the process that realizes
   it.
 - HED questions 4 and 5 and the definition-body shape remain open. Question 3
-  was answered in the 2026-08-25 meeting and is implemented by mapping 0.5.0.
+  was answered in the 2026-08-25 meeting and implemented by mapping 0.5.0.
 
 Repository file inventory re-measured 2026-08-30 before writing this list:
 `static/schemas/session.schema.json`, `src/session/sessionRecorder.js`, the
@@ -313,9 +314,11 @@ These are tracked in the
    bundles locally.
 2. **In progress:** the HED Working Group reviewed the profile in a public
    thread and a 2026-08-25 meeting. Renato sent the requested 11-event follow-up
-   on 2026-08-28. Question 3 is answered; questions 4 and 5 and the
-   definition-body shape remain open, and the generated mapping 0.5.0 artifacts
-   have not separately been returned for review.
+   on 2026-08-28, and Kay Robbins returned it corrected in public on 2026-09-02
+   ([hed-schemas#422](https://github.com/hed-standard/hed-schemas/issues/422)).
+   Mapping 0.6.0 absorbed the correction, except for two points ADR 0025
+   explains. Question 3 is answered; questions 4 and 5 and the definition-body
+   shape remain open.
 3. Validate and publish the optional BIDS Behavioral binding when a consented
    research use case exists.
 4. Ask external labs to nominate a protocol/session pattern to encode and

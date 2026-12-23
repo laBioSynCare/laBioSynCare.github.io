@@ -1,5 +1,5 @@
 ---
-description: SSTIM RDF, OWL, SKOS and SHACL rules for BSC Lab
+description: SSTIM RDF, OWL, SKOS and SHACL rules for SSTIM Workbench
 globs: ["static/ontology/**", "src/rdf/**", "scripts/sstim-*", "docs/ontology/**"]
 alwaysApply: false
 ---
@@ -13,6 +13,11 @@ editing RDF. Summary of the rules that are expensive to get wrong:
 - **Dual-typed SKOS concepts are deliberate.** A concept is both `skos:Concept`
   and an instance of its OWL class. Removing either type breaks SHACL.
 - **Annotations live in named graphs**, never the default graph.
+- **Never mint a user's data under `https://w3id.org/sstim`.** Annotations,
+  sessions and exports take a `urn:uuid` from `src/rdf/userDataIri.js`, or a base
+  their holder controls (ADR 0074).
+- **SSTIM's namespaces carry no framework structure.** BSC's own terms go in
+  `bsc-v:`, under `static/ontology/frameworks/bsc/` (ADR 0061).
 - **Grep `docs/ontology/TERM_INDEX.md` before saying SSTIM lacks a term.** It is
   generated from the 18 modules and CI-checked. For any IRI, the executable
   answer is `python3 scripts/locate-iri.py <iri>`, which also checks the live

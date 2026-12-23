@@ -160,7 +160,9 @@ Read what that does and does not settle:
 **The application was filed the same day**, 2026-09-04, in the name of Aeterni
 Anima, under the Public Good agreement type, declaring the use as Live and
 Implemented, with Italy as the sole non-Member country and no hospitals,
-practices or sublicensed institutions. Account standing is "Applying". The
+practices or sublicensed institutions. **It was approved the same afternoon**,
+which was noticed only on 2026-12-13; [`TODO.md`](../../TODO.md) §2 has the
+yearly declaration that keeps it. The
 declared usage text names SSTIM, the Community Group and the CC BY 4.0
 publication, so what the licence covers matches what is actually published.
 
@@ -171,9 +173,10 @@ CC BY 4.0 publication and would be worse than a fee. That advice predates the
 reply and the reply does not change it; the public good Affiliate Licence is a
 different and better instrument.
 
-The alignment module itself still says the reply is pending. It is a protected
+The alignment module has carried the reply since 2026-09-04, but its comment
+still says the application is awaiting approval. It is a protected
 file under `CLAUDE.md` §3.4, so its comment block is updated only on an explicit
-instruction naming it; the replacement text is drafted in the outreach record.
+instruction naming it.
 
 **Mechanics, recorded because three validation runs failed before one passed.**
 The edits changed the module sha256 and the Full profile rollup, so

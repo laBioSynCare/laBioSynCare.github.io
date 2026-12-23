@@ -1,9 +1,13 @@
 # Preset Format
 
 > **For AI agents:** This is the canonical specification for the BSC
-> preset JSON format. The planned `schemas/preset.schema.json` must be generated
-> from this document; it is **not present yet**. Every field listed here is
-> authoritative. Before
+> preset **catalog** JSON format, for which no JSON Schema exists yet. Do not
+> check a catalog preset against
+> [`static/schemas/preset.schema.json`](../../static/schemas/preset.schema.json):
+> that is SSTIM's own engine-neutral preset contract
+> ([ADR 0051](../decisions/0051-sstim-preset-contract.md)), a different format
+> that shares only the parameter ranges, which `make preset-contract` holds to
+> the numbers stated here. Every field listed here is authoritative. Before
 > generating, validating, or processing any preset object, read this
 > document completely. The hard constraints in `CLAUDE.md` section 4
 > summarize the most critical rules; this document provides the full
@@ -850,7 +854,8 @@ included in a runtime JSON bundle.
 ---
 
 *Document version: April 2026*
-*Planned source for: `schemas/preset.schema.json` (not generated yet)*
+*No JSON Schema exists for this catalog format. SSTIM's own preset contract is
+[`static/schemas/preset.schema.json`](../../static/schemas/preset.schema.json) (ADR 0051).*
 *Maintained by: Renato Fabbri*
 *Review required when: new voice types are added, field constraints
 change, v0.9.1 deprecated fields are migrated, or known gaps are

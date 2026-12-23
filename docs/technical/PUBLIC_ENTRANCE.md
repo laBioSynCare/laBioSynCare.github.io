@@ -544,13 +544,12 @@ above for why they're no longer also duplicated in a hero/footer bar.
 ## Next actions
 
 The entrance, the conversion bar, both modals, and the move of the browser to
-`/graph` all shipped on 2026-07-18. Two optional follow-ups remain, neither
-urgent:
+`/graph` all shipped on 2026-07-18. Of the two follow-ups recorded then:
 
-- Retarget the merged w3id HTML branches to `/graph` in a future bundled w3id PR
-  (see "Graph browser home" above). They currently 303 to the bare root, which
-  works — a visitor lands on orientation, one click from the browser.
-- Create the `protocol-proposal` GitHub label referenced in
-  `.github/ISSUE_TEMPLATE/protocol-contribution.md`'s frontmatter — the same
-  not-yet-created situation as the pre-existing `use-case` / `term-proposal`
-  labels.
+- **Done.** In a browser, the persistent identifiers of entities and records open
+  the graph or their own page, and the bare namespace opens `/namespace/`
+  ([ADR 0055](../decisions/0055-namespace-iri-resolves-to-a-release.md)), no longer this
+  entrance.
+- **Open.** Four labels that the issue templates ask for do not exist on
+  `w3c-cg/sstim`: `protocol-proposal`, `vocabulary`, `term-proposal` and
+  `use-case` (listed 2026-12-22). Tracked in [`TODO.md`](../../TODO.md).

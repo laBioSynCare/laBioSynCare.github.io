@@ -7,8 +7,8 @@
 > Studio; `/field/*` replace-navigates to its starters, while legacy Field
 > modules remain for adapters and deprecation. Still planned:
 > the `core/`
-> orchestration layer, the GPU `visual/` + `haptic/` engines, `rdf/export.js`,
-> and the JSON Schemas. See `ROADMAP.md` for phase definitions and
+> orchestration layer, the GPU `visual/` + `haptic/` engines, `rdf/export.js`
+> and `rdf/validate.js`. See `ROADMAP.md` for phase definitions and
 > [`../docs/technical/PORTABLE_DEPLOYMENT.md`](../docs/technical/PORTABLE_DEPLOYMENT.md)
 > for the deployment and portability baseline.
 
@@ -47,9 +47,13 @@ the rule it carries. Only non-obvious entries are listed.
 | `ui/safety/` | Photosensitivity advisory + visual-stimulation policy. Gates all flashing output. |
 | `ui/pwa/` | Service-worker registration and the session-safe update banner. |
 | `ui/ecosystem/` | Ecosystem architecture, the sensory stimulation directory and its URL state, and product profiles: one canonical profile object per implementation record, built and SHACL-validated at prerender time, and every view of it (profile, showcase, JSON-LD, relationship map, code). → [`PRODUCT_PROFILES.md`](../docs/ecosystem/PRODUCT_PROFILES.md) |
-| `ui/navigation/`, `ui/theme/`, `ui/auth/` | Chrome, skins, sign-in form. |
+| `ui/manual/` | The web manual's chapters, first steps and term lookup, as data and components; `scripts/manual-content.test.mjs` checks them. |
+| `ui/contribute/` | The feedback form's GitHub issue draft. It prepares text and sends nothing. |
+| `ui/loading/` | The loading panel, and `renderYield.js`, which lets the page paint during long loads (`CLAUDE.md` §9). |
+| `ui/navigation/`, `ui/theme/`, `ui/brand/`, `ui/auth/` | Chrome, skins, the mark, sign-in form. |
+| `ui/transition/` | The notice shown to visitors of the former site about where the Workbench now lives. |
 | `ui/seo/` | `PageMeta`: title, description, Open Graph and JSON-LD for pages linked from outside. |
-| `routes/` | `/` entrance, `/graph`, `/creator`, `/presets`, `/protocols`, `/sparql`, `/logbook`, `/profile`, `/settings`, `/ecosystem` (with `/ecosystem/directory`, `/ecosystem/showcase` and `/ecosystem/integration`), `/implementation` (one profile per implementation record), `/about`, plus four `/field/*` compatibility redirects into Studio starters. |
+| `routes/` | `/` entrance, `/graph`, `/creator`, `/presets`, `/protocols`, `/sparql`, `/logbook`, `/profile`, `/settings`, `/ecosystem` (with `/ecosystem/directory`, `/ecosystem/showcase` and `/ecosystem/integration`), `/implementation` (one profile per implementation record), `/manual` (the web manual, one page per chapter), `/agents` and `/contribute` (feedback), `/namespace` (with `/namespace/exposure`, where browsers land from the namespace IRIs, ADR 0055), `/transition`, `/about`, plus four `/field/*` compatibility redirects into Studio starters. |
 
 Tests live beside the code they cover (`*.test.js`, `*.test.mjs`) and run under
 `make test`.
@@ -156,9 +160,15 @@ in
 
 Changes to the **preset catalog format** must be coordinated across
 `docs/technical/PRESET_FORMAT.md` (specification),
-`static/ontology/sstim-shapes.ttl` (SHACL), and — once they exist —
-`schemas/preset.schema.json`, `src/core/ProtocolRunner.js`, and
-`src/rdf/export.js`.
+`static/ontology/frameworks/bsc/bsc-shapes.ttl` (SHACL, outside SSTIM since
+[ADR 0061](../docs/decisions/0061-universal-namespaces-carry-no-framework-structure.md)),
+and — once they exist — a JSON Schema for the format,
+`src/core/ProtocolRunner.js`, and `src/rdf/export.js`.
+
+SSTIM's own preset contract is a different format:
+`static/schemas/preset.schema.json`, engine-neutral and checked by
+`make preset-contract`
+([ADR 0051](../docs/decisions/0051-sstim-preset-contract.md)).
 
 ---
 
@@ -172,7 +182,7 @@ make build       # Production build (Vite/Rollup)
 make preview     # Preview production build on 127.0.0.1:4174
 make test        # Vitest unit + integration tests
 make check       # SvelteKit sync + svelte-check
-make validate    # SHACL validation (current ontology suite)
+make validate    # The ontology gate CI runs: SHACL, reasoning, contracts, docs
 ```
 
 ### AudioWorklet files
@@ -216,12 +226,23 @@ GitHub Pages deploy: `.github/workflows/pages.yml` runs `npm run build`, uploads
 `dist/`, and publishes it as a Pages artifact. Netlify/custom hosting remains a
 fallback for COOP/COEP, WASM threading, or server-side services.
 
-## Environment variables
+## Configuration
+
+All of it is optional. A build with none of these set works, with local storage
+only.
 
 ```
-VITE_SSTIM_ONTOLOGY_URL     Override ontology base URL for local dev (default: /ontology/)
-VITE_DEBUG_AUDIO            Enable audio timing debug overlay
+VITE_FIREBASE_*         Sign-in and account storage; the names are in .env.example
+SSTIM_BASE_PATH         Where the site is mounted, for example /sstim (default: the root)
+SSTIM_SITE_ORIGIN       Your site's origin, for the sitemap and other discovery files
+SSTIM_CANONICAL_BASE    Set by the Pages workflow for the official sites; leave it unset
+BSC_BUILD_VERSION       A version that is stable per revision, for reproducible builds
 ```
+
+These are read when the site is built. To configure a site that is already built,
+put a `runtime-config.json` beside it: `config/runtimeConfig.js` describes the
+file, and [Portable Deployment](../docs/technical/PORTABLE_DEPLOYMENT.md) shows
+how each kind of host supplies it.
 
 ---
 

@@ -90,16 +90,20 @@ see [PHOTOSENSITIVITY_SAFETY.md](../../docs/technical/PHOTOSENSITIVITY_SAFETY.md
 
 ## They are tested
 
-`make sstim-package` runs the two Python examples and `make test` the jsPsych
-one, each against a small stand-in for its tool, and validates what they write
-against the frozen Full profile. The stand-ins mean what is tested is the
+`make sstim-package` runs the two Python examples in the table and `make test` the
+jsPsych one, each against a small stand-in for its tool, and validates what they
+write against the frozen Full profile. The stand-ins mean what is tested is the
 record, not PsychoPy, jsPsych or pyxdf themselves.
+
+The tone log and the NWB example carry their own tests, which you run with the
+commands in each. No repository check runs those two yet.
 
 ## Versions
 
-The builder ships in `sstim` 0.2.0 on PyPI (`pip install "sstim>=0.2"`) and
-`@sstim/core` 0.2.0 on npm, both published 2026-09-28. The jsPsych page's
-import map resolves through esm.sh.
+The builder has shipped in the clients since `sstim` 0.2.0 on PyPI
+(`pip install "sstim>=0.2"`) and `@sstim/core` 0.2.0 on npm, both published
+2026-09-28. The jsPsych page's import map resolves a pinned `@sstim/core` through
+esm.sh.
 
 Why these three, what the builder refuses and why, and the five gaps in the
 model it ran into: [ADR 0058](../../docs/decisions/0058-session-builder-in-the-clients.md).

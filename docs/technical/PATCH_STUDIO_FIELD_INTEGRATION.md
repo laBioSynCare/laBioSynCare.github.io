@@ -5,7 +5,8 @@
 > Field-to-track adapters, inactive-source retention, live starter append with
 > explicit stage choice, visible conversion reports/acknowledgement, and shared
 > visual composition have shipped.
-> Runtime extraction, complete conversion fidelity and lifecycle behavior,
+> The engine and voice half of the runtime extraction followed on 2026-09-10.
+> The rest of that extraction, complete conversion fidelity and lifecycle behavior,
 > unified exposure export and producer-adjacent SHACL, browser/offline gates, and legacy
 > removal remain open. [ADR 0046](../decisions/0046-one-studio-two-authoring-modes.md)
 > makes the completed integration mandatory; [PATCH_STUDIO.md](PATCH_STUDIO.md)
@@ -109,11 +110,13 @@ remain a non-playing preview clock, but sounding or session playback uses
 `AudioContext.currentTime`.
 
 **Current checkpoint.** The first route/UI cutover reused the sole publicly
-routed Studio runtime before this extraction. `PresetCreator.svelte` still owns
-engine lifecycle, voice handles, play/stop, and the rAF loop. Its controller time
-comes from `AudioContext.currentTime` when an engine exists and otherwise from
-`performance.now()`, and the shared stage consumes that value. No extracted
-`patchTransport` or independently mountable controller harness exists yet.
+routed Studio runtime before this extraction. Since 2026-09-10
+`src/ui/creator/patchTransport.js` owns engine lifecycle, voice handles and
+play/stop, and `PresetCreator.svelte` keeps the rAF loop on purpose
+([`PATCH_STUDIO.md` §11.2](PATCH_STUDIO.md) says why). Controller time comes from
+`AudioContext.currentTime` when an engine exists and otherwise from
+`performance.now()`, and the shared stage consumes that value. No independently
+mountable controller harness exists yet.
 
 Loading a Field starter or legacy import must not call `createAudioEngine()`,
 create an autonomous animation loop, or retain another set of voice handles.
@@ -278,13 +281,15 @@ defaults, and the intended model-version rule is recorded.
 **Status: partial.** Neutral scene generation/composition, `treeToScene`, marker
 generation, a mono-capable shared `SceneStage`, `StudioVisualStage`, and
 controller-time input for the new stage have shipped. Deterministic source scenes
-are cached by normalized type/configuration. `patchTransport`, an independently
-mountable controller harness, and a descriptor-driven renderer registry have not
+are cached by normalized type/configuration. `patchTransport.js` holds engine
+lifecycle, voice creation and transport since 2026-09-10. An independently
+mountable controller harness and a descriptor-driven renderer registry have not
 shipped; legacy Tree/Field shells remain in the repository.
 
-- Extract the planned `src/ui/creator/patchTransport.js` (or a neutral successor)
-  from `PresetCreator.svelte`: engine lifecycle, voice creation, transport,
-  frame evaluation, and delivered-state snapshot.
+- ~~Extract `src/ui/creator/patchTransport.js` from `PresetCreator.svelte`:
+  engine lifecycle, voice creation, transport.~~ Done. Frame evaluation stays in
+  the component, with its pure parts in `patchFrame.js`; the delivered-state
+  snapshot is still open.
 - Extract the Studio visual conditional into a renderer/stage registry.
 - Move the Stereoscopic Tree onto the already shared `SceneStage` contract used
   by abstraction and landscape.

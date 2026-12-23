@@ -11,27 +11,27 @@ to, and the two require different care.
 
 ## 1. Two activities, routinely confused
 
-`REGISTRY_SUBMISSIONS.md` records Wikidata as **deferred to Phase 4**, while
-`TODO.md` marks two Wikidata items **`P1`**. Both are right, because they refer to
-different activities:
+Two different activities go by the name "Wikidata work", and each has its own
+gate:
 
 | Activity | What it means | Status |
 |---|---|---|
-| **Publishing SSTIM *into* Wikidata** | Creating the ontology item, asserting term-level equivalences, minting identifiers, proposing a property | **Deferred and gated.** Bad alignments are public, propagate, and are hard to retract |
+| **Publishing SSTIM *into* Wikidata** | Creating the ontology item, asserting term-level equivalences, minting identifiers, proposing a property | **Partly done, the rest gated.** The ontology item and the links from every mapped item went in on 2026-09-06 and 2026-09-07 (stages 1 and 2). Items for named methods and BSC techniques, and a property, stay gated (stages 3 to 5): bad statements are public, propagate, and are hard to retract |
 | **Contributing *to* Wikidata** | Improving items that already exist — references, corrections, labels — using domain expertise | **Open now.** Requires nothing from SSTIM and asserts nothing on its behalf |
 
-The deferral applies to the first. It has never applied to the second, and
-conflating them has left the second undone.
+The gates apply to the first. They have never applied to the second, and
+conflating the two once left the second undone.
 
 ---
 
 ## 2. Current state
 
-`static/ontology/sstim-alignments.ttl` carries **outbound-only** mappings: SSTIM
-points at Wikidata, nothing points back. After the 2026-09-05 alignment tranche
-there are 32 statements naming a Wikidata item, across neural oscillations,
-techniques, neural phenomena, neural systems and neural target sites. The full
-list and the reason for each predicate are in
+`static/ontology/sstim-alignments.ttl` carries **outbound** mappings only: SSTIM
+points at Wikidata, and Wikidata points back through statements of its own
+(below). The mapped set grew from 32 items after the 2026-09-05 alignment tranche
+to 58 after the third, across neural oscillations, techniques, neural phenomena,
+neural systems and neural target sites. The full list and the reason for each
+predicate are in
 [ALIGNMENT_CANDIDATES.md](ALIGNMENT_CANDIDATES.md); `make alignment-verify`
 dereferences every one of them.
 
@@ -140,14 +140,15 @@ which hands it back to the bot. Two rules keep it there: publish every release
 as a GitHub release on `w3c-cg/sstim`, and never give the preferred rank to a
 version that exists only as a tag.
 
-#### The credential, which is what actually blocks stages 1 and 2
+#### The credential, which is what held up stages 1 and 2
 
-Neither stage is blocked by the account's standing. `Rfabbri` has edited since
-2011 and carries the disclosure section 5 requires. What blocks them is that no
-process on this machine holds a credential, so every batch stops at "paste this
+*Resolved 2026-09-07 with a bot password; kept because the next tranche uses it.*
+Neither stage was blocked by the account's standing. `Rfabbri` has edited since
+2011 and carries the disclosure section 5 requires. What blocked them was that no
+process on this machine held a credential, so every batch stopped at "paste this
 somewhere signed in".
 
-Two ways out, and they are different in kind.
+There were two ways out, and they are different in kind.
 
 **A bot password** · **minted 2026-09-07**, and this is now the route. Read on
 for what it is; `scripts/wikidata-submit.py` and `make wikidata-submit` use it,

@@ -2,7 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21286974.svg)](https://doi.org/10.5281/zenodo.21286974)
 
-SSTIM is the reusable semantic layer of BSC Lab. It represents
+SSTIM is an open vocabulary for sensory stimulation. It belongs to no one
+application: [SSTIM Workbench](https://w3c-cg.github.io/sstim/), formerly BSC
+Lab, is its non-normative reference software. It represents
 parameter-specified sensory stimulation techniques, protocols, implementations,
 presets, exposure channels, evidence claims, safety metadata, session plans,
 and recorded executions using OWL 2, SKOS, SHACL, PROV-O, VoID, and DCAT.
@@ -58,8 +60,9 @@ static/ontology/
 |-- 0.1.0/ ... <version>/  Immutable whole-set snapshots, one per release
 `-- instances/
     |-- frameworks/         BSC framework and framework techniques
-    |-- implementations/    BSC Lab and public-safe BioSynCare identities
-    |-- protocols/          Public BSC Lab reference protocols
+    |-- programmes/         The BioSynCare Ecosystem programme identity
+    |-- implementations/    BSC Lab, Patch Studio, BioSynCare and music identities
+    |-- protocols/          Two BSC Lab protocols and nine published protocols
     |-- presets/            Public reference preset fixtures
     |-- evidence/           Technique and preset evidence assessments
     |-- references/         DOI-identified public-safe references
@@ -382,7 +385,7 @@ node with its own phase and timestamp.
 ## Protocol Description
 
 A protocol says what is done, and published research states more about that
-than which techniques it uses. Since the 0.20.0 development line
+than which techniques it uses. Since 0.20.0
 ([ADR 0064](../../docs/decisions/0064-published-protocols-schedules-arms-and-control-laws.md)):
 
 | To state | Use |
@@ -580,7 +583,7 @@ SSTIM versions the manifest-owned modules as one synchronized citable set:
    truthful 2026-04-12 creation date in the graph and, prospectively, corrects
    BioPortal's per-submission field after a stable release is ingested. See the
    measured behavior and numbered post-deploy procedure in
-   [`REGISTRY_SUBMISSIONS.md`](../../docs/ontology/REGISTRY_SUBMISSIONS.md#bioportal--ready-now-account-created-rfabbri).
+   [`REGISTRY_SUBMISSIONS.md`](../../docs/ontology/REGISTRY_SUBMISSIONS.md#bioportal--live-w3c-cg-fields-updated-2026-09-01).
    After release preparation and checksum synchronization, run
    `make validate-release-source`. Do **not** substitute `make validate` here:
    `void.ttl` now selects a snapshot that deliberately does not exist until step

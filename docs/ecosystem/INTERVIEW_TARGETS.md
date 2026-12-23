@@ -14,8 +14,11 @@ The pipeline this registry feeds ran once already: the 2026-07-22 Theo Marins
 interview produced [ADR 0035](../decisions/0035-participant-engagement-mode-and-endogenous-self-regulation.md),
 [ADR 0036](../decisions/0036-neurostimulation-neuromodulation-senses-and-self-directed-split.md),
 the neuromodulation module terms, and release 0.10.0. It also left an
-attribution gap that is still open, which is why the protocol document exists
-and why it precedes the next substantive external interview.
+attribution gap, still open, which is why the protocol document exists and why
+it precedes the next substantive external interview: the live graph has named
+the interviewee as a contributor since 2026-07-23, at notified status, and no
+consent is recorded yet
+([what is outstanding](INTERVIEW_PROTOCOL.md#open-remediation)).
 
 ---
 
@@ -105,7 +108,8 @@ For the practice side, the productive terms are "multisensory environment",
 
 ## Measured coverage baseline
 
-Measured 2026-08-22 over the manifest-owned modules. Regenerate before quoting:
+Measured 2026-08-22 over the manifest-owned modules, and unchanged when measured
+again on 2026-12-23. Regenerate before quoting:
 the counts move with every release, and a stale figure here is exactly the kind
 of inherited claim `CLAUDE.md` §3.6 exists to stop.
 
@@ -128,13 +132,14 @@ side (`sstim-ex:PerceivedModality`, 12 concepts including gustatory,
 proprioceptive and multimodal), and olfactory and gustatory exposure *is*
 modeled, in
 [`smell-taste-device-boundary.ttl`](../../static/ontology/instances/experiments/smell-taste-device-boundary.ttl).
-The two divergent modality lists are the known open problem P5.5 in
-[`SENSORY_TAXONOMY_REVIEW.md`](../ontology/SENSORY_TAXONOMY_REVIEW.md). So a zero
+[ADR 0019](../decisions/0019-modality-nomenclature-cleanup.md) linked the six
+modalities the two lists share and left merging them to a major version. So a zero
 here means "no technique enters by this route", not "SSTIM cannot describe this".
 
 `capabilityScentDelivery`, `capabilityThermalActuation`, `capabilityWearableLightArray`,
 `mediumOlfactoryChemicalExposure` and `mediumThermalContact` exist with zero
-techniques using them: sockets with nothing plugged in.
+techniques using them. Two experiment designs do, `smell-taste-device-boundary`
+and `ideal-tactile-immersion`; no published protocol does.
 
 ```bash
 python3 - <<'PY'
@@ -177,23 +182,23 @@ Status: `not-contacted` / `contacted` / `scheduled` / `interviewed` / `encoded`
 
 | G | S | Type | Axis | Slot it closes or tests | Ideal interviewee | Candidate / institution | Status |
 |---|---|---|---|---|---|---|---|
-| G1 | S1 | Contribution | Non-invasive neuromodulation | Done: ADR 0035/0036. Attribution outstanding | (complete) | Theo Marins | interviewed, attribution pending |
+| G1 | S1 | Contribution | Non-invasive neuromodulation | Done: ADR 0035/0036. Consent outstanding | (complete) | Theo Marins | interviewed, consent pending |
 | G1 | S1 | Contribution | Interoceptive and respiratory | `modalityInteroceptive` = 0, yet `cautionUltraSlowBreathing` exists and guided breathing is a published BSC component. The emptiest slot under the most-asserted claim | Respiratory psychophysiology or HRV biofeedback | *(to identify; Juliana's network is the cheapest route)* | not-contacted |
 | G1 | S1 | Expert review | Photosensitivity and flash safety | `ExposureLimit`, `ComfortBoundary`, the photosensitivity gate. Tests thresholds we already ship | Epileptologist or standards-side flash-safety specialist | *(to identify)* | not-contacted |
 | G1 | S2 | Contribution | Named methods and schools | [ADR 0030](../decisions/0030-named-methods-and-schools.md) is Proposed and undecided. Largest deployed practice, zero coverage | Snoezelen / MSE practitioner, or occupational therapist in Ayres SI | *(to identify)* | not-contacted |
-| G1 | S2 | Contribution | Olfactory and gustatory | `modalityOlfactory` = 0 on the technique side; `capabilityScentDelivery` unused. Also probes the P5.5 two-list problem | Multisensory HCI, scent delivery, or olfactory-training clinician | UCL Multi-Sensory Devices Group (Marianna Obrist), already in `OUTREACH_TARGETS.md` | not-contacted |
+| G1 | S2 | Contribution | Olfactory and gustatory | `modalityOlfactory` = 0 on the technique side; `capabilityScentDelivery` appears in one experiment design only. Also probes whether two modality lists are right | Multisensory HCI, scent delivery, or olfactory-training clinician | UCL Multi-Sensory Devices Group (Marianna Obrist), already in `OUTREACH_TARGETS.md` | not-contacted |
 | G1 | S3 | Contribution | Vestibular | `modalityVestibular` = 0. Cheapest zero to close: GVS parameters are unambiguous | Vestibular neuroscience or vestibular rehabilitation | *(to identify)* | not-contacted |
 | G3 | S1 | Expert review | Auditory entrainment and ASSR | Not term expansion. Tests `EvidenceAssessmentClaim` tiers and the scope notes on `techBinauralBeats`, `techMonauralBeats`, `techIsochronicTones` | ASSR, frequency-tagging or auditory-entrainment researcher; ideally a published skeptic | *(to identify)* | not-contacted |
 | G2 | S1 | Expert review | Semantic web and ontology review | KPI "≥1 external institutional reviewer or co-maintainer" is at zero | Biomedical ontology engineer | *(to identify)* | not-contacted |
-| G2 | S2 | Contribution | Sleep | `techClosedLoopAuditory` is a term with no protocol behind it, and closed-loop slow-oscillation stimulation is its defining paradigm | Sleep neuroscience, closed-loop auditory stimulation | *(to identify)* | not-contacted |
+| G2 | S2 | Contribution | Sleep | `techClosedLoopAuditory` has one encoded protocol ([Ngo 2013](../../static/ontology/instances/protocols/ngo-2013-closed-loop-auditory-slow-oscillation.ttl)), and the control-law terms were written for it. Tests both with someone who runs the paradigm | Sleep neuroscience, closed-loop auditory stimulation | *(to identify)* | not-contacted |
 | G2 | S2 | Contribution | Aging, dementia, gamma | `techGamma40Auditory`; bridges to the ADR 0030 practice gap through MSE in dementia care | GENUS-lineage researcher, or dementia-care MSE lead | *(to identify)* | not-contacted |
 | G2 | S2 | Contribution | Pain, migraine, sensory hypersensitivity | Inverts the frame into `ComfortBoundary` and exposure limits: what must be recorded for a protocol to be declared unsuitable for a cohort | Migraine or chronic pain researcher; sensory sensitivity specialist | *(to identify)* | not-contacted |
 | G2 | S2 | Contribution | Visual and rhythmic visual stimulation | Visual at 3 of 39. SSVEP and flicker parameters, display limits | Visual neuroscience, SSVEP or frequency tagging | *(to identify)* | not-contacted |
 | G2 | S3 | Contribution | Haptics | Somatosensory at 3 of 39. Actuator capability vocabulary, body placement | Haptics researcher or wearable haptics maker | *(to identify)* | not-contacted |
-| G2 | S3 | Contribution | Thermal and chemesthesis | `mediumThermalContact` unused; flagged in `SENSORY_TAXONOMY_REVIEW.md` | Thermal haptics or chemesthesis researcher | *(to identify)* | not-contacted |
-| G2 | S3 | Contribution | Music therapy and rhythm | `techMusicStructural`, `techRhythmicAuditoryCueing` are stubs. RAC in gait rehabilitation is a real encodable protocol | Music therapist, or rhythm and gait researcher | *(to identify)* | not-contacted |
+| G2 | S3 | Contribution | Thermal and chemesthesis | `mediumThermalContact` appears in one experiment design only; flagged in `SENSORY_TAXONOMY_REVIEW.md` | Thermal haptics or chemesthesis researcher | *(to identify)* | not-contacted |
+| G2 | S3 | Contribution | Music therapy and rhythm | `techMusicStructural` has no protocol. `techRhythmicAuditoryCueing` has one, for gait ([Thaut 1996](../../static/ontology/instances/protocols/thaut-1996-rhythmic-auditory-stimulation-gait.ttl)), to check | Music therapist, or rhythm and gait researcher | *(to identify)* | not-contacted |
 | G3 | S1 | Expert review | Attention and cognitive control | Tests `mechAttentional` and the attentional claims in the Symmetry scope notes | Attention researcher or psychophysicist | *(to identify)* | not-contacted |
-| G2 | S2 | Expert review | Event annotation standards | ADR 0025 HED mapping: review one SSTIM to HED worked example | HED Working Group | in `OUTREACH_TARGETS.md` | engaged — public replies from three maintainers, 2026-08-25 meeting with Kay Robbins, and 11-event follow-up sent 2026-08-28 |
+| G2 | S2 | Expert review | Event annotation standards | ADR 0025 HED mapping: review one SSTIM to HED worked example | HED Working Group | in `OUTREACH_TARGETS.md` | engaged — public replies from three maintainers, 2026-08-25 meeting with Kay Robbins, 11-event follow-up sent 2026-08-28, returned corrected 2026-09-02 and absorbed by mapping 0.6.0 |
 | G3 | S2 | Expert review | Neurotechnology ethics | Non-scope boundary: where a wellness vocabulary must refuse to go | Responsible neurotechnology researcher | European Brain Council orbit | not-contacted |
 | G2 | S3 | Contribution | Contemplative practice | A named-methods case under ADR 0030, not a neuroscience case | Meditation or breathwork teacher | *(to identify)* | not-contacted |
 | G3 | S2 | Expert review | Web audio and timing | Patch Studio and the three-clock architecture, not SSTIM terms | W3C Audio CG | in `OUTREACH_TARGETS.md` | not-contacted |
@@ -281,4 +286,4 @@ ledger and the live ecosystem graph.
 
 | Date | Person | Type | Axis | Output | Attribution | Status |
 |---|---|---|---|---|---|---|
-| 2026-07-22 | Theo Marins | Contribution | Non-invasive neuromodulation | ADR 0035, ADR 0036, neuromodulation module, release 0.10.0 | Not yet recorded as `contributor` | attribution pending |
+| 2026-07-22 | Theo Marins | Contribution | Non-invasive neuromodulation | ADR 0035, ADR 0036, neuromodulation module, release 0.10.0 | Live as `contributor` at notified status since 2026-07-23; no `dct:contributor` on the artifacts | consent pending |

@@ -15,11 +15,18 @@ it. This matters for two reasons: a use case that has already survived encoding
 is a use case whose difficulties are known, and a reader who disagrees with one
 can open the file and point at the triple they object to.
 
-The source material is the ten exploratory protocols in
+The source material was the ten exploratory protocols in
 [`static/ontology/instances/experiments/`](../../static/ontology/instances/experiments/),
-the two reference protocols, the synthetic reference session, and the two preset
+the two reference protocols, the synthetic reference session, and two preset
 seeds. All of it was authored by one person, which is a limitation of this draft
 and the main thing the group should fix.
+
+SSTIM's public data has grown since. Nine protocols encoded from other people's
+published papers
+([`instances/protocols/`](../../static/ontology/instances/protocols/),
+[ADR 0064](../decisions/0064-published-protocols-schedules-arms-and-control-laws.md))
+and three more presets are not reflected in the use cases below. Checking the
+list against those protocols is a good first task for a reviewer.
 
 Competency queries referenced below live in
 [`test/competency/`](../../test/competency/) and run under `make validate`.
@@ -206,9 +213,9 @@ group to disagree with.
 | R-09 | Device capability requirements are machine-readable | UC-12 | Satisfied |
 | R-10 | Versions are immutable and citable | UC-13 | Satisfied |
 | R-11 | Conformance is checkable against a stated profile without adopting everything | UC-14 | Satisfied |
-| R-12 | One coherent modality list | UC-03, UC-08, UC-11 | **Open.** Two divergent lists exist: `sstim:SensoryModality` (6) and `sstim-ex:PerceivedModality` (12). Known problem P5.5 |
+| R-12 | One coherent modality list | UC-03, UC-08, UC-11 | **Partial.** Two lists exist, with two roles: `sstim:SensoryModality` (6) says what a technique or an assessment is about, `sstim-ex:PerceivedModality` (12) what a channel engages. [ADR 0019](../decisions/0019-modality-nomenclature-cleanup.md) linked the six they share and left merging them to a major version |
 | R-13 | Recognized named methods and schools are representable | (absent from every encoded example) | **Open.** [ADR 0030](../decisions/0030-named-methods-and-schools.md) is Proposed and undecided |
-| R-14 | A session description can be projected onto external event semantics | UC-04 | **Partial.** Mapping 0.5.0 and three generated, validator-gated HED demonstrators project all eleven current native event types. The complete bridge remains open because the native model still cannot connect an occurrence to the presented stimulus, and no runtime or full BIDS exporter exists ([ADR 0025](../decisions/0025-hed-bids-interoperability-crosswalk.md)) |
+| R-14 | A session description can be projected onto external event semantics | UC-04 | **Partial.** Mapping 0.6.0 and three generated, validator-gated HED demonstrators project all eleven current native event types. The complete bridge remains open because the native model still cannot connect an occurrence to the presented stimulus, and no runtime or full BIDS exporter exists ([ADR 0025](../decisions/0025-hed-bids-interoperability-crosswalk.md)) |
 | R-15 | Techniques exist for every modality the vocabulary declares | UC-11 | **Open.** Three of six declared modalities have no technique: vestibular, olfactory, interoceptive |
 | R-16 | Descriptions come from more than one author | all | **Open, and the most important one.** Every encoded example above has a single `dct:creator` |
 

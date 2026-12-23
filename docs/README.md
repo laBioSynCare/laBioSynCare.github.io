@@ -10,7 +10,7 @@ the two disagree, the code and the as-built docs win.
 
 ## Start here if you want to use SSTIM
 
-- [**Web manual**](https://w3c-cg.github.io/sstim/manual/): task-based guides for the Workbench, ontology, Python, JavaScript, MCP and repository, plus a directory of public registries. [Manual index](manual/README.md) in this repo.
+- [**Web manual**](https://w3c-cg.github.io/sstim/manual/): task-based guides for the Workbench, ontology, Python, JavaScript, MCP and repository, plus a directory of public registries. In this repo: the [manual index](manual/README.md) and the [MCP cookbook](manual/MCP_COOKBOOK.md), eight tasks to give an AI assistant.
 - [`ADOPTING_SSTIM.md`](ADOPTING_SSTIM.md): the on-ramp for someone outside
   this project: choose a profile, fetch it pinned to a release, copy a starter
   file, change the namespace, validate. Runnable without a checkout, and it
@@ -28,6 +28,22 @@ the two disagree, the code and the as-built docs win.
 - [`../packages/README.md`](../packages/README.md): what each published
   package is, its release history, how to check what a registry really serves,
   and the release procedure.
+
+For AI assistants and programs that look terms up:
+
+- [`../packages/sstim-mcp/`](../packages/sstim-mcp/), the `@sstim/mcp` server:
+  ten tools run locally over stdio, for term lookup, Turtle validation, release
+  comparison and reviewed proposals. Published on npm.
+- [`../services/sstim-mcp-remote/`](../services/sstim-mcp-remote/): the hosted,
+  read-only endpoint `https://sstim-mcp.netlify.app/mcp`, with nothing to
+  install. It has the four term and feedback tools and a search of the
+  directory of the field.
+- [`../plugins/`](../plugins/README.md): the four agent plugin folders (ChatGPT,
+  Claude, Claude Code, portable Agent Plugins), what each runs, and where each
+  is distributed.
+- [`technical/CONCEPT_REFERENCE_API.md`](technical/CONCEPT_REFERENCE_API.md):
+  the static JSON reference behind all of them, one version per release,
+  generated from the frozen ontology modules.
 
 ## `concept/` — what the domain is and what we claim
 
@@ -47,16 +63,6 @@ the two disagree, the code and the as-built docs win.
   symbolic SSTIM and LLMs complement each other, and the recommended public
   wording for saying so without overclaiming.
 
-- [`technical/CONCEPT_REFERENCE_API.md`](technical/CONCEPT_REFERENCE_API.md): release-versioned read-only JSON concept reference, generated from frozen ontology modules.
-
-- [`../packages/sstim-mcp/`](../packages/sstim-mcp/): locally runnable read-only MCP server for AI systems, using the generated Concept Reference API and preserving published-release provenance.
-
-- [`../services/sstim-mcp-remote/`](../services/sstim-mcp-remote/): the hosted, read-only Streamable HTTP endpoint `https://sstim-mcp.netlify.app/mcp`, with the four knowledge tools, deployed on Netlify.
-
-- [`../plugins/`](../plugins/README.md): the five agent plugin folders (ChatGPT, Claude, Claude Code, portable Agent Plugins), what each runs, and where each is distributed.
-
-- [`technical/AI_CONTRIBUTION_IN_RDF_PLAN.md`](technical/AI_CONTRIBUTION_IN_RDF_PLAN.md): explicitly deferred, separately authorized work to make feedback invitations visible inside RDF headers and annotation metadata; no protected RDF or immutable releases are changed by the website call.
-
 ## `technical/` — specifications
 
 **As-built.** [`PATCH_STUDIO.md`](technical/PATCH_STUDIO.md) (the live authoring
@@ -66,9 +72,7 @@ model, `patch-studio-model-3`, with model-1 and model-2 import) · [`SENSORY_FIE
 policy, flash-rate cap) · [`PWA_SERVICE_WORKER.md`](technical/PWA_SERVICE_WORKER.md)
 (caching, the three traps, compliance matrix) ·
 [`SESSION_PACKAGE.md`](technical/SESSION_PACKAGE.md) (a patch as a portable
-scientific object) · [`EQUIPMENT_CHECK.md`](technical/EQUIPMENT_CHECK.md)
-(design: what the delivery chain can reproduce, asserted as
-`sstim-ex:DeviceCapability`) · [`PRIVATE_SYNC.md`](technical/PRIVATE_SYNC.md)
+scientific object) · [`PRIVATE_SYNC.md`](technical/PRIVATE_SYNC.md)
 (`bsc-lab-private-sync-1`) · [`PORTABLE_DEPLOYMENT.md`](technical/PORTABLE_DEPLOYMENT.md)
 (deployment, migration, and the remaining gaps) ·
 [`PUBLIC_ENTRANCE.md`](technical/PUBLIC_ENTRANCE.md) (the landing IA, shipped
@@ -77,8 +81,15 @@ scientific object) · [`EQUIPMENT_CHECK.md`](technical/EQUIPMENT_CHECK.md)
 
 **Contracts.** [`PRESET_FORMAT.md`](technical/PRESET_FORMAT.md) — the preset
 **catalog JSON** shared with BioSynCare, distinct from the Patch Studio model
-above. [`SESSION_MODEL.md`](technical/SESSION_MODEL.md) — preset vs. session
-instance. Both are the source for their planned JSON Schemas.
+above. No JSON Schema exists for it.
+[`SESSION_MODEL.md`](technical/SESSION_MODEL.md) — preset vs. session instance.
+It explains the session contract, which is
+[`session.schema.json`](../static/schemas/session.schema.json)
+([ADR 0048](decisions/0048-session-events-and-qualified-observations.md),
+`make session-contract`). SSTIM's own preset contract, engine-neutral and
+separate from the catalog format, is
+[`preset.schema.json`](../static/schemas/preset.schema.json)
+([ADR 0051](decisions/0051-sstim-preset-contract.md), `make preset-contract`).
 
 **Target.** [`AUDIO_ENGINE_ARCHITECTURE.md`](technical/AUDIO_ENGINE_ARCHITECTURE.md)
 (three-clock model, scheduler, orchestrator; as-built engines in
@@ -90,9 +101,15 @@ tracks the partially implemented Sensory Field cutover: ordinary first-class
 colour-field and spatial visual tracks, starters, compatibility routes, and the
 shared visual projection stage are in place; runtime extraction, unified
 exposure validation, final acceptance gates, and legacy retirement remain.
+[`EQUIPMENT_CHECK.md`](technical/EQUIPMENT_CHECK.md) designs a check of what the
+delivery chain can reproduce, asserted as `sstim-ex:DeviceCapability`; it is not
+implemented.
 [`AGENT_AUTOMATION_BOUNDARY.md`](technical/AGENT_AUTOMATION_BOUNDARY.md) records
 what a conversational agent-automation layer would have to respect if one were
 ever added — nothing in it is built or on the roadmap.
+[`AI_CONTRIBUTION_IN_RDF_PLAN.md`](technical/AI_CONTRIBUTION_IN_RDF_PLAN.md) is
+deferred work, to be authorized separately, that would put feedback invitations
+in RDF headers and annotation metadata.
 
 **Defensive publications — do not modify** after first commit (`CLAUDE.md` §3.4):
 [`BREATHING_MODEL.md`](technical/BREATHING_MODEL.md),
@@ -144,14 +161,11 @@ of `static/favicon.svg` and `static/icons/`.
 - [SSTIM discoverability and adoption plan](ecosystem/DISCOVERABILITY_PLAN.md) covers package listings, runnable workflows, the Workbench manual and publication checks.
 - [`IMPLEMENTATION_PUBLICATION.md`](ecosystem/IMPLEMENTATION_PUBLICATION.md): the one procedure for publishing any implementation record, the batch rule that keeps the catalog neutral, and the register of owner reviews.
 - [`PRODUCT_PROFILES.md`](ecosystem/PRODUCT_PROFILES.md): the profile page each implementation record gets, how to add the owner's quoted layer, re-recording the AI answers, and what works end to end from product information to AI retrieval (ADR 0075).
-
 - [`MCP_DISTRIBUTION.md`](ecosystem/MCP_DISTRIBUTION.md): every channel the MCP server reaches users through (npm, the official MCP Registry, the hosted endpoint, the ChatGPT and Claude plugin directories, community directories) with its state; attribution and verification.
 - [`AGENT_PLUGINS_AND_CONTRIBUTIONS.md`](ecosystem/AGENT_PLUGINS_AND_CONTRIBUTIONS.md): the plugin packages and the operator-gated GitHub proposal workflow.
 - [`MCP_TOOL_IDEAS.md`](ecosystem/MCP_TOOL_IDEAS.md): ideas for further MCP tools, starting with one that returns a Graph Navigator proposal link, and the boundaries any new tool has to respect.
 - [`OPENAI_PLUGIN_SUBMISSION.md`](ecosystem/OPENAI_PLUGIN_SUBMISSION.md) and [`ANTHROPIC_PLUGIN_SUBMISSION.md`](ecosystem/ANTHROPIC_PLUGIN_SUBMISSION.md): what each plugin directory holds, how it was submitted, and its review state.
 - [`SSTIM_MCP_PRIVACY.md`](ecosystem/SSTIM_MCP_PRIVACY.md) and [`SSTIM_MCP_TERMS.md`](ecosystem/SSTIM_MCP_TERMS.md): the privacy notice and terms that the hosted endpoint and the plugin listings link to.
-
-
 - [`ECOSYSTEM_INTEGRATION.md`](ecosystem/ECOSYSTEM_INTEGRATION.md) — **living
   tracker** across the five workstreams. Start here for outreach and positioning.
 - [`AI_INTEROPERABILITY_AND_EVALUATION_PROPOSAL.md`](ecosystem/AI_INTEROPERABILITY_AND_EVALUATION_PROPOSAL.md) — **candidate, not adopted** AI-oriented interoperability demonstration, independently graded with/without-SSTIM evaluation, optional read-only agent tools, and independent-adoption gates. Complements the standing ontology directions and adoption plan without altering either.
@@ -225,8 +239,6 @@ of `static/favicon.svg` and `static/icons/`.
   14 use cases derived from encoded Turtle rather than invented, each linked to
   its instance file and competency query, with 16 requirements and the open
   questions where an outside answer would change the vocabulary.
-  Interviews: [`INTERVIEW_TARGETS.md`](ecosystem/INTERVIEW_TARGETS.md),
-  [`INTERVIEW_PROTOCOL.md`](ecosystem/INTERVIEW_PROTOCOL.md).
   Outreach: [`INVITATION_TEMPLATE.md`](ecosystem/INVITATION_TEMPLATE.md),
   [`CONSORTIUM_INVITATION.md`](ecosystem/CONSORTIUM_INVITATION.md).
   People: [`ADVISORY_BOARD.md`](ecosystem/ADVISORY_BOARD.md) (**the source of

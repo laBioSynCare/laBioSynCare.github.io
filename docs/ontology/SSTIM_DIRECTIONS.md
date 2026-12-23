@@ -256,7 +256,9 @@ checking — the reason [`TERM_INDEX.md`](TERM_INDEX.md) now exists.
 both should be told which to use for what — a channel engages a perceived
 modality; a technique or an assessment scope is about a sensory modality — rather
 than left to infer it. That is a documentation and scope-note job, not a
-modelling one.
+modelling one. *Stated since 0.15.0, in those words, in the editorial note of
+`sstim-ex:StimulusChannel`. The two modality classes themselves do not repeat
+it, so a reader who starts from either still has to find it there.*
 
 The chemoreception question survives the correction: olfactory and gustatory are
 both chemoreception, and whether to introduce the parent is a scientific
@@ -347,10 +349,14 @@ and the catalog's voice is `bsc-v:Voice`, still a sub-class of
    "Preset" is a product word. `sstim:StimulusSpecification` is the
    engine-independent description and is arguably the thing a standard should
    centre on, with presets as engine-specific realisations of it. ADR 0041
-   introduced the split; ADR 0040's open questions
-   ([memory](../../CLAUDE.md), `adr_0040_open_questions`) challenge the
-   Patch-versus-Preset boundary from the other side. These are the same question
-   approached from two directions and should be resolved together.
+   introduced the split; the Patch-versus-Preset boundary, which ADR 0040 left
+   open, is the same question from the other side.
+   *Checked 2026-12-23: that side is closed.
+   [ADR 0041](../decisions/0041-stimulus-description-layers-and-the-canonical-schema-gap.md)
+   superseded ADR 0040, withdrew `sstim:Patch` and made `sstim:Preset` the
+   engine's configuration, and `sstim:specifiedBy` has linked a preset to the
+   specification it realises since 0.12.0. Item 2, the name for a part, is
+   still open.*
 
 **What not to do:** introduce a new generic `sstim:StimulationEvent` class above
 everything. It would sit across the information/occurrence boundary, and the
@@ -505,19 +511,19 @@ needs a new kind.
 
 ## Sequencing
 
-Nothing here blocks the current audit work. In dependency order:
+Nothing here blocks the current audit work. Of the six pieces, five are decided
+and in the ontology, and one is open (checked 2026-12-23).
 
-1. **Waveforms** (§1) — self-contained, no migration, unblocks the sampled-asset
-   reproducibility story.
-2. **State the modality choosing rule** (§4a) — a scope note, not a model change;
-   the two schemes are already bridged.
-3. **Abstract signals and renderings** (§5) — the keystone. It supplies the
-   modulation relation §2 needs, explains why §4's kinds are stuck in audio, and
-   is what makes one description comparable across senses. Design this before
-   the pieces that depend on it.
-4. **Spatial position** (§2) — a rendering target once §5 exists, rather than a
-   facet invented on its own.
-5. **Protocol namespacing** (§3) — a migration, so it wants the term set to have
-   stopped moving.
-6. **The specification layer** (§4b items 2 and 3) — the largest, and it should
-   subsume ADR 0040's open questions rather than run beside them.
+Open: **the specification layer** (§4b items 2 and 3), the largest: what to call a
+part of a specification, and how far the standard centres on the specification
+rather than on presets.
+
+Decided:
+
+- **Waveforms** (§1), **abstract signals and renderings** (§5, the keystone) and
+  **spatial position** (§2), together in
+  [ADR 0052](../decisions/0052-abstract-signals-and-sensory-renderings.md).
+- **Protocol namespacing** (§3), in
+  [ADR 0061](../decisions/0061-universal-namespaces-carry-no-framework-structure.md).
+- **The modality choosing rule** (§4a), in the editorial note of
+  `sstim-ex:StimulusChannel` since 0.15.0.

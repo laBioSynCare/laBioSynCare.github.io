@@ -104,7 +104,7 @@
     ['bio.tools', 'https://bio.tools/sstim', 'Life-science software registry: SSTIM as ontology, web application, library, command line tool and web API.'],
     ['Bioregistry', 'https://bioregistry.io/sstim', 'Resolves the sstim, sstim.vocab, sstim.exposure and sstim.ecosystem prefixes.'],
     ['Linked Open Vocabularies', 'https://lov.linkeddata.es/dataset/vocabs/sstim', 'Catalog of reusable linked-data vocabularies.'],
-    ['DBpedia Archivo', 'https://archivo.dbpedia.org/info?o=https://w3id.org/sstim', 'Ontology archive. Unreachable when checked on 3 December 2026; on 20 September it held a 0.16.0 development snapshot that only its own crawler can refresh.'],
+    ['DBpedia Archivo', ghBlob('docs/ontology/REGISTRY_SUBMISSIONS.md#dbpedia-archivo--indexed-2026-08-17'), 'Ontology archive. On 23 December 2026 its address presented another site’s certificate, so this links to our record of the listing instead. On 20 September it held a 0.16.0 development snapshot that only its own crawler can refresh.'],
     ['DBpedia KG Catalog', 'https://kg-catalog.dbpedia.org/kg.html?id=sstim', 'Knowledge graph catalog.'],
     ['Wikidata', 'https://www.wikidata.org/wiki/Q141325360', 'SSTIM’s item, with every release since 0.2.0.'],
     ['Open Knowledge Graphs', 'https://openknowledgegraphs.com/resource/sstim/', 'Knowledge graph discovery catalog.'],

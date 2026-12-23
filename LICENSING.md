@@ -92,11 +92,12 @@ are immutable **inside this canonical repository** as a provenance and release
 integrity policy. That maintenance policy is not an additional restriction on
 the downstream adaptation rights granted by CC BY 4.0.
 
-The current `CITATION.cff` and `.zenodo.json` describe the existing v0.16
-combined release as software with a single CC BY 4.0 license field. That
-historical release metadata does not override this path-based matrix. Resolve
-multi-license presentation before any future target GitHub Release without
-rewriting the historical deposit, DOI record, tag, or immutable artifacts.
+Release metadata does not override this path-based matrix. The Zenodo records from
+0.16.0 onward state all three licenses (Apache-2.0, CC BY 4.0 and CC0 1.0), sent
+from `.zenodo.json` by `make zenodo-sync`; the records before it state CC BY 4.0
+alone. `CITATION.cff` also names CC BY 4.0 alone, the ontology's license, because
+that format reads a list of licenses as a choice between them. Do not rewrite a
+historical deposit's files, DOI, tag, or immutable artifacts to change this.
 
 Do not rewrite historical tags, immutable releases, DOI records, released
 citation metadata or historical license notices. A future release may update

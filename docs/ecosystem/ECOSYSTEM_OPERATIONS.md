@@ -51,10 +51,10 @@ The static catalog and mutable ecosystem projection remain separate. SSTIM is
 the ontology, BSC is the framework, BSC Lab and the BioSynCare application are
 implementations, and the Patch Studio software component is part of BSC Lab.
 An organization agent is distinct from its application implementation, and the
-Patch Studio ontology module is distinct from the software component. Exact w3id routes for
-the catalog and current live subjects are staged and audited; they must still be
-merged upstream and verified before the persistent identifiers are promoted in
-human-facing discovery.
+Patch Studio ontology module is distinct from the software component. Both sets of
+w3id routes are live. Those for people, organizations and records are one pattern
+per family and name nobody, so adding or removing a subject needs no change at
+w3id.org.
 
 ## Admission basis: approved status vs. pending status
 
@@ -104,9 +104,9 @@ responded, the record stays at `outcomeNotificationSent`, not further along.
 4. Write the complete private ledger to its hash-addressed audit document.
 5. Only after that succeeds, create, finalize, and release the Hosting version
    containing public `current.ttl`.
-6. Verify public Turtle, CORS, named-graph loading, and exact w3id routes. Do not
-   announce a persistent identifier until the corresponding w3id redirect is
-   merged and verified.
+6. Verify public Turtle, CORS, named-graph loading, and that every new identifier
+   resolves at w3id.org to a graph that describes it. Do not announce a
+   persistent identifier before that.
 
 The executable form, run inside `nix develop` (its Python has CA roots; the
 macOS framework Python may not), is:
@@ -144,9 +144,9 @@ activities and backlink, and any now-orphaned agent. If no public records
 remain, release an empty Hosting version only after the terminal ledger state
 has been written. Delete older Hosting versions after verifying the replacement.
 Keep the final private terminal audit for 365 days, then delete it at the
-scheduled retention review. Remove the affected paths from both audited route
-manifests, submit the corresponding upstream w3id rule removal, and verify that
-the active identifier no longer redirects to the mutable dump. Historical Git
+scheduled retention review. Nothing changes at w3id.org, because its rules name no
+person: a removed identifier still redirects to `current.ttl`, as an unknown one
+does. Verify that the live `current.ttl` no longer describes it. Historical Git
 commits, w3id registry review history, third-party caches, and previously
 downloaded copies cannot be recalled. This limitation must be disclosed before
 admitting a semantic person/relationship slug; use opaque identifiers instead

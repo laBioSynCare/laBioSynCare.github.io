@@ -122,6 +122,11 @@ my-stimulus.ttl
   ok     nothing minted under https://w3id.org/sstim
 ```
 
+If the command stops with `CERTIFICATE_VERIFY_FAILED` on macOS, Python from
+python.org has no certificates set up yet. Run `Install Certificates.command`
+once, from the Python folder in Applications, or name a certificate bundle for
+the command: `SSL_CERT_FILE=/etc/ssl/cert.pem sstim validate ...`.
+
 The long way, with nothing installed but `pyshacl` and the files from step 3:
 
 ```bash

@@ -8,6 +8,14 @@
 Turtle files change only on an explicit maintainer instruction. This document
 records what *should* change and why.
 
+> **What became of it (2026-12-23).** The review is kept as written.
+> [ADR 0019](../decisions/0019-modality-nomenclature-cleanup.md), accepted the
+> same day, applied the naming convention of §3, linked the six channels both
+> lists share, and corrected the `EvidenceModalityTag` definition, a class
+> [ADR 0027](../decisions/0027-evidence-claim-family-and-public-claim-gate.md)
+> later deprecated. Merging the two channel lists waits for a major version.
+> Chemesthesis (§5.1) is still in no list: `TERM_INDEX.md` has no such term.
+
 ---
 
 ## 0. TL;DR

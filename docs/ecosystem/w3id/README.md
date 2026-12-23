@@ -29,11 +29,11 @@ and is what development profile imports actually retrieve.
 Immutable snapshots come from `make snapshot`
 ([`scripts/snapshot-ontology.mjs`](../../../scripts/snapshot-ontology.mjs));
 existing snapshot directories are protected, and `FORCE=1` is only for
-correcting an unpublished one. After cutting a snapshot, run
-`node scripts/sstim-w3id-snapshot-routes.mjs --write`, then commit and review the
-changed exact-route region. Snapshot redirects are generated from the files
-actually present under `static/ontology/<version>/`, so unknown versions and
-filenames stay 404.
+correcting an unpublished one. A new snapshot needs no route change: the snapshot
+routes are patterns that cover every version
+([ADR 0053](../../decisions/0053-wildcard-snapshot-routes.md)). They redirect any
+version-shaped path, so a version nobody released ends at a 404 from GitHub Pages,
+not from w3id.org.
 
 Frozen releases are committed in Turtle only. At deploy, `make publish-releases`
 (`scripts/publish-release-serializations.py`) writes the JSON-LD and RDF/XML of
@@ -59,8 +59,8 @@ every literal in its stated lexical form. `make validate` rehearses it with
 
 `make w3id-routes` (part of `make validate`) checks two independent things:
 
-1. the generated snapshot region matches the frozen directories on disk — a new
-   snapshot must update it before publication; and
+1. the snapshot patterns, executed against every file in every frozen snapshot,
+   send each one to its own published URL; and
 2. every `/ontology/` redirect target is an artifact this repository actually
    publishes: a committed file, a manifest-declared export serialization, or a
    namespace document.
@@ -120,50 +120,33 @@ by an earlier one, a module inheriting the wrong documentation page.
 
 **Prerequisite for every route: GitHub Pages must serve the redirect target
 before the matching rule is merged.** After a merge, keep this staging copy and
-the live `.htaccess` in sync — any Pages layout change, new module, or new
-version means updating both.
+the live `.htaccess` in sync — any Pages layout change or new module means
+updating both. A new version does not.
 
-**Exposure HTML change staged 2026-11-12:** `/sstim/exposure` now names
-`https://w3c-cg.github.io/sstim/namespace/exposure/` as its browser target in the
-repository copy. First deploy that page to both publication origins and verify
-that the bare page describes the namespace and
-`/namespace/exposure/#StimulusChannel` opens the `sstim-ex:StimulusChannel`
-term. Then submit only the Exposure HTML target and its explanatory comment
-to `ids/sstim/.htaccess` upstream, leaving the existing RDF targets intact.
-After merge, verify `Accept: text/html` returns the new `303 Location`, a
-browser term IRI preserves its selection, and Turtle, JSON-LD, and RDF/XML still
-reach the released namespace catalogue. Until that merge, the live browser
-redirect continues to reach the project entrance.
+## Recent route changes
 
-Both landing-page publications were verified on 2026-11-12 at commit
-`6a535bfd05c4326218866330a7efa30a274037ac`, including live term-fragment
-selection on production. The registry update was submitted with `gh` as
-[perma-id/w3id.org#7165](https://github.com/perma-id/w3id.org/pull/7165).
-The PR adds the Exposure HTML target and, following review on 2026-11-13,
-replaces the 19 negotiated 406 fallthroughs with each path's existing browser
-destination. Its revised rules pass the upstream checker without errors or
-warnings and a 1,260-request Apache matrix. Supported format destinations,
-wildcard/no-Accept Turtle defaults and closed-path 404s are preserved; an
-unsupported or refused-only offer now receives an informational redirect.
-It merged on 2026-11-17; on 2026-12-02 `Accept: text/html` on
-`/sstim/exposure` answered `303` to `/namespace/exposure/` and the upstream
-`ids/sstim/.htaccess` was byte-identical to the mirror here. The
-[submitted PR description](EXPOSURE_NAMESPACE_PR.md) records the scope and
-verification results.
+On 2026-12-23 the registry's `ids/sstim/.htaccess` differed from the mirror here
+in one route only, the one not submitted yet.
 
-**JSON-LD for the catalog and record routes, submitted 2026-12-02** as
-[perma-id/w3id.org#7386](https://github.com/perma-id/w3id.org/pull/7386),
-after all 169 targets answered `application/ld+json` on both publication
-origins. It adds twelve rules, an explicit Turtle rule and a JSON-LD rule ahead
-of each group's Turtle default, and passed the upstream checker and a
-4,092-request Apache matrix. Until it merges, a JSON-LD request to those
-identifiers gets what it got before: the browser node, or Turtle when the
-header also accepts `*/*`.
+- **Not submitted yet:** the `music` library's record,
+  `/sstim/implementation/ttm-music` (`TODO.md`, "Review of 2026-12-20").
+- **2026-12-17,
+  [#7564](https://github.com/perma-id/w3id.org/pull/7564):** a browser asking for
+  an implementation record reaches its profile page.
+- **2026-12-03,
+  [#7386](https://github.com/perma-id/w3id.org/pull/7386):** the catalog and
+  record identifiers answer JSON-LD. Submitted after all 169 targets answered
+  `application/ld+json` on both publication origins, and tested with 4,092
+  requests on Apache.
+- **2026-11-17,
+  [#7165](https://github.com/perma-id/w3id.org/pull/7165):** a browser asking for
+  `/sstim/exposure` reaches `/namespace/exposure/`, and an unsupported format
+  gets the path's browser page instead of a `406`. The
+  [submitted description](EXPOSURE_NAMESPACE_PR.md) records the scope and tests.
 
-`/sstim/alignments` is unchanged by this PR. It identifies a mapping-axiom
-module, not a separate hash namespace. Its HTML branch reaches the Full
-reference documentation, whose generation includes the Alignments module
-(`make ontology-docs`). The deployed document exposes individual mappings,
+`/sstim/alignments` identifies a mapping-axiom module, not a separate hash
+namespace. Its HTML branch reaches the Full reference documentation, whose
+generation includes the Alignments module (`make ontology-docs`). The deployed document exposes individual mappings,
 including `sstim-v:alphaOscillation`'s `skos:exactMatch` to Wikidata Q2469782.
 This is a valid reference destination, although a dedicated module overview
 would make the mapping scope, downloads and provenance easier to find.
@@ -174,16 +157,18 @@ would make the mapping scope, downloads and provenance easier to find.
   rules locally; nothing yet asserts the *deployed* behaviour over HTTP. A gate
   should check each redirect status and exact `Location`, the final status and
   media type, RDF parsing and checksum, and unsupported-Accept fallbacks. Until
-  then the verification commands in [`sstim/README.md`](sstim/README.md) are a
-  manual rollout checklist. (`Vary: Accept` is out of scope — see that file for
-  why it is unobtainable rather than outstanding.)
-- **Instance dereferencing.** Live ecosystem namespace routes send RDF clients to
-  the mutable aggregate, where RDF subject membership — not registry
-  configuration — decides which real records are current. Synthetic fixtures use
-  the same identifier grammar with a reserved `synthetic-*` slug the live rules
-  reject, and get no routes of their own. Exact static routes are staged for the
-  BSC framework, BSC Lab, the BioSynCare application, and the Patch Studio
-  component; submit them only after the owning files deploy, and verify before
-  enabling discovery UI. Committed presets, protocols, experiments, evidence
-  records and references route by family pattern (ADR 0065). Session
-  identifiers are synthetic and stay unrouted.
+  then, check each changed route by hand after its merge. Tracked in `TODO.md`,
+  documentation review of 2026-12-22. (`Vary: Accept` is out
+  of scope; [`sstim/README.md`](sstim/README.md) says why it is unobtainable
+  rather than outstanding.)
+
+## How records route
+
+The live ecosystem routes send RDF clients to the mutable aggregate, where RDF
+subject membership, not registry configuration, decides which real records are
+current. Synthetic fixtures use the same identifier grammar with a reserved
+`synthetic-*` slug that the live rules reject, and get no routes of their own.
+The BSC framework, the BioSynCare Ecosystem, BSC Lab, the BioSynCare application
+and the Patch Studio component each have an exact route, live. Committed presets,
+protocols, experiments, evidence records and references route by family pattern
+(ADR 0065). Session identifiers are synthetic and stay unrouted.

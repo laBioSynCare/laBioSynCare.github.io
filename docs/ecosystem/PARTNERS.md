@@ -1,7 +1,8 @@
 # Research and Clinical Partners
 
-This document tracks active, prospective, and past partnerships for BSC Lab
-and BioSynCare. It is an internal working document, not a public roster.
+This document tracks active, prospective, and past partnerships for SSTIM
+Workbench (formerly BSC Lab, the name used below) and BioSynCare. It is a working
+document, not a roster of endorsements.
 
 > **Distinction:** BSC Lab partnerships concern research use of the open
 > platform and ontology contributions. BioSynCare partnerships concern the
@@ -73,7 +74,8 @@ controlled polysomnography studies.
 
 ## Ecosystem participation goals
 
-By end of Phase 2 (approximately 12–18 months from now):
+By end of Phase 2 (written in April 2026 as 12 to 18 months away, so between April
+and October 2027):
 
 - [ ] At least 2 academic institutions using BSC Lab for research
 - [ ] At least 1 institution formally contributing to the SSTIM vocabulary

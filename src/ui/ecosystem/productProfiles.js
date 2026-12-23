@@ -39,7 +39,7 @@ export const PRODUCT_PROFILES = [
     implementation: BIOSYNCARE_IRI.value,
     directoryId: 'biosyncare',
     // Every quote and link below was read from the live pages on this day.
-    checked: '2026-12-16',
+    checked: '2026-12-23',
     organization: {
       name: 'Æterni Anima',
       iri: SSTIM_ORGANIZATION('aeterni-anima').value,
@@ -165,16 +165,9 @@ export const PRODUCT_PROFILES = [
         'Android through Google Play.',
       source: BSC_FAQ(3),
     },
+    // An MCP server was listed here until 2026-12-23, when the product's public
+    // copy no longer named one and its address answered 404.
     aiAccess: [
-      {
-        label: 'MCP server operated by BioSynCare',
-        url: 'https://biosyncare.com/mcp',
-        quote:
-          'lets Claude, ChatGPT or any Model Context Protocol client search and recommend sessions, ' +
-          'explain methods, answer support questions and run a breathing pacer, using the published ' +
-          'copy (read-only, no sign-in)',
-        source: BSC_LLMS,
-      },
       { label: 'llms.txt summary for AI systems', url: 'https://biosyncare.com/llms.txt', source: BSC_LLMS },
       { label: 'llms-full.txt, the complete public copy', url: BSC_LLMS, source: BSC_LLMS },
     ],

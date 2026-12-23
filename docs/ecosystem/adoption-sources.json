@@ -300,11 +300,11 @@
       "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"
     },
     {
-      "url": "https://www.claudepluginhub.com/plugins/labiosyncare-sstim-reference-plugins-claude-sstim-reference",
+      "url": "https://www.claudepluginhub.com/plugins/w3c-cg-sstim-reference-plugins-claude-sstim-reference",
       "subject": "mcp_hosted",
       "kind": "catalog_import",
       "party": "outside",
-      "outcome": "Claude Plugin Hub indexed both Claude plugins automatically from the legacy repository, at 0.2.1 and 0.2.0, with a warning that manifest and repository differ; the pages refuse plain requests",
+      "outcome": "Claude Plugin Hub indexed both Claude plugins automatically from the legacy repository, at 0.2.1 and 0.2.0, with a warning that manifest and repository differ; asked by email on 2026-12-13, it lists both from w3c-cg/sstim at 0.3.1 and 0.2.0 (read 2026-12-23), and the earlier pages answer 410",
       "recorded_on": "2026-12-12",
       "meets_adoption_definition": false,
       "recorded_in": "docs/ecosystem/SSTIM_PRESENCE.md"

@@ -1,5 +1,5 @@
 ---
-description: Audio engine and timing invariants for BSC Lab
+description: Audio engine and timing invariants for SSTIM Workbench
 globs: ["src/engines/**", "src/core/**", "static/worklets/**", "src/ui/creator/**"]
 alwaysApply: false
 ---

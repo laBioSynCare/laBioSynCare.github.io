@@ -307,8 +307,8 @@ the knowledge navigation layer.
       a publication gate applied before data is committed, not a per-preset UI
       flag — see [ADR 0027](docs/decisions/0027-evidence-claim-family-and-public-claim-gate.md)
       and [ADR 0029](docs/decisions/0029-bsc-lab-public-claim-publication-profile.md)
-- [~] SHACL validation: six shape suites run in CI and in the vitest suites via
-      `rdf-validate-shacl`/pySHACL (`make shacl`). On-demand in-browser
+- [~] SHACL validation: the shape suites of `make shacl` run in CI with pySHACL,
+      and the vitest suites use `rdf-validate-shacl`. On-demand in-browser
       validation of an arbitrary preset with a violations panel is not built
 - [x] Ontology graph view: Cytoscape.js visualization of class hierarchy
       and SKOS concept scheme (lazy-loaded); since extended well past this
@@ -336,7 +336,8 @@ the knowledge navigation layer.
       routes, verified live 2026-08-04 across 19 route/`Accept` combinations.
       Production moved to `w3c-cg.github.io/sstim` in #6609 on 2026-08-27.
       `Accept: text/html` on a term's IRI opens it in the graph, while the bare
-      `w3id.org/sstim` opens the entrance by design)*
+      `w3id.org/sstim` opens `/namespace/`, a page that explains the namespace; see
+      [ADR 0055](docs/decisions/0055-namespace-iri-resolves-to-a-release.md))*
 - [ ] Submit defensive publications for Martigli, Symmetry, and
       Martigli-Binaural to IP.com and arXiv (cs.SD)
       *(submission material prepared in `docs/ecosystem/DEFENSIVE_PUBLICATIONS.md`;
@@ -438,7 +439,8 @@ concrete rather than abstract.
       non-destructive migration offer, and public compatibility-route cutover
       are shipped. Inactive-source retention, live Add with explicit stage
       choice, report acknowledgement, vector blend (not applicable to SIRDS), and
-      bounded SIRDS rendering are also shipped. Runtime extraction, exact
+      bounded SIRDS rendering are also shipped, and the engine and voice half of
+      the runtime extraction is done. Its other half, exact
       trajectory/clamp and lifecycle proof, unified exposure/SHACL export,
       acceptance gates, and legacy retirement remain)* — see
       [`PATCH_STUDIO_FIELD_INTEGRATION.md`](docs/technical/PATCH_STUDIO_FIELD_INTEGRATION.md)
@@ -456,9 +458,10 @@ concrete rather than abstract.
       records, a required privacy profile, and an RDF projection that reports
       every field it cannot carry
       ([`SESSION_MODEL.md`](docs/technical/SESSION_MODEL.md), `src/session/`,
-      `make session-contract`). No caller yet: opening a session needs the preset
-      player above. The RDF half of the observation model waits on protected-file
-      term additions
+      `make session-contract`). Its event, clock and observation terms are in SSTIM
+      since 0.14.0
+      ([ADR 0048](docs/decisions/0048-session-events-and-qualified-observations.md)).
+      No caller yet: opening a session needs the preset player above
 - [x] PWA: offline support for cached presets, service worker *(manifest,
       service worker, runtime caching of heavy ontology/audio assets, and a
       session-safe update banner — [ADR 0009](docs/decisions/0009-pwa.md),
@@ -487,9 +490,10 @@ in [`docs/technical/PORTABLE_DEPLOYMENT.md`](docs/technical/PORTABLE_DEPLOYMENT.
 
 The application is already static and Firebase is already optional — a build with
 no `VITE_FIREBASE_*` values runs with no embedded credentials. The Nix flake
-reproduces the development, build and validation toolchain but exposes only
-`devShells` and `formatter`; **there is no production deployment output yet**, and
-that distinction is the substance of this workstream.
+reproduces the development, build and validation toolchain, and since 2026-07-31
+it also produces the deployable outputs: the static package, a NixOS module and an
+OCI image, all held to one smoke test in CI. What remains is a second identity
+provider, a shared self-hosted backend, and scheduled backups.
 
 - [x] Production Nix package building the static site deterministically (G1)
       *(`nix build` / `make package`; bit-reproducible, verified with `nix build
@@ -506,8 +510,10 @@ that distinction is the substance of this workstream.
       *(storage seam shipped for **patches, annotations and profile** — each has
       local and Firestore implementations behind a shared contract, with a
       conformance suite for patches and dedicated suites for the others. The
-      **identity** seam is not started: of the nine original import sites, six are
-      `authState`, and that is the work that leads to Mastodon/IndieAuth)*
+      **identity** seam shipped too: `src/identity/`, with anonymous and Firebase
+      providers and one conformance suite. A second real provider, Mastodon OAuth
+      and then IndieAuth, is not started
+      ([ADR 0038](docs/decisions/0038-identity-providers-and-the-two-seam-adapter.md)))*
 - [~] Local-first storage as the default, so identity becomes optional attribution
       rather than a gate on a user's own records (G5)
       *(true for patches, annotations and profile — all work with no account and
@@ -524,8 +530,9 @@ that distinction is the substance of this workstream.
       separate localStorage and proves export→migrate→re-export is a fixed point;
       backup scheduling and retention orchestration are absent)*
 - [~] Deployment and migration conformance tests in CI (G12)
-      *(`scripts/smoke-http.sh` is one contract asserted against both the NixOS VM
-      and the container; migration conformance is still unit-level)*
+      *(`scripts/smoke-http.sh` is one contract asserted in CI against both the
+      NixOS VM and the container. `make migrate-test` proves migration between two
+      real origins, but it needs a browser and no workflow runs it)*
 - [x] Security policy and documented data boundaries (`SECURITY.md`) (G11 partial
       — threat model and automated boundary tests still open)
 
@@ -536,7 +543,7 @@ that distinction is the substance of this workstream.
       4 → ≥12 as an ongoing KPI — see `docs/ecosystem/ECOSYSTEM_INTEGRATION.md`)
 - [ ] BSC Lab GitHub Discussions enabled: initial threads on frequency
       band taxonomy, evidence tier definitions, Sensory Stimulation definition
-      *(verified still disabled on the repository)*
+      *(still disabled on both repositories, 2026-12-22)*
 - [x] First partner collaboration: ontology annotation session with at
       least one named partner (Theo Marins or Olimpia Pino most likely —
       both have neuroscience domain expertise) *(Theo Marins, University of
@@ -573,7 +580,7 @@ reference presets are published as RDF. But the swappable engines drive
 no preset→runtime JSON path. Session recording has a contract, a recorder and a
 validated RDF projection as of 2026-08-13, but nothing calls it yet — that waits
 on the player. The CG is launched with 4 participants against a ≥ 5 target
-(counted on its participants page on 2026-10-28). BioSynCare revenue remains
+(counted on its participants page on 2026-12-22). BioSynCare revenue remains
 negligible.
 
 ---
@@ -623,8 +630,13 @@ or group.
       (candidate sources: UNIMORE Modena, University of Bologna,
       IIT Genoa, partner institutions in Brazil)
 - [ ] W3C CG producing regular meeting notes and discussion archives
-- [ ] Wikidata alignment complete: all BSC frequency band concepts linked
-      to Wikidata items with `skos:exactMatch`
+- [~] Wikidata alignment complete: all BSC frequency band concepts linked
+      to Wikidata items with `skos:exactMatch` *(done as far as it is true.
+      Wikidata's items describe neural oscillations, not ranges in Hz, so since
+      [ADR 0049](docs/decisions/0049-neural-oscillations-and-frequency-ambits.md) SSTIM's
+      oscillations carry the links: alpha, delta, theta and gamma exact, beta
+      close. All of them link back since 2026-09-07; see
+      [`WIKIDATA_CONTRIBUTION.md`](docs/ontology/WIKIDATA_CONTRIBUTION.md))*
 - [ ] First external citation of BSC ontology in another project
       or publication
 
@@ -697,12 +709,12 @@ until BioSynCare reaches acquisition-relevant scale.
 | RDF loader + N3.js store | 1 | Shipped — extend, don't rebuild |
 | SPARQL browser + evidence chain view | 1 | Shipped — extend, don't rebuild |
 | Cytoscape.js ontology graph | 1 | Shipped — extend, don't rebuild |
-| Basic annotation (Firebase-gated named graph records) | 1 | Shipped — extend, don't rebuild |
+| Basic annotation (named graph records, on the device or in an account) | 1 | Shipped — extend, don't rebuild |
 | On-demand in-browser SHACL validation UI | 1 | Yes |
 | PWA / service worker | 2 | Shipped — see ADR 0009 before touching |
 | AudioWorklet stimulation engine | 2 | Shipped for patch track types; Martigli/Symmetry ports: yes |
 | Patch Studio (real-time designer) | 2 | Shipped — extend, don't rebuild |
-| Sensory Field → first-class Studio tracks/templates | 2 | Partial — public/model/starter cutover and blocker fixes shipped; runtime, exact trajectory/clamp fidelity, exposure/SHACL, browser acceptance, and retirement gates open |
+| Sensory Field → first-class Studio tracks/templates | 2 | Partial — public/model/starter cutover, blocker fixes and the engine half of the runtime shipped; the frame loop, exact trajectory/clamp fidelity, exposure/SHACL, browser acceptance, and retirement gates open |
 | PixiJS visual engine + `IVisualEngine` | 2 | Not yet |
 | Haptic engine (`IHapticEngine`, vibrate path) | 2 | Not yet |
 | Three-clock architecture / Worker scheduler | 2 | Not yet |
@@ -735,6 +747,7 @@ When marking an item shipped, prefer `[~]` with a one-line qualifier over `[x]`
 whenever the delivered thing differs from what the item describes. An
 unqualified `[x]` that overstates reality is worse than an honest `[~]`.
 
-*Last updated: 2026-10-28. Status reconciled against the repository at
-`v0.20.0` and the 0.21.0-dev line; the previous reconciliation was at `v0.11.0`
-on 2026-07-27.*
+*Last updated: 2026-12-22, correcting the portability, identity,
+session-recording, namespace and Wikidata items, some of which described shipped
+work as not started. The last full reconciliation, on 2026-10-28,
+was against `v0.20.0` and the 0.21.0-dev line.*

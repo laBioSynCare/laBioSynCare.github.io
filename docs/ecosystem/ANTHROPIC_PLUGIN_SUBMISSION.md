@@ -135,7 +135,9 @@ listing can be paired with the bundle in the same organization.
 
 ## Use SSTIM in Claude today
 
-- In Claude, add a custom connector named `SSTIM Reference` with URL
+- In Claude, Cowork or Claude Code, add **SSTIM Reference** from the Claude
+  directory, where it has been listed since 12 December 2026.
+- Or, in Claude, add a custom connector named `SSTIM Reference` with URL
   `https://sstim-mcp.netlify.app/mcp` and choose **No sign in** for the SSTIM
   server. Workspace settings can govern who can add connectors.
   [Anthropic's custom connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)

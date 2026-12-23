@@ -25,14 +25,15 @@ SSTIM works toward a shared point of reference, not exclusive authority over sci
 - A published, modular OWL/SKOS reference with stable identifiers, immutable citable releases, conservative external mappings, provenance-aware descriptions and SHACL/profile checks.
 - SSTIM Workbench for concept navigation, SPARQL queries, audiovisual reference patches and documented examples.
 - Published Python and JavaScript clients for version-qualified reference access, session building and validation; the JavaScript client's Full-profile SHACL-SPARQL limitation remains explicitly reported.
-- A published read-only MCP server for AI assistants, using released concept references and providing a user-controlled feedback link. An expanded authenticated GitHub-Issues proposal workflow exists in repository source and remains subject to npm release and independent client testing; it does not edit canonical knowledge.
+- A published MCP server for AI assistants, using released concept references and providing a user-controlled feedback link. Since October 2026 it can also prepare a public proposal and check its status; submitting one stays off until the person running the server enables it, and no proposal edits canonical knowledge. A hosted, read-only endpoint serves the same references without an installation, with plugins for ChatGPT and Claude.
+- Nine published stimulation protocols described from their papers, with a page that sets them side by side.
 - Open proposals and contribution channels under the W3C Sensory Stimulation Vocabulary Community Group.
 
 These are real capabilities, but they do **not** constitute universal coverage, independent scientific validation of all claims, demonstrated cross-device reproduction, or widespread external adoption.
 
 ## What remains a direction, not an implemented capability
 
-Potential next capabilities include accessible comparisons of published experimental protocols, source-linked knowledge navigation for humans and AI, independently validated protocol descriptions, richer review of competing claims, and more interoperable research and device integrations.
+Potential next capabilities include source-linked knowledge navigation for humans and AI, independently validated protocol descriptions, richer review of competing claims, and more interoperable research and device integrations.
 
 Their value must be demonstrated against available alternatives. Do not claim that a future feature already exists, or that standardized descriptions prove efficacy, safety or experimental fidelity.
 

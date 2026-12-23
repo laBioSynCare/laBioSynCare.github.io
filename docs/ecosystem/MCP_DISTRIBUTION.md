@@ -13,8 +13,8 @@ themselves, their release history and the release procedure are in
 | [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.w3c-cg/sstim), `io.github.w3c-cg/sstim` | The npm package over stdio | 0.4.2 is the latest version (12 December 2026, 23:17 UTC) | [below](#npm-and-the-official-mcp-registry) |
 | Official MCP Registry, `io.github.w3c-cg/sstim-reference` | The hosted endpoint, nothing to install | Entry added 29 November 2026; published by the registry workflow with `-f entry=hosted` | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md#mcp-registry-entry) |
 | Hosted endpoint, `https://sstim-mcp.netlify.app/mcp` | Streamable HTTP, four knowledge tools and directory search (ADR 0076), nothing to install, no account | Live, reports 0.4.0 from 2026-12-17 | [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/README.md) |
-| ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | 0.2.3 public ([listing](https://chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6), checked 12 December 2026), after the 0.2.1 and 0.2.2 drafts failed the skill check. | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
-| Anthropic plugin directory, SSTIM Reference | The hosted endpoint plus a skill | 0.2.2 published 12 December 2026, listed in Claude Code, Cowork and the Claude apps. The automatic policy check had refused 0.2.1 on 11 December for commands and web addresses in its text. | [Anthropic record](ANTHROPIC_PLUGIN_SUBMISSION.md) |
+| ChatGPT plugin directory, SSTIM Reference | The hosted endpoint plus a skill | 0.2.3 public ([listing](https://chatgpt.com/plugins/plugin_asdk_app_6afcd533a15c8191a4992d9bed069be6), checked 12 December 2026), after the 0.2.1 and 0.2.2 drafts failed the skill check. 0.3.0, which adds directory search, was submitted for review on 17 December. | [OpenAI record](OPENAI_PLUGIN_SUBMISSION.md) |
+| Anthropic plugin directory, SSTIM Reference | The hosted endpoint plus a skill | 0.3.1 live since 17 December 2026, with directory search. The first published version was 0.2.2, on 12 December, listed in Claude Code, Cowork and the Claude apps. | [Anthropic record](ANTHROPIC_PLUGIN_SUBMISSION.md) |
 | This repository's Claude Code marketplace | Both Claude plugins, hosted or stdio | Installable | [`plugins/`](../../plugins/README.md) |
 | mcprush.com | A listing for this repository | Claim filed 13 October; no decision recorded | [below](#mcprushcom-claim-pending) |
 | [Glama connector](https://glama.ai/mcp/connectors/io.github.w3c-cg/sstim-reference) | The hosted endpoint, scored by Glama | Listed by Glama from the registry entry, 29 November 2026 | [below](#community-directory-publishing) |
@@ -137,7 +137,7 @@ unnecessary; an entry cannot be edited, only revoked and made again.
 - **Canonical repository:** [w3c-cg/sstim](https://github.com/w3c-cg/sstim).
 - **Acknowledgement:** [BioSynCare](https://biosyncare.com), for contributions
   to and support of SSTIM's ecosystem.
-- **Published npm package:** [@sstim/mcp@0.4.0](https://www.npmjs.com/package/@sstim/mcp).
+- **Published npm package:** [@sstim/mcp@0.4.2](https://www.npmjs.com/package/@sstim/mcp).
 - **Official registry identity:** `io.github.w3c-cg/sstim`.
 - **Transport:** local stdio. The npm package and the registry entry carry no
   hosted connector; the separate hosted endpoint is listed
@@ -155,7 +155,7 @@ BioSynCare as the owner of the standard or the registry namespace.
 package's own source directory:
 
 ```bash
-npx --yes @sstim/mcp@0.4.0
+npx --yes @sstim/mcp@0.4.2
 ```
 
 The command is a stdio service and waits for client requests. To configure
@@ -167,7 +167,7 @@ VS Code/Copilot, set `.vscode/mcp.json`:
     "sstim": {
       "type": "stdio",
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.4.0"]
+      "args": ["--yes", "@sstim/mcp@0.4.2"]
     }
   }
 }
@@ -189,24 +189,27 @@ and provenance.
 > SSTIM MCP is an open-source reference server, read-only by default, for
 > SSTIM's published sensory-stimulation ontology. Give coding and research
 > assistants version-qualified definitions, canonical IRIs/CURIEs,
-> relationships, external vocabulary mappings, source provenance, a
-> human-reviewed feedback path and structured proposal drafts; it opens a
-> public GitHub issue only when its operator enables submission. Supports
+> relationships, external vocabulary mappings, source provenance, Turtle
+> validation against a published profile, a comparison of a term between two
+> releases, a human-reviewed feedback path and structured proposal drafts; it
+> opens a public GitHub issue only when its operator enables submission. Supports
 > local stdio MCP with modern and legacy protocols.
 > Authored and stewarded by the SSTIM W3C Community Group. With thanks to
 > BioSynCare (https://biosyncare.com). Install with
-> `npx --yes @sstim/mcp@0.4.0`.
+> `npx --yes @sstim/mcp@0.4.2`.
 > Source: https://github.com/w3c-cg/sstim.
 
 **Suggested keywords:** sensory stimulation, neuroscience, auditory,
 audiovisual, ontology, knowledge graphs, research, RDF, OWL, SKOS,
 interoperability, reproducibility, MCP, AI coding assistant.
 
-**Eight tools:** four knowledge tools, `sstim_list_releases`,
-`sstim_search_concepts`, `sstim_get_concept` and `sstim_prepare_feedback`,
-and four proposal tools, `sstim_draft_contribution`,
+**Ten tools:** four knowledge tools, `sstim_list_releases`,
+`sstim_search_concepts`, `sstim_get_concept` and `sstim_prepare_feedback`;
+two that check work, `sstim_validate` and `sstim_compare_releases` (since
+0.4.0); and four proposal tools, `sstim_draft_contribution`,
 `sstim_list_contributions`, `sstim_get_contribution` and
-`sstim_submit_contribution`. The feedback tool only generates a link, and
+`sstim_submit_contribution`. The hosted endpoint has the four knowledge tools
+and `sstim_search_directory`. The feedback tool only generates a link, and
 submission is refused unless the operator enables it and approves the exact
 text.
 
@@ -255,7 +258,7 @@ listing can only be checked in a browser.
    in through the site's GitHub login if requested.
 2. Supply `https://github.com/w3c-cg/sstim` as the source repository.
    For a monorepo, identify `packages/sstim-mcp/` and npm
-   `@sstim/mcp@0.4.0` if the submission UI provides these fields.
+   `@sstim/mcp@0.4.2` if the submission UI provides these fields.
 3. Use the title and description above. The root
    [`glama.json`](../../glama.json) authorizes GitHub user `ttm` to
    **claim/manage the listing**, not to replace the Community Group as

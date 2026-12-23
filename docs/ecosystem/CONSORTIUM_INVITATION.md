@@ -4,7 +4,8 @@
 > for prospective participants of the W3C Sensory Stimulation Vocabulary
 > Community Group (launched; charter not yet ratified). Adapt the greeting and any
 > institution-specific details before sending. Do not send to recipients before
-> confirming timing with Renato Fabbri.
+> confirming timing with Renato Fabbri. A shorter letter is in
+> [`INVITATION_TEMPLATE.md`](INVITATION_TEMPLATE.md).
 
 ---
 
@@ -23,7 +24,7 @@ The group's core deliverable is the **SSTIM (Sensory Stimulation) Ontology
 and Vocabulary**, a SKOS/OWL formal vocabulary published at
 `https://w3id.org/sstim`. The vocabulary provides a shared language for
 describing techniques such as binaural beats, paced breathing guidance, and
-isochronous tones; evidence tiers; target frequency bands; modalities; safety
+isochronic tones; evidence tiers; target frequency bands; modalities; safety
 metadata; and session data. The intent is to support clearer comparison and
 interoperability across research groups, software implementations, and
 hardware or device contexts.
@@ -77,8 +78,8 @@ The group develops a lightweight SKOS/OWL vocabulary published at
 `https://w3id.org/sstim`, aligned to BFO 2020 and the OBO Foundry
 ontologies your community already uses. The vocabulary currently covers
 frequency bands, evidence tiers, stimulation mechanisms, sensory modalities,
-and preset protocol structure. It is seeded from the BSC Lab open-source
-platform (https://github.com/w3c-cg/sstim) and intended
+and preset protocol structure. It is seeded from the open-source SSTIM Workbench
+(formerly BSC Lab, https://github.com/w3c-cg/sstim) and intended
 to be a community resource governed independently of any single product.
 
 Given your work on [SPECIFIC RELEVANT WORK], I believe your perspective would
@@ -90,8 +91,8 @@ Participation requires:
 - Roughly 1–2 hours per month for async review and optional video calls
 - Signing the W3C Community Contributor License Agreement
 
-There is no financial commitment, no exclusive relationship with BSC Lab or
-BioSynCare, and no requirement to use BSC Lab's software.
+There is no financial commitment, no exclusive relationship with SSTIM Workbench
+or BioSynCare, and no requirement to use their software.
 
 If you are interested, I would welcome a 30-minute call to discuss the scope
 and answer any questions. Alternatively, please find the draft charter at
@@ -100,7 +101,7 @@ and answer any questions. Alternatively, please find the draft charter at
 With best regards,
 
 Renato Fabbri
-BSC Lab / BioSynCare
+SSTIM Workbench / BioSynCare
 renato@junto.space
 ORCID: 0000-0002-9699-629X
 
@@ -115,12 +116,12 @@ Before sending this invitation:
 - [ ] Confirm GitHub repository is public and README is complete
 - [ ] Personalize [Name], [SPECIFIC RELEVANT WORK], and [LINK]
 - [ ] Confirm with Renato Fabbri that timing is appropriate
-- [ ] After sending: log date sent in this document under "Outreach log"
+- [ ] After sending: log it in the private outreach log, never here. This
+      repository is public
 
 ---
 
 ## Outreach log
 
-| Date | Recipient | Institution | Response | Status |
-|---|---|---|---|---|
-| — | — | — | — | Pending first outreach |
+Outreach has gone out since 2026-09-19. Who was contacted is recorded privately;
+the public summary is in [`OUTREACH_TARGETS.md`](OUTREACH_TARGETS.md).

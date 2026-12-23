@@ -11,7 +11,10 @@ make audio-verify BROWSER=firefox
 make audio-verify BROWSER=all JSON=/tmp/audio.json
 ```
 
-Exit status is non-zero if any assertion fails or any case errors.
+Exit status is non-zero if any assertion fails or any case errors. A run
+records in real time: allow three to five minutes. If Firefox has an update
+waiting, open it once by hand first: started by the check, it runs its updater
+instead of the page, and the check ends without results.
 
 ## How it works
 
@@ -120,7 +123,8 @@ Adding the cases above immediately produced three, all now fixed except the last
    time*, at a fixed `(release + 0.05) s`. Stopping a voice more than ~100 ms
    ahead — what any lookahead scheduler does, and what the planned Worker
    scheduler will do at 100 ms — disconnected it before the ramp began. Both
-   engines had it; both now share `voiceRelease.js`.
+   engines had it; both now share `voiceRelease.js`. The correction was
+   incomplete and broke the ramp itself: see the next section.
 2. **The worklet engines sounded before their scheduled start.** An
    `AudioWorkletNode` renders from construction, and the per-voice fade
    `GainNode` defaults to 1, so a voice emitted a 200 Hz tone at gain 0.5 for the
@@ -134,11 +138,31 @@ Adding the cases above immediately produced three, all now fixed except the last
 The first two are exactly the class of defect a spectrum cannot show and a unit
 test cannot reach.
 
+## What it does not hear yet
+
+Found on 2026-12-23 with Chrome 159, and open until the first task under
+"Documentation review of 2026-12-22" in [`TODO.md`](../../TODO.md) is done:
+
+- **The release.** `continuity` compares steps and never looks at the level, so
+  it passes although, in Chrome, a stop cuts the voice where it should fade it
+  over 50 ms: after one second of playing the level drops to 5% at once.
+- **A voice that ends early.** The engines remove a stopped voice on a
+  wall-clock timer. When the audio clock starts late, a stop planned ahead is cut
+  before its time. If the cut falls in the stretch the other steps are compared
+  with, every step looks small beside it and the case passes. A ratio of 0
+  gives it away: nothing was sounding there.
+- **The blocks Chrome skips.** Chrome skips two blocks after the first one, and
+  the recorder counts the blocks it receives instead of reading their frame
+  numbers. Both `glide` assertions therefore fail on Chrome 157 and 159,
+  although the engines are right.
+
 ## Known limits
 
 - **`AudioContext.renderCapacity` is not available** in the headless Chrome used
-  here, so render-thread load and underrun ratio report `n/a`. The plumbing is
-  in place and will populate where the API exists.
+  here, so render-thread load and underrun ratio report `n/a`. Chrome counts
+  underruns in
+  [`playbackStats`](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/playbackStats)
+  since version 146; the harness does not read it yet.
 - **Safari and iOS are not covered.** Safari has no headless mode, and driving
   the desktop app would open a visible window on the user's machine. iOS Safari
   is where `navigator.vibrate` and the autoplay policy differ most, so this is a

@@ -119,7 +119,7 @@ console.table(narrower)`,
     {
       title: 'Ask a question in the words you already use',
       goal: 'Use a chat assistant to find a released definition and see where it came from.',
-      steps: ['In ChatGPT’s plugin directory, search for SSTIM Reference by Renato Fabbri. In Claude, add https://sstim-mcp.netlify.app/mcp as a custom connector and enable it for the chat.', 'Try the question below, then open the two entries to compare the answer with the source.'],
+      steps: ['In ChatGPT’s plugin directory, search for SSTIM Reference by Renato Fabbri. In Claude, find SSTIM Reference in the directory, or add https://sstim-mcp.netlify.app/mcp as a custom connector and enable it for the chat.', 'Try the question below, then open the two entries to compare the answer with the source.'],
       prompt: 'Use SSTIM Reference to explain binaural and monaural beats to someone new to sound science. In each, where do the two tones go? Give the released term links and the SSTIM release you used.',
       links: [binaural, monaural, { label: 'Claude connector setup', href: 'https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp' }],
     },

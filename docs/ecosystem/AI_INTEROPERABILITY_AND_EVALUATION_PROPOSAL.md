@@ -11,6 +11,14 @@
 > intelligence (SAGI) already exists motivates one scenario here; it is not a
 > verified observation, a dependency, or a factual claim by SSTIM. The same
 > interoperability needs arise with increasingly capable present-day AI agents.
+>
+> **Since then (2026-12-23).** The read service of section 5 and the contribution
+> path of section 10 exist: the
+> [Concept Reference API](../technical/CONCEPT_REFERENCE_API.md), the `@sstim/mcp`
+> server, the hosted endpoint and the contribution form
+> ([how they fit together](AGENT_PLUGINS_AND_CONTRIBUTIONS.md)). No run of the
+> section 4 evaluation is recorded in this repository; its plan is now in the
+> [paper workspace](../../papers/sensory-stimulation-sstim/evaluation/README.md).
 
 **Broader conceptual direction.** This is an implementation-oriented companion
 to the [evolving SSTIM reference proposal](../concept/EVOLVING_REFERENCE_DIRECTION_PROPOSAL.md).

@@ -100,7 +100,10 @@ step: no workflow publishes on push.
    `packages/sstim-js/package.json`. MCP: `package.json` and both `version`
    fields in `server.json`. The stdio executable reads its version from
    `package.json`. Update the documented `@sstim/mcp` pins after the new
-   version is available for users to install.
+   version is available for users to install. Find them all with
+   `git grep -nE '@sstim/(mcp|core)@[0-9]+\.' -- ':!CHANGELOG.md'`, and leave the
+   dated records (this table, `ADOPTION.md`, `MCP_DISTRIBUTION.md`) as they are.
+   Nothing checks the pins: they stayed at 0.4.0 for 18 days after 0.4.2 came out.
 3. **Build and dry-run.** `make sstim-package-build` writes `dist/python/`;
    check it with `twine check dist/python/*`. In each npm folder, run
    `npm publish --dry-run` and read every warning: npm 11.21 silently drops a

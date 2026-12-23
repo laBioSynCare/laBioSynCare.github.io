@@ -68,12 +68,12 @@ date they were run; re-run the examples and update them at the same time.
 
 ## What works end to end
 
-The path a product's information takes, as measured on 2026-12-16, with the
-rows changed on 2026-12-17 marked.
+The path a product's information takes, as measured on 2026-12-16. A row that
+changed or was read again since carries its own date.
 
 | Step | State | Instrument or reason |
 |---|---|---|
-| Product information gathered from public pages | Operational | `productProfiles.js`, sources answered 200 on 2026-12-16 |
+| Product information gathered from public pages | Operational | `productProfiles.js`. On 2026-12-23 every quotation and link was compared with its source again: all matched but one, an MCP server the product's public copy no longer names, which was removed |
 | Structured identity record in RDF | Operational | `implementations.ttl`; Turtle and JSON-LD at the identifier |
 | Techniques the product delivers stated by SSTIM | Planned | [ADR 0072](../decisions/0072-scoped-positive-delivery-status.md) is proposed; profiles quote the owner instead |
 | Validation of the record | Operational | SHACL at build time and in `make validate` |
@@ -82,7 +82,7 @@ rows changed on 2026-12-17 marked.
 | Search-engine metadata | Operational | Title, description, canonical, Open Graph, schema.org JSON-LD, sitemap |
 | Knowledge graph | Operational | Graph Navigator `#biosyncare:`; SPARQL example `catalog-implementations` |
 | Persistent identifier | Operational | `https://w3id.org/sstim/implementation/biosyncare` negotiates HTML, Turtle and JSON-LD |
-| Identifier's HTML target is the profile page | Dependent on external changes | Rules mirror and checks changed 2026-12-17; live once the upstream w3id.org pull request ([#7564](https://github.com/perma-id/w3id.org/pull/7564)) merges. The graph until then |
+| Identifier's HTML target is the profile page | Operational | Live since the upstream w3id.org pull request ([#7564](https://github.com/perma-id/w3id.org/pull/7564)) merged on 2026-12-17; both founding records checked with a browser's `Accept` header on 2026-12-22. `ttm-music` still answers 404 there: its rule is tracked in [`TODO.md`](../../TODO.md) |
 | Code against the record (curl, JavaScript, Python) | Demonstrated | Each example ran against the live identifier on 2026-12-16; outputs shown dated |
 | Live answer in the visitor's browser | Operational | "Run it now" fetches the identifier (CORS open) and released terms |
 | Concept Reference API | Operational for concepts | Product records are not in it; they are served as documents at their identifier |

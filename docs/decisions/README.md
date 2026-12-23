@@ -1,7 +1,7 @@
 # Architecture Decision Records
 
 This directory captures the non-obvious architectural decisions that shape the
-BSC Lab ontology and software. Each ADR explains one decision: what forced it,
+SSTIM ontology and SSTIM Workbench (formerly BSC Lab). Each ADR explains one decision: what forced it,
 what was chosen, what was rejected, and what the choice locks in or enables.
 
 The format is **lightweight ADR** (Michael Nygard style): Context, Decision,
@@ -26,11 +26,11 @@ annotations lives here.
 |---|---|---|
 | [0001](0001-namespace-split.md) | SSTIM-Scoped Instance Paths | Accepted |
 | [0002](0002-dual-typing-owl-skos.md) | Dual-typing of SKOS concepts and OWL classes (Pattern 2) | Accepted |
-| [0003](0003-named-graphs-for-modules.md) | Named graphs for runtime module isolation | Accepted |
+| [0003](0003-named-graphs-for-modules.md) | Named graphs for runtime module isolation | Accepted · amended by 0074 |
 | [0004](0004-protected-ontology-files.md) | Protected ontology files policy | Accepted |
 | [0005](0005-binaural-carrier-pair-only.md) | Binaural beat parameterized as carrier pair only | Accepted · renamed in build |
 | [0006](0006-one-class-per-technique.md) | One class per technique; voice classes named `*Voice` | Accepted |
-| [0007](0007-framework-protocol-implementation.md) | Framework, Technique, Protocol, Implementation, Preset, Session | Accepted |
+| [0007](0007-framework-protocol-implementation.md) | Framework, Technique, Protocol, Implementation, Preset, Session | Accepted · amended by 0073 |
 | [0008](0008-activitypub.md) | ActivityPub federation | Accepted |
 | [0009](0009-pwa.md) | Progressive Web App (installable, offline-capable) | Accepted |
 | [0010](0010-exposure-delivery-modality.md) | Exposure delivery, perceived modality, and evidence status | Accepted |
@@ -47,7 +47,7 @@ annotations lives here.
 | [0021](0021-controlled-value-semantics.md) | Controlled values describe categories, not their real-world referents | Accepted |
 | [0022](0022-0.6-release-review-posture.md) | Maintainer acceptance is sufficient for the 0.6 release | Accepted |
 | [0023](0023-ontology-docs-publication-path.md) | WIDOCO docs: CI-generated Pages subpath; the app keeps the browser-facing IRI | Accepted · amended by 0043 |
-| [0024](0024-stakeholder-ecosystem-modeling.md) | Modeling the sensory-stimulation ecosystem (agents) | Accepted |
+| [0024](0024-stakeholder-ecosystem-modeling.md) | Modeling the sensory-stimulation ecosystem (agents) | Accepted · amended by 0031 |
 | [0025](0025-hed-bids-interoperability-crosswalk.md) | SSTIM ↔ HED event semantics with optional BIDS research bindings | Accepted |
 | [0026](0026-patch-studio-catalog-bridge.md) | Patch Studio → catalog/RDF: a gated one-way converter over a mappable subset, not a native catalog authoring model | Accepted · RDF half built; catalog half conditional |
 | [0027](0027-evidence-claim-family-and-public-claim-gate.md) | Separate evidence assessments from non-evidence statements | Accepted |
@@ -56,10 +56,10 @@ annotations lives here.
 | [0030](0030-named-methods-and-schools.md) | Recording recognized named sensory-stimulation methods and schools | Proposed |
 | [0031](0031-qualified-ecosystem-records.md) | Qualified ecosystem relationships and public engagement records | Accepted |
 | [0032](0032-visible-pending-status-ecosystem-records.md) | Visible pending-status ecosystem records | Accepted |
-| [0033](0033-framework-scope-and-generic-technique-deduplication.md) | BSC framework scope and generic-technique deduplication | Accepted |
+| [0033](0033-framework-scope-and-generic-technique-deduplication.md) | BSC framework scope and generic-technique deduplication | Accepted · amended by 0073 |
 | [0034](0034-neuromodulation-relation-and-neural-target-axis.md) | Stimulation and neuromodulation: overlap, delivery, route, and neural-target axes | Accepted |
 | [0035](0035-participant-engagement-mode-and-endogenous-self-regulation.md) | Participant engagement mode, ECT, and endogenous self-regulation | Accepted |
-| [0036](0036-neurostimulation-neuromodulation-senses-and-self-directed-split.md) | Neurostimulation, the two senses of neuromodulation, and the self-directed split | Accepted · amended by 0037 |
+| [0036](0036-neurostimulation-neuromodulation-senses-and-self-directed-split.md) | Neurostimulation, the two senses of neuromodulation, and the self-directed split | Accepted · amended by 0037 and 0068 |
 | [0037](0037-self-regulation-genus-and-sensory-neurostimulation-branch.md) | Self-regulation genus, the sensory-neurostimulation branch, and the primary-band property | Accepted |
 | [0038](0038-identity-providers-and-the-two-seam-adapter.md) | Identity providers: Fediverse-first, behind a two-seam adapter | Accepted · seams built, providers not |
 | [0039](0039-sharing-model-and-the-shared-backend-question.md) | How data is shared, and why there is no shared backend | Accepted · tiers 1–2 built |

@@ -1,7 +1,8 @@
 # SSTIM Current State and Next Steps
 
 **Status:** maintained current-state summary, reviewed 2026-08-18; release facts
-and signal-layer limitations corrected 2026-09-15. This is the
+and signal-layer limitations corrected 2026-09-15; assessment, claim governance
+and known limitations brought up to date 2026-12-22. This is the
 starting point for ontology work. Dated audits remain evidence for individual
 decisions, but they describe the repository state on their stated dates rather
 than the state summarized here.
@@ -91,7 +92,7 @@ advisories, evidence assessments, research hypotheses, neuromodulation,
 Patch Studio parameters, sessions and self-reports, and qualified ecosystem
 relationships.
 
-On the 0.20.0 development line, protocols gained what published research states
+Since 0.20.0, protocols can state what published research says
 about them: schedules, study arms, populations and designs, closed-loop control
 laws, random onset timing, initial phase and display geometry
 ([ADR 0064](../decisions/0064-published-protocols-schedules-arms-and-control-laws.md)),
@@ -111,8 +112,11 @@ claims merely because they are useful or adjacent. The deprecated scalar
 modality and assessment-summary fields are compatibility terms, not the current
 authoring contract.
 
-The public C0-C5 claim-level check is a provisional reject-only compatibility
-control. It reduces risk but does not authorize copy. Exact expression-level
+The public C0-C5 check works on claim levels, not on wording. Since
+[ADR 0050](../decisions/0050-public-claim-applicability-contract.md) a level that
+needs evidence passes only when one reviewed assessment meets eight conditions,
+and because no evidence review has been run, no preset can claim C3 or C5.
+Passing the check reduces risk and does not authorize copy. Exact expression-level
 authorization and the BSC Lab publication profile remain proposed in
 [ADR 0028](../decisions/0028-atomic-claim-propositions-and-public-expressions.md)
 and [ADR 0029](../decisions/0029-bsc-lab-public-claim-publication-profile.md).
@@ -149,6 +153,9 @@ nix develop --command make validate
 nix develop --command make test
 ```
 
+Both passed again on 2026-12-20, on the development line (`8abb8d0`), with 1,372
+tests.
+
 The gate covers manifest schema and checksums, module ownership and direct
 dependencies, all profile contracts, Full-union compatibility, SHACL over
 modules and public instances, ecosystem admission fixtures, repository-wide
@@ -176,7 +183,7 @@ That rating is deliberately split from enthusiasm about individual parts:
 | Repository and release engineering | Excellent | Immutable snapshots, persistent identifiers, manifest-driven modules, profile contracts, SHACL, reasoning, round-trip checks, release rehearsal, and truth audits form an unusually strong gate |
 | Knowledge representation | Great | The process/stimulus/configuration/execution layers, scoped evidence model, controlled values, privacy boundaries, and explicit optional concerns are coherent and useful |
 | Documentation and epistemic discipline | Great | Decisions and limitations are unusually explicit, effect language is conservative, and historical audits are preserved; active guidance has nevertheless drifted and still needs consolidation |
-| Interoperability readiness | Great for bounded SSTIM exchange; good beyond it | Stable IRIs, profiles, RDF serializations, SHACL and SPARQL support reuse; a bounded, gated HED event profile now exists, while the complete event bridge, BIDS/NWB bindings, concern-specific packages, mapping provenance and some semantic splits remain unfinished |
+| Interoperability readiness | Great for bounded SSTIM exchange; good beyond it | Stable IRIs, profiles, RDF serializations, SHACL and SPARQL support reuse; a bounded, gated HED event profile now exists, while the complete event bridge, BIDS/NWB bindings, concern-specific packages and some semantic splits remain unfinished |
 | Community maturity | Good | The W3C Community Group and publication infrastructure exist, but independent review, third-party implementations, external citations and shared maintainership are not yet demonstrated at the level expected of a mature standard |
 
 It is more than **good** because it is not merely a plausible vocabulary: it has
@@ -185,10 +192,11 @@ stable publication, migration history, and regression gates that catch changes
 across OWL, SKOS, SHACL, JSON-LD, instances, documentation and release artifacts.
 
 It is not yet **excellent overall** because several important contracts remain
-incomplete: executed sessions, qualified participant observations,
-expression-level public-claim governance, browser-side validation, frequency
-semantics, concern-specific vocabulary and shape packages, and independent
-review. It is not **exceptional** because that label should require demonstrated
+incomplete: expression-level public-claim governance, browser-side validation,
+the HED/BIDS/NWB bindings, concern-specific vocabulary and shape packages, and
+independent review. Executed sessions, participant observations and frequency
+semantics were on this list until ADRs 0048, 0049 and 0067 closed them. It is
+not **exceptional** because that label should require demonstrated
 external adoption and durable multi-party stewardship, not only strong work by
 its originating project.
 
@@ -224,8 +232,8 @@ Its most practical uses today are:
 6. **Citable linked data.** Stable w3id routes, frozen version IRIs, a concept
    DOI, version DOIs, VoID/DCAT metadata and generated serializations make SSTIM
    suitable for a paper supplement, public dataset or reusable semantic layer.
-7. **Ontology-aware applications.** The BSC Lab graph browser and SPARQL surface
-   demonstrate how a client can derive module inventory from the manifest,
+7. **Ontology-aware applications.** SSTIM Workbench's graph browser and SPARQL
+   surface demonstrate how a client can derive module inventory from the manifest,
    load named graphs, navigate SKOS/OWL terms and query evidence trails.
 
 ### How to use it
@@ -307,9 +315,13 @@ The main gaps are design and coverage gaps, not current parser failures:
   which is why its `breathing-oscillation` kind is still restricted to audio:
   `centerHz` and `amplitudeHz` describe what the oscillation modulates, and the
   schema says so on the kind itself. Directions §1 and §2.
-- **The modality scheme names six senses and disagrees with the channel list.**
-  `sstim-ex:StimulusChannel` recognises gustatory and electromagnetic paths that
-  no modality concept backs. Direction §4a.
+- **Two modality vocabularies exist, and no term says which to use when.**
+  `sstim:SensoryModality` names six senses. `sstim-ex:PerceivedModality` has
+  twelve values, the same six plus proprioceptive, gustatory, tactile and three
+  that are not single senses, and `skos:closeMatch` links the six they share. A
+  channel engages a perceived modality; a technique or an assessment is about a
+  sensory modality. Stating that in the terms themselves is open, and so is
+  which further senses to name. Direction §4a.
 - **Martigli and Symmetry parameters no longer sit in SSTIM's namespaces.**
   [ADR 0061](../decisions/0061-universal-namespaces-carry-no-framework-structure.md)
   moved the BSC catalog's voice classes, preset groups, Martigli parameters and
@@ -348,9 +360,12 @@ The main gaps are design and coverage gaps, not current parser failures:
 - Exposure still combines delivery/safety with experiment, hypothesis, and
   knowledge-status concerns. Evidence subjects also need generalization before
   Evidence can become a smaller Core-oriented extension.
-- Stimulus and Exposure expose overlapping frequency/flicker quantities, and
-  frequency-band concepts still conflate observed neural oscillations with
-  stimulus targets.
+- Stimulus and Exposure both state frequencies: a signal's extent, and a
+  channel's flicker, modulation or beat rate. Since
+  [ADR 0067](../decisions/0067-core-frequency-relative-quantity-and-one-rate.md)
+  a channel's rate must lie within the extent of a signal it renders, so the two
+  cannot contradict each other, but an author still meets both. Frequency bands
+  are Hz ranges only; neural oscillations have their own terms since ADR 0049.
 - External mappings carry per-mapping provenance and are now dereferenced at
   their own authorities. 110 mappings reach Wikidata, MeSH, UBERON and SNOMED CT
   after three tranches between 2026-09-05 and 2026-09-07; `make alignment-verify` resolves each one and
@@ -397,7 +412,7 @@ The six recommendations that used to sit here were written before `0.14`. Three
 of them — bounding that change set, establishing the native session contract,
 and adding qualified observations — shipped in it, and a fourth was overtaken by
 [ADR 0050](../decisions/0050-public-claim-applicability-contract.md), which
-replaced the reject-only posture with an actual authorization contract. A
+replaced a single tier test with an eight-condition contract. A
 next-steps list that recommends finished work is worse than none, and keeping
 one here meant maintaining it in four places instead of three.
 

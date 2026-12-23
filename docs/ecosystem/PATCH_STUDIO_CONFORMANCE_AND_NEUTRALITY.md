@@ -79,7 +79,10 @@ same RDF product.
 Patch Studio is **not BioSynCare-compatible end to end**:
 
 - there is no Patch→`header`+`voices` converter;
-- the documented `schemas/preset.schema.json` validation gate is still absent;
+- the catalog format still has no JSON Schema, so no validation gate for it.
+  (`static/schemas/preset.schema.json` is SSTIM's own engine-neutral preset
+  contract, [ADR 0051](../decisions/0051-sstim-preset-contract.md), and a
+  different format);
 - many Patch audio types and every visual/haptic track have no catalog voice;
 - evidence tier, cautions, intended-use copy, translations, grouping, and
   publication metadata require human judgment and cannot be inferred from a
@@ -161,8 +164,9 @@ conformance profile:
 
 1. Reconcile and freeze the public BSC catalog contract for a named version,
    including the present `voices` cardinality contradiction.
-2. Generate `schemas/preset.schema.json`; add positive, negative, boundary, and
-   adversarial fixtures.
+2. Generate a JSON Schema for that contract, under a name that cannot be taken
+   for SSTIM's own `static/schemas/preset.schema.json`; add positive, negative,
+   boundary, and adversarial fixtures.
 3. Define a generic adapter result shape: `eligible`, `blocking`,
    `transformed`, `unsupported`, `requiredHumanFields`, target schema version,
    and source model version.

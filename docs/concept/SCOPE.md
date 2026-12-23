@@ -195,7 +195,8 @@ BSC Lab is an open-source research and development platform for Sensory Stimulat
 facilitate changes in physiological, psychological, or cognitive state.
 
 It consists of two integrated layers: a precision multi-engine stimulation
-application that delivers designed auditory, visual, and haptic sessions;
+application that delivers designed auditory and visual sessions (haptic tracks
+can be authored and previewed, but nothing drives a vibration motor yet);
 and a knowledge graph browser and annotation tool built on an OWL ontology
 and SKOS vocabulary that formally describes stimulation protocols, evidence,
 and technique taxonomy.
@@ -375,12 +376,13 @@ through softer language.
 
 **Delivery modalities currently implemented:**
 auditory (binaural beats, isochronous tones, Martigli oscillations,
-Symmetry permutation sequences, drones, and their combinations),
-visual (breathing animations, entrainment-synchronized visual elements),
-haptic (vibrotactile pulsing where platform capabilities permit).
+Symmetry permutation sequences, drones, and their combinations) and
+visual (breathing animations, entrainment-synchronized visual elements,
+flicker, and stereoscopic scenes).
 
 **Delivery modalities in conceptual scope but not yet implemented:**
-vestibular (sub-bass frequencies), olfactory (requires dedicated hardware),
+haptic (the Patch Studio shows a vibration track on screen; no code calls the
+Vibration API), vestibular (sub-bass frequencies), olfactory (requires dedicated hardware),
 adaptive/closed-loop (requires EEG integration).
 
 **Session format:** Open-loop, predetermined stimulus protocols with
@@ -413,11 +415,21 @@ pulsing at phone-deliverable intensities — has a strong safety profile
 for healthy adults. The relevant risks are modest but real and are
 disclosed here in full.
 
+That sentence is about the parameters of the BSC catalog. The Patch Studio is
+an authoring tool and can leave that range: its tones reach 2000 Hz, its gain
+reaches full scale, and its `Blink` tracks can flash. The paragraphs below say
+what applies there.
+
 **Photosensitive epilepsy.** Rhythmic visual stimulation (photic driving)
 is a known seizure trigger in individuals with photosensitive epilepsy.
-BSC's current visual animations use smooth, low-contrast breathing
-cues rather than high-contrast strobe-like flicker, which substantially
-reduces this risk. Nevertheless, any person with a history of seizures
+BSC's breathing animations use smooth, low-contrast cues rather than
+high-contrast strobe-like flicker, which substantially reduces this risk.
+The Patch Studio can also flash. It shows an advisory first, can turn all
+visuals off, and holds a `Blink` rate at 3 Hz until the author accepts the
+risk for that session
+([PHOTOSENSITIVITY_SAFETY.md](../technical/PHOTOSENSITIVITY_SAFETY.md)).
+A person with photosensitivity should turn visuals off rather than rely on a
+rate limit. Any person with a history of seizures
 or known photosensitivity should consult a physician before using visual
 stimulation features and should discontinue immediately if they experience
 visual disturbances, headache, or sensory discomfort. The audio-only mode
@@ -444,8 +456,10 @@ are generally safe for use during stationary computer work.
 **Volume levels.** Sustained listening at high volumes causes hearing
 damage independent of the stimulation type. BSC sessions should be used
 at comfortable volumes — sufficient to hear the session clearly, not at
-maximum device volume. The BSC audio engine enforces reasonable default
-volume limits (`iniVolume ≤ 0.30` for most voices).
+maximum device volume. The BSC catalog format keeps most voices at an
+`iniVolume` of 0.30 or below ([PRESET_FORMAT.md](../technical/PRESET_FORMAT.md)).
+The Patch Studio has no such limit: a new track starts at a gain between 0.3 and
+0.5 and can be raised to full scale, so set the device volume low before playing.
 
 **Children.** BSC sessions are designed for adults. There is no evidence
 base for the use of these specific protocols in children, and the
@@ -578,7 +592,8 @@ Write: Never. If mood-oriented framing is necessary: "Designed to support mood a
 
 ---
 
-*Document version: April 2026*
+*Document version: April 2026. The delivery modalities and the safety section
+were corrected against the code on 2026-12-23.*
 *Maintained by: Renato Fabbri (BSC Lab)*
 *Review required when: App Store policies change, EU MDR guidance updates,
 new clinical evidence changes tier assignments for any core preset, or

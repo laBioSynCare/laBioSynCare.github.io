@@ -1,6 +1,8 @@
 # HED annotations returned by Kay Robbins, 2026-09-02
 
-**Status: upstream correction, not yet absorbed by the crosswalk.** This pair is
+**Status: upstream correction, absorbed by mapping 0.6.0 on 2026-09-04.** Two of
+the six annotations were left out on purpose, for the reasons in
+[ADR 0025](../../../decisions/0025-hed-bids-interoperability-crosswalk.md). This pair is
 the 11 event bundle emailed on 2026-08-28, returned with six of its HED
 annotations rewritten by Prof. Kay Robbins (`@VisLab`) and attached publicly to
 [hed-standard/hed-schemas#422](https://github.com/hed-standard/hed-schemas/issues/422),

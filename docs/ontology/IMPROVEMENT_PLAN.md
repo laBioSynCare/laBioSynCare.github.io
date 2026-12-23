@@ -9,7 +9,8 @@ and phase numbering below is dependency order, not a version.
 **Primary audit:** [RDF knowledge-representation audit, 2026-07-13](reviews/2026-07-13-rdf-knowledge-representation-audit.md)
 
 **Latest review:** [What a green gate does not see, 2026-09-30](reviews/2026-09-30-what-a-green-gate-does-not-see.md),
-findings GB-01 to GB-11, sequenced in [§1.6](#16-close-what-a-green-gate-does-not-see).
+findings GB-01 to GB-11, with GB-12 and GB-13 added while closing them. All
+thirteen are closed in [§1.6](#16-close-what-a-green-gate-does-not-see).
 
 For the implemented baseline and the ordered work that remains after the
 `0.21.0` release, start with the maintained
@@ -772,7 +773,7 @@ this phase.
 
 #### 3.1 HED event-semantic profile
 
-- **Bounded profile complete, 2026-08-30.** Mapping 0.5.0 projects all eleven
+- **Bounded profile complete, 2026-08-30.** Mapping 0.6.0 projects all eleven
   current native event types to pinned HED 8.4.0. Three synthetic bundles cover
   fixed, explicitly segmented and continuously modulated stimuli. Their sidecars
   assemble HED from categorical `event_id` levels and native parameter columns;
@@ -835,8 +836,8 @@ ordinary-session storage requirement.
 
 **Phase 3 gate:** the bounded native+HED demonstrators are validator-clean and
 implement the sidecar design reviewed on 2026-08-25. An 11-event hand-authored
-pair was returned by email on 2026-08-28; the later generated mapping 0.5.0
-artifacts have not separately been returned for follow-up review. The complete
+pair was returned by email on 2026-08-28, came back corrected in public on
+2026-09-02, and mapping 0.6.0 absorbed the correction. The complete
 profile remains partial until the native event bridge and an end-to-end
 demonstrator exist. Each optional binding has its own conformance test and never
 becomes the round-trip authority.

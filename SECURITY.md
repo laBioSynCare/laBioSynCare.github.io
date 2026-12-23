@@ -6,6 +6,9 @@ shape removes whole classes of risk, but it does not remove all of them — and 
 project handles two things that deserve care: **personal reflective records** and
 **rhythmic audiovisual stimulation**.
 
+The project also runs one public service, separate from the Workbench: the
+read-only [hosted MCP endpoint](#the-hosted-mcp-endpoint).
+
 ---
 
 ## Reporting a vulnerability
@@ -71,7 +74,26 @@ privacy defect, not a formatting bug.
 - Firebase web configuration values are not secrets in the cryptographic sense, but
   Firestore security rules are the actual access control. Treat rule changes as
   security changes.
-- No analytics, no third-party trackers, no IP or country lookup.
+- The Workbench has no analytics, no third-party trackers, and no IP or country
+  lookup.
+
+## The hosted MCP endpoint
+
+`https://sstim-mcp.netlify.app/mcp`
+([source](services/sstim-mcp-remote/)) answers AI clients from public SSTIM
+files. It has no accounts, holds no credential, exposes no tool that writes,
+and cannot change the ontology. Requests are capped at 1 MB and rate-limited
+per IP address.
+
+It keeps aggregate usage counts: day, method, tool, outcome, the client
+software's name for itself, a country code, speed and match bands, and the
+SSTIM term an answer returned. It never stores an IP address, a user-agent
+string, search text or any other tool argument
+([ADR 0069](docs/decisions/0069-aggregate-usage-counts-for-the-hosted-mcp-endpoint.md),
+[ADR 0070](docs/decisions/0070-usage-counts-record-terms-matches-speed-and-country.md);
+[privacy notice](docs/ecosystem/SSTIM_MCP_PRIVACY.md)). Anything that makes it
+keep more than that, or lets a request write, is a vulnerability: report it as
+above.
 
 ## Cross-origin and the service worker
 
@@ -84,7 +106,7 @@ progress.
 ## Safety-critical parameters
 
 Photosensitivity is a genuine hazard in this domain, not a compliance checkbox.
-Flash-rate caps and sweep limits are enforced in code and documented in
+A flash-rate cap is enforced in code and documented in
 [`docs/technical/PHOTOSENSITIVITY_SAFETY.md`](docs/technical/PHOTOSENSITIVITY_SAFETY.md)
 and [ADR 0011](docs/decisions/0011-sensory-field-and-flash-safety.md).
 
@@ -129,19 +151,38 @@ Progress against these is tracked in
 ## Dependency advisories
 
 `npm audit` and GitHub's Dependabot alerts are not empty. What they report, and
-why each is left, as measured on 2026-11-30 after the SvelteKit patch releases
-(`npm audit`: four high entries from Firebase, and one high and two low from
-SvelteKit; Dependabot: three open alerts on `w3c-cg/sstim` and eight on the
-legacy origin, whose extra five concern the same packages):
+why each is left, as measured on 2026-12-22 (`npm audit`: 22 entries from the
+first five causes below, one critical, 18 high, one moderate and two low;
+Dependabot: five open alerts on `w3c-cg/sstim` and ten on the legacy origin,
+whose extra five concern Firebase and SvelteKit). The first three items have a
+fix to take; [`TODO.md`](TODO.md) tracks each of them.
 
+- **Vite below 6.4.6** (critical, GHSA-p4f5-76q4-ffq7, published 2026-12-16):
+  a development server that the network can reach permits remote code
+  execution. It concerns `make dev`, not the built site, and `make dev` and
+  `make preview` bind `127.0.0.1`. Until the update lands, do not start the
+  development server with `--host 0.0.0.0` or any other network address. The
+  fix is within the declared range.
+- **`semver` below 7.8.6** (moderate, GHSA-rfgr-cjwv-66j6): a slow regular
+  expression when parsing version ranges. It comes in through `componentsjs`,
+  Comunica's engine builder, which the app does not load. The fix is within
+  range and goes with Vite's.
 - **`@grpc/grpc-js` below 1.13.6** (high, four entries through `firebase`).
-  `@firebase/firestore` pins `~1.9` in every Firebase release up to 13.2, so no
-  Firebase upgrade fixes it. It is Firestore's Node transport: the browser
+  Firebase 13.5.0 (2026-12-09) is the first release whose Firestore depends on
+  a fixed version, a major upgrade from the 12.19.0 used here. Until it is
+  taken: this is Firestore's Node transport, the browser
   build uses WebChannel, Firestore's browser entry never imports it, and the
   only "grpc" strings in the built site are Firestore setting and status-code
   names. Its two advisories concern gRPC servers (`getAuthContext` and handler
-  error messages), and Firestore is only ever a client. Revisit when a
-  Firebase release depends on a fixed version.
+  error messages), and Firestore is only ever a client.
+- **`domutils` below 4.1.0** (two high and four moderate advisories, published
+  2026-12-22; 13 entries through `@comunica/query-sparql-rdfjs`): deeply nested
+  or very wide HTML documents exhaust CPU or the call stack. Comunica's engine
+  builder depends on it for reading RDF embedded in HTML. The app loads
+  Comunica's prebuilt engine for in-memory graphs, whose module list names no
+  HTML parser, and a string every version of that parser contains
+  (`annotation-xml`) is in no file of the site built on 2026-12-17. `npm audit`
+  offers no fix yet; revisit when a Comunica release brings one.
 - **SvelteKit 2.70.4** (`npm audit`: high on the kit, and low on `cookie` and,
   through the kit, on `adapter-static`; Dependabot on `w3c-cg/sstim`: one high
   and one medium). The patch releases taken on 2026-11-30 (kit 2.70.3 to
@@ -158,21 +199,21 @@ legacy origin, whose extra five concern the same packages):
   `@sveltejs/vite-plugin-svelte` 7.
 - **`zod` below 4.6.6** (high, Dependabot, in
   `services/sstim-mcp-remote/package.json`): validating oversized constrained
-  collections can exhaust memory. The hosted endpoint's four tools take no
+  collections can exhaust memory. The hosted endpoint's five tools take no
   array or other collection, requests are capped at 1 MB, and the function is
   rate-limited per IP. Moving the adapter to zod 4 (the MCP SDK accepts 3 and
   4) changes the tool definitions clients receive: the keys come out in another
   order and three input schemas lose `"additionalProperties": false`. The
   published ChatGPT and Claude plugins were built
-  against the current definitions, so the upgrade waits for the next plugin
-  upload.
+  against the current definitions, so the upgrade goes with a plugin upload.
+  The uploads of 2026-12-17 went out without it; it waits for the next one.
 
 The two critical advisories, both in the test runner, were cleared by moving to
 vitest 5, and the eight moderate ones in Comunica 3 by moving the SPARQL engine
 to Comunica 5 (2026-11-01). Five `websocket-driver` advisories (one critical,
 four high), published on 2026-12-01 and 2026-12-02, were cleared on 2026-12-02
 by moving it from 0.7.5 to 0.8.3 inside the range `faye-websocket` 0.11.4
-declares (`>=0.5.1`), a lockfile change only; Firebase 13.4.0, the latest,
+declares (`>=0.5.1`), a lockfile change only; Firebase 13.4.0, then the latest,
 still pins `faye-websocket` 0.11.4 through `@firebase/database` 1.1.6. It came
 in through `firebase`, `@firebase/database` and `faye-websocket`, the Realtime
 Database's Node transport. The app imports only `firebase/app` and

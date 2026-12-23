@@ -10,8 +10,8 @@ See the [distribution record](https://github.com/w3c-cg/sstim/blob/main/docs/eco
 for the hosted Streamable HTTP endpoint, ChatGPT and Claude integrations, and
 both official MCP Registry entries.
 
-Try this in ChatGPT with **SSTIM Reference** or in Claude with the hosted
-connector enabled. [Setup and more prompts](https://w3c-cg.github.io/sstim/manual/mcp/)
+Try this in ChatGPT or Claude with **SSTIM Reference** enabled.
+[Setup and more prompts](https://w3c-cg.github.io/sstim/manual/mcp/)
 
 > Where do the two tones go in a binaural beat and in a monaural beat? Use
 > SSTIM Reference, give me the two term links, and tell me which release you used.
@@ -22,7 +22,7 @@ narrower links listed on Alpha’s record in SSTIM 0.21.0.
 | Where you work | Connection | Typical task |
 |---|---|---|
 | ChatGPT | SSTIM Reference in the plugin directory | Look up terminology, retrieve sources and compare the records from two releases. |
-| Claude chat | Hosted endpoint as a custom connector | Use the same public term records and release metadata. |
+| Claude | SSTIM Reference in the Claude directory, or the hosted endpoint as a custom connector | Use the same public term records and release metadata. |
 | Claude Code, Codex, VS Code or Cursor | Local `@sstim/mcp` over stdio | Check draft Turtle, get a structured release comparison or prepare a reviewed proposal. |
 | Node or browser application code | [`@sstim/core`](https://www.npmjs.com/package/@sstim/core) | Validate or build RDF from application code. |
 
@@ -36,8 +36,8 @@ The adapter retrieves frozen SSTIM release data from the
 locally over stdio and is not an ontology write interface. A separately hosted,
 read-only endpoint is described under
 [Protocol versions and constraints](#protocol-versions-and-constraints).
-The four knowledge tools remain available without credentials.
-Four additional proposal tools can draft suggestions, browse GitHub review issues,
+The four knowledge tools, validation and release comparison need no credentials.
+Four proposal tools can draft suggestions, browse GitHub review issues,
 and, **only when an authorized operator has configured an Issues-write token and
 approved the exact public content**, submit a GitHub issue for review.
 No tool changes canonical RDF or accepts scientific assertions as established.
@@ -56,20 +56,20 @@ Community Group work is not a W3C Recommendation or a W3C-endorsed product.
 
 ## Install from npm
 
-**`@sstim/mcp@0.4.0` is published on npm.** It is listed as
+**`@sstim/mcp@0.4.2` is published on npm.** It is listed as
 `io.github.w3c-cg/sstim` in the official
 [MCP Registry](https://registry.modelcontextprotocol.io/), registered by
 [the canonical W3C Community Group repository via OIDC](https://github.com/w3c-cg/sstim/actions/workflows/publish-mcp-registry.yml).
 
 With Node.js 20+ and a compatible stdio MCP client, set **command** `npx`
-and **arguments** `["--yes", "@sstim/mcp@0.4.0"]`. The server needs no
+and **arguments** `["--yes", "@sstim/mcp@0.4.2"]`. The server needs no
 checkout or API token. For a smoke test, run it outside
 `packages/sstim-mcp/`: npm may resolve the local package there instead of
 the published executable.
 
 ```bash
 cd /tmp
-npx --yes @sstim/mcp@0.4.0
+npx --yes @sstim/mcp@0.4.2
 ```
 
 The command waits for protocol messages; silence is expected until the
@@ -194,7 +194,7 @@ Create or update `.vscode/mcp.json` in **your project** using the
     "sstim": {
       "type": "stdio",
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.4.0"]
+      "args": ["--yes", "@sstim/mcp@0.4.2"]
     }
   }
 }
@@ -218,7 +218,7 @@ project-scoped `.codex/config.toml`). Append the contents of
 ```toml
 [mcp_servers.sstim]
 command = "npx"
-args = ["--yes", "@sstim/mcp@0.4.0"]
+args = ["--yes", "@sstim/mcp@0.4.2"]
 ```
 
 Or configure the server via the Codex IDE extension:
@@ -233,7 +233,7 @@ Reference: [Codex MCP configuration](https://developers.openai.com/codex/mcp).
 Run in a terminal (using the same Claude Code installation as your extension):
 
 ```bash
-claude mcp add --transport stdio --scope user sstim -- npx --yes @sstim/mcp@0.4.0
+claude mcp add --transport stdio --scope user sstim -- npx --yes @sstim/mcp@0.4.2
 claude mcp get sstim
 ```
 
@@ -255,7 +255,7 @@ Add to your user `~/.gemini/settings.json` or project
   "mcpServers": {
     "sstim": {
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.4.0"]
+      "args": ["--yes", "@sstim/mcp@0.4.2"]
     }
   }
 }
@@ -265,7 +265,7 @@ See [`examples/gemini.settings.json`](examples/gemini.settings.json).
 Alternatively use:
 
 ```bash
-gemini mcp add -s user sstim npx --yes @sstim/mcp@0.4.0
+gemini mcp add -s user sstim npx --yes @sstim/mcp@0.4.2
 ```
 
 Open Gemini CLI and use **/mcp** to inspect connectivity and exposed tools.
@@ -285,7 +285,7 @@ with the contents of [`examples/cursor.mcp.json`](examples/cursor.mcp.json):
   "mcpServers": {
     "sstim": {
       "command": "npx",
-      "args": ["--yes", "@sstim/mcp@0.4.0"]
+      "args": ["--yes", "@sstim/mcp@0.4.2"]
     }
   }
 }
@@ -307,7 +307,7 @@ require("codecompanion").setup({
   mcp = {
     servers = {
       sstim = {
-        cmd = { "npx", "--yes", "@sstim/mcp@0.4.0" },
+        cmd = { "npx", "--yes", "@sstim/mcp@0.4.2" },
       },
     },
     opts = {
@@ -379,8 +379,9 @@ with every named editor release.
 The modern revision does **not** mean the server must be remote: stdio remains
 a defined transport, and this package uses it. For clients that need a remote
 server, a separately deployed, read-only Streamable HTTP endpoint at
-`https://sstim-mcp.netlify.app/mcp` offers the four knowledge tools and none of
-the proposal tools. Its source is
+`https://sstim-mcp.netlify.app/mcp` offers the four knowledge tools and a search
+of SSTIM's [directory of the field](https://w3c-cg.github.io/sstim/ecosystem/directory/).
+Validation, release comparison and proposals stay in this package. Its source is
 [`services/sstim-mcp-remote`](../../services/sstim-mcp-remote/). The SSTIM
 Reference plugins for ChatGPT and Claude use it; see
 [`plugins/`](../../plugins/README.md).

@@ -39,7 +39,8 @@ run twice rather than two hand-written approximations that drift.
 
 ## 1. Current verified baseline
 
-Everything in this section was checked against the working tree on 2026-07-30.
+Everything in this section was checked against the working tree on 2026-07-30;
+the Firebase import list and the smoke-test coverage were rechecked on 2026-12-22.
 
 ### 1.1 The application is static and runs client-side
 
@@ -86,7 +87,7 @@ annotations, patches and profile are kept on the device instead of an account
 
 **This is verified on every commit, not asserted.** `make smoke-static` rebuilds
 with no configuration, serves `dist-smoke/` over plain HTTP from a dependency-free
-Node server, and checks that all nine primary routes return their own prerendered
+Node server, and checks that every primary route and every manual page returns its own prerendered
 HTML, that all four legacy `/field/*` artifacts point at their exact Studio
 starter intents, that an unknown path returns 404 (so a fallback-everything host
 cannot make the other assertions vacuous), that the ontology Turtle is served
@@ -103,11 +104,15 @@ shipped. It runs in CI after the build.
 > confirmed to fail against an ordinary configured build, so it is a real check
 > rather than a decorative one.
 
-The coupling surface is small and countable: **nine import sites across seven
-files** — `src/ui/creator/PresetCreator.svelte`, `src/ui/auth/SignInForm.svelte`,
-`src/ui/annotation/AnnotationPanel.svelte`, `src/ui/navigation/ProfileControl.svelte`,
-`src/routes/logbook/+page.svelte`, `src/routes/profile/+page.svelte`, and
-`src/rdf/annotations/AnnotationStore.js`.
+The coupling surface is small and countable. Screens ask
+`src/identity/identityState.js` who is signed in, and the stores decide where to
+write, so most of the application never names Firebase. The code that does is
+`src/firebase/`, `src/identity/firebaseIdentityProvider.js` (with the check in
+`identityState.js` that selects it), `src/storage/firestorePatchStore.js` and
+`src/rdf/annotations/AnnotationStore.js`. **Three files outside those import it
+directly:** `src/routes/+layout.js` (build-time configuration),
+`src/routes/profile/+page.svelte` (the account profile) and
+`src/ui/creator/PresetCreator.svelte` (the client it hands to the patch store).
 
 ### 1.3 The Nix flake: reproducible toolchain **and** a reproducible package
 
@@ -225,7 +230,7 @@ never rebuilt for a different path, so they cannot drift:
 **`scripts/smoke-http.sh` is the single definition of a correct deployment**, run
 against both the VM and the container. Two hand-written approximations would
 diverge, and the point of supporting more than one path is that they behave
-identically. It asserts the application is served, all seven primary
+identically. It asserts the application is served, nine
 prerendered routes return their own page, all four `/field/*` compatibility
 artifacts point at their exact Studio starter intents, Turtle and JSON-LD carry
 the media types RDF clients need, the manifest does too, COOP/COEP/CORP are
@@ -371,7 +376,7 @@ Four tiers, none requiring a service:
 
 | Tier | Mechanism | Status |
 |---|---|---|
-| **Link** | Patch compressed into a URL **fragment** (never sent to a server), under ~1 kB | Proposed |
+| **Link** | Patch compressed into a URL **fragment** (never sent to a server); measured at 0.7 to 1.6 kB | **Shipped** 2026-07-31 |
 | **File** | Patch download/import; whole-instance export | **Shipped** |
 | **Publication** | Stable URL, fetched by "open from URL"; as SSTIM RDF once G10 lands. One-click targets: **Zenodo** (DOI, archival) and **Mastodon** (federated post from the user's own account) | Proposed |
 | **Contribution** | Into the curated public graph via the existing consent-gated review (ADR 0031/0032) | Partly exists |
@@ -493,13 +498,13 @@ code exists.
 | Reproducible toolchain | Pinned Nix dev/CI environment, a bit-reproducible `nix build` package, **a NixOS module and an OCI image**, all three held to one conformance contract (§1.3) | — | ✅ A fresh machine deploys a working instance from one documented command |
 | Core application | Static SvelteKit build (§1.1), verified credential-free by `make smoke-static` | Independent institutional deployment | ✅ An instance runs with no BioSynCare and no Firebase credentials |
 | Runtime configuration | **`runtime-config.json`, generated declaratively by the NixOS module and mounted read-only into the container (§1.6d)** | Provider selection for identity seams beyond Firebase, once they exist | ✅ One package byte-for-byte, deployed twice with different configuration, yields two instances differing only as configured; absent or invalid config falls back to local-only |
-| Identity | Firebase Auth only, nine import sites (§1.2) | Identity-provider interface: anonymous, Firebase, Fediverse/Mastodon OAuth, IndieAuth | Signing in through any provider yields an attributable agent identifier; signing in through none leaves the app fully usable |
+| Identity | **An `IdentityProvider` interface with anonymous and Firebase implementations and one conformance suite** (§2, G4) | A second real provider: Fediverse/Mastodon OAuth, then IndieAuth | Signing in through any provider yields an attributable agent identifier; signing in through none leaves the app fully usable |
 | Storage | **Patches, annotations and profile are all local-first by default and Firestore when signed in, behind one shared conformance suite** (§1.6) | Private-sync implementation (see §3.2), gated on a second identity provider | ✅ The same conformance suite passes against every storage implementation |
 | Patch data | Portable `patch-studio-model-3` (§1.4), explicit model-1/model-2 migration, file import/export, URL-fragment sharing, **and a checksummed session package with a deterministic SSTIM projection** ([SESSION_PACKAGE.md](SESSION_PACKAGE.md)) | Producer-adjacent SHACL validation and exhaustive nested/discrete mapping accounting; S1/S2/V1 are resolved by ADR 0041 | ✅ A patch exported from instance A imports identically into instance B; `make session-conformance` proves Level 1 + Level 2 equivalence across two origins |
 | Local user data | Versioned instance export with SHA-256 integrity, covering patches, annotations, logbook, profile and skin (§1.5) | — | ✅ An export validates and its checksum verifies; export→import→export is a fixed point |
 | Migration | **Two-origin migration test** (`make migrate-test`), 15 assertions across two separate origins, plus model-1/model-2 → model-3 patch migration fixtures | Future schema revisions | ✅ Two independently deployed instances pass a migration test |
 | Deployment truth | `build-info.json` published with every build; CI asserts the deployed commit equals the built commit | — | ✅ The live site reports the commit it was built from, and a mismatch fails CI |
-| Security | Public/private boundaries in the data model (§1.5), **enforced on package build and parse and re-checked cross-origin** | Threat model and safe deployment defaults | Partial — boundary tests pass for session packages; `SECURITY.md` and a full threat model remain |
+| Security | Public/private boundaries in the data model (§1.5), **enforced on package build and parse and re-checked cross-origin** | Threat model and safe deployment defaults | Partial — boundary tests pass for session packages, and [`SECURITY.md`](../../SECURITY.md) states the data boundaries; a formal threat model remains |
 
 ---
 

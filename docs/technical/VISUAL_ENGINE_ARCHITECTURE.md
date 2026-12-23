@@ -4,7 +4,9 @@
 > authored and previewed today as live CSS/DOM elements in the Patch Studio —
 > see [`PATCH_STUDIO.md` §5](PATCH_STUDIO.md) for the implemented track types
 > (`Geometry`, `Particles`, `Gradient`, `Blink`, `Oscillate`, `Pacer`, `Ripple`,
-> `Spiral`, `Mandala`), their parameters, blend modes, and the mixed stage — and
+> `Spiral`, `Mandala`, `ColorField`, `DepthMarkers`, `TreeScene`,
+> `AbstractScene`, `LandscapeScene`), their parameters, blend modes, and the
+> mixed stage — and
 > [`SENSORY_FIELD.md`](SENSORY_FIELD.md) for the bounded exposure instrument.
 > All output is gated by [`PHOTOSENSITIVITY_SAFETY.md`](PHOTOSENSITIVITY_SAFETY.md).
 > The contracts below are what that preview layer graduates into.
@@ -88,7 +90,7 @@ stale value costs under 0.0004 radians — imperceptible.
 
 ## 5. Implementations
 
-**`PixiJSEngine` (primary).** [PixiJS v8](https://pixijs.com/8.x/) with
+**`PixiJSEngine` (primary).** [PixiJS v8](https://pixijs.com/8.x/guides) with
 automatic WebGPU → WebGL 2 → WebGL 1 selection. v8 is a full rewrite of v7 and
 v7 examples produce broken code; the traps are `await app.init()` rather than a
 synchronous constructor, `app.canvas` not `app.view`, `graphics.circle()` not

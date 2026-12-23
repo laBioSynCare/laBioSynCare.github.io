@@ -1,7 +1,17 @@
 # SSTIM by example
 
-Four short files meant to be copied. If you have not read anything else about
-SSTIM, start at [docs/ADOPTING_SSTIM.md](../docs/ADOPTING_SSTIM.md), which is
+Three kinds of example, each short:
+
+- **Four Turtle files** meant to be copied, below.
+- **[`cookbook/`](cookbook/README.md)**: finding terms and describing a stimulus
+  from Python or JavaScript, with a notebook that runs in the browser.
+- **[`tools/`](tools/README.md)**: recording a session from the experiment
+  software you already run.
+
+## Four files to copy
+
+If you have not read anything else about SSTIM, start at
+[docs/ADOPTING_SSTIM.md](../docs/ADOPTING_SSTIM.md), which is
 the half-hour version of everything these files assume.
 
 | File | Profile | Shows |
@@ -28,7 +38,9 @@ and 02. Each file also validates on its own.
 
 [`tools/`](tools/) records the same kind of session from PsychoPy, jsPsych and
 Lab Streaming Layer, using the session builder in the SSTIM clients rather than
-hand-written Turtle. Three short files, each tested.
+hand-written Turtle. Two more folders check synthetic data offline: a PsychoPy
+tone log turned into a stimulus specification, and trial assignments in an NWB
+file.
 
 ## They are checked, not just written
 

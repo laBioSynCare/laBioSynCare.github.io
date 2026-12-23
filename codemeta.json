@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "identifier": "https://doi.org/10.5281/zenodo.21286974",
   "name": "SSTIM Workbench: Open Sensory Stimulation Platform and SSTIM Ontology",
-  "description": "SSTIM Workbench, previously developed as BSC Lab, is the open-source scientific and technical foundation for sensory stimulation. It pairs a precision multi-engine audiovisual stimulation platform (Web Audio, AudioWorklets, PixiJS, haptics) with an open RDF knowledge graph — OWL classes, SKOS vocabulary, SHACL shapes, and linked evidence chains — describing stimulation protocols, parameters, qualified evidence assessments, and ecosystem relationships. Committed ecosystem-agent fixtures are synthetic.",
+  "description": "SSTIM Workbench, previously developed as BSC Lab, is the open-source scientific and technical foundation for sensory stimulation. It pairs a precision multi-engine audiovisual stimulation platform (Web Audio, AudioWorklets, WebAssembly) with an open RDF knowledge graph — OWL classes, SKOS vocabulary, SHACL shapes, and linked evidence chains — describing stimulation protocols, parameters, qualified evidence assessments, and ecosystem relationships. Committed ecosystem-agent fixtures are synthetic.",
   "version": "0.21.0",
   "softwareVersion": "0.21.0",
   "datePublished": "2026-11-01",

@@ -26,8 +26,8 @@ from here, not restated.
 Owned by [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md). Largely
 achieved.
 
-**Tooling.** Someone installs or runs something that speaks SSTIM. Nothing to
-install today (§3).
+**Tooling.** Someone installs or runs something that speaks SSTIM. Three
+packages and a hosted MCP endpoint exist to be used (§3 C).
 
 **Data.** Someone publishes a protocol, session or assessment in SSTIM, under
 their own namespace. **Only this one is adoption.** The other two exist to
@@ -312,6 +312,13 @@ checks against SSTIM 0.21.0.
 [PyPI release](https://pypi.org/project/sstim/0.5.1/)
 [Publishing run](https://github.com/w3c-cg/sstim/actions/runs/47232947887)
 
+**`@sstim/core` 0.3.2 published to npm on 2026-12-04** at 11:19 UTC, staged from
+the same commit, `f23c19e`: TypeScript declarations, a small offline test in the
+package, and revised discovery metadata. Its 0.3.1 stage was superseded and never
+published. `@sstim/mcp` 0.4.2 followed a minute later and is recorded in
+[MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md). A fresh install of 0.3.2 on
+2026-12-22 validated a starter file against SSTIM 0.21.0.
+
 ### D. An exporter for a tool researchers already run
 
 [ADR 0041](../decisions/0041-stimulus-description-layers-and-the-canonical-schema-gap.md)
@@ -369,6 +376,11 @@ catalog compatibility.
 result naming a profile and a version IRI, and cite it; and there is a place to
 record claims, with the rule stated that recording a claim is not endorsing it.
 
+**The first half is met by the clients.** `sstim validate <file> --profile core`
+runs on anyone's file from an installed package and answers with the profile and
+the release it checked, such as `profile core at https://w3id.org/sstim/0.21.0`.
+What waits for a claimant is the second half, a place to record claims (§6).
+
 ---
 
 ## 4. Segment map
@@ -413,7 +425,9 @@ Each with the reason it belongs and the reason it might not work.
 - **AI agents and LLM tooling.** A tool-callable term lookup or an agent-facing
   server would make SSTIM the grounding layer for agents that design or describe
   stimulation. [SSTIM_LLM_COMPLEMENTARITY.md](../concept/SSTIM_LLM_COMPLEMENTARITY.md)
-  already stakes the position and nothing implements it. *Risk:* see
+  stakes the position. Since 2026-10-10 it is implemented too: the `@sstim/mcp`
+  server, then a hosted endpoint and plugins for ChatGPT and Claude
+  ([MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md)). *Risk:* see
   [AGENT_AUTOMATION_BOUNDARY.md](../technical/AGENT_AUTOMATION_BOUNDARY.md),
   which records what such a layer would have to respect.
 - **Artists, composers and audiovisual performers.** Existing network, no
@@ -440,8 +454,9 @@ individual is named in this file.
 
 1. **Repair before recruiting.** LOV is repaired: it listed SSTIM on
    2026-09-28 and corrected the record the next day. The DBpedia Archivo record
-   still holds a development snapshot, measured and recorded in
-   [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md). Sending an
+   held a development snapshot when it was last read, on 2026-09-23, and its site
+   served no record at all on 12, 13 and 22 December 2026
+   ([REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md)). Sending an
    ontology-engineering audience to a record that names the wrong IRI or an
    unreleased version costs more than the record was ever going to earn.
 2. **Build A and B.** ✅ Done 2026-09-17. Cheap, self-contained, dependent on

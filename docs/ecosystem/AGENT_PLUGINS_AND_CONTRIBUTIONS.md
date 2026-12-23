@@ -1,6 +1,6 @@
 # SSTIM Agent Plugins and GitHub-backed MCP proposals
 
-Status (2026-12-01): @sstim/mcp@0.4.0 is on npm and in the official MCP Registry. A public read-only remote MCP is deployed at https://sstim-mcp.netlify.app/mcp. The OpenAI plugin is published: version 0.1.0 appears in ChatGPT's plugin directory. The Claude remote plugin passed Anthropic's scan and is waiting for an Anthropic reviewer, so it is not yet published. Details are in the [OpenAI](OPENAI_PLUGIN_SUBMISSION.md) and [Anthropic](ANTHROPIC_PLUGIN_SUBMISSION.md) submission records.
+Status (2026-12-22): @sstim/mcp 0.4.2 is on npm and in the official MCP Registry. A public read-only remote MCP with five tools is deployed at https://sstim-mcp.netlify.app/mcp. Both directory plugins are published as SSTIM Reference: 0.2.3 in ChatGPT's plugin directory, with 0.3.0 submitted for review on 17 December, and 0.3.1 in the Claude directory since the same day. The versions and what each review said are in the [OpenAI](OPENAI_PLUGIN_SUBMISSION.md) and [Anthropic](ANTHROPIC_PLUGIN_SUBMISSION.md) submission records, which are kept current; this page describes how the pieces fit.
 
 ## Scope and value
 
@@ -21,14 +21,15 @@ one's host, MCP transport, distribution channel and current state.
   Includes a sensory-reference skill and stdio MCP for VS Code, Copilot CLI,
   the Copilot app and other Agent Plugins 1.0 hosts.
 - Claude Code (original local stdio): plugins/claude-code/sstim/
-  Includes the eight-tool local MCP package and proposal draft/read/submit tools.
+  Includes the ten-tool local MCP package: term lookup, validation, release
+  comparison and proposal draft/read/submit tools.
 - Claude public read-only: plugins/claude/sstim-reference/
   Includes native .claude-plugin manifest, HTTPS Streamable HTTP MCP config, icon,
   research skill and public directory submission materials. No GitHub writes.
   The root .claude-plugin/marketplace.json exposes both options.
 - ChatGPT public read-only: plugins/chatgpt-remote/
   The package published in ChatGPT's plugin directory as SSTIM Reference: the
-  hosted endpoint's four read-only tools plus a research skill. No GitHub
+  hosted endpoint's five read-only tools plus a research skill. No GitHub
   writes. This is the ChatGPT route for web and mobile.
 
 The portable plugin runs `npx --yes @sstim/mcp@0.4.2`. The local Claude Code
@@ -62,7 +63,7 @@ Claude Code with a compatible version may use:
   claude plugin install sstim-reference@sstim
 
 The first plugin runs the local stdio server with all ten tools; the second
-uses the hosted endpoint and its four read-only tools.
+uses the hosted endpoint and its five read-only tools.
 
 If marketplace support differs, use the standalone documented MCP
 installation in packages/sstim-mcp/README.md instead.
@@ -76,7 +77,7 @@ packages/sstim-mcp/examples/vscode.mcp.json into the project's
 testing.
 
 ChatGPT users can add SSTIM Reference from ChatGPT's plugin directory: the
-hosted endpoint's four read-only tools plus the skill (plugins/chatgpt-remote/).
+hosted endpoint's five read-only tools plus the skill (plugins/chatgpt-remote/).
 There is no local ChatGPT plugin: ChatGPT's desktop app accepts plugins with a
 local MCP server only from approved partners. (plugins/chatgpt/, identical to
 plugins/sstim/ but for its name, was removed on 29 November 2026.) A public
@@ -89,14 +90,15 @@ tool.
 
 1. Verify source mock-backed tests, protocol dispatcher, security cases,
    static build, RDF CI and deployment tests on main.
-2. Done. @sstim/mcp@0.4.0 (2026-12-01) is on npm and is the official
-   registry's latest version, and a real install lists ten tools. It is the
-   first release through the workflow, with provenance: the workflow stages
-   the version and the maintainer approves it with 2FA (MCP_DISTRIBUTION.md).
+2. Done. @sstim/mcp 0.4.2 (2026-12-04) is on npm and, since 2026-12-12, the
+   official registry's latest version, and a real install lists ten tools.
+   Since 0.4.0 every release goes through the workflow, with provenance: the
+   workflow stages the version and the maintainer approves it with 2FA
+   (MCP_DISTRIBUTION.md).
 3. Partly done. The ChatGPT and Claude plugins are both published, the
    Claude plugin on 12 December 2026. Tests of the local folders in real Claude
    Code and VS Code/Copilot clients are still to be recorded.
-4. The read-only remote MCP (four tools, no accounts) is deployed. A remote
+4. The read-only remote MCP (five tools, no accounts) is deployed. A remote
    service with proposal tools still waits on specified user identities,
    consent, moderation, rate limits and GitHub issue permissions.
 5. Keep the separate deferred RDF and annotation invitation plan deferred:

@@ -14,7 +14,7 @@
     {
       name: 'labiosyncare.github.io',
       url: 'https://labiosyncare.github.io/',
-      role: 'The original site, and where the persistent w3id.org identifiers still resolve today.',
+      role: 'The original site. It stays online and keeps serving the archived releases.',
     },
     {
       name: 'w3c-cg.github.io/sstim',

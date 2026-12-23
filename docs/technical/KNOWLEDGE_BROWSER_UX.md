@@ -1,8 +1,9 @@
 # Knowledge Browser — UX Enhancement Backlog
 
-> Living notes on UX and UI improvements for the BSC Lab knowledge browser
-> (RDF ontology graph viewer, annotation surface, SPARQL interface).
-> Last updated: 2026-08-09. Update when ideas land or get superseded.
+> Living notes on UX and UI improvements for the SSTIM Workbench knowledge
+> browser (RDF ontology graph viewer, annotation surface, SPARQL interface).
+> The open items were checked against the code on 2026-12-22. Update when ideas
+> land or get superseded.
 
 This is not a hard roadmap. Items are unranked except by category. Each
 entry states the *user-visible value* and a one-line implementation hint.
@@ -14,6 +15,10 @@ parsing off the site's first paint. It is implemented in `src/ui/graph/`,
 ---
 
 ## Currently implemented
+
+Former items of this list that have shipped: per-kind counts in the legend, the
+filter drawer for narrow screens, light skins, lazy loading of Comunica, and
+persistent identifiers of entities and records opening here in a browser.
 
 The feature list is in [`CHANGELOG.md`](../../CHANGELOG.md) and the code in
 `src/ui/graph/`. What is worth carrying forward is the reasoning, because these
@@ -270,15 +275,17 @@ annotation author names.
 
 ## Annotation
 
-- **Edge-aware annotations.** Tap an edge → panel populates with edge metadata
-  (property IRI, domain, range, label) and lets you annotate the *relationship*,
-  not just the endpoints. Cytoscape edge-tap handler not yet wired.
+- **Edge-aware annotations.** Tapping an edge already opens it in the panel with
+  its metadata. What is open is annotating the *relationship* itself, not just
+  its endpoints.
 - **Multilingual labels surfaced.** `sstim-vocab.ttl` carries `skos:prefLabel`
   in en/it/pt/es. Show a small chip row under the title and let the description
   block follow the user's preferred language. `buildGraphElements` would need
   to retain the full label map.
 - **Annotation export.** Download all annotations as Turtle (in a named
-  graph) so they round-trip with the rest of the ontology.
+  graph) so they round-trip with the rest of the ontology. Both annotation stores
+  already have `serialize()`; no screen calls it. (*Settings → Your data* exports
+  them too, inside the whole-instance file, as JSON.)
 - **Annotation tags.** Free-form or controlled-vocab tags on each note,
   filterable from the annotation list.
 - **Reply / threaded notes.** For collaborative scenarios.
@@ -302,8 +309,6 @@ annotation author names.
 - **Stats persist alongside selection.** Currently the right pane swaps stats
   for selection. Keep a 1-line summary ("95 nodes · 93 edges visible") at the
   bottom of the panel during selection.
-- **Per-kind counts in the legend.** Mirror the stats card on the legend
-  swatches in the left rail.
 - **SHACL validation indicator per node.** A small badge (✓ / ⚠) showing
   whether the selected node passes SHACL validation; inspect violations on
   click. SHACL is already in the stack via `rdf-validate-shacl`.
@@ -316,14 +321,9 @@ annotation author names.
   `?zoom=` / `?focus=` / `?depth=`. The edge-layer checkboxes are the remaining piece of
   filter state that a shared link does not carry.
 - **Permalinks per node.** A "share" button next to "Copy IRI" that copies the
-  full BSC Lab deep-link (`https://labiosyncare.github.io/#X`; `/graph#X` once
-  the entrance ships) rather than the canonical IRI.
-- **w3id HTML branches → `/graph`.** The redirect config is merged and live
-  (2026-07-17, perma-id/w3id.org#6378); every HTML conneg branch currently
-  303s to the bare root. Once the entrance ships, optionally retarget the
-  HTML branches to `/graph` in a future bundled w3id PR. A per-route prefix
-  hint (`/graph` vs a `/graph/vocab` alias deciding whether bare hashes
-  resolve `sstim:` or `sstim-v:` first) remains possible then.
+  Workbench deep link (`/graph/#sstim:X`) with the current scope and framing,
+  rather than the canonical IRI. Low priority: an entity's canonical IRI already
+  opens this page in a browser (`docs/ecosystem/w3id/sstim/`).
 - **Export as image.** PNG / SVG export of the current canvas viewport. PNG is
   built in to Cytoscape; SVG via `cytoscape-svg`.
 
@@ -331,18 +331,13 @@ annotation author names.
 
 - **Focus rings on interactive elements.** Audit all custom buttons (close,
   copy, focus, neighbor cards) for visible `:focus-visible` outlines.
-- **Tablet / narrow viewport.** The three-column layout breaks under ~900 px;
-  side panels should collapse to drawers.
-- **Light theme toggle.** The current dark theme is hard-coded. A
-  `prefers-color-scheme` audit would tell us how much would need to change.
-- **Reduced motion.** Honor `prefers-reduced-motion` for the cy.animate
-  centering transitions.
+- **Reduced motion on the canvas.** The CSS and the legend's scrolling honor
+  `prefers-reduced-motion`. The Cytoscape centering and fade transitions do not:
+  they follow the reader's own transition-time setting, which could start at zero
+  for a reader who asks for reduced motion.
 
 ## Performance & Scale
 
-- **Lazy Comunica import.** Per CLAUDE.md, both Cytoscape and Comunica are
-  heavy. Cytoscape is already lazy-loaded; do the same for Comunica when the
-  SPARQL panel opens.
 - **Position cache.** Avoid re-running the cose layout on every toggle. Cache
   positions and only relayout when topology genuinely changes.
 - **Incremental layout, so the page stays responsive.** The remaining freeze is

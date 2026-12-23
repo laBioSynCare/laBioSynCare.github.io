@@ -7,6 +7,12 @@
 > [module architecture](../ontology/MODULE_ARCHITECTURE.md),
 > [design directions](../ontology/SSTIM_DIRECTIONS.md), and
 > [decisions](../decisions/README.md) remain authoritative until amended.
+>
+> **Since then (2026-12-23).** The ambition became the project's public vision a
+> day later ([REFERENCE_VISION.md](REFERENCE_VISION.md)). Of the four surfaces
+> under "Delivery priority", the Concept Reference and the agent-facing read and
+> proposal tools exist; the Protocol Passport and the Knowledge Contribution
+> Studio do not.
 
 ## Purpose, identity, and ambition
 
@@ -183,8 +189,8 @@ interpret absence of rapid uptake as proof that the published ontology has no
 scientific value; instead limit incremental development spending until useful
 demand is established.
 
-See the paired [AI interoperability and evaluation proposal]
-(../ecosystem/AI_INTEROPERABILITY_AND_EVALUATION_PROPOSAL.md)
+See the paired
+[AI interoperability and evaluation proposal](../ecosystem/AI_INTEROPERABILITY_AND_EVALUATION_PROPOSAL.md)
 for an implementation-oriented candidate sequence. The implemented contracts,
 module ownership, and phase gates remain those in the live repository, not
 the proposals here.

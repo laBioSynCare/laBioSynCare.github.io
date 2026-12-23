@@ -154,6 +154,10 @@ namespace. It is edited through the group's own admin rather than WordPress, so
 if the chair tools do not expose it, `ij@w3.org` is the staff contact recorded in
 `w3c.json`. A **page** is the wrong tool: nothing would link to it.
 
+**Read again 2026-12-23:** the page names the namespace, but only inside its
+posts (2026-09-07 and 2026-10-21). The group description still does not. That
+edit is the chair's.
+
 ### 2.5 Our own pages · **done 2026-09-06**
 
 The site emitted no `application/ld+json` at all when this file was written, so
@@ -240,12 +244,14 @@ Still open, and now the natural next step: this is a Draft. A **Final** report m
 be copied to a `w3.org` domain and its content must then stop changing, which is a
 decision about when the vocabulary is stable enough to freeze.
 
-### 2.8 bio.tools
+### 2.8 bio.tools · **done 2026-12-14**
 
 The ELIXIR registry of life-science tools and services. Live, and measured
 2026-09-05: a search for `sstim` returns 0 entries. An entry for the Workbench,
 with SSTIM as the vocabulary it implements, is self-service registration rather
-than a request, which is why it belongs in this section.
+than a request, which is why it belongs in this section. The entry is
+[`biotools:sstim`](https://bio.tools/sstim); its record is in
+[REGISTRY_SUBMISSIONS.md](REGISTRY_SUBMISSIONS.md).
 
 ### 2.9 Zenodo communities
 
@@ -267,27 +273,26 @@ stimulation is administrative noise rather than reach. Judge per portal.
 
 Every outbound mapping to a Wikidata item becomes a candidate inbound statement,
 because `make wikidata-statements` derives the reciprocal from the alignment
-module. Tranche 1 is what took the inbound count from 0 to 29. **Tranche 2 would
-raise it again**: its delivery-medium rows reach about nine more Wikidata items
-(infrared, ultraviolet, electromagnetic field, magnetic field, electric current,
-ultrasound, vibration, visible spectrum, thermal energy), each of which can then
-carry a `P2888` back. That is the cheapest remaining source of new inbound
-references, and it needs a decision on §7 of
-[ALIGNMENT_CANDIDATES.md](ALIGNMENT_CANDIDATES.md) rather than new research.
+module. Tranche 1 took the inbound count from 0 to 29, and tranches 2 and 3 took
+it to 58 of 58 (§1). Any further mapping adds its own way back, so the next
+source of inbound references is the next tranche of
+[ALIGNMENT_CANDIDATES.md](ALIGNMENT_CANDIDATES.md).
 
 ### 2.12 Wikidata Mix'n'match, the multiplier
 
 Mix'n'match imports an external catalogue and lets the Wikidata community match
-its entries to items, one link at a time. A catalogue of SSTIM's 551 concepts
-would expose the whole vocabulary to that process instead of the 32 terms we
+its entries to items, one link at a time. A catalogue of SSTIM's concepts
+would expose the whole vocabulary to that process instead of the 58 items we
 mapped by hand, and every match made by anyone is another Wikidata item pointing
 here.
 
-The catalogue file is generated and waiting at
+**Not imported yet.** On 2026-12-23 the tool's list of 6,338 catalogues named no
+SSTIM (control: 17 name MeSH). A file was generated on 2026-09-06 at
 `~/sstim-drafts/mixnmatch-sstim.tsv` (551 rows: local name, English preferred
-label, definition with its scheme, term IRI). Import needs a signed-in session on
-the tool, the same constraint as QuickStatements. Their API answers, so the
-catalogue can be checked afterwards from here.
+label, definition with its scheme, term IRI). It predates 0.21.0, which has 645
+concepts, so generate it again before importing. Import needs a signed-in
+session on the tool, the same constraint as QuickStatements. Their API answers,
+so the catalogue can be checked afterwards from here.
 
 ## 3. Where we can request
 
@@ -297,12 +302,12 @@ and its own review.
 | Target | Present? | Intake | Note |
 |---|---|---|---|
 | **Bioregistry** | **Yes**, [live 2026-09-09](https://bioregistry.io/sstim) with four prefixes, `sstim`, `sstim.vocab`, `sstim.exposure` and `sstim.ecosystem` (each `api/registry/<prefix>` answered 200 on 2026-12-10). Requested 2026-09-06 as [issue #2055](https://github.com/biopragmatics/bioregistry/issues/2055); their bot opened [PR #2056](https://github.com/biopragmatics/bioregistry/pull/2056) the same minute | the issue template, which applies those labels; their curation bot selects on them, and `gh issue create` bypasses the template (that first attempt, #2054, is closed as a duplicate) | It exports its records as RDF, so an accepted entry references our namespace. A curator cleared sibling prefixes on 2026-09-08, so `sstim.vocab`, `sstim.exposure` and `sstim.ecosystem` follow as three further records |
-| **identifiers.org / N2T** | not checked | prefix registration request form | A resolver entry for the `sstim` prefix |
+| **identifiers.org / N2T** | **No** (`sstim:SensoryStimulation` 400 against a `GO:0008150` control at 200, 2026-12-23) | prefix registration form, **sent 2026-12-14**; its curators answer by email ([REGISTRY_SUBMISSIONS.md](REGISTRY_SUBMISSIONS.md)) | A resolver entry for the `sstim` prefix |
 | **LOD Cloud** | **Listed since 2026-12-15** ([lod-cloud.net/dataset/sstim](https://lod-cloud.net/dataset/sstim), 200 on 2026-12-18). Submitted 2026-12-13: [lod-cloud-site#151](https://github.com/lod-cloud/lod-cloud-site/issues/151), turned by its bot into [PR #152](https://github.com/lod-cloud/lod-cloud-site/pull/152), which adds `data/datasets/sstim.json`, passed its `validate` check, and was merged by a maintainer on 2026-12-15; the issue closed as completed on 2026-12-18 (absent from the dump on 2026-09-06) | since late November 2026, a GitHub issue form ("Add a dataset") in `lod-cloud/lod-cloud-site`; the Google form is gone | Its rules: resolvable URIs that return RDF, at least 1000 triples, at least 50 links to one dataset already in the cloud, and the whole dataset reachable by dump, crawl or SPARQL. Measured on the 0.21.0 namespace document: 14547 triples, and links from SSTIM subjects to `wikidata` 60, `bioportal-iao` 125, `bioportal-uberon` 16, `bioportal-bfo` 4, `bioportal-obi` 4, `bioportal-snomedct` 2. The 32 MeSH mappings use `id.nlm.nih.gov/mesh/`, which no dataset in the cloud carries. Full download `https://w3id.org/sstim`; no SPARQL endpoint |
 | **EBI OLS4** | **No** (`api/ontologies/sstim` 404 against a `go` control at 200, 2026-09-27) | PR [#1351](https://github.com/EBISPOT/ols4/pull/1351) closed 2026-09-17 over maintenance and community concerns; a follow-up asking what evidence would support a resubmission is unanswered, see [REGISTRY_SUBMISSIONS.md](REGISTRY_SUBMISSIONS.md) | OLS then hosts and links every term |
-| **TIB Terminology Service** | **No** (API 500 "no result", 2026-09-05) | **not yet identified** | Live OLS-based service hosting third-party terminologies. Find the intake before claiming it is available |
+| **TIB Terminology Service** | **No** (API 500 against an `obi` control at 200, 2026-12-23) | its signed-in suggestion form, **sent 2026-12-13**; the decision comes by email ([REGISTRY_SUBMISSIONS.md](REGISTRY_SUBMISSIONS.md)) | Live OLS-based service hosting third-party terminologies |
 | **AberOWL** | **No** (971 ontologies, SSTIM absent, 2026-09-05) | not yet identified | Reasoning-backed ontology repository. It is **not** an automatic BioPortal mirror, measured 2026-09-06: it carries HED, NEMO, UBERON and MESH but not SSTIM, CSO or SNOMEDCT, so being in BioPortal will not carry us in. Their code is at `bio-ontology-research-group/aberowl-*` if the intake is ever worth chasing |
-| **Zazuko prefix registry** | **No** (112 prefixes, `sstim` absent, 2026-09-05) | PR to `zazuko/rdf-vocabularies` | **Not worth filing yet, on measurement.** Their bar is stated as "commonly used" prefixes, and the `ontologies/` tree is maintained by the Zazuko team: every commit touching it in the last year is theirs or dependabot's, and the most recent vocabulary addition was January 2026. A four-month-old vocabulary with no external adopters does not meet that bar, and a PR that predictably sits or is declined spends goodwill we may want later. Revisit when there is adoption to point at |
+| **Zazuko prefix registry** | **No** (prefix page 404, 2026-12-23) | pull request, **opened 2026-12-13**: [zazuko/rdf-vocabularies#260](https://github.com/zazuko/rdf-vocabularies/pull/260), still open | Judged not worth filing on 2026-09-05, because their bar is "commonly used" prefixes and their own team made every change to the list in the year before. It was filed all the same on 2026-12-13 |
 | **LovPortal (LIRMM)** | **No** (755 vocabularies, SSTIM absent, 2026-09-06) | **closed to deposits by design:** its maintainer answered [lovportal/project-management#3](https://github.com/lovportal/project-management/issues/3) on 2026-09-10 that the prototype takes no accounts or deposits yet, pending an adoption strategy. Payloads prepared in `~/sstim-drafts/lovportal-*` for when that changes | The closest fit left: a gateway for reusable semantic vocabularies running the same software as BioPortal, so the procedure is one we have run. See [REGISTRY_SUBMISSIONS.md](REGISTRY_SUBMISSIONS.md) |
 | **Wikidata Mix'n'match** | No | catalog import | Would expose SSTIM's terms for community matching to Wikidata items, which is both inbound linkage and the demonstrated external use a property proposal needs |
 | **Wikidata property proposal** | No | community proposal process | Gated on demonstrated external use. Stage 5 in [WIKIDATA_CONTRIBUTION.md](WIKIDATA_CONTRIBUTION.md) |

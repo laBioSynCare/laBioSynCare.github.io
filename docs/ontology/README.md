@@ -24,36 +24,6 @@ Describing a protocol or claim does not establish efficacy.
 - [Term index](TERM_INDEX.md) — generated and CI-checked: every class,
   property and concept with its module and definition. The place to look
   before concluding SSTIM lacks a term.
-- [Review, 2026-08-17](reviews/2026-08-17-ontology-vocabulary-and-data-review.md)
-  — findings only, nothing fixed: 65% of properties and 75% of classes have no
-  instance data, the 17 frequency bands carry no `skos:definition`, 17 notation
-  collisions (three days old), `citesReference` is load-bearing and
-  unconstrained, and one dangling IRI in published data.
-- [Second pass, 2026-08-17](reviews/2026-08-17-second-pass.md) — incoherence
-  rather than absence: 15 classes have committed data and no SHACL shape, 34 of
-  63 schemes have zero non-English labels, duration datatypes disagree. Also
-  records what came back clean.
-- [Third pass, 2026-08-17](reviews/2026-08-17-third-pass.md) — soundness and
-  duplication, mostly in the four-day-old signal layer: rendering presence is
-  derivable from mechanism and only 2 of 5 cases are constrained, two unrelated
-  carrier properties, band-interval relations with no constraints at all.
-- [Fourth pass, 2026-08-17](reviews/2026-08-17-fourth-pass.md) — what produces
-  and what verifies the ontology: the CLAUDE.md §5.5 named-graph invariant has
-  no test at all, four of six runtime RDF emitters are unverified, and phase 0.1
-  carries a finding recorded as closed on partial evidence.
-- [What a green gate does not see, 2026-09-30](reviews/2026-09-30-what-a-green-gate-does-not-see.md)
-  covers eleven findings (GB-01 to GB-11), each present on a commit that passes
-  `make validate`:
-  - BSC implementation terms in the universal namespaces;
-  - 83 of 273 properties with no SHACL constraint (84 when re-measured, and
-    closed for 0.19.0);
-  - a reversible annotation pseudonym (closed 2026-10-07: no public record
-    holds the account ID any more);
-  - plain SPARQL returning nothing in the Workbench (closed 2026-10-07);
-  - neuromodulation exclusions stated only in prose;
-  - smaller hygiene, drift and publication items.
-
-  They are sequenced in improvement plan §1.6.
 - [Design directions](SSTIM_DIRECTIONS.md) — standing directions rather than
   decisions: waveforms as a vocabulary including sampled sources; panning
   modelled as spatial position plus an explicit modulation relation; Martigli
@@ -80,17 +50,48 @@ Describing a protocol or claim does not establish efficacy.
 - [Inbound references](INBOUND_REFERENCES.md) — the other direction: records and
   items **outside** SSTIM that reference an SSTIM IRI. What already does, where
   we can write, where we can request, and what each claim was measured with.
-- [Alignment candidates, tranche 1](ALIGNMENT_CANDIDATES.md) — proposed external
+- [Alignment candidates](ALIGNMENT_CANDIDATES.md): external
   mappings to MeSH, UBERON and Wikidata with the authority's own intension for
-  each, plus the candidates rejected and why. A proposal awaiting review, not a
-  record of what is asserted; `make alignment-verify` reports the latter.
+  each, plus the candidates rejected and why. Its three tranches were applied
+  between 2026-09-05 and 2026-09-07. It records the reasoning;
+  `make alignment-verify` reports what is asserted today.
+- [Migrating to 0.19.0](MIGRATING_TO_0.19.0.md): what an adopter changes for
+  that release, with a generated table of every term it deprecates and what
+  replaces each.
 
 ## Reviews
 
 Dated, point-in-time records. They are evidence for the plans above, not current
 guidance — read the current-state summary, plan, or ADR that cites one before
-acting on its findings.
+acting on its findings. The counts below are those each review found on its date,
+and several have been closed since.
 
+- [What a green gate does not see, 2026-09-30](reviews/2026-09-30-what-a-green-gate-does-not-see.md):
+  findings GB-01 to GB-11, each present on a commit that passed
+  `make validate`: BSC implementation terms in the universal namespaces, 83 of
+  273 properties with no SHACL constraint, a reversible annotation pseudonym,
+  plain SPARQL returning nothing in the Workbench, and neuromodulation
+  exclusions stated only in prose. All are closed; what each fix was is in
+  [improvement plan §1.6](IMPROVEMENT_PLAN.md#16-close-what-a-green-gate-does-not-see).
+- [Review, 2026-08-17](reviews/2026-08-17-ontology-vocabulary-and-data-review.md)
+  — findings only, nothing fixed: 65% of properties and 75% of classes have no
+  instance data, the 17 frequency bands carry no `skos:definition`, 17 notation
+  collisions (three days old), `citesReference` is load-bearing and
+  unconstrained, and one dangling IRI in published data.
+- [Second pass, 2026-08-17](reviews/2026-08-17-second-pass.md) — incoherence
+  rather than absence: 15 classes have committed data and no SHACL shape, 34 of
+  63 schemes have zero non-English labels, duration datatypes disagree. Also
+  records what came back clean.
+- [Third pass, 2026-08-17](reviews/2026-08-17-third-pass.md) — soundness and
+  duplication, mostly in the four-day-old signal layer: rendering presence is
+  derivable from mechanism and only 2 of 5 cases are constrained, two unrelated
+  carrier properties, band-interval relations with no constraints at all.
+- [Fourth pass, 2026-08-17](reviews/2026-08-17-fourth-pass.md) — what produces
+  and what verifies the ontology: the CLAUDE.md §5.5 named-graph invariant had
+  no test (it has one now, `src/rdf/annotations/annotationRdf.graph.test.js`),
+  and phase 0.1 carries a finding recorded as closed on partial evidence. Its
+  count of four unverified RDF emitters out of six was wrong: two
+  of the six emit no RDF, and one was already covered (CLAUDE.md §3.6).
 - [Core and module boundary audit, 2026-08-01](reviews/2026-08-01-sstim-core-and-module-boundary-audit.md)
   — growth, dependency topology, candidate Core Profile, extraction gates.
 - [RDF knowledge-representation audit, 2026-07-13](reviews/2026-07-13-rdf-knowledge-representation-audit.md)
