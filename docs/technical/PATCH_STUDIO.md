@@ -310,8 +310,11 @@ the visual-track array, preserving spatial source order inside the group;
 ### 5.3 Photosensitivity gating
 
 Flickering/moving visuals are gated by the global visual-stimulation setting.
-When it is off, previews and the mix stage are suppressed. See
-[`PHOTOSENSITIVITY_SAFETY.md`](PHOTOSENSITIVITY_SAFETY.md).
+When it is off, previews and the mix stage are suppressed. When it is on, every
+visual track and the mix are limited to three flashes a second until the author
+allows more for the session. A track that would go over is held at its last drawn
+values, and its card says so. See
+[`PHOTOSENSITIVITY_SAFETY.md` §4](PHOTOSENSITIVITY_SAFETY.md).
 
 ### 5.4 Field starters and legacy conversion
 
@@ -652,8 +655,12 @@ Decomposition (extract, do not rewrite behaviour):
   what [`patchFrame.js`](../../src/ui/creator/patchFrame.js) does:
   `controlStateFor` (the per-frame control-signal dispatch),
   `visualFrameDelta`, `visualPhaseKind` and `advanceVisualPhase` (the
-  free-running Blink/Oscillate/Pacer preview phase, including the
-  photosensitivity cap). All pure, all unit-tested without a browser.
+  free-running phase of every track that blinks, breathes, spins or sends out
+  rings, including the photosensitivity cap on its rate).
+  [`visualFrame.js`](../../src/ui/creator/visualFrame.js) puts one visual frame
+  together: it advances those phases and passes the result through
+  [`flashLimiter.js`](../../src/ui/creator/flashLimiter.js), which decides what
+  may be drawn. All unit-tested without a browser.
 
   What remains in `rafTick` after that is genuinely stateful orchestration:
   the two-pass tempo evaluation, the modulation write-out to live voices, the

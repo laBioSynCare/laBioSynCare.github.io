@@ -50,6 +50,7 @@ export function createVisualFrame() {
 
     const { notices, rateHz } = limiter.step(tracks, liveValues, {
       time: frameTime,
+      sceneTime,
       stage,
       accepted: flashAccepted,
     })

@@ -86,7 +86,7 @@ also sets `documentElement.dataset.visualStim` for CSS hooks.
 
 | Surface | Behaviour when policy is off |
 |---|---|
-| Patch Studio visual track previews | Replaced by a static "Visual stimulation is off" placeholder; `Blink` and blinking `ColorField` tracks are also rate-capped (see §4) ([`PresetCreator.svelte`](../../src/ui/creator/PresetCreator.svelte)) |
+| Patch Studio visual track previews | Replaced by a static "Visual stimulation is off" placeholder. When it is on, the flash limit of §4 applies to every visual track ([`PresetCreator.svelte`](../../src/ui/creator/PresetCreator.svelte)) |
 | **Mix** modal / optional fullscreen visual stage | Disabled (the button is inert when off or when there are no visual tracks) |
 | Future PixiJS visual engine | Must read `isVisualStimulationOn()` and render nothing when off |
 | Graph Navigator deep-link beacon | Holds one steady halo instead of blinking ([`OntologyGraph.svelte`](../../src/ui/graph/OntologyGraph.svelte)). This is a navigation cue, not stimulation output: it blinks a single halo four times at 2.08 Hz, below the 3 Hz ceiling of §4, and it also holds steady under `prefers-reduced-motion`. It honours the policy but does not put `/graph` in the advisory scope of §1 |
@@ -104,8 +104,8 @@ enforcement surface.
   caution once and can disable visuals at any time.
 - `prefers-reduced-motion` is honored as a safe default, consistent with the
   accessibility conventions in [`../../src/ui/README.md`](../../src/ui/README.md).
-- The global on/off policy is the first line. A **flash-rate cap** shared by
-  Patch Studio's Field-derived tracks and retained legacy Field code lives in
+- The global on/off policy is the first line. The **flash-rate cap** shared by
+  Patch Studio and the retained legacy Field code lives in
   [`src/ui/safety/flashSafety.js`](../../src/ui/safety/flashSafety.js): the
   general-safe ceiling is **3 Hz** (WCAG 2.3.1; Harding / ITU-R BT.1702), with
   the ~15–25 Hz peak band flagged highest-risk. Flashing above 3 Hz is clamped
@@ -113,21 +113,56 @@ enforcement surface.
   persisted — re-confirmed each session by design, [ADR 0011](../decisions/0011-sensory-field-and-flash-safety.md)).
   The same 3 Hz threshold is modelled in the ontology as
   `sstim-ex:limitFlickerWcag`, so the gate and the vocabulary cannot diverge.
-- The **Patch Studio `Blink` and blinking `ColorField` tracks** use the same cap. Because Patch Studio
-  is an authoring tool where alpha (10 Hz) and gamma (40 Hz) flicker entrainment
-  are legitimate targets, the cap there is opt-through, not a hard ceiling: rates
-  above 3 Hz are capped until the author makes an explicit **per-session**
-  acknowledgement (never persisted, never saved into the patch — so a shared
-  patch can't flash a recipient who never consented), with the live risk level
-  shown on each affected track card.
+- **In Patch Studio the limit is on what is drawn**, for every visual track and
+  every parameter, in two steps. `advanceVisualPhase` slows a rate that would
+  flash more than three times a second by itself (`Blink`, a blinking
+  `ColorField`, `Oscillate`, `Pacer`, `Ripple`, `Spiral`). Then the flash limiter
+  works out the light at a set of spots, for each card and for the mix, and holds
+  a track at its last drawn values when a spot would flash a fourth time within
+  one second. It does not matter whether the change comes from a rate, a
+  modulated opacity, hue, size or position, or several tracks taking turns.
+- Because Patch Studio is an authoring tool where alpha (10 Hz) and gamma (40 Hz)
+  flicker entrainment are legitimate targets, the limit there is opt-through, not
+  a hard ceiling. It applies until the author makes an explicit **per-session**
+  acknowledgement, which is never persisted and never saved into the patch, so a
+  shared patch does not carry its author's consent to the person who opens it.
+  Each affected track card shows a notice, with the live risk level after the
+  acknowledgement.
 - The stereoscopic depth tracks do **not** implement
   independent per-eye flicker. If dichoptic frequency tagging or any other
   per-eye flicker is added later, it must use the same 3 Hz cap at minimum and
   may require stricter gating because per-eye asymmetry compounds visual risk.
+  Moving them in depth does change the light at a spot, and the limiter counts
+  that for each eye.
 - Still planned (not yet built): applying the cap to the future PixiJS visual
   engine, contrast limits, and a conditional SHACL "flashing channel must declare
   a photosensitivity boundary" check.
 
-See also: [`PATCH_STUDIO.md` §5.2](PATCH_STUDIO.md) and the W3C CG scope, which
+### The numbers of the Patch Studio limit, and their sources
+
+The code is [`flashLimiter.js`](../../src/ui/creator/flashLimiter.js), with
+[`sceneLight.js`](../../src/ui/creator/sceneLight.js) for the inside of the 3-D
+scenes. "WCAG" is the definition of
+[general flash and red flash thresholds](https://www.w3.org/TR/WCAG22/#dfn-general-flash-and-red-flash-thresholds).
+
+| What | Value | Source |
+|---|---|---|
+| Flashes at one spot within one second | 3 | WCAG 2.3.1; ITU-R BT.1702 |
+| A flash | two opposing changes | WCAG |
+| Smallest change in relative luminance that counts | 0.04 | WCAG says 0.1, and only if the darker side is below 0.8. The limiter works on an approximate picture, so it counts from less and on any ground |
+| Smallest change towards or from saturated red | 8 in (R − G − B) × 320 | WCAG 2.0 says 20; lowered in the same proportion |
+| Areas watched | squares about 90 and 170 to 180 CSS pixels wide, in the mix as it opens | WCAG counts from a quarter of 341 × 256 pixels, a square of 148 |
+| Pace once the limit is reached | one flash every third of a second, for two seconds | Project choice: three flashes at once and then a standstill would also be within the limit |
+
+These are limits on an approximate picture worked out from the tracks, not a
+measurement of the screen, and individual sensitivity varies. They lower the
+risk; they do not remove it. A person with photosensitivity should turn visuals
+off rather than rely on them ([`SCOPE.md`](../concept/SCOPE.md)).
+
+When a visual type changes its looks, `trackLayers` in `flashLimiter.js` must
+follow. `flashLimiter.test.js` and `flashLimiterSearch.test.js` compare the
+limiter with a second picture, drawn independently of it.
+
+See also: [`PATCH_STUDIO.md` §5.3](PATCH_STUDIO.md) and the W3C CG scope, which
 explicitly includes **safety metadata** as a vocabulary concern
 ([`../../README.md`](../../README.md)).

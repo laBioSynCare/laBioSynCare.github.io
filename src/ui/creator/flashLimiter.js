@@ -10,7 +10,9 @@
 // often.
 //
 // The picture it computes is a rough one, in the proportions of the Studio's
-// styles: `trackLayers` must follow them when a visual type changes its looks.
+// styles: `trackLayers` must follow them when a visual type changes its looks. A
+// 3-D scene is worked out twice, as a solid box and with what is inside it
+// (sceneLight.js), and either picture can hold it.
 //
 // Pure: no DOM, no stores, no clock of its own. The caller passes the time of
 // the frame, which is the display's: this counts what an eye sees in a second of
@@ -22,11 +24,18 @@ import { RIPPLE_RINGS, SPIRAL_SECTORS } from './patchFrame.js'
 import { sceneFitScale, scenePoints } from '../field/scene/sceneGeom.js'
 import { depthSizeScale, spatialSourceToScene } from './spatialScene.js'
 import { COLOR_FIELD_TRACK_TYPE, isSpatialVisualTrackType } from './visualTrackModel.js'
+import { BLEND, hexColour, hueColour, luminance, toLight, toScreen } from './light.js'
+import { CELLS, CELL_COLUMNS, CELL_ROWS, paintScenes, placeScenes } from './sceneLight.js'
 
-// WCAG counts a change in relative luminance from 0.1. The picture below is a
-// rough one, so count from less.
+// WCAG counts a change in relative luminance from 0.1, and only when the darker
+// side is below 0.8. The picture below is a rough one, so count from less, and on
+// any ground.
 export const FLASH_SWING = 0.04
-// Saturated red has a limit of its own, at 20 parts in 320.
+// Saturated red has a limit of its own: a change of 20 in (R - G - B) x 320 (WCAG
+// 2.0, after Harding and Binnie). Weighted so that FLASH_SWING is the same part of
+// it. WCAG 2.1 and 2.2 name a distance between colours instead (ISO 9241-391);
+// whatever that counts, this or the light does too, unless both colours are
+// darker than 5 % of full light.
 const RED_WEIGHT = 0.1 / (20 / 320)
 
 // Two changes make a flash, so an eighth change in a second would close a fourth
@@ -73,7 +82,7 @@ for (let column = 0; column < COLUMNS; column += 1) {
 }
 // Neighbours that take turns make a larger area flash, so blocks of spots count
 // too: four spots, or three rows with the middle one twice. A block is about the
-// area from which WCAG counts, a quarter of 341 by 256 pixels.
+// area from which WCAG counts, a quarter of 341 by 256 pixels; a spot is less.
 const BLOCKS = []
 for (let column = 0; column < COLUMNS - 1; column += 1) {
   for (let row = 0; row < ROWS - 1; row += 1) {
@@ -94,6 +103,18 @@ const STAGE_WIDTH = 3.2
 const HALF_HEIGHT_PX = 256
 // One pixel of a card's preview, which the mix shows seven times larger.
 const PX = 7 / HALF_HEIGHT_PX
+// The same two sizes, four cells and sixteen, for the picture with the insides.
+const CELL_AREAS = [2, 4].flatMap((side) => {
+  const areas = []
+  for (let row = 0; row + side <= CELL_ROWS; row += 1) {
+    for (let column = 0; column + side <= CELL_COLUMNS; column += 1) {
+      areas.push(Array.from({ length: side * side }, (_, i) => (
+        (row + Math.floor(i / side)) * CELL_COLUMNS + column + (i % side)
+      )))
+    }
+  }
+  return areas
+})
 // In the stereo modes depth moves a scene one way for one eye and the other way
 // for the other; a card shows it flat.
 const EYES = { flat: [0], stereo: [0, 1, -1] }
@@ -105,29 +126,6 @@ function finite(value, fallback) {
   const n = Number(value)
   return value != null && Number.isFinite(n) ? n : fallback
 }
-
-// Light given off by a screen value (the sRGB curve) and back, from tables: the
-// picture needs thousands of these for every frame.
-const table = (size, curve) => Float64Array.from({ length: size + 1 }, (_, i) => curve(i / size))
-const LIGHT = table(1024, (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-const SCREEN = table(8192, (v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055))
-const toLight = (v) => LIGHT[Math.round(clamp(v, 0, 1) * 1024)]
-const toScreen = (v) => SCREEN[Math.round(clamp(v, 0, 1) * 8192)]
-
-/** The Studio draws hues at about 92 % saturation and 62 % lightness. */
-function hueColour(hue) {
-  return [0, 8, 4].map((n) => {
-    const k = (n + (((hue % 360) + 360) % 360) / 30) % 12
-    return 0.62 - 0.35 * Math.max(-1, Math.min(k - 3, 9 - k, 1))
-  })
-}
-
-function hexColour(hex, fallback) {
-  const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(hex ?? '')
-  return match ? match.slice(1).map((part) => parseInt(part, 16) / 255) : fallback
-}
-
-const luminance = ([r, g, b]) => 0.2126 * toLight(r) + 0.7152 * toLight(g) + 0.0722 * toLight(b)
 
 /**
  * How much of a spot lies inside an edge that is `inside` away from it, for a
@@ -167,6 +165,19 @@ const sceneSize = (track, live) => (
   Math.max(0.01, readValue(track, live, 'spatialScale', 1))
     * depthSizeScale(readValue(track, live, 'z', 0), track.depthAffectsScale === true)
 )
+
+/** What sceneLight.js needs to know about one scene. */
+const sceneOf = (track, live, setup) => ({
+  scene: spatialSourceToScene(track.trackType, track.config),
+  size: sceneSize(track, live),
+  x: readValue(track, live, 'x', 0),
+  y: readValue(track, live, 'y', 0),
+  z: readValue(track, live, 'z', 0),
+  turns: finite(live.__turns, 0),
+  opacity: clamp(readValue(track, live, 'opacity', 1), 0, 1),
+  blend: track.blend,
+  setup,
+})
 
 /**
  * The stage fits itself to the scenes on it, wherever they were moved to, so one
@@ -281,18 +292,13 @@ function trackLayers(track, live, { bright, fit, depthShift, yaw }) {
     : [aura, ...polygon(0.28, 0.9)]
 }
 
-const BLEND = {
-  normal: (under, paint) => paint,
-  multiply: (under, paint) => under * paint,
-  lighten: (under, paint) => Math.max(under, paint),
-  difference: (under, paint) => Math.abs(under - paint),
-  overlay: (under, paint) => (under < 0.5 ? 2 * under * paint : 1 - 2 * (1 - under) * (1 - paint)),
-  screen: (under, paint) => under + paint - under * paint,
-}
-
 /** Light and red at every spot and block, over each ground: what one picture shows. */
 function look(painted, grounds, eyes) {
-  const signals = new Float64Array(2 * grounds.length * eyes.length * (SPOTS.length + BLOCKS.length))
+  // One stage composes all the scenes, by depth.
+  const scenes = painted.filter(({ scene }) => scene).map(({ scene }) => scene)
+  const placed = scenes.length ? placeScenes(scenes, scenes[0].setup) : null
+  const areas = SPOTS.length + BLOCKS.length + (placed ? CELL_AREAS.length : 0)
+  const signals = new Float64Array(2 * grounds.length * eyes.length * areas)
   const rgb = [0, 0, 0]
   let at = 0
   for (const ground of grounds) {
@@ -325,9 +331,48 @@ function look(painted, grounds, eyes) {
         }
         at += 2
       }
+      if (placed) at = lookInside(painted, placed, eye * scenes[0].setup.depthShift, ground, eye, signals, at)
     }
   }
   return signals
+}
+
+/** The same with the insides of the scenes, written into `signals` from `at` on. */
+function lookInside(painted, placed, lean, ground, eye, signals, at) {
+  const cells = new Float64Array(3 * CELLS.length)
+  for (let i = 0; i < cells.length; i += 1) cells[i] = toLight(ground[i % 3])
+  let scenesDrawn = false
+  for (const { layers, blend, scene } of painted) {
+    if (scene) {
+      if (!scenesDrawn) paintScenes(cells, placed, lean)
+      scenesDrawn = true
+      continue
+    }
+    for (const { colour, alpha, cover } of layers) {
+      if (!(alpha > 0)) continue
+      for (let cell = 0; cell < CELLS.length; cell += 1) {
+        const share = cover(CELLS[cell], eye)
+        if (!(share > 0)) continue
+        for (let i = 0; i < 3; i += 1) {
+          const under = toScreen(cells[3 * cell + i])
+          const over = under + (blend(under, colour[i]) - under) * alpha
+          cells[3 * cell + i] += (toLight(over) - cells[3 * cell + i]) * share
+        }
+      }
+    }
+  }
+  for (const area of CELL_AREAS) {
+    let [r, g, b] = [0, 0, 0]
+    for (const cell of area) {
+      r += cells[3 * cell]
+      g += cells[3 * cell + 1]
+      b += cells[3 * cell + 2]
+    }
+    signals[at] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / area.length
+    signals[at + 1] = (Math.max(0, r - g - b) * RED_WEIGHT) / area.length
+    at += 2
+  }
+  return at
 }
 
 // ── The count ───────────────────────────────────────────────────────────────
@@ -414,14 +459,15 @@ export function createFlashLimiter() {
    * @param {Array<object>} tracks  a track that patchFrame.js slowed carries the
    *   rate it asked for in its live `__flashHz`
    * @param {Record<string, object>} liveValues
-   * @param {{ time: number, stage?: object, accepted?: boolean }} frame  the
-   *   frame's time in seconds and the draft's `visualStage`; with `accepted`,
-   *   nothing is held and the notices still come
+   * @param {{ time: number, sceneTime?: number, stage?: object, accepted?: boolean }} frame
+   *   the frame's time in seconds, the time the stage turns its camera by, and
+   *   the draft's `visualStage`; with `accepted`, nothing is held and the notices
+   *   still come
    * @returns {{ notices: Map<string, number|null>, rateHz: number }} the tracks to
    *   put a notice on, with the rate they asked for if it is one, and, if there
    *   are any, the most flashes a spot showed in the last second
    */
-  function step(tracks, liveValues, { time, stage = {}, accepted = false }) {
+  function step(tracks, liveValues, { time, sceneTime, stage = {}, accepted = false }) {
     const now = Math.max(lastTime ?? 0, finite(time, lastTime ?? 0))
     const tolerance = Math.min(MAX_TOLERANCE_SEC, now - (lastTime ?? now))
     lastTime = now
@@ -433,12 +479,20 @@ export function createFlashLimiter() {
     const grounds = luminance(ground) > 0.02 ? [black, ground] : [black]
     const eyes = (stage.presentationMode ?? 'mono') === 'mono' ? EYES.flat : EYES.stereo
     const depthShift = finite(stage.depthScalePx, 60) / 2 / HALF_HEIGHT_PX
-    // A camera that turns by itself takes six seconds or more: not a flash.
+    // The camera may turn by itself, on the shared stage only. It is slow (six
+    // seconds or more) and never held, but it adds to what the scenes do.
     const yaw = (finite(stage.camera?.yawDeg, 0) * Math.PI) / 180
-    const paint = (drawn, zoom) => {
-      const setup = { bright, depthShift, yaw, fit: fitStage(drawn, zoom) }
+    const turning = stage.camera?.autoRotate === true && tracks.some(isScene)
+    const cameraYaw = turning
+      ? yaw + (2 * Math.PI * finite(sceneTime, 0)) / Math.max(1, finite(stage.camera.autoRotateSec, 24))
+      : yaw
+    const depthColor = stage.depthColor
+    const strokeWidth = finite(stage.strokeWidth, 1)
+    const paint = (drawn, zoom, yaw) => {
+      const setup = { bright, depthShift, yaw, depthColor, strokeWidth, fit: fitStage(drawn, zoom) }
       return drawn.map(({ track, live }) => ({
         layers: trackLayers(track, live, setup),
+        scene: isScene(track) ? sceneOf(track, live, setup) : null,
         blend: BLEND[isScene(track) ? 'normal' : track.blend]
           ?? (track.trackType === COLOR_FIELD_TRACK_TYPE ? BLEND.normal : BLEND.screen),
       }))
@@ -446,6 +500,7 @@ export function createFlashLimiter() {
 
     // A different set of tracks or another ground is another picture.
     const setting = `${grounds.length}/${eyes.length}/${background}`
+    const view = JSON.stringify([yaw, depthColor, strokeWidth])
     const order = mixOrder(tracks)
     const key = `${setting}/${order.map((track) => `${track.id}:${track.trackType}`).join()}`
 
@@ -456,9 +511,9 @@ export function createFlashLimiter() {
       const live = liveValues[track.id] ?? (liveValues[track.id] = {})
       let state = states.get(track.id)
       // Most tracks stand still most of the time: then nothing is worked out.
-      const looks = `${setting}/${track.trackType}/${track.blend}/${JSON.stringify(track.config)}/${DRAWN_KEYS.map((name) => live[name]).join()}`
+      const looks = `${setting}/${view}/${track.trackType}/${track.blend}/${JSON.stringify(track.config)}/${DRAWN_KEYS.map((name) => live[name]).join()}`
       const still = state?.looks === looks
-      const signals = still ? state.signals : look(paint([{ track, live }], 1), grounds, EYES.flat)
+      const signals = still ? state.signals : look(paint([{ track, live }], 1, yaw), grounds, EYES.flat)
       if (!still) moved = true
       if (!state || state.setting !== setting) {
         state = {
@@ -476,11 +531,11 @@ export function createFlashLimiter() {
     const mixed = () => look(paint(order.map((track) => {
       const { held, state, live } = entries.get(track.id)
       return { track, live: held && !accepted ? state.drawn : live }
-    }), zoom), grounds, eyes)
+    }), zoom, cameraYaw), grounds, eyes)
     // A track alone looks the same in the mix as on its card.
-    const alone = tracks.length === 1 && eyes === EYES.flat && zoom === 1
+    const alone = tracks.length === 1 && eyes === EYES.flat && zoom === 1 && !turning
     if (alone) mix = null
-    if (key !== mixKey || !mix) moved = true
+    if (key !== mixKey || !mix || turning) moved = true
     let together = null
     if (!alone) {
       together = moved ? mixed() : mixSignals

@@ -425,8 +425,8 @@ is a known seizure trigger in individuals with photosensitive epilepsy.
 BSC's breathing animations use smooth, low-contrast cues rather than
 high-contrast strobe-like flicker, which substantially reduces this risk.
 The Patch Studio can also flash. It shows an advisory first, can turn all
-visuals off, and holds a `Blink` rate at 3 Hz until the author accepts the
-risk for that session
+visuals off, and limits what its visual tracks draw to three flashes a second
+until the author accepts the risk for that session
 ([PHOTOSENSITIVITY_SAFETY.md](../technical/PHOTOSENSITIVITY_SAFETY.md)).
 A person with photosensitivity should turn visuals off rather than rely on a
 rate limit. Any person with a history of seizures
