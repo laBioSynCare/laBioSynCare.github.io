@@ -183,26 +183,19 @@ care, one at a time.
 
 ### Urgent
 
-- [ ] **Route the `music` implementation record, and stop publishing a record
-      the released shapes reject** `P1`
-      *Measured 2026-12-20. `https://w3id.org/sstim/implementation/ttm-music`,
-      published in `8abb8d0`, fails the released 0.21.0
-      `sstim-sh:ImplementationShape` ("must identify at least one implemented
-      framework"), checked with pySHACL 0.26.0 against
-      `static/ontology/0.21.0/sstim-shapes.ttl`, and conforms to the
-      development shapes, where ADR 0073 removed that rule. Anyone validating
-      against the current release, which is what `w3id.org/sstim/shapes`
-      serves, sees a violation in a record we publish. The IRI also answers
-      404 (`curl -sI -H 'Accept: text/turtle'
-      https://w3id.org/sstim/implementation/ttm-music`), and no upstream pull
-      request exists for it (`gh pr list -R perma-id/w3id.org --author ttm`).*
+- [~] **Route the `music` implementation record** `P1`
+      *`https://w3id.org/sstim/implementation/ttm-music`, published in
+      `8abb8d0`, answered 404 when it was measured on 2026-12-20 and on
+      2026-12-24. The upstream rule is in
+      [perma-id/w3id.org#7665](https://github.com/perma-id/w3id.org/pull/7665),
+      opened 2026-12-24 and tested on a local Apache. The record also broke
+      the implementation shape of 0.21.0, the previous release, which required
+      a framework; 0.22.0 carries the relaxed shape (ADR 0073).*
 
-      *Steps: (1) ours: prepare the perma-id/w3id.org pull request for
-      `implementation/ttm-music` on the upstream template, read fresh, with the
-      rule already staged in `docs/ecosystem/w3id/sstim/`; Renato approves the
-      exact text before it is submitted. Instrument: the `curl` above answers
-      303, then update the row in `docs/ecosystem/w3id/sstim/README.md`.
-      (2) Cut 0.22.0, the next item, which puts the relaxed rule in a release.*
+      *Left: when the pull request merges, `curl -sI -H 'Accept: text/turtle'
+      https://w3id.org/sstim/implementation/ttm-music` answers 303; then update
+      the row in `docs/ecosystem/w3id/sstim/README.md` and
+      `docs/ecosystem/PRODUCT_PROFILES.md`. Ours, after the w3id maintainers.*
 
 - [ ] **Cut SSTIM 0.22.0** `P1`
       *The line reopened on 2026-11-01 holds ADR 0073, ADR 0074 and the TIB
@@ -218,17 +211,18 @@ care, one at a time.
       `make release-dryrun` pass; after the cut, the music record conforms to
       `latest/`'s shapes.*
 
-- [~] **Vite 6.4.6: a critical dev-server advisory** `P1`
+- [~] **Vite 6.4.6: a critical dev-server advisory** `P2`
       *GHSA-p4f5-76q4-ffq7. Updated on 2026-12-24 from 6.4.5, with `semver` 7.8.5
       to 7.8.6 and `flake.nix`'s `npmDepsHash`; recorded in `SECURITY.md`
       "Dependency advisories". `npm audit` lists neither, and the Nix package
-      builds on macOS. Left: (1) "Lint and Build" passes in CI on both
-      repositories after the push; (2) `npm ci` in every other checkout, because
-      `npm install` can leave the old version in place (read
-      `node_modules/vite/package.json`). Then this item is done. Ours.*
+      builds on macOS and in CI: "Lint and Build" passed on both repositories
+      for `9e3f935` on 2026-12-24, and Dependabot lists no critical alert. Left:
+      `npm ci` in every other checkout, because `npm install` can leave the old
+      version in place (read `node_modules/vite/package.json`). Then this item
+      is done. Ours.*
 
 - [ ] **SNOMED usage declaration for 2027, between 1 and 15 January 2027**
-      *Steps and instrument: §2, the SNOMED item, left (2). Renato, with his
+      *Steps and instrument: §2, the SNOMED item. Renato, with his
       own MLDS sign-in.*
 
 - [ ] **One funding deadline, 2027-01-03**, tracked in the private
@@ -616,7 +610,7 @@ indexed, examiner-searchable records.
       measured; the public page answered 403 to a scripted request. After the
       pull creates the 0.21.0 row, capture its ID, confirm it survives a second
       unchanged pull, then PATCH it to Released 2026-11-01 and check the
-      Version IRI reads `https://w3id.org/sstim/0.21.0`.*
+      Version IRI reads `https://w3id.org/sstim/0.21.0`, the release that was then current.*
 
       *2026-12-13, read with the stored API key: rows 33 (0.19.0, created
       2026-10-16), 34 (0.20.0, 2026-10-19) and 35 (0.21.0, 2026-11-01, the
@@ -657,16 +651,15 @@ indexed, examiner-searchable records.
       catalog now tracks stable tags without a submission; see
       [REGISTRY_SUBMISSIONS.md](docs/ontology/REGISTRY_SUBMISSIONS.md).*
 
-- [~] **SNOMED Affiliate Licence: approved 2026-09-04; two things left** `P2`
+- [~] **SNOMED Affiliate Licence: approved 2026-09-04; the 2027 declaration left** `P2`
       *Approved the afternoon it was applied for, and found only on 2026-12-13:
       MLDS mailed "Your application for using SNOMED CT has been approved" at
       15:02 UTC on 2026-09-04, and the Chief Digital Information Officer wrote
       at 15:20 UTC that he had approved it. Neither reached this file, which
-      said "awaiting approval" for three months. Left: (1) the comment block
-      in `static/ontology/sstim-alignments.ttl` (line 349) still says the
-      application "is awaiting approval"; the file is protected (`CLAUDE.md`
-      §3.4) and changes only on an instruction naming it, and frozen releases
-      keep their text. (2) The yearly usage declaration. Read in the MLDS
+      said "awaiting approval" for three months. The comment block in
+      `static/ontology/sstim-alignments.ttl` was corrected for 0.22.0, on
+      Renato's instruction; earlier frozen releases keep their text. Left: the
+      yearly usage declaration. Read in the MLDS
       account on 2026-12-13: the 2026 declaration (2026-01 to 2026-12) was
       submitted with the application on 2026-09-04 and stands, with agreement
       type "Affiliate - Public Good" and standing "In Good Standing". MLDS asks
@@ -845,7 +838,7 @@ indexed, examiner-searchable records.
       [gbv/bartoc.org#428](https://github.com/gbv/bartoc.org/issues/428) that afternoon,
       together with its download: the file its maintainer said BARTOC will
       harvest, `ontology/sstim-namespace.ttl`, is the development head
-      (`0.22.0-dev` that day), so the issue proposes `https://w3id.org/sstim`,
+      (it was `0.22.0-dev` that day), so the issue proposes `https://w3id.org/sstim`,
       which serves the latest release's Turtle to any client.
       FAIRsharing's organisations were updated the same day: the group now
       leads them (item below). Left: LOV and BARTOC, both asked. 2026-12-14:
@@ -1489,17 +1482,17 @@ indexed, examiner-searchable records.
             values); unversioned IRIs serve the latest release, so they appear
             with 0.19.0 itself, together with the deprecations that name them.*
 - [x] **Cut 0.21.0** `P1`
-      *Cut 2026-11-01: tag `v0.21.0` on both remotes, the
-      [GitHub release](https://github.com/w3c-cg/sstim/releases/tag/v0.21.0) on
+      *Cut 2026-11-01, the previous release: tag `v0.21.0` on both remotes, the
+      [GitHub release](https://github.com/w3c-cg/sstim/releases/tag/v0.21.0), which was published on
       `w3c-cg/sstim`, and version DOI
-      [10.5281/zenodo.23868027](https://doi.org/10.5281/zenodo.23868027), deposited
-      over the API into the concept series, which resolves to it. The
+      [10.5281/zenodo.23868027](https://doi.org/10.5281/zenodo.23868027), which was deposited
+      over the API into the concept series; the concept DOI then resolved to it. The
       follow-through release: ADRs 0067 and 0068, adding 1 property and 3
-      shapes and removing or deprecating nothing. The line reopened as
-      0.22.0-dev the same day. Remaining: BioPortal's row for 0.21.0 (the
-      BioPortal item above) and the Community Group announcement.*
+      shapes and removing or deprecating nothing. The line was reopened as
+      0.22.0-dev the same day, and 0.22.0 was cut from it. BioPortal's row was corrected
+      on 2026-12-13 (the BioPortal item above).*
 - [x] **Cut 0.20.0** `P1`
-      *Cut 2026-10-19, the previous release: tag `v0.20.0` on both remotes, the
+      *Cut 2026-10-19, an earlier release: tag `v0.20.0` on both remotes, the
       [GitHub release](https://github.com/w3c-cg/sstim/releases/tag/v0.20.0), which was published on
       `w3c-cg/sstim`, and version DOI
       [10.5281/zenodo.23480076](https://doi.org/10.5281/zenodo.23480076), which was deposited
@@ -1801,8 +1794,8 @@ indexed, examiner-searchable records.
 
 - [ ] **Let a record name the SSTIM release it follows** `P2`
       *Measured 2026-12-22: `sstim validate` fails a valid record that states
-      `dct:conformsTo <https://w3id.org/sstim/0.21.0>`, listing that address as
-      "not in this profile". Profile addresses such as
+      `dct:conformsTo <https://w3id.org/sstim/0.21.0>` (which was then the
+      latest release), listing that address as "not in this profile". Profile addresses such as
       `https://w3id.org/sstim/profile/core` fail the same way; the bare
       `https://w3id.org/sstim` passes. Both clients do it
       (`packages/sstim/src/sstim/_validate.py`,

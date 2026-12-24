@@ -25,8 +25,8 @@
 // compares this against CITATION.cff so the next rename cannot half-apply.
 export const RELEASE_TITLE = 'SSTIM Workbench: Open Sensory Stimulation Platform and SSTIM Ontology'
 
-export const RELEASE_VERSION = '0.21.0'
-export const RELEASE_DATE = '2026-11-01'
+export const RELEASE_VERSION = '0.22.0'
+export const RELEASE_DATE = '2026-12-24'
 export const VERSION_DOI = '10.5281/zenodo.23868027'
 export const CONCEPT_DOI = '10.5281/zenodo.21286974'
 

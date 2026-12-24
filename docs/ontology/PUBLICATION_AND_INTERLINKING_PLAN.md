@@ -206,8 +206,9 @@ Both were found on 2026-08-23 while fixing the routing above. Neither is caused
 by it, and neither is fixed by it.
 
 **1. `vocab` serves its terms without what other modules say about them.**
-`/sstim/vocab` returns `sstim-vocab.ttl` alone. No term is missing from it: on
-0.21.0, measured 2026-12-23, all 501 `sstim-v:` terms are defined there. What is
+`/sstim/vocab` returns `sstim-vocab.ttl` alone. No term is missing from it:
+measured 2026-12-23, when the release was 0.21.0, all 501 `sstim-v:` terms are
+defined there, and 0.22.0 changed none of them. What is
 absent is the external mappings `alignments` states for 56 of them and the
 exposure links `technique-exposure` states for 39, and nothing marks the answer
 partial. The Full catalog at `/sstim` carries all of it. The fix is to generate a

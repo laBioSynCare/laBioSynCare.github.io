@@ -17,6 +17,10 @@ file is the human-readable summary.
 
 ## [Unreleased]
 
+Nothing yet on the 0.23.0-dev line.
+
+## [0.22.0] - 2026-12-24
+
 **Upgrading from 0.21.0.** Nothing is removed, renamed or deprecated, and no
 data that conformed stops conforming. Two rules are relaxed and one definition
 widens; no OWL axiom changes. Outside the ontology, the Workbench names users'
@@ -53,6 +57,12 @@ annotations and exports differently (ADR 0074, below).
   `sstim-sh:FrameworkShape` accepts `sstim:incorporatesTechnique` where it
   required `sstim:definesTechnique`, which ADR 0033 reserved for originated
   techniques. A framework must still name at least one technique.
+
+### Fixed
+
+- **The SNOMED licence comment in the alignments module** said the affiliate
+  application was awaiting approval. It was approved on 2026-09-04, the day it
+  was filed. No mapping changes.
 
 ## [0.21.0] - 2026-11-01
 
@@ -1788,7 +1798,8 @@ The exposure & experiment module (`sstim-exposure.ttl`), separately versioned.
   "Sensory Stimulation" adopted as the umbrella term over the coined
   "Sensory Harnessing".
 
-[Unreleased]: https://github.com/w3c-cg/sstim/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/w3c-cg/sstim/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/w3c-cg/sstim/releases/tag/v0.22.0
 [0.21.0]: https://github.com/w3c-cg/sstim/releases/tag/v0.21.0
 [0.20.0]: https://github.com/w3c-cg/sstim/releases/tag/v0.20.0
 [0.19.0]: https://github.com/w3c-cg/sstim/releases/tag/v0.19.0

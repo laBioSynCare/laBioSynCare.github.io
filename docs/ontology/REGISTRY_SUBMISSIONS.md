@@ -1044,7 +1044,7 @@ assigns its own node URI on save.
 | Identifier (row 2) | `https://doi.org/10.5281/zenodo.21286974` |
 | Abstract (English, required) | An OWL 2 ontology for describing parameter-specified delivery of structured sensory input — techniques, protocols, implementations, exposure conditions, observations, safety metadata, and evidence-qualified claims — with a multilingual SKOS vocabulary (frequency bands, modalities, mechanisms, techniques, evidence tiers) and SHACL validation shapes. |
 | Languages | en, it, pt, es |
-| Size | `182 classes, 372 properties, 645 concepts, 80 concept schemes (SSTIM 0.21.0, 2026-11)` |
+| Size | `182 classes, 372 properties, 645 concepts, 80 concept schemes (SSTIM 0.22.0, 2026-12)` |
 
 *Structure:*
 
@@ -1136,16 +1136,16 @@ Required follow-up: **Refresh the stale `extent`.** The live record reads
 [#426](https://github.com/gbv/bartoc.org/issues/426) asked for the 0.21.0
 figures. The curator applied them within hours and closed it, adding that
 BARTOC plans to update some fields automatically by harvesting the download
-file, `sstim-namespace.ttl`. Read back the same morning: the extent at 0.21.0,
+file, `sstim-namespace.ttl`. Read back the same morning, the extent was at 0.21.0, with
 the unversioned namespace document as the download, the frozen 0.16.0 document no
 longer in `subjectOf`, and the publisher unchanged. Issue
 [#428](https://github.com/gbv/bartoc.org/issues/428), the same afternoon, asked
 for the publisher and for one thing the curator's note brought out: the file
 BARTOC offers and plans to harvest, `ontology/sstim-namespace.ttl`, is the
-development head (`0.22.0-dev` that day), so harvesting it would report
+development head (it was `0.22.0-dev` that day), so harvesting it would report
 unreleased changes. It proposes `https://w3id.org/sstim`, which answers any
 client, with or without an Accept header, with the latest release's Turtle
-(`ontology/latest/sstim-namespace.ttl`, 0.21.0, naming the group as publisher
+(`ontology/latest/sstim-namespace.ttl`, which was 0.21.0, naming the group as publisher
 in all 16 headers).
 
 ### BioPortal — LIVE; W3C-CG fields updated 2026-09-01

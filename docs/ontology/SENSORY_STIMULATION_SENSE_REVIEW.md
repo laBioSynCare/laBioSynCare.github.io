@@ -173,10 +173,9 @@ CC BY 4.0 publication and would be worse than a fee. That advice predates the
 reply and the reply does not change it; the public good Affiliate Licence is a
 different and better instrument.
 
-The alignment module has carried the reply since 2026-09-04, but its comment
-still says the application is awaiting approval. It is a protected
-file under `CLAUDE.md` §3.4, so its comment block is updated only on an explicit
-instruction naming it.
+The alignment module has carried the reply since 2026-09-04. Its comment said
+the application was awaiting approval until 0.22.0 corrected it: the licence was
+approved on 2026-09-04, the day it was applied for.
 
 **Mechanics, recorded because three validation runs failed before one passed.**
 The edits changed the module sha256 and the Full profile rollup, so

@@ -13,7 +13,7 @@ findings GB-01 to GB-11, with GB-12 and GB-13 added while closing them. All
 thirteen are closed in [§1.6](#16-close-what-a-green-gate-does-not-see).
 
 For the implemented baseline and the ordered work that remains after the
-`0.21.0` release, start with the maintained
+`0.22.0` release, start with the maintained
 [current-state summary](CURRENT_STATE.md). This plan preserves the dependency
 logic and acceptance gates; it is not a claim that every bullet is still open.
 
