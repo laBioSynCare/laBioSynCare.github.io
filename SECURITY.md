@@ -151,22 +151,12 @@ Progress against these is tracked in
 ## Dependency advisories
 
 `npm audit` and GitHub's Dependabot alerts are not empty. What they report, and
-why each is left, as measured on 2026-12-22 (`npm audit`: 22 entries from the
-first five causes below, one critical, 18 high, one moderate and two low;
-Dependabot: five open alerts on `w3c-cg/sstim` and ten on the legacy origin,
-whose extra five concern Firebase and SvelteKit). The first three items have a
-fix to take; [`TODO.md`](TODO.md) tracks each of them.
+why each is left, as measured on 2026-12-24 (`npm audit`: 20 entries from the
+first three causes below, 18 high and two low). Dependabot, on 2026-12-22, had
+five open alerts on `w3c-cg/sstim` and ten on the legacy origin, whose extra five
+concern Firebase and SvelteKit. The first item has a fix to take;
+[`TODO.md`](TODO.md) tracks it.
 
-- **Vite below 6.4.6** (critical, GHSA-p4f5-76q4-ffq7, published 2026-12-16):
-  a development server that the network can reach permits remote code
-  execution. It concerns `make dev`, not the built site, and `make dev` and
-  `make preview` bind `127.0.0.1`. Until the update lands, do not start the
-  development server with `--host 0.0.0.0` or any other network address. The
-  fix is within the declared range.
-- **`semver` below 7.8.6** (moderate, GHSA-rfgr-cjwv-66j6): a slow regular
-  expression when parsing version ranges. It comes in through `componentsjs`,
-  Comunica's engine builder, which the app does not load. The fix is within
-  range and goes with Vite's.
 - **`@grpc/grpc-js` below 1.13.6** (high, four entries through `firebase`).
   Firebase 13.5.0 (2026-12-09) is the first release whose Firestore depends on
   a fixed version, a major upgrade from the 12.19.0 used here. Until it is
@@ -219,8 +209,14 @@ in through `firebase`, `@firebase/database` and `faye-websocket`, the Realtime
 Database's Node transport. The app imports only `firebase/app` and
 `firebase/firestore`, and the built site holds none of that code, only the
 package's name in Firebase's version registry, so no deployed instance was
-exposed. Reaching a deployed instance through one of the above would be in
-scope below.
+exposed. Vite's critical advisory of 2026-12-16 (GHSA-p4f5-76q4-ffq7: a
+development server that the network can reach permits remote code execution) was
+cleared on 2026-12-24 by moving from 6.4.5 to 6.4.6, and `semver`'s moderate one
+(GHSA-rfgr-cjwv-66j6, a slow regular expression, through Comunica's engine
+builder) by moving from 7.8.5 to 7.8.6, both inside the declared ranges. Neither
+concerned the built site. An older checkout keeps the old Vite until `npm ci` is
+run in it; do not start its development server on a network address before that.
+Reaching a deployed instance through one of the above would be in scope below.
 
 ## Scope
 

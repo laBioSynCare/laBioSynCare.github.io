@@ -218,17 +218,14 @@ care, one at a time.
       `make release-dryrun` pass; after the cut, the music record conforms to
       `latest/`'s shapes.*
 
-- [ ] **Vite 6.4.6: a critical dev-server advisory** `P1`
-      *GHSA-p4f5-76q4-ffq7, published 2026-12-16: a development server exposed
-      to the network permits remote code execution. Affected: vite 4.0.0 to
-      6.4.5; patched: 6.4.6 (`npm audit`, 2026-12-20; this repository has
-      6.4.5). `make dev` binds `127.0.0.1` (`DEV_HOST` in the Makefile), so
-      ordinary use is not exposed, while `--host 0.0.0.0` would be. The update
-      is in range and lockfile only; take `semver`'s moderate ReDoS
-      (`npm audit fix`) with it. Every lockfile change needs `flake.nix`'s
-      `npmDepsHash` refreshed (§9, the Dependabot item). Instrument:
-      `npm audit` no longer lists vite, the Nix build passes in CI, and the
-      advisory is recorded in `SECURITY.md` "Dependency advisories". Ours.*
+- [~] **Vite 6.4.6: a critical dev-server advisory** `P1`
+      *GHSA-p4f5-76q4-ffq7. Updated on 2026-12-24 from 6.4.5, with `semver` 7.8.5
+      to 7.8.6 and `flake.nix`'s `npmDepsHash`; recorded in `SECURITY.md`
+      "Dependency advisories". `npm audit` lists neither, and the Nix package
+      builds on macOS. Left: (1) "Lint and Build" passes in CI on both
+      repositories after the push; (2) `npm ci` in every other checkout, because
+      `npm install` can leave the old version in place (read
+      `node_modules/vite/package.json`). Then this item is done. Ours.*
 
 - [ ] **SNOMED usage declaration for 2027, between 1 and 15 January 2027**
       *Steps and instrument: §2, the SNOMED item, left (2). Renato, with his
@@ -2868,9 +2865,9 @@ Not project-specific — run on a schedule.
 
 **Monthly:**
 - [ ] Review npm audit output and update dependencies `recurring`
-      *Last reviewed 2026-12-22, nothing updated yet: 22 entries (1 critical,
-      18 high, 1 moderate, 2 low). Vite 6.4.6 and Firebase 13.5 are items in
-      the review of 2026-12-20; six `domutils` advisories, 13 of the entries,
+      *Last reviewed 2026-12-24, after Vite 6.4.6 and `semver` 7.8.6: 20
+      entries (18 high, 2 low). Firebase 13.5 is an item in the review of
+      2026-12-20; six `domutils` advisories, 13 of the entries,
       wait for a Comunica release that takes `domutils` 4.1.0; SvelteKit's need
       version 3. `SECURITY.md` "Dependency advisories" says why each is left.*
 - [ ] Check pySHACL for new releases; update CI if needed `recurring`
