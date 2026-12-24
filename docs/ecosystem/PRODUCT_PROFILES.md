@@ -82,7 +82,7 @@ changed or was read again since carries its own date.
 | Search-engine metadata | Operational | Title, description, canonical, Open Graph, schema.org JSON-LD, sitemap |
 | Knowledge graph | Operational | Graph Navigator `#biosyncare:`; SPARQL example `catalog-implementations` |
 | Persistent identifier | Operational | `https://w3id.org/sstim/implementation/biosyncare` negotiates HTML, Turtle and JSON-LD |
-| Identifier's HTML target is the profile page | Operational | Live since the upstream w3id.org pull request ([#7564](https://github.com/perma-id/w3id.org/pull/7564)) merged on 2026-12-17; both founding records checked with a browser's `Accept` header on 2026-12-22. `ttm-music` still answers 404 there: its rule is tracked in [`TODO.md`](../../TODO.md) |
+| Identifier's HTML target is the profile page | Operational | Live since the upstream w3id.org pull request ([#7564](https://github.com/perma-id/w3id.org/pull/7564)) merged on 2026-12-17; both founding records checked with a browser's `Accept` header on 2026-12-22. `ttm-music` still answers 404 there: its rule is in [#7665](https://github.com/perma-id/w3id.org/pull/7665), open since 2026-12-24 |
 | Code against the record (curl, JavaScript, Python) | Demonstrated | Each example ran against the live identifier on 2026-12-16; outputs shown dated |
 | Live answer in the visitor's browser | Operational | "Run it now" fetches the identifier (CORS open) and released terms |
 | Concept Reference API | Operational for concepts | Product records are not in it; they are served as documents at their identifier |

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://w3id.org/sstim/0.22.0/manifest.schema.json",
+  "$schema": "https://w3id.org/sstim/manifest-schema/1",
   "schemaVersion": "1.2.0",
   "manifestIri": "https://w3id.org/sstim/manifest",
   "suite": {
     "id": "sstim",
     "ontologyIri": "https://w3id.org/sstim",
-    "version": "0.22.0",
-    "status": "released",
+    "version": "0.23.0-dev",
+    "status": "development",
     "versionPolicy": "synchronized",
     "defaultProfile": "full"
   },
@@ -81,11 +81,11 @@
         "core"
       ],
       "ontologyIri": "https://w3id.org/sstim",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-core.ttl",
         "mediaType": "text/turtle",
-        "sha256": "3e32946fcacb2f581367d41a9d79ddfef5240c64c6fc77a3a7db417e100f4c1e"
+        "sha256": "6d5c2de853d5f8847b67e7469b41ea7c44ce8a0e4257de738b523e1e0cd454d1"
       },
       "runtime": {
         "url": "sstim-core.ttl",
@@ -96,8 +96,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/kernel",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-core.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-core.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-core.ttl"
       },
       "release": {
         "snapshot": true,
@@ -113,11 +112,11 @@
         "core"
       ],
       "ontologyIri": "https://w3id.org/sstim/stimulus",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-stimulus.ttl",
         "mediaType": "text/turtle",
-        "sha256": "3439be223979dfaedeb2256775cdc34ec2ef159f6c71a8bf6ade77a5eb6de3c3"
+        "sha256": "71a95c837d7c5285418c55dbd379bb31bd1382c94c09c50bb9a9ba261681b6a7"
       },
       "runtime": {
         "url": "sstim-stimulus.ttl",
@@ -130,8 +129,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/stimulus",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-stimulus.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-stimulus.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-stimulus.ttl"
       },
       "release": {
         "snapshot": true,
@@ -147,11 +145,11 @@
         "support"
       ],
       "ontologyIri": "https://w3id.org/sstim/core-shapes",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-core-shapes.ttl",
         "mediaType": "text/turtle",
-        "sha256": "5d1479e6df4c0ff8443439507d732c9c7cdc32cff7fe1caae3581c6c3638b334"
+        "sha256": "953e975b6158bca1fc26210c4bb40a0cf3c9c30a41974f4da06d6d5b7bf97ae5"
       },
       "runtime": {
         "url": "sstim-core-shapes.ttl",
@@ -165,8 +163,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/core-shapes",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-core-shapes.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-core-shapes.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-core-shapes.ttl"
       },
       "release": {
         "snapshot": true,
@@ -182,11 +179,11 @@
         "support"
       ],
       "ontologyIri": "https://w3id.org/sstim/common",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-common.ttl",
         "mediaType": "text/turtle",
-        "sha256": "902da59f04a04a09fa7039b34c9d71d51b0685af7573954278aea6f710d4e47c"
+        "sha256": "17c640961089eb9afd3c71a3093180109a02917c313eab8c4d3c83fc00243280"
       },
       "runtime": {
         "url": "sstim-common.ttl",
@@ -199,8 +196,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/common",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-common.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-common.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-common.ttl"
       },
       "release": {
         "snapshot": true,
@@ -215,11 +211,11 @@
         "semantic"
       ],
       "ontologyIri": "https://w3id.org/sstim/technique",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-technique.ttl",
         "mediaType": "text/turtle",
-        "sha256": "fec512e8aed6de458de537c6689b955c2e00a725b327fad557b12378a5833a87"
+        "sha256": "732ed1cf640ff86e3b0d6819d2afe9dd91c44bd81ca191118fe2514c35bb10c9"
       },
       "runtime": {
         "url": "sstim-technique.ttl",
@@ -233,8 +229,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/technique",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-technique.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-technique.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-technique.ttl"
       },
       "release": {
         "snapshot": true,
@@ -249,11 +244,11 @@
         "semantic"
       ],
       "ontologyIri": "https://w3id.org/sstim/configuration",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-configuration.ttl",
         "mediaType": "text/turtle",
-        "sha256": "d2db4c49932f311d5845b6f589a8a129e5197ac3a30027698deae2c394d48bc5"
+        "sha256": "7cd64def3315e4d745d7ff8630b5f07533fbadbe330661731f4ee80e1f1a65b9"
       },
       "runtime": {
         "url": "sstim-configuration.ttl",
@@ -268,8 +263,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/configuration",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-configuration.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-configuration.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-configuration.ttl"
       },
       "release": {
         "snapshot": true,
@@ -284,11 +278,11 @@
         "semantic"
       ],
       "ontologyIri": "https://w3id.org/sstim/session",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-session.ttl",
         "mediaType": "text/turtle",
-        "sha256": "5239f54b9cb8b0e7597eaebd0d2cee2b906d49d52216a70121f9ae6eadf0fd7d"
+        "sha256": "4965f8e1c4ef64b095630543cb6c0ef77446d4c29f6909a43d243ea3e0907ece"
       },
       "runtime": {
         "url": "sstim-session.ttl",
@@ -304,8 +298,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/session",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-session.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-session.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-session.ttl"
       },
       "release": {
         "snapshot": true,
@@ -320,11 +313,11 @@
         "semantic"
       ],
       "ontologyIri": "https://w3id.org/sstim/evidence",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-evidence.ttl",
         "mediaType": "text/turtle",
-        "sha256": "3e2787c8939f6e9c172f3a5d962df99a6eca6d3aa62db2f38993f6296c149fa4"
+        "sha256": "743aec8383576f412a0f3d4e08b286745f52dfd86fe40bc9e5cae7df3b082e5c"
       },
       "runtime": {
         "url": "sstim-evidence.ttl",
@@ -339,8 +332,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/evidence",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-evidence.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-evidence.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-evidence.ttl"
       },
       "release": {
         "snapshot": true,
@@ -355,11 +347,11 @@
         "semantic"
       ],
       "ontologyIri": "https://w3id.org/sstim/neuromodulation",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-neuromodulation.ttl",
         "mediaType": "text/turtle",
-        "sha256": "7e321b2b7486f9c034fd2709e3f06b233e4634454302dadec772f08ef64afc80"
+        "sha256": "9ec920079f757b8900e349c5546671402e365262a054fb3179f6a82d5b2a857b"
       },
       "runtime": {
         "url": "sstim-neuromodulation.ttl",
@@ -375,8 +367,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/neuromodulation",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-neuromodulation.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-neuromodulation.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-neuromodulation.ttl"
       },
       "release": {
         "snapshot": true,
@@ -391,11 +382,11 @@
         "semantic"
       ],
       "ontologyIri": "https://w3id.org/sstim/patch-studio",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-patch-studio.ttl",
         "mediaType": "text/turtle",
-        "sha256": "9abcdb3fe1e0481465ed8eb508619be1bd052cd794f2b8bec3e174a52acc9c96"
+        "sha256": "57f30041b2ef749e92fbd25666394691e90aba82af38aa1bc35eef9f991222cb"
       },
       "runtime": {
         "url": "sstim-patch-studio.ttl",
@@ -409,8 +400,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/patch-studio",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-patch-studio.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-patch-studio.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-patch-studio.ttl"
       },
       "release": {
         "snapshot": true,
@@ -427,11 +417,11 @@
         "support"
       ],
       "ontologyIri": "https://w3id.org/sstim/vocab",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-vocab.ttl",
         "mediaType": "text/turtle",
-        "sha256": "3318790ac526c040f5c9a4e4184724a0a650a3330c17a65b622af2abaeeab3bd"
+        "sha256": "152fb56889e0252b6b56153c8bfcf2d3b938e0502be250586a60cf62a7e331c7"
       },
       "runtime": {
         "url": "sstim-vocab.ttl",
@@ -451,8 +441,7 @@
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/vocab",
         "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-vocab.ttl",
-        "documentationUrl": "https://w3c-cg.github.io/sstim/ontology/docs/vocab/",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-vocab.ttl"
+        "documentationUrl": "https://w3c-cg.github.io/sstim/ontology/docs/vocab/"
       },
       "release": {
         "snapshot": true,
@@ -467,11 +456,11 @@
         "semantic"
       ],
       "ontologyIri": "https://w3id.org/sstim/exposure",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-exposure.ttl",
         "mediaType": "text/turtle",
-        "sha256": "a7f90f362e92f93e7c457e75f1570dbba2088cb0f830552f47116979e36048fb"
+        "sha256": "ae1179d9be0a27d42a2b42b56f8ec3fb46b6f5508b0f1c6d5c60662c52e8b91b"
       },
       "runtime": {
         "url": "sstim-exposure.ttl",
@@ -489,8 +478,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/module/exposure",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-exposure.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-exposure.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-exposure.ttl"
       },
       "release": {
         "snapshot": true,
@@ -505,11 +493,11 @@
         "semantic"
       ],
       "ontologyIri": "https://w3id.org/sstim/ecosystem",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-ecosystem.ttl",
         "mediaType": "text/turtle",
-        "sha256": "f3753e70632fa37cc14c524302109982153f2067f77ee19848e7395bbf118c92"
+        "sha256": "1b97fb4eacc30ea872609bbf952309b8ca7e213e5915bdd4f449ec7949e0ae6f"
       },
       "runtime": {
         "url": "sstim-ecosystem.ttl",
@@ -522,8 +510,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/ecosystem",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-ecosystem.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-ecosystem.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-ecosystem.ttl"
       },
       "release": {
         "snapshot": true,
@@ -539,11 +526,11 @@
         "bridge"
       ],
       "ontologyIri": "https://w3id.org/sstim/neuromodulation-evidence",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-neuromodulation-evidence.ttl",
         "mediaType": "text/turtle",
-        "sha256": "44783ada43dd31865b7777aed2a5fffc34f53dd17c974e87950b7f56fcb2d07f"
+        "sha256": "dacd01ec61aa03d027928c3f93a7dd43b33a7663eaca7f0197e9dfdf368ae7de"
       },
       "runtime": {
         "url": "sstim-neuromodulation-evidence.ttl",
@@ -557,8 +544,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/neuromodulation-evidence",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-neuromodulation-evidence.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-neuromodulation-evidence.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-neuromodulation-evidence.ttl"
       },
       "release": {
         "snapshot": true,
@@ -574,11 +560,11 @@
         "bridge"
       ],
       "ontologyIri": "https://w3id.org/sstim/evidence-exposure",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-evidence-exposure.ttl",
         "mediaType": "text/turtle",
-        "sha256": "8c55c472bfe3112a9b2b056304a1c4f469a1bd7ae421b198b5533699dd8e7e6f"
+        "sha256": "773ed5dc807b5c5735391386a94607731ce5fe271101d46bafa9d63636829f03"
       },
       "runtime": {
         "url": "sstim-evidence-exposure.ttl",
@@ -595,8 +581,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/evidence-exposure",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-evidence-exposure.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-evidence-exposure.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-evidence-exposure.ttl"
       },
       "release": {
         "snapshot": true,
@@ -612,11 +597,11 @@
         "bridge"
       ],
       "ontologyIri": "https://w3id.org/sstim/technique-exposure",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-technique-exposure.ttl",
         "mediaType": "text/turtle",
-        "sha256": "3536ea22506c824771d16ea5f458c079a004b2294f7bfdcb9fa67aaf0b5717dc"
+        "sha256": "e1de578eaee7af47947669ba6bf104400c26127698d49c62cf0e8cb902769435"
       },
       "runtime": {
         "url": "sstim-technique-exposure.ttl",
@@ -630,8 +615,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/technique-exposure",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-technique-exposure.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-technique-exposure.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-technique-exposure.ttl"
       },
       "release": {
         "snapshot": true,
@@ -648,11 +632,11 @@
         "support"
       ],
       "ontologyIri": "https://w3id.org/sstim/alignments",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-alignments.ttl",
         "mediaType": "text/turtle",
-        "sha256": "555d139aaa4551188a52962ecfaa7c90245119b4363ce5f4aac78cca7b7a440e"
+        "sha256": "c0ba2a5eddab88b2fbc89f75d7696370ccd679d69e975abfc07a9b0c02c795d6"
       },
       "runtime": {
         "url": "sstim-alignments.ttl",
@@ -668,8 +652,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/alignments",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-alignments.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-alignments.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-alignments.ttl"
       },
       "release": {
         "snapshot": true,
@@ -685,11 +668,11 @@
         "support"
       ],
       "ontologyIri": "https://w3id.org/sstim/shapes",
-      "version": "0.22.0",
+      "version": "0.23.0-dev",
       "source": {
         "path": "static/ontology/sstim-shapes.ttl",
         "mediaType": "text/turtle",
-        "sha256": "ea4f6b3fdd7fa04708f407e83d3df8590fd67db2f21f362c74966d5726061ed0"
+        "sha256": "0cf7812e62bf84028ff4dd5484f4d8b3ea2563e33b3285bb1a9386d259d365d5"
       },
       "runtime": {
         "url": "sstim-shapes.ttl",
@@ -714,8 +697,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/shapes",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-shapes.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-shapes.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-shapes.ttl"
       },
       "release": {
         "snapshot": true,
@@ -729,13 +711,13 @@
       "id": "kernel",
       "title": "SSTIM Kernel Profile",
       "iri": "https://w3id.org/sstim/profile/kernel",
-      "version": "0.22.0",
-      "status": "released",
+      "version": "0.23.0-dev",
+      "status": "development",
       "inferenceMode": "none",
       "source": {
         "path": "static/ontology/sstim-kernel-profile.ttl",
         "mediaType": "text/turtle",
-        "sha256": "a2da2a212947b61d0dc8d20100de0a11de584979d6c4c6c27a642ef41d5de6d4"
+        "sha256": "42252fd8a60a970f3f612e87deec2c98f5e9c1cdd25d08b8a46c16589b7b4cde"
       },
       "runtime": {
         "url": "sstim-kernel-profile.ttl"
@@ -743,8 +725,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/profile/kernel",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-kernel-profile.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-kernel-profile.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-kernel-profile.ttl"
       },
       "release": {
         "snapshot": true,
@@ -764,19 +745,19 @@
       "competencyQueries": [
         "test/competency/kernel.rq"
       ],
-      "sha256": "4983cba98fea78548683d72d49ac1f70f6c1a005c757e16928859bfff01ef836"
+      "sha256": "96c8ad17e4451c2d4282fa089118d9557d60999b462fa2c91b143d368415efc4"
     },
     {
       "id": "core",
       "title": "SSTIM Core Profile",
       "iri": "https://w3id.org/sstim/profile/core",
-      "version": "0.22.0",
-      "status": "released",
+      "version": "0.23.0-dev",
+      "status": "development",
       "inferenceMode": "none",
       "source": {
         "path": "static/ontology/sstim-core-profile.ttl",
         "mediaType": "text/turtle",
-        "sha256": "0ab6b736235dec5436c879a5eaca35e515b30d29d3fb8a85d3c7b6b05966518f"
+        "sha256": "d91a17d2bcb1e465054022742080229bde20d24d2e3e05eb08b1e6432e45a128"
       },
       "runtime": {
         "url": "sstim-core-profile.ttl"
@@ -784,8 +765,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/profile/core",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-core-profile.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-core-profile.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-core-profile.ttl"
       },
       "release": {
         "snapshot": true,
@@ -816,19 +796,19 @@
       "competencyQueries": [
         "test/competency/core.rq"
       ],
-      "sha256": "307d1196ce8a0a4313e9000a3b480db6568c72d5e5bd6759bcfda4954423a40d"
+      "sha256": "7776ad7e63cc889a862b744b294757bebcb1faa5e959aaa8e838ae6ef5f1383f"
     },
     {
       "id": "core-plus",
       "title": "SSTIM Core Plus Profile",
       "iri": "https://w3id.org/sstim/profile/core-plus",
-      "version": "0.22.0",
-      "status": "released",
+      "version": "0.23.0-dev",
+      "status": "development",
       "inferenceMode": "none",
       "source": {
         "path": "static/ontology/sstim-core-plus-profile.ttl",
         "mediaType": "text/turtle",
-        "sha256": "7f2bfc3c6a052115801a6865f086691d5ba5e1c3a9f5355bb5291f60131be432"
+        "sha256": "ac8213377c978427e3484fccbd1ef1c02c91ab1439ac175f4dab9fafa6dc6c12"
       },
       "runtime": {
         "url": "sstim-core-plus-profile.ttl"
@@ -836,8 +816,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/profile/core-plus",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-core-plus-profile.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-core-plus-profile.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-core-plus-profile.ttl"
       },
       "release": {
         "snapshot": true,
@@ -865,19 +844,19 @@
       "competencyQueries": [
         "test/competency/core-plus.rq"
       ],
-      "sha256": "e5283599ace0354727dd5a4a9ac2ce526d4fbdfb9c66f298a1fecf4d8997f6df"
+      "sha256": "07642ad0b686cad6cea1d488f405a0500221b61e3ce512d8bd1d5a48f154d0f5"
     },
     {
       "id": "full",
       "title": "SSTIM Full Profile",
       "iri": "https://w3id.org/sstim/profile/full",
-      "version": "0.22.0",
-      "status": "released",
+      "version": "0.23.0-dev",
+      "status": "development",
       "inferenceMode": "none",
       "source": {
         "path": "static/ontology/sstim-full-profile.ttl",
         "mediaType": "text/turtle",
-        "sha256": "60c843f1b09be72caf31f3429423deb8b7eeff7a5d4e7af643bf1b367c60dfeb"
+        "sha256": "715caf0c071673e7fc4dcc150a9a4a5a435a2d9d3b2125b22313fd02d7015513"
       },
       "runtime": {
         "url": "sstim-full-profile.ttl"
@@ -885,8 +864,7 @@
       "publication": {
         "public": true,
         "persistentUrl": "https://w3id.org/sstim/profile/full",
-        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-full-profile.ttl",
-        "versionedUrl": "https://w3id.org/sstim/0.22.0/sstim-full-profile.ttl"
+        "distributionUrl": "https://w3c-cg.github.io/sstim/ontology/sstim-full-profile.ttl"
       },
       "release": {
         "snapshot": true,
@@ -930,12 +908,7 @@
         "test/competency/full.rq",
         "test/competency/full-session-timeline.rq"
       ],
-      "sha256": "d2561478f7dd7d8add727b6f229e93fe02ee8244bdb14a1dfeb8b9dc9de53c4a"
+      "sha256": "4657ad7edcf11c16befb5ca7d3efcd919ae7b47d3ec8566c571f0ec531255e50"
     }
-  ],
-  "immutableRelease": {
-    "baseUrl": "https://w3id.org/sstim/0.22.0/",
-    "manifestUrl": "https://w3id.org/sstim/0.22.0/manifest",
-    "schemaUrl": "https://w3id.org/sstim/0.22.0/manifest.schema.json"
-  }
+  ]
 }

@@ -61,7 +61,7 @@ correspondence are left out, and no person is named.
 | Place | What | Checked | Record |
 |---|---|---|---|
 | [github.com/w3c-cg/sstim](https://github.com/w3c-cg/sstim) | Source, issues and releases. 3 stars, 1 watcher, and 1 fork, made 2026-10-03 with no commits of its own | 2026-12-12, GitHub API | [USAGE_SIGNALS.md](USAGE_SIGNALS.md) |
-| [GitHub releases](https://github.com/w3c-cg/sstim/releases) | One per release since 0.19.0; v0.21.0 is the latest, of 2026-11-01 | 2026-12-12, `gh release list` | [CURRENT_STATE.md](../ontology/CURRENT_STATE.md) |
+| [GitHub releases](https://github.com/w3c-cg/sstim/releases) | One per release since 0.19.0; v0.22.0 is the latest, of 2026-12-24 | 2026-12-24, `gh release list` | [CURRENT_STATE.md](../ontology/CURRENT_STATE.md) |
 | [github.com/laBioSynCare/laBioSynCare.github.io](https://github.com/laBioSynCare/laBioSynCare.github.io) | The legacy origin repository, kept identical by `make push`. 7 stars. Its description, changed 2026-12-13, names it the legacy origin and points to `w3c-cg/sstim` | 2026-12-12, GitHub API | CLAUDE.md §3.7 |
 | [PyPI `sstim`](https://pypi.org/project/sstim/) | The Python client; 0.5.1, of 2026-12-04 | 2026-12-12, PyPI JSON | [packages](../../packages/README.md) |
 | [npm `@sstim/core`](https://www.npmjs.com/package/@sstim/core) | The JavaScript client; 0.3.2, of 2026-12-04 | 2026-12-12, npm registry | [packages](../../packages/README.md) |

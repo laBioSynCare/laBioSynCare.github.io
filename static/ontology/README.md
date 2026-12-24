@@ -722,6 +722,14 @@ SSTIM versions the manifest-owned modules as one synchronized citable set:
     the entrance metadata stay on the released version by design: they describe
     the latest immutable release, not the development line.
 
+14. **After both sites deploy, look outward.** Run `make verify-deploy` against
+    each site, check that `https://w3id.org/sstim` names the new
+    `owl:versionIRI`, attach the merged Turtle file (`sstim-X.Y.Z-full.ttl`,
+    converted from the BioPortal bundle) to the GitHub release, and run
+    `make registry-verify`, which ADR 0057 asks of every release. An unreachable
+    registry reads as INCOMPLETE, never as wrong; run it again later. Then record
+    in `TODO.md` what each registry still has to pick up.
+
 A development manifest intentionally carries no immutable release URLs, which is
 what makes a `-dev` line noncitable even when its module and publication
 mechanics are complete. All four profiles carry a conformance contract executed

@@ -197,20 +197,6 @@ care, one at a time.
       the row in `docs/ecosystem/w3id/sstim/README.md` and
       `docs/ecosystem/PRODUCT_PROFILES.md`. Ours, after the w3id maintainers.*
 
-- [ ] **Cut SSTIM 0.22.0** `P1`
-      *The line reopened on 2026-11-01 holds ADR 0073, ADR 0074 and the TIB
-      metadata fields (`CHANGELOG.md`, [Unreleased]); the three cuts before it
-      came 9 to 13 days apart. Before the cut, the comment in
-      `static/ontology/sstim-alignments.ttl` must stop saying the SNOMED
-      application "is awaiting approval" (§2, the SNOMED item, left (1)),
-      because a frozen 0.22.0 would keep that text for good. The file is
-      protected (`CLAUDE.md` §3.4): it changes only on Renato's instruction
-      naming it, "modify static/ontology/sstim-alignments.ttl". Then the
-      procedure in `static/ontology/README.md` (versioning and publication),
-      with `ZENODO_TOKEN` loaded in the shell. Instrument: `make validate` and
-      `make release-dryrun` pass; after the cut, the music record conforms to
-      `latest/`'s shapes.*
-
 - [~] **Vite 6.4.6: a critical dev-server advisory** `P2`
       *GHSA-p4f5-76q4-ffq7. Updated on 2026-12-24 from 6.4.5, with `semver` 7.8.5
       to 7.8.6 and `flake.nix`'s `npmDepsHash`; recorded in `SECURITY.md`
@@ -400,7 +386,8 @@ settle is below. The decision about trademarks comes before anything is filed.
       status and media type with what `scripts/w3id-negotiation.mjs` predicts,
       and runs weekly, apart from the push gate because it needs the network.
       Instrument: it passes today except for `implementation/ttm-music`, which
-      is not submitted yet, and fails when the copy is edited on purpose. Ours.*
+      waits for perma-id/w3id.org#7665, and fails when the copy is edited on
+      purpose. Ours.*
 
 - [ ] **Teach `make truth-audit` the facts that went stale unseen** `P2`
       *It compares versions, DOIs, counts and relative links, and it passed while
@@ -621,6 +608,13 @@ indexed, examiner-searchable records.
       0.22.0, then the homepage and documentation PATCH that
       `REGISTRY_SUBMISSIONS.md` describes, because each new row takes both
       from the file.*
+
+      *2026-12-24: 0.22.0 went out with ledger bytes 1578215 (sha256
+      `6221aeb6…4553e6d3`), and both sites serve it. After the nightly pull
+      creates its row, confirm the row survives a second unchanged pull, then
+      PATCH it to Released 2026-12-24 with its homepage and documentation, and
+      check the Version IRI reads `https://w3id.org/sstim/0.22.0`. Ours, with
+      the stored API key.*
 
 - [~] **Confirm and, if necessary, correct BioPortal's current Version IRI** `P1`
       *The portal historically retained `https://w3id.org/sstim/0.14.0` after
@@ -1481,6 +1475,20 @@ indexed, examiner-searchable records.
             terms first released in 0.19.0 (`sstim:breathGuideTrack` and four exposure
             values); unversioned IRIs serve the latest release, so they appear
             with 0.19.0 itself, together with the deprecations that name them.*
+- [~] **Cut 0.22.0** `P1`
+      *Cut 2026-12-24: tag `v0.22.0` on both remotes, the
+      [GitHub release](https://github.com/w3c-cg/sstim/releases/tag/v0.22.0) on
+      `w3c-cg/sstim` with the merged Turtle file. The
+      open-implementations release: ADR 0073, relaxing 2 shapes and widening 1
+      definition, with no term added, removed or deprecated. The `music`
+      record, which the previous shapes (0.21.0) rejected, conforms to these. The line reopened as 0.23.0-dev the same day. Remaining: (1) the
+      Zenodo deposit, which waits for Renato to unlock the key: `make
+      zenodo-deposit`, the version DOI into `void.ttl`, `CITATION.cff`,
+      `releaseMetadata.js` and `CURRENT_STATE.md` (until then they name the DOI
+      of 0.21.0, the previous release), `make codemeta`, then `make
+      zenodo-sync`; (2) BioPortal's row for 0.22.0 (the BioPortal item above);
+      (3) the Community Group announcement, for Renato to post once the DOI
+      exists; it covers 0.21.0 too.*
 - [x] **Cut 0.21.0** `P1`
       *Cut 2026-11-01, the previous release: tag `v0.21.0` on both remotes, the
       [GitHub release](https://github.com/w3c-cg/sstim/releases/tag/v0.21.0), which was published on
