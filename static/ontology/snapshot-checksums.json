@@ -342,5 +342,33 @@
     "sstim-technique-exposure.ttl": "6d916e2616f77a41197622649b737a711726ca8e645aa20a6c83b9548e83f736",
     "sstim-technique.ttl": "1b38b0816d86e9b55d538a5a3f7dec5e5ce7fddd8e95442fd5c6bab1fc7bbcf4",
     "sstim-vocab.ttl": "612d97acd8959efa585fdd53e18d77b05fa3ce3b24f732372d6ea2fd4194b617"
+  },
+  "0.22.0": {
+    "manifest.json": "a26ae1aa2ef8f7b54507299e01808be9d71a7d7546d392b72851b5cf7f3ead77",
+    "manifest.schema.json": "85438f56b8c39be34f3807eecd347f3614b42490c6b5410ce22d33ca4a388ad8",
+    "sstim-alignments.ttl": "555d139aaa4551188a52962ecfaa7c90245119b4363ce5f4aac78cca7b7a440e",
+    "sstim-common.ttl": "902da59f04a04a09fa7039b34c9d71d51b0685af7573954278aea6f710d4e47c",
+    "sstim-configuration.ttl": "d2db4c49932f311d5845b6f589a8a129e5197ac3a30027698deae2c394d48bc5",
+    "sstim-core-plus-profile.ttl": "7f2bfc3c6a052115801a6865f086691d5ba5e1c3a9f5355bb5291f60131be432",
+    "sstim-core-profile.ttl": "0ab6b736235dec5436c879a5eaca35e515b30d29d3fb8a85d3c7b6b05966518f",
+    "sstim-core-shapes.ttl": "5d1479e6df4c0ff8443439507d732c9c7cdc32cff7fe1caae3581c6c3638b334",
+    "sstim-core.ttl": "3e32946fcacb2f581367d41a9d79ddfef5240c64c6fc77a3a7db417e100f4c1e",
+    "sstim-ecosystem.ttl": "f3753e70632fa37cc14c524302109982153f2067f77ee19848e7395bbf118c92",
+    "sstim-evidence-exposure.ttl": "8c55c472bfe3112a9b2b056304a1c4f469a1bd7ae421b198b5533699dd8e7e6f",
+    "sstim-evidence.ttl": "3e2787c8939f6e9c172f3a5d962df99a6eca6d3aa62db2f38993f6296c149fa4",
+    "sstim-exposure-namespace.ttl": "139dff445f8a99f37ce123c3ae62ed32ad0c5e3fe5759f5bd0c07c2b5b13a57b",
+    "sstim-exposure.ttl": "a7f90f362e92f93e7c457e75f1570dbba2088cb0f830552f47116979e36048fb",
+    "sstim-full-profile.ttl": "60c843f1b09be72caf31f3429423deb8b7eeff7a5d4e7af643bf1b367c60dfeb",
+    "sstim-kernel-profile.ttl": "a2da2a212947b61d0dc8d20100de0a11de584979d6c4c6c27a642ef41d5de6d4",
+    "sstim-namespace.ttl": "cfd50b64d8f53af8f9234991a4a762024209e173d4cda76e3ed2e53ad82a6ee6",
+    "sstim-neuromodulation-evidence.ttl": "44783ada43dd31865b7777aed2a5fffc34f53dd17c974e87950b7f56fcb2d07f",
+    "sstim-neuromodulation.ttl": "7e321b2b7486f9c034fd2709e3f06b233e4634454302dadec772f08ef64afc80",
+    "sstim-patch-studio.ttl": "9abcdb3fe1e0481465ed8eb508619be1bd052cd794f2b8bec3e174a52acc9c96",
+    "sstim-session.ttl": "5239f54b9cb8b0e7597eaebd0d2cee2b906d49d52216a70121f9ae6eadf0fd7d",
+    "sstim-shapes.ttl": "ea4f6b3fdd7fa04708f407e83d3df8590fd67db2f21f362c74966d5726061ed0",
+    "sstim-stimulus.ttl": "3439be223979dfaedeb2256775cdc34ec2ef159f6c71a8bf6ade77a5eb6de3c3",
+    "sstim-technique-exposure.ttl": "3536ea22506c824771d16ea5f458c079a004b2294f7bfdcb9fa67aaf0b5717dc",
+    "sstim-technique.ttl": "fec512e8aed6de458de537c6689b955c2e00a725b327fad557b12378a5833a87",
+    "sstim-vocab.ttl": "3318790ac526c040f5c9a4e4184724a0a650a3330c17a65b622af2abaeeab3bd"
   }
 }

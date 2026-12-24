@@ -44,6 +44,13 @@
       "sourceClosureSha256": "906e869c13551c9a7dca347ac2c64132018a28f88182d29717311cda30e3465d",
       "bytes": 1574820,
       "triples": 14441
+    },
+    "0.22.0": {
+      "sha256": "6221aeb629a0f0624a5f28793ae419fbf7c849e4abff22e0b95633904553e6d3",
+      "canonicalGraphSha256": "3c07a1a72902f68cf77949df1736284418f1e34cbd9fb69e09b3c59d7b3c1912",
+      "sourceClosureSha256": "12b776e7f5be7c2cbd5d0526078b4c864419b92f20054f6fcf5ea3773b957cd2",
+      "bytes": 1578215,
+      "triples": 14450
     }
   }
 }
