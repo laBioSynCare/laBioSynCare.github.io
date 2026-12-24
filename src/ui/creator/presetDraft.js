@@ -295,7 +295,7 @@ export const BLEND_MODES = ['screen', 'lighten', 'normal', 'multiply', 'overlay'
 export const VISUAL_DEFAULTS = {
   Pacer:   { oscRate: 0.15, scale: 1.7 },
   Ripple:  { oscRate: 0.6 },
-  Spiral:  { rotationSpeed: 0.4 },
+  Spiral:  { rotationSpeed: 0.3 }, // ten sectors: three flashes a second
   Mandala: { sides: 6, rotationSpeed: 0.15 },
   ColorField: { opacity: 0.6, blinkRate: 1, duty: 0.5 },
   DepthMarkers: { rotationSpeed: 0 },

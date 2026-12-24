@@ -261,7 +261,8 @@ export function transformSpatialScene(scene, values = {}) {
     spatialScale: authoredScale * depthSizeScale(z, values.depthAffectsScale),
     opacity: clamp01(values.opacity),
     // Match the existing Studio visual contract: 1 means one full turn/sec.
-    rotationRad: rotationSpeed * timeSec * TWO_PI,
+    // The Studio passes the turns already made, so that they can be held.
+    rotationRad: finiteNumber(values.turns, rotationSpeed * timeSec) * TWO_PI,
   }
 
   return {
@@ -327,6 +328,7 @@ export function spatialTrackToScene(track, { liveValues = {}, timeSec = 0 } = {}
     spatialScale: parameterValue(track, liveValues, 'spatialScale', 1),
     opacity: parameterValue(track, liveValues, 'opacity', 1),
     rotationSpeed: parameterValue(track, liveValues, 'rotationSpeed', 0),
+    turns: liveValues?.__turns ?? undefined,
     timeSec,
   }
   const transformed = transformSpatialScene(

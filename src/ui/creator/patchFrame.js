@@ -16,8 +16,9 @@
 // codebase already uses everywhere else.
 
 import { computeMartigliState, computeMartigliStateFree, computeSinusoidState, computeSymmetryState } from './controlSignals.js'
-import { clampFlashRate } from '../safety/flashSafety.js'
+import { clampFlashRate, requiresFlashAcknowledgement } from '../safety/flashSafety.js'
 import { clamp } from './tempo.js'
+import { isSpatialVisualTrackType } from './visualTrackModel.js'
 
 function num(value, fallback = 0) {
   const n = Number(value)
@@ -63,14 +64,23 @@ export function visualFrameDelta(previousTick, now) {
 export function visualPhaseKind(track) {
   const type = track.trackType
   if (type === 'Blink') return 'blink'
-  if (type === 'ColorField' && track.config?.blinkEnabled === true) return 'blink'
+  if (type === 'ColorField') return track.config?.blinkEnabled === true ? 'blink' : null
   if (type === 'Oscillate' || type === 'Pacer') return 'osc'
-  return null
+  if (type === 'Ripple') return 'ring'
+  if (isSpatialVisualTrackType(type)) return null // turned by the scene itself
+  return 'spin'
 }
+
+/** Rings on screen at once; each one passing a spot is a flash there. */
+export const RIPPLE_RINGS = 3
+
+/** Bright sectors of a Spiral; each one passing a spot is a flash there too. */
+export const SPIRAL_SECTORS = 10
 
 export const BLINK_RATE_LIMITS = [0.01, 40]
 export const OSC_RATE_LIMITS = [0.01, 10]
 export const DUTY_LIMITS = [0.01, 0.99]
+export const SPIN_LIMITS = [-2, 2]
 
 /**
  * Advance one visual track's preview phase by `dt` seconds.
@@ -79,27 +89,52 @@ export const DUTY_LIMITS = [0.01, 0.99]
  * either: the caller owns the phase accumulator and the liveValues cache.
  *
  * `live` is that track's modulated values, so a rate being modulated is
- * reflected in the preview. The blink rate passes through the photosensitivity
- * cap (flashSafety.js): above the general-safe ceiling it is clamped unless the
+ * reflected in the preview. Every rate passes through the photosensitivity cap
+ * (flashSafety.js): above the general-safe ceiling it is slowed unless the
  * author accepted the risk for this session, which is a safety surface and not
- * a preview detail — see PHOTOSENSITIVITY_SAFETY.md §4.
+ * a preview detail; see PHOTOSENSITIVITY_SAFETY.md §4. `flashHz` is the rate
+ * asked for when it is above that ceiling, and null otherwise. What else can
+ * make a track flash is held by flashLimiter.js.
  */
 export function advanceVisualPhase(track, { phase = 0, live = {}, dt = 0, flashAccepted = false } = {}) {
   const kind = visualPhaseKind(track)
   if (!kind) return null
 
+  // `rate` is in cycles a second; `perCycle` is how many flashes one cycle makes.
+  const advance = (rate, perCycle = 1) => {
+    const flashHz = Math.abs(rate) * perCycle
+    const slowed = flashHz > 0 ? clampFlashRate(flashHz, { accepted: flashAccepted }) / flashHz : 1
+    return {
+      kind,
+      phase: wrapPhase(phase + dt * rate * slowed),
+      flashHz: requiresFlashAcknowledgement(flashHz) ? flashHz : null,
+    }
+  }
+
   if (kind === 'blink') {
-    const rawRate = clamp(num(live.blinkRate ?? track.params.blinkRate?.value, 10), ...BLINK_RATE_LIMITS)
-    const rate = clampFlashRate(rawRate, { accepted: flashAccepted })
+    const out = advance(clamp(num(live.blinkRate ?? track.params.blinkRate?.value, 10), ...BLINK_RATE_LIMITS))
     const duty = clamp(num(live.duty ?? track.params.duty?.value, 0.5), ...DUTY_LIMITS)
-    const next = wrapPhase(phase + dt * rate)
-    return { kind, phase: next, blinkOn: next < duty ? 1 : 0 }
+    return { ...out, blinkOn: out.phase < duty ? 1 : 0 }
+  }
+
+  if (kind === 'spin') {
+    const speed = clamp(num(live.rotationSpeed ?? track.params.rotationSpeed?.value, 0.1), ...SPIN_LIMITS)
+    // A figure never stands quite still: 18 s a turn at the slowest.
+    const turning = Math.abs(speed) < 1 / 18 ? (speed < 0 ? -1 : 1) / 18 : speed
+    // Only a Spiral is bright and dark all round. The limiter watches the rest.
+    const out = advance(turning, track.trackType === 'Spiral' ? SPIRAL_SECTORS : 0)
+    return { ...out, turns: out.phase }
+  }
+
+  const rate = clamp(num(live.oscRate ?? track.params.oscRate?.value, kind === 'ring' ? 0.6 : 1), ...OSC_RATE_LIMITS)
+  if (kind === 'ring') {
+    const out = advance(rate, RIPPLE_RINGS)
+    return { ...out, ringPhase: out.phase }
   }
 
   // Oscillate and Pacer both breathe on oscRate (0..1 cosine).
-  const rate = clamp(num(live.oscRate ?? track.params.oscRate?.value, 1), ...OSC_RATE_LIMITS)
-  const next = wrapPhase(phase + dt * rate)
-  return { kind, phase: next, oscVal: 0.5 - 0.5 * Math.cos(2 * Math.PI * next) }
+  const out = advance(rate)
+  return { ...out, oscVal: 0.5 - 0.5 * Math.cos(2 * Math.PI * out.phase) }
 }
 
 function wrapPhase(phase) {

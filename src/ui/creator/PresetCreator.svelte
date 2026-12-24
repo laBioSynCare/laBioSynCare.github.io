@@ -17,12 +17,13 @@
   import { defaultPatchStore } from '../../storage/patchStores.js'
   import { visualStimulationOn } from '../../ui/safety/visualSafety.js'
   import {
-    FLASH_SAFE_MAX_HZ, flashRiskLevel, flashRiskMessage,
-    requiresFlashAcknowledgement,
+    FLASH_SAFE_MAX_HZ, clampFlashRate, flashRiskLevel, flashRiskMessage,
   } from '../../ui/safety/flashSafety.js'
   import { creatorSession } from './creatorSession.js'
   import { createPatchTransport } from './patchTransport.js'
-  import { advanceVisualPhase, controlStateFor, visualFrameDelta } from './patchFrame.js'
+  import { RIPPLE_RINGS, controlStateFor, visualFrameDelta } from './patchFrame.js'
+  import { createVisualFrame } from './visualFrame.js'
+  import { spatialRenderTime } from './spatialScene.js'
   import { EXAMPLE_PATCHES, getExamplePatch } from './examplePatches.js'
   import { paramLabel } from './paramLabels.js'
   import {
@@ -206,14 +207,14 @@
   let sessionStartTime = creatorSession.sessionStartTime
   let rafId = null
 
-  // Free-running phase accumulators (cycles, [0,1)) for Blink/Oscillate visual
-  // previews, advanced each frame by the track's live rate so previews animate
-  // continuously and reflect modulation. Not reactive state — read via liveValues.
-  const visualPhase = {}
-  // Per-session consent to author Blink flicker above the 3 Hz general-safe
-  // ceiling (flashSafety.js). Never persisted and never saved into the patch —
-  // re-confirmed each authoring session so a shared patch can't flash a
-  // recipient who never consented (ADR 0011).
+  // The phases of the visual tracks that blink, breathe, spin or send out rings,
+  // and the flash limit over all of them. Not reactive state: read via liveValues.
+  const visualFrame = createVisualFrame()
+  // Per-session consent to more than three flashes a second (flashSafety.js).
+  // Never persisted and never saved into the patch: re-confirmed each authoring
+  // session so a shared patch can't flash a recipient who never consented
+  // (ADR 0011). Until then the limiter holds whatever would, on any track and
+  // from any parameter.
   let flashAccepted = $state(false)
   let lastVisualTick = null
   let controllerTime = $state(0)
@@ -680,7 +681,7 @@
     }
   }
 
-  function rafTick() {
+  function rafTick(frameMs) {
     const ctx = engine?.getAudioContext()
     const tNow = ctx ? ctx.currentTime : performance.now() / 1000
     controllerTime = tNow
@@ -761,25 +762,17 @@
     for (const track of draft.visualTracks) applyMods(track, controlValues, VISUAL_PARAM_RANGE, null, VISUAL_PARAMS, liveTempo)
     for (const track of draft.hapticTracks) applyMods(track, controlValues, HAPTIC_PARAM_RANGE, null, HAPTIC_PARAMS, liveTempo)
 
-    // Advance Blink/Oscillate preview phases from a free-running clock (so they
-    // animate whether or not the session is playing) using the live, modulated
-    // rate. Writes __blinkOn / __oscVal into liveValues for visualStyle().
-    const vdt = visualFrameDelta(lastVisualTick, tNow)
+    // The visual phases run on a free-running clock, so they animate whether or
+    // not the session is playing. What comes back in liveValues is what may be
+    // drawn: at most three flashes a second without the author's consent.
+    visualFrame.step(draft.visualTracks, liveValues, {
+      dt: visualFrameDelta(lastVisualTick, tNow),
+      sceneTime: spatialRenderTime(tNow, draft.visualStage?.presentationMode ?? 'mono'),
+      frameTime: frameMs / 1000,
+      stage: draft.visualStage,
+      flashAccepted,
+    })
     lastVisualTick = tNow
-    for (const track of draft.visualTracks) {
-      const cached = liveValues[track.id]
-      const advanced = advanceVisualPhase(track, {
-        phase: visualPhase[track.id] ?? 0,
-        live: cached ?? {},
-        dt: vdt,
-        flashAccepted,
-      })
-      if (!advanced) continue
-      visualPhase[track.id] = advanced.phase
-      const lv = cached ?? (liveValues[track.id] = {})
-      if (advanced.kind === 'blink') lv.__blinkOn = advanced.blinkOn
-      else lv.__oscVal = advanced.oscVal
-    }
 
     // Keep direct control-track previews aligned with tempo-synced values.
     for (const track of draft.controlTracks) {
@@ -1130,7 +1123,7 @@
     controlStates = {}
     sessionStartTime = null
     liveTempo = tempoContextFromTiming(draft.timing)
-    for (const key of Object.keys(visualPhase)) delete visualPhase[key]
+    visualFrame.restart()
     lastVisualTick = null
     syncCreatorSession()
   }
@@ -1385,26 +1378,32 @@
   }
 
   function visualStyle(track) {
-    const rotation = num(getLive(track, 'rotationSpeed'), 0.1)
-    const spin = Math.abs(rotation) < 0.01 ? 18 : clamp(1 / Math.abs(rotation), 0.5, 18)
     return [
       `--visual-hue:${clamp(num(getLive(track, 'hue'), 200), 0, 360).toFixed(1)}`,
       `--visual-opacity:${clamp(num(getLive(track, 'opacity'), 1), 0, 1).toFixed(3)}`,
       `--visual-scale:${clamp(num(getLive(track, 'scale'), 1), 0, 4).toFixed(3)}`,
-      `--visual-spin:${spin.toFixed(3)}s`,
-      `--visual-dir:${rotation < 0 ? 'reverse' : 'normal'}`,
-      // Blink/Oscillate/Pacer live preview drivers (computed in the rAF loop).
+      // Computed in the rAF loop, where the flash limit can hold them.
+      `--visual-turns:${num(getLive(track, '__turns'), 0).toFixed(5)}`,
       `--visual-blink:${(getLive(track, '__blinkOn') ?? 1)}`,
       `--visual-osc:${(num(getLive(track, '__oscVal'), 0)).toFixed(3)}`,
-      // Ripple ring cadence (CSS-animated) from oscRate.
-      `--visual-ripple-period:${(1 / clamp(num(getLive(track, 'oscRate'), 0.6), 0.05, 10)).toFixed(2)}s`,
     ].join(';')
+  }
+
+  // A ring grows from the centre and fades out, evenly spaced from the others.
+  function ringStyle(track, index) {
+    const age = (num(getLive(track, '__ringPhase'), 0) + index / RIPPLE_RINGS) % 1
+    return `--ring-age:${age.toFixed(4)}`
   }
 
   function hapticStyle(track) {
     const intensity = clamp(num(getLive(track, 'intensity'), 0.5), 0, 1)
-    const pulseRate = clamp(num(getLive(track, 'pulseRate'), 4), 0.25, 50)
-    const pulse = clamp(1 / pulseRate, 0.05, 2)
+    // The pulse is drawn by a CSS animation. A modulated duration makes it jump,
+    // so without consent to flashing it keeps the track's own rate, slowed.
+    const pulseRate = clampFlashRate(
+      num(flashAccepted ? getLive(track, 'pulseRate') : track.params.pulseRate?.value, 4),
+      { accepted: flashAccepted },
+    )
+    const pulse = clamp(1 / Math.max(0.25, pulseRate), 0.05, 2)
     return [
       `--haptic-intensity:${intensity.toFixed(3)}`,
       `--haptic-alpha:${(0.25 + intensity * 0.65).toFixed(3)}`,
@@ -1681,9 +1680,9 @@
       <span class="pacer-ring"></span>
       <span class="pacer-core"></span>
     {:else if track.trackType === 'Ripple'}
-      <span class="ripple-ring"></span>
-      <span class="ripple-ring"></span>
-      <span class="ripple-ring"></span>
+      {#each { length: RIPPLE_RINGS } as _, index (index)}
+        <span class="ripple-ring" style={ringStyle(track, index)}></span>
+      {/each}
     {:else if track.trackType === 'Spiral'}
       <span class="spiral-disc"></span>
     {:else if track.trackType === 'Mandala'}
@@ -2484,20 +2483,18 @@
                   {@render visualLayer(track)}
                 </div>
               {/if}
-              {#if $visualStimulationOn && (track.trackType === 'Blink' || (track.trackType === 'ColorField' && track.config?.blinkEnabled))}
-                {@const br = num(track.params.blinkRate?.value, 10)}
-                {#if requiresFlashAcknowledgement(br)}
-                  <div class="flash-warn flash-{flashAccepted ? flashRiskLevel(br) : 'capped'}">
-                    {#if flashAccepted}
-                      <span>{br.toFixed(1)} Hz — {flashRiskMessage(flashRiskLevel(br))}</span>
-                    {:else}
-                      <span>Capped at {FLASH_SAFE_MAX_HZ} Hz for photosensitivity safety.</span>
-                      <button type="button" class="flash-allow" onclick={() => (flashAccepted = true)}>
-                        Allow flashing above {FLASH_SAFE_MAX_HZ} Hz (this session)
-                      </button>
-                    {/if}
-                  </div>
-                {/if}
+              {#if $visualStimulationOn && getLive(track, '__flashNotice')}
+                {@const hz = num(getLive(track, '__flashNoticeHz'), 0)}
+                <div class="flash-warn flash-{flashAccepted ? flashRiskLevel(hz) : 'capped'}">
+                  {#if flashAccepted}
+                    <span>{hz.toFixed(1)} Hz: {flashRiskMessage(flashRiskLevel(hz))}</span>
+                  {:else}
+                    <span>Capped at {FLASH_SAFE_MAX_HZ} Hz for photosensitivity safety.</span>
+                    <button type="button" class="flash-allow" onclick={() => (flashAccepted = true)}>
+                      Allow flashing above {FLASH_SAFE_MAX_HZ} Hz (this session)
+                    </button>
+                  {/if}
+                </div>
               {/if}
               {#if isStudioStageTrack(track)}
                 <SpatialTrackInspector
@@ -4337,9 +4334,7 @@
     top: 50%;
     width: 62px;
     height: 38px;
-    transform: translate(-50%, -50%) scale(var(--visual-scale, 1));
-    animation: visualSpin var(--visual-spin, 10s) linear infinite;
-    animation-direction: var(--visual-dir, normal);
+    transform: translate(-50%, -50%) scale(var(--visual-scale, 1)) rotate(calc(var(--visual-turns, 0) * 1turn));
   }
 
   .visual-shape polygon {
@@ -4414,7 +4409,8 @@
     opacity: calc(var(--visual-opacity, 1) * (0.3 + 0.5 * var(--visual-osc, 0)));
   }
 
-  /* Ripple: concentric rings expanding outward at the oscRate cadence. */
+  /* Ripple: concentric rings expanding outward at the oscRate cadence. Each
+     ring's age (0..1) comes from the rAF loop. */
   .ripple-ring {
     position: absolute;
     left: 50%;
@@ -4424,14 +4420,8 @@
     margin: -28px 0 0 -28px;
     border-radius: 50%;
     border: 2px solid hsla(var(--visual-hue, 200), 95%, 66%, 0.9);
-    opacity: 0;
-    animation: rippleExpand var(--visual-ripple-period, 1.6s) linear infinite;
-  }
-  .ripple-ring:nth-child(2) { animation-delay: calc(var(--visual-ripple-period, 1.6s) * -0.33); }
-  .ripple-ring:nth-child(3) { animation-delay: calc(var(--visual-ripple-period, 1.6s) * -0.66); }
-  @keyframes rippleExpand {
-    0%   { transform: scale(0.15); opacity: calc(var(--visual-opacity, 1) * 0.85); }
-    100% { transform: scale(1); opacity: 0; }
+    transform: scale(calc(0.15 + 0.85 * var(--ring-age, 0)));
+    opacity: calc(var(--visual-opacity, 1) * 0.85 * (1 - var(--ring-age, 0)));
   }
 
   /* Spiral: rotating radial sweep. */
@@ -4442,7 +4432,7 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    transform: translate(-50%, -50%) scale(var(--visual-scale, 1));
+    transform: translate(-50%, -50%) scale(var(--visual-scale, 1)) rotate(calc(var(--visual-turns, 0) * 1turn));
     opacity: var(--visual-opacity, 1);
     background: repeating-conic-gradient(
       from 0deg,
@@ -4450,8 +4440,6 @@
       transparent 18deg 36deg);
     -webkit-mask: radial-gradient(circle, #000 62%, transparent 64%);
     mask: radial-gradient(circle, #000 62%, transparent 64%);
-    animation: visualSpin var(--visual-spin, 10s) linear infinite;
-    animation-direction: var(--visual-dir, normal);
   }
 
   /* Mandala: two overlaid symmetric polygons, counter-rotating. */
@@ -4461,10 +4449,8 @@
     top: 50%;
     width: 64px;
     height: 40px;
-    transform: translate(-50%, -50%) scale(var(--visual-scale, 1));
+    transform: translate(-50%, -50%) scale(var(--visual-scale, 1)) rotate(calc(var(--visual-turns, 0) * 1turn));
     opacity: var(--visual-opacity, 1);
-    animation: visualSpin var(--visual-spin, 10s) linear infinite;
-    animation-direction: var(--visual-dir, normal);
   }
   .mandala-shape polygon {
     fill: hsla(var(--visual-hue, 200), 88%, 58%, 0.22);
@@ -4879,10 +4865,6 @@
     50% { transform: translate(8%, 0) scale(1.08); }
   }
 
-  @keyframes visualSpin {
-    to { transform: translate(-50%, -50%) scale(var(--visual-scale, 1)) rotate(360deg); }
-  }
-
   @keyframes particleFloat {
     0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.38; }
     50% { transform: translateY(-8px) scale(1.15); opacity: 0.95; }
@@ -4994,7 +4976,6 @@
     .tempo-sweep,
     .tempo-dot,
     .visual-aura,
-    .visual-shape,
     .visual-particle,
     .haptic-core,
     .haptic-wave,
@@ -5002,6 +4983,7 @@
       animation-duration: 0.001ms !important;
       animation-iteration-count: 1 !important;
     }
+    .visual-shape { --visual-turns: 0; }
   }
 
   /* ── Scrollbar ─────────────────────────────────────────────────────────────── */

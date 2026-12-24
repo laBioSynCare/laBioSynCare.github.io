@@ -78,14 +78,21 @@ describe('visualPhaseKind', () => {
     expect(visualPhaseKind({ trackType: 'ColorField', params: {} })).toBe(null)
   })
 
-  it('ignores track types with no free-running preview', () => {
-    expect(visualPhaseKind({ trackType: 'Gradient', params: {} })).toBe(null)
+  it('spins the figures and sends out the rings', () => {
+    for (const trackType of ['Geometry', 'Particles', 'Gradient', 'Spiral', 'Mandala']) {
+      expect(visualPhaseKind({ trackType, params: {} })).toBe('spin')
+    }
+    expect(visualPhaseKind({ trackType: 'Ripple', params: {} })).toBe('ring')
+  })
+
+  it('leaves scenes to absolute time', () => {
+    expect(visualPhaseKind({ trackType: 'TreeScene', params: {} })).toBe(null)
   })
 })
 
 describe('advanceVisualPhase', () => {
   it('returns null for a track it does not drive', () => {
-    expect(advanceVisualPhase({ trackType: 'Gradient', params: {} }, { dt: 0.1 })).toBe(null)
+    expect(advanceVisualPhase({ trackType: 'TreeScene', params: {} }, { dt: 0.1 })).toBe(null)
   })
 
   it('wraps the phase into [0, 1)', () => {
