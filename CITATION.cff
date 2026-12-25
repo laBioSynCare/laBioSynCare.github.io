@@ -15,7 +15,7 @@ abstract: >-
 type: software
 version: 0.22.0
 date-released: 2026-12-24
-doi: 10.5281/zenodo.23868027
+doi: 10.5281/zenodo.25621081
 authors:
   - family-names: Fabbri
     given-names: Renato

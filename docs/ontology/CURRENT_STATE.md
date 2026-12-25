@@ -16,7 +16,7 @@ releases. Do not infer one from the other.
 |---|---|---|
 | What is being edited? | `0.23.0-dev`, reopened when `0.22.0` was frozen | [`manifest.json`](../../static/ontology/manifest.json) |
 | What can be cited? | `0.22.0`, released 2026-12-24 | [`void.ttl`](../../static/ontology/void.ttl) and [`CITATION.cff`](../../CITATION.cff) |
-| Which DOI identifies that release? | `10.5281/zenodo.23868027` | [`void.ttl`](../../static/ontology/void.ttl) |
+| Which DOI identifies that release? | `10.5281/zenodo.25621081` | [`void.ttl`](../../static/ontology/void.ttl) |
 | Which DOI identifies SSTIM across releases? | `10.5281/zenodo.21286974` | [`CITATION.cff`](../../CITATION.cff) |
 | What changed? | Open implementations: any product, device or engine that delivers sensory stimulation can be recorded, with or without an identified framework, and a framework may only incorporate techniques (ADR 0073); the ontology header gains an abstract, an issue tracker and a documentation link; no term is added, removed or deprecated | [`CHANGELOG.md`](../../CHANGELOG.md) |
 | Where is the model going? | Waveforms, panning/modulation, protocol namespacing, all-senses coverage | [`SSTIM_DIRECTIONS.md`](SSTIM_DIRECTIONS.md) |

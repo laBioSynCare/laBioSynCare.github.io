@@ -100,7 +100,7 @@ correspondence are left out, and no person is named.
 | [Wikidata `Q141325360`](https://www.wikidata.org/wiki/Q141325360) | The item for SSTIM, with every release since 0.2.0. Separately, 58 items carry 60 statements (`P2888`, `P1709`) whose values are SSTIM terms | 2026-12-12, Wikidata query service | [WIKIDATA_CONTRIBUTION.md](../ontology/WIKIDATA_CONTRIBUTION.md) |
 | [Bioregistry](https://bioregistry.io/sstim) | Four prefixes: `sstim`, `sstim.vocab`, `sstim.exposure`, `sstim.ecosystem`; `bioregistry.io/sstim:alpha` redirects to the term | 2026-12-12, registry API, 200 each | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3 |
 | [Semantic Farm](https://semantic.farm/registry/sstim) | A front end to Bioregistry data, with a page per prefix | 2026-12-12, 200 | |
-| [BioPortal](https://bioportal.bioontology.org/ontologies/SSTIM) | The ontology, 35 submissions since 0.6.0; the current one is 0.21.0 (submission 35), Released 2026-11-01 since that field was corrected on 2026-12-13 | 2026-12-13, BioPortal API with the project's key; the web pages refuse scripts | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
+| [BioPortal](https://bioportal.bioontology.org/ontologies/SSTIM) | The ontology, 36 submissions since 0.6.0; the current one is 0.22.0 (submission 36). Its Released field shows the ontology's creation date until it is corrected | 2026-12-25, BioPortal API with the project's key; the web pages refuse scripts | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [LOV](https://lov.linkeddata.es/dataset/vocabs/sstim) | Listed since 2026-09-28, with only versions 0.17.0 and 0.18.0; the three later ones were requested on 2026-12-13 and their files sent on 2026-12-14 (§9). Its publisher agent carries the group's URI since 2026-12-14. No other vocabulary in LOV declares a relation to it | 2026-12-14, LOV API | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [BARTOC](https://bartoc.org/en/node/21154) | Node 21154; its extent describes 0.21.0 since 2026-12-13, its publisher is still the one before 0.19.0, and its download is the development file (§9) | 2026-12-13, BARTOC API | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
 | [FAIRsharing](https://fairsharing.org/FAIRsharing.660ff4) | Record 8494, with its own DOI, [10.25504/FAIRsharing.660ff4](https://doi.org/10.25504/FAIRsharing.660ff4); led by the Community Group as maintainer since 2026-12-13 | 2026-12-13, the signed-in editor (its API answers 401) | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |
@@ -113,7 +113,7 @@ correspondence are left out, and no person is named.
 
 | Place | What | Checked | Record |
 |---|---|---|---|
-| [Zenodo](https://doi.org/10.5281/zenodo.21286974), concept DOI | 17 versions, 0.5.0 to 0.21.0. The record is in the `biosyncare` and `linkeddata` communities. 857 unique views and 166 unique downloads across all versions | 2026-12-12, Zenodo API | [USAGE_SIGNALS.md](USAGE_SIGNALS.md) |
+| [Zenodo](https://doi.org/10.5281/zenodo.21286974), concept DOI | 18 versions, 0.5.0 to 0.22.0. The record is in the `biosyncare` and `linkeddata` communities. 944 unique views and 171 unique downloads across all versions | 2026-12-25, Zenodo API | [USAGE_SIGNALS.md](USAGE_SIGNALS.md) |
 | [DataCite](https://api.datacite.org/dois/10.5281/zenodo.21286974) | The DOI metadata, with related identifiers for the registries; no citations | 2026-12-12, DataCite API | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §1 |
 | [OpenAlex `W7167924725`](https://api.openalex.org/works/W7167924725) | The deposit, typed software; cited by none. The FAIRsharing record is a second work, `W7204096346` | 2026-12-12, OpenAlex API | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §1 |
 | [OpenAIRE Graph](https://api.openaire.eu/graph/v2/researchProducts?search=sstim) | Harvested from Zenodo, under both titles; some of the records are in the EOSC community | 2026-12-12, Graph API | |
@@ -335,7 +335,7 @@ curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.w3
 curl -s "https://api.openaire.eu/graph/v2/researchProducts?search=sstim"
 curl -s "https://lov.linkeddata.es/dataset/api/v2/vocabulary/info?vocab=sstim"
 curl -s "https://bartoc.org/api/data?uri=http://bartoc.org/en/node/21154"
-curl -s "https://zenodo.org/api/records/23868027/communities"   # curl's own user agent
+curl -s "https://zenodo.org/api/records/25621081/communities"   # curl's own user agent
 curl -s "https://web.archive.org/cdx/search/cdx?url=w3id.org/sstim*&output=json&fl=timestamp,original"
 curl -s "https://sstim-mcp.netlify.app/usage?days=30"
 ```

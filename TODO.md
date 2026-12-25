@@ -616,6 +616,14 @@ indexed, examiner-searchable records.
       check the Version IRI reads `https://w3id.org/sstim/0.22.0`. Ours, with
       the stored API key.*
 
+      *2026-12-25, 05:28 UTC, read with the stored API key: the pull created row
+      36 (0.22.0, 36 rows in all). It parsed completely and carries the Version
+      IRI `https://w3id.org/sstim/0.22.0`. It shows Released 2026-04-12 and the
+      manifest as its documentation; its homepage is already right. Next, after
+      one more nightly pull (from 2026-12-26): if the current row is still 36
+      and the count still 36, PATCH Released to 2026-12-24, then documentation
+      to `https://w3c-cg.github.io/sstim/ontology/docs/`.*
+
 - [~] **Confirm and, if necessary, correct BioPortal's current Version IRI** `P1`
       *The portal historically retained `https://w3id.org/sstim/0.14.0` after
       development bundles correctly omitted a version IRI. The deterministic
@@ -1481,14 +1489,13 @@ indexed, examiner-searchable records.
       `w3c-cg/sstim` with the merged Turtle file. The
       open-implementations release: ADR 0073, relaxing 2 shapes and widening 1
       definition, with no term added, removed or deprecated. The `music`
-      record, which the previous shapes (0.21.0) rejected, conforms to these. The line reopened as 0.23.0-dev the same day. Remaining: (1) the
-      Zenodo deposit, which waits for Renato to unlock the key: `make
-      zenodo-deposit`, the version DOI into `void.ttl`, `CITATION.cff`,
-      `releaseMetadata.js` and `CURRENT_STATE.md` (until then they name the DOI
-      of 0.21.0, the previous release), `make codemeta`, then `make
-      zenodo-sync`; (2) BioPortal's row for 0.22.0 (the BioPortal item above);
-      (3) the Community Group announcement, for Renato to post once the DOI
-      exists; it covers 0.21.0 too.*
+      record, which the previous shapes (0.21.0) rejected, conforms to these. The line reopened as 0.23.0-dev the same day.
+      The version DOI,
+      [10.5281/zenodo.25621081](https://doi.org/10.5281/zenodo.25621081), was
+      deposited on 2026-12-25 into the concept series, and the concept DOI
+      resolves to it. Remaining: (1) the date on BioPortal's row 36 (the BioPortal
+      item above); (2) the Community Group announcement, for Renato to post; it
+      covers 0.21.0 too.*
 - [x] **Cut 0.21.0** `P1`
       *Cut 2026-11-01, the previous release: tag `v0.21.0` on both remotes, the
       [GitHub release](https://github.com/w3c-cg/sstim/releases/tag/v0.21.0), which was published on
