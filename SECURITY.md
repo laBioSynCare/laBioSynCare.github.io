@@ -183,8 +183,9 @@ concern Firebase and SvelteKit. The first item has a fix to take;
   DoS, `query.batch` collisions), enhanced form submission, a `cache-control`
   header passed to `setHeaders` in a prerendered page, and `cookie`. The site
   is prerendered by `adapter-static` to GitHub Pages: no remote functions (no
-  `*.remote.*` file), no server route or server hook, no enhanced form, no
-  `setHeaders` call and no cookie API, so none applies. Clearing them needs
+  `*.remote.*` file), no server hook, no enhanced form, no `setHeaders` call
+  and no cookie API, and its one server route, the Community Group report, runs
+  only while the site is built, so none applies. Clearing them needs
   SvelteKit 3.1.1 or later, which needs Vite 8 and
   `@sveltejs/vite-plugin-svelte` 7.
 - **`zod` below 4.6.6** (high, Dependabot, in
