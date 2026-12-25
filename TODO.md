@@ -1493,9 +1493,10 @@ indexed, examiner-searchable records.
       The version DOI,
       [10.5281/zenodo.25621081](https://doi.org/10.5281/zenodo.25621081), was
       deposited on 2026-12-25 into the concept series, and the concept DOI
-      resolves to it. Remaining: (1) the date on BioPortal's row 36 (the BioPortal
-      item above); (2) the Community Group announcement, for Renato to post; it
-      covers 0.21.0 too.*
+      resolves to it. The Community Group announcement, which covers 0.21.0 too,
+      was posted on 2026-12-25:
+      https://www.w3.org/community/sstim/2026/12/25/sstim-0-22-0-any-tool-can-be-described/
+      Remaining: the date on BioPortal's row 36 (the BioPortal item above).*
 - [x] **Cut 0.21.0** `P1`
       *Cut 2026-11-01, the previous release: tag `v0.21.0` on both remotes, the
       [GitHub release](https://github.com/w3c-cg/sstim/releases/tag/v0.21.0), which was published on
