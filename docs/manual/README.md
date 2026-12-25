@@ -58,12 +58,12 @@ Use one of these paths:
 ```bash
 # Python: validate a published Core example using a pinned ontology release
 python3 -m pip install sstim
-curl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/v0.21.0/examples/01-stimulus-core.ttl -o stimulus.ttl
-sstim validate stimulus.ttl --profile core --version 0.21.0
+curl -fsSL https://raw.githubusercontent.com/w3c-cg/sstim/v0.22.0/examples/01-stimulus-core.ttl -o stimulus.ttl
+sstim validate stimulus.ttl --profile core --version 0.22.0
 
 # Node: perform the same Core validation
 npm install @sstim/core
-npx sstim validate stimulus.ttl --profile core --version 0.21.0
+npx sstim validate stimulus.ttl --profile core --version 0.22.0
 
 # MCP: the executable is a stdio server for an AI client, not a text CLI
 npx --yes @sstim/mcp@0.4.2
@@ -78,7 +78,7 @@ For the MCP server command, configure the stdio client as shown in the
 [manual](https://w3c-cg.github.io/sstim/manual/mcp/) instead of running it
 interactively and expecting human-readable output.
 
-With `sstim` 0.5.0 or later, `sstim example --version 0.21.0 > stimulus.ttl`
+With `sstim` 0.5.0 or later, `sstim example --version 0.22.0 > stimulus.ttl`
 generates a validated Core starter directly. Add `--profile core-plus` for an
 example with a stated sound pressure level.
 
@@ -89,6 +89,12 @@ The website's example inventory starts in
 through static, prerendered SvelteKit routes at `/manual/` and
 `/manual/{chapter}/`. Every example has a practical goal, actionable steps,
 and where appropriate a code sample or an AI prompt.
+
+The commands use the current release, read from
+[`releaseMetadata.js`](../../src/ui/entrance/releaseMetadata.js). Only the
+Gamma 40 Hz comparison names two fixed releases, because the definition changed
+between them. In this document and the cookbook, the release script writes the
+number ([`release-mentions.mjs`](../../scripts/release-mentions.mjs)).
 
 The companion [`scripts/manual-content.test.mjs`](../../scripts/manual-content.test.mjs)
 checks the chapter inventory, valid IDs, example coverage, code/prompt content

@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs'
+import { Parser } from 'n3'
 import { describe, expect, it } from 'vitest'
+import { SKOS, SSTIM_V } from '../src/rdf/namespaces.js'
+import { RELEASE_VERSION } from '../src/ui/entrance/releaseMetadata.js'
 import { MANUAL_CHAPTERS, MANUAL_IDS, getManualChapter } from '../src/ui/manual/chapters.js'
 import { FIRST_STEPS } from '../src/ui/manual/firstSteps.js'
 
@@ -43,6 +47,15 @@ describe('public SSTIM manual tutorials', () => {
     expect(mcp.examples.some(e => e.code?.includes('@sstim/mcp@0.4.2'))).toBe(true)
     expect(mcp.examples.some(e => /contribution/i.test(e.title))).toBe(true)
     expect(mcp.intro).toContain('read-only')
+  })
+  // The manual follows the current release by itself, so what it says a release
+  // holds must be true of each new one. If this fails, correct the text.
+  it('counts Alpha’s narrower terms as the current release does', () => {
+    const released = new URL(`../static/ontology/${RELEASE_VERSION}/sstim-vocab.ttl`, import.meta.url)
+    const narrower = new Parser().parse(readFileSync(released, 'utf8'))
+      .filter(q => q.subject.equals(SSTIM_V('alpha')) && q.predicate.equals(SKOS('narrower')))
+    expect(narrower).toHaveLength(3)
+    expect(JSON.stringify(FIRST_STEPS)).toContain(`SSTIM ${RELEASE_VERSION} lists three narrower terms for Alpha`)
   })
   it('distinguishes Python Full SHACL from partial JavaScript SHACL', () => {
     expect(getManualChapter('javascript').intro).toContain('PARTIAL')

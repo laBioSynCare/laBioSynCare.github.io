@@ -18,7 +18,7 @@ in the reply. [ChatGPT and Claude setup](https://w3c-cg.github.io/sstim/manual/m
 > Where do the two tones go in binaural and monaural beats? Give me the two
 > SSTIM term links and the release you used.
 
-> How many narrower links does the Alpha entry list in SSTIM 0.21.0? Give me
+> How many narrower links does the Alpha entry list in SSTIM 0.22.0? Give me
 > the names so I can check the count.
 
 ## Install in a coding assistant
@@ -155,12 +155,12 @@ the link**, with the public identifier and term label, not an issue or a write.
 
 ### 8. Make a reproducible, release-pinned agent plan
 
-> For this sensory-stimulation dataset, only use SSTIM version 0.21.0.
+> For this sensory-stimulation dataset, only use SSTIM version 0.22.0.
 > Search for relevant terms, cite full IRIs and source modules, and note what is
 > absent. Check the exported Turtle with `sstim_validate` against the Full
 > profile at that release, and tell me which constraints it did not evaluate.
 > Then give me the Python command that checks all of them:
-> `sstim validate dataset.ttl --profile full --version 0.21.0`.
+> `sstim validate dataset.ttl --profile full --version 0.22.0`.
 
 **Use for:** integrating AI assistance with actual programmatic SHACL
 validation and traceable data provenance.

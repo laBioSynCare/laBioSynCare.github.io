@@ -2,8 +2,8 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { parseTurtle, resolveProfile, validate } from '../../../../packages/sstim-js/src/index.js'
 import { GITHUB_URL } from '../../../ui/externalLinks.js'
+import { RELEASE_VERSION as release } from '../../../ui/entrance/releaseMetadata.js'
 
-const release = '0.21.0'
 const manifest = resolve('static', 'ontology', release, 'manifest.json')
 const coreFile = '01-stimulus-core.ttl'
 const plusFile = '02-stimulus-core-plus.ttl'

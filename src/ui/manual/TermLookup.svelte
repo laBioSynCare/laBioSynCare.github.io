@@ -1,8 +1,8 @@
 <script>
   import { explain, search } from '../../../packages/sstim-js/src/terms.js'
   import { applicationAsset, applicationRoute } from '../../config/applicationUrls.js'
+  import { RELEASE_VERSION as release } from '../entrance/releaseMetadata.js'
 
-  const release = '0.21.0'
   const relationLabels = {
     broader: 'More general terms',
     narrower: 'More specific terms',

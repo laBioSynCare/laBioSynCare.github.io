@@ -14,6 +14,7 @@ import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { normalizeDeploymentBase } from '../deployment.config.js'
 import { MANUAL_CHAPTERS } from '../src/ui/manual/chapters.js'
+import { VERSION_IRI } from '../src/ui/entrance/releaseMetadata.js'
 import { buildRecordDocuments } from './gen-record-documents.mjs'
 import { serveDist } from './static-host.mjs'
 
@@ -121,6 +122,17 @@ async function main() {
       if (!r.ok) bad(`GET ${route}`, `status ${r.status}`)
       else if (!body.includes(mountedTarget)) bad(`GET ${route}`, `missing redirect target "${mountedTarget}"`)
       else ok(`GET ${route}`, `compatibility redirect to ${mountedTarget}`)
+    }
+
+    // The Community Group report, listed on w3.org under this address. It is a
+    // ReSpec document outside the app shell and names the current release.
+    {
+      const r = await fetch(`${base}/reports/vocabulary/`)
+      const body = r.ok ? await r.text() : ''
+      if (!r.ok) bad('GET /reports/vocabulary/', `status ${r.status}`)
+      else if (!body.includes('respecConfig')) bad('GET /reports/vocabulary/', 'not the ReSpec document')
+      else if (!body.includes(`href="${VERSION_IRI}"`)) bad('GET /reports/vocabulary/', `does not link ${VERSION_IRI}`)
+      else ok('GET /reports/vocabulary/', `the current release is ${VERSION_IRI}`)
     }
 
     // The directory as JSON, written beside its page by gen-directory-feed.mjs

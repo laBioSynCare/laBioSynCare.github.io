@@ -567,9 +567,13 @@ SSTIM versions the manifest-owned modules as one synchronized citable set:
    version and totals. The first four were hand edits for 0.14.0 and each was
    caught by a gate failing afterwards rather than by being done; `.zenodo.json`
    was a hand edit until 0.19.0. Pass the same date to `make snapshot` below: it defaults
-   to today and refuses a module set dated otherwise. What it deliberately does
-   not touch is prose — `truth-audit` still catches a `TODO.md` line naming the
-   previous release as current, and a script should not guess at wording. Populate every profile's
+   to today and refuses a module set dated otherwise. The
+   site's pages read the release from the entrance metadata, and in the
+   documents the script writes only the number, into the phrases that
+   [`release-mentions.mjs`](../../scripts/release-mentions.mjs) lists. What it
+   deliberately does not touch is wording: `truth-audit` still catches a
+   `TODO.md` line naming the previous release as current, and a script should not
+   guess at prose. Populate every profile's
    positive, out-of-scope, and adversarial fixture sets and at least one
    competency query. Every listed contract path must already name an existing
    repository file. Bump **`dct:issued`** and `dct:modified` to the release

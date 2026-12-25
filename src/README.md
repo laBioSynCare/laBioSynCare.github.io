@@ -53,7 +53,7 @@ the rule it carries. Only non-obvious entries are listed.
 | `ui/navigation/`, `ui/theme/`, `ui/brand/`, `ui/auth/` | Chrome, skins, the mark, sign-in form. |
 | `ui/transition/` | The notice shown to visitors of the former site about where the Workbench now lives. |
 | `ui/seo/` | `PageMeta`: title, description, Open Graph and JSON-LD for pages linked from outside. |
-| `routes/` | `/` entrance, `/graph`, `/creator`, `/presets`, `/protocols`, `/sparql`, `/logbook`, `/profile`, `/settings`, `/ecosystem` (with `/ecosystem/directory`, `/ecosystem/showcase` and `/ecosystem/integration`), `/implementation` (one profile per implementation record), `/manual` (the web manual, one page per chapter), `/agents` and `/contribute` (feedback), `/namespace` (with `/namespace/exposure`, where browsers land from the namespace IRIs, ADR 0055), `/transition`, `/about`, plus four `/field/*` compatibility redirects into Studio starters. |
+| `routes/` | `/` entrance, `/graph`, `/creator`, `/presets`, `/protocols`, `/sparql`, `/logbook`, `/profile`, `/settings`, `/ecosystem` (with `/ecosystem/directory`, `/ecosystem/showcase` and `/ecosystem/integration`), `/implementation` (one profile per implementation record), `/manual` (the web manual, one page per chapter), `/agents` and `/contribute` (feedback), `/namespace` (with `/namespace/exposure`, where browsers land from the namespace IRIs, ADR 0055), `/reports/vocabulary` (the Community Group report, a ReSpec document outside the app shell), `/transition`, `/about`, plus four `/field/*` compatibility redirects into Studio starters. |
 
 Tests live beside the code they cover (`*.test.js`, `*.test.mjs`) and run under
 `make test`.

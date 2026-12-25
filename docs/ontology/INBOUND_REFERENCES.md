@@ -216,8 +216,9 @@ terms, under W3C's own publication process rather than ours. Of everything in
 this section it is the highest-authority reference available, and the one that
 most changes how the work reads to an outside reviewer.
 
-**The draft exists**, at `static/reports/vocabulary/index.html`, published with
-the site to `https://w3c-cg.github.io/sstim/reports/vocabulary/`. It is a ReSpec
+**The draft exists**, at `src/routes/reports/vocabulary/report.html`, published with
+the site to `https://w3c-cg.github.io/sstim/reports/vocabulary/`. The current
+release it names is filled in from the release data when the site is built. It is a ReSpec
 document with `specStatus: "CG-DRAFT"` and `group: "sstim"`, which is what
 supplies the boilerplate the
 [report requirements](https://www.w3.org/community/reports/reqs/) ask for: the

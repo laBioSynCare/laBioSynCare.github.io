@@ -1,4 +1,5 @@
-// Single source for the release identifiers shown on public entrance surfaces.
+// Single source for the release identifiers shown anywhere on the site: the
+// entrance, the manual, the namespace pages and the Community Group report.
 //
 // Before this module the homepage footer and CiteSstimModal each hard-coded
 // their own copy, and both drifted two releases behind CITATION.cff and
@@ -12,8 +13,10 @@
 // and sstim-core.ttl and compares it against this file, so a release that
 // forgets to update it fails `make validate`.
 //
-// Authority is CITATION.cff at the repo root. On every release, update these
-// fields together with CITATION.cff, README.md, and CHANGELOG.md.
+// Authority is CITATION.cff at the repo root. `scripts/release-prepare.mjs`
+// writes the version and the date into both; the version DOI follows once Zenodo
+// has minted it. A document on GitHub cannot import this file, so the same script
+// writes the number into the phrases listed in `scripts/release-mentions.mjs`.
 //
 // Concept versus version DOI: the concept DOI resolves to the latest release
 // and is what general references to SSTIM should use. The version DOI pins one

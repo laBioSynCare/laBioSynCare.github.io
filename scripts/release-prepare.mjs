@@ -26,7 +26,9 @@
 //
 // Beyond the ontology itself it carries the release into the five places that
 // describe it: the changelog section, CITATION.cff, the entrance metadata,
-// void.ttl's version and counts, and .zenodo.json's version and totals. It also regenerates the ADR 0025 HED bundles,
+// void.ttl's version and counts, and .zenodo.json's version and totals. It writes
+// the number into every phrase release-mentions.mjs lists, where a document names
+// the current release. It also regenerates the ADR 0025 HED bundles,
 // which embed the suite version and therefore go stale on every release. Each
 // was previously a hand edit, and each mistake was caught by a later gate rather
 // than prevented — which works, but costs a full validation cycle and leaves the
@@ -39,6 +41,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { prepareReleaseManifest, prepareZenodoMetadata } from './release-dryrun.mjs'
+import { writeReleaseMentions } from './release-mentions.mjs'
 import { pinSourceLinks, treeHasPath } from './source-links.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -285,6 +288,10 @@ editFile('src/ui/entrance/releaseMetadata.js', [
   [/export const RELEASE_DATE = '[^']*'/, `export const RELEASE_DATE = '${releaseDate}'`, 'RELEASE_DATE'],
 ])
 
+// The site's pages read that module. The documents cannot, so they are written.
+const mentioned = writeReleaseMentions({ version, date: releaseDate }, ROOT)
+changes.push(...mentioned)
+
 // void.ttl describes the release being cut. The counts come from the same
 // rdflib the quality audit uses, over the live modules — byte-identical to what
 // the snapshot will freeze — so the audit cannot reject numbers this wrote.
@@ -351,6 +358,7 @@ execFileSync('node', [join(ROOT, 'scripts/gen-codemeta.mjs')], { cwd: ROOT, stdi
 console.log(`  changelog, CITATION.cff, entrance metadata, void.ttl (${counts.triples} triples, ${counts.classes} classes, ${counts.properties} properties)`)
 console.log(`  .zenodo.json: ${previousRelease} → ${version}, ${totals.classes} classes, ${totals.properties} properties, ${totals.concepts} concepts`)
 console.log('  HED demonstrator bundles and codemeta.json regenerated for the release version')
+console.log(`  the current release written into ${mentioned.join(', ') || 'no document, all said it already'}`)
 console.log(`  ${pinnedLinks} links into the repository pinned to ${releaseTag}`)
 console.log(`  ${changes.length} files changed`)
 console.log('  next: `node scripts/sstim-manifest.mjs sync-checksums`,')

@@ -815,6 +815,7 @@ legal, regulatory, or architectural requirements.
 | Set `isOn: true` on more than one voice per preset | Exactly one voice carries the breathing reference |
 | Auto-reload the page from the service worker on update | Would kill an in-progress session; reload only on explicit user click (ADR 0009, Trap 1) |
 | Let the service worker intercept cross-origin requests | Breaks Firebase auth / Google sign-in; same-origin only (ADR 0009, Trap 2) |
+| Type the current SSTIM release into a page or a document | It goes stale unseen. A page imports `RELEASE_VERSION` from `src/ui/entrance/releaseMetadata.js`; a document gets a phrase in `scripts/release-mentions.mjs`, which the release script fills. `make truth-audit` checks both |
 | Push to one remote and stop | `w3c-cg/sstim` is the source registry records and published packages name; a stale mirror 404s while `origin` still answers (§3.7). Use `make push` |
 
 ---

@@ -20,6 +20,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { execSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { Parser } from 'n3'
+import { RELEASE_MENTIONS, TYPED_ON_PURPOSE, syncMentions, typedReleases } from './release-mentions.mjs'
 import { isSstimNpmVersion } from './truth-audit-version.js'
 
 const VERBOSE = process.argv.includes('--verbose')
@@ -247,6 +248,31 @@ ok('no superseded live/citable version in prose')
     }
     ok('CURRENT_STATE authoritative facts match the live line and the citable release')
   }
+}
+
+// The scan above reads a list of files, so a number typed anywhere else goes
+// stale unseen. The documents that mean the current release are therefore compared
+// phrase by phrase, and a page of the site may not type a release number at all.
+// scripts/release-mentions.mjs holds the phrases and the few exceptions.
+{
+  const date = citation?.match(/^date-released:\s*(.+)$/m)?.[1]?.trim()
+  const documents = Object.entries(RELEASE_MENTIONS)
+  for (const [file, phrases] of documents) {
+    const { behind, missing } = syncMentions(read(file) ?? '', phrases, { version: RELEASE_VERSION, date })
+    for (const phrase of behind) fail(file, `says "${phrase}"; the current release is ${RELEASE_VERSION}, of ${date}`)
+    for (const phrase of missing) fail(file, `${phrase}; update RELEASE_MENTIONS in scripts/release-mentions.mjs`)
+  }
+  ok(`${documents.flatMap(([, phrases]) => phrases).length} phrases in ${documents.length} documents name ${RELEASE_VERSION} as the current release`)
+
+  const pages = execSync("git ls-files src 'static/*.html' ':!static/ontology/[0-9]*'", { encoding: 'utf8' }).trim().split('\n')
+    .filter((file) => /\.(js|svelte|html)$/.test(file) && !/\.test\.|\/fixtures\/|\/releaseMetadata\.js$/.test(file))
+  for (const file of pages) {
+    for (const version of typedReleases(read(file) ?? '', TYPED_ON_PURPOSE[file])) {
+      fail(file, `types the release number ${version}; read RELEASE_VERSION from releaseMetadata.js, ` +
+        'or give the reason it is fixed in scripts/release-mentions.mjs')
+    }
+  }
+  ok(`${pages.length} files of the site type no release number that should be read`)
 }
 
 // A superseded *development* line is the error the check above cannot see:

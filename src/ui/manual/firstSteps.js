@@ -1,4 +1,5 @@
 import { ghBlob } from '../externalLinks.js'
+import { RELEASE_VERSION } from '../entrance/releaseMetadata.js'
 
 const binaural = { label: 'Open Binaural Beat Stimulation', href: '/graph/#sstim-v:techBinauralBeats' }
 const monaural = { label: 'Open Monaural Beat Stimulation', href: '/graph/#sstim-v:techMonauralBeats' }
@@ -52,7 +53,7 @@ export const FIRST_STEPS = {
       goal: 'Search for “binaural beats” and see how SSTIM names the technique. Try “tactile” next to see entries about touch.',
       steps: ['With Python 3.10 or later, run the commands below in your terminal.'],
       language: 'bash',
-      code: 'python3 -m pip install sstim\nsstim search "binaural beats" --limit 3 --version 0.21.0\nsstim search tactile --limit 3 --version 0.21.0',
+      code: `python3 -m pip install sstim\nsstim search "binaural beats" --limit 3 --version ${RELEASE_VERSION}\nsstim search tactile --limit 3 --version ${RELEASE_VERSION}`,
       links: [binaural],
     },
     {
@@ -60,18 +61,18 @@ export const FIRST_STEPS = {
       goal: 'The binaural entry links to Monaural Beat Stimulation and shows what the technique is called in Spanish, Italian and Portuguese.',
       steps: ['Use explain with the short identifier from a search result. Read the definition, then follow the “related” entry for monaural beats.'],
       language: 'bash',
-      code: 'sstim explain sstim-v:techBinauralBeats --version 0.21.0\nsstim explain sstim-v:techMonauralBeats --version 0.21.0',
+      code: `sstim explain sstim-v:techBinauralBeats --version ${RELEASE_VERSION}\nsstim explain sstim-v:techMonauralBeats --version ${RELEASE_VERSION}`,
       links: [monaural],
     },
     {
       title: 'Count the links on Alpha’s record',
-      goal: 'SSTIM 0.21.0 lists three narrower terms for Alpha. Count them and print their names. The record also links to a broader category and the collection it belongs to.',
+      goal: `SSTIM ${RELEASE_VERSION} lists three narrower terms for Alpha. Count them and print their names. The record also links to a broader category and the collection it belongs to.`,
       steps: ['Run this as a Python script or paste it into a notebook cell after installing sstim. The count is for links listed on this release’s Alpha record.'],
       language: 'python',
       code: `from collections import Counter
 import sstim
 
-alpha = sstim.explain("sstim-v:alpha", release="0.21.0")
+alpha = sstim.explain("sstim-v:alpha", release="${RELEASE_VERSION}")
 counts = Counter(relation for relation, target in alpha.relationships)
 print(counts)
 
@@ -95,7 +96,7 @@ for relation, target in alpha.relationships:
       language: 'javascript',
       code: `import { search } from '@sstim/core/terms'
 
-const terms = await search('tactile', { release: '0.21.0', limit: 3 })
+const terms = await search('tactile', { release: '${RELEASE_VERSION}', limit: 3 })
 for (const term of terms) {
   console.log(term.label, term.iri)
 }`,
@@ -108,7 +109,7 @@ for (const term of terms) {
       language: 'javascript',
       code: `import { explain } from '@sstim/core/terms'
 
-const alpha = await explain('sstim-v:alpha', { release: '0.21.0' })
+const alpha = await explain('sstim-v:alpha', { release: '${RELEASE_VERSION}' })
 const narrower = alpha.relationships.filter(link => link.relation === 'narrower')
 console.log(narrower.length)
 console.table(narrower)`,
@@ -127,7 +128,7 @@ console.table(narrower)`,
       title: 'Ask for a count you can double-check',
       goal: 'See how an assistant handles a question with an exact answer in one released term record.',
       steps: ['Ask for the count and list. Open the source entry to check what the links mean.'],
-      prompt: 'Open sstim-v:alpha in SSTIM release 0.21.0. How many narrower links does its record list? Name each and explain the broader link separately. Cite the term and release.',
+      prompt: `Open sstim-v:alpha in SSTIM release ${RELEASE_VERSION}. How many narrower links does its record list? Name each and explain the broader link separately. Cite the term and release.`,
       links: [alpha],
     },
     {

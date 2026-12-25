@@ -2,6 +2,7 @@
   import { onMount } from 'svelte'
   import { applicationRoute } from '../../config/applicationUrls.js'
   import { FEEDBACK_KINDS, contributionPrefill, feedbackIssueUrl, normalizeSstimIri } from '../../ui/contribute/issueDraft.js'
+  import { RELEASE_VERSION } from '../../ui/entrance/releaseMetadata.js'
   import { GITHUB_URL } from '../../ui/externalLinks.js'
 
   let kind = $state('correction')
@@ -83,7 +84,7 @@
 
     <label for="feedback-release">Version or release <span>(optional)</span></label>
     <input id="feedback-release" type="text" maxlength="120" bind:value={release}
-      placeholder="e.g. 0.18.0, if known" />
+      placeholder={`e.g. ${RELEASE_VERSION}, if known`} />
 
     <div class="submit">
       {#if draft && validTarget}
