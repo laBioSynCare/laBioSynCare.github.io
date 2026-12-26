@@ -122,6 +122,14 @@ what a working task list cannot.
       the schema PID `/sstim/manifest-schema/1`. Pages targets were deployed,
       perma-id PR #6480 merged on 2026-08-03, and the 19-case negotiation matrix
       was verified on 2026-08-04.*
+- [x] **Route the `music` implementation record** `P1`
+      *`https://w3id.org/sstim/implementation/ttm-music`, published in
+      `8abb8d0` on 2026-12-19, answered 404 until
+      [perma-id/w3id.org#7665](https://github.com/perma-id/w3id.org/pull/7665)
+      merged on 2026-12-25. Measured that day: 303 for every `Accept`, a browser
+      reaching its profile page, and Turtle and JSON-LD answering 200 with their
+      own media types. The registry's rules equal the mirror in
+      `docs/ecosystem/w3id/sstim/`.*
 - [x] Add `static/_headers` with COOP/COEP for future Netlify/custom hosting
       (required for SharedArrayBuffer and WASM threading) `P1`
       *Kept for future Netlify/custom hosting; GitHub Pages remains the

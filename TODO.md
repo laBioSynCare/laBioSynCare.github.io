@@ -183,20 +183,6 @@ care, one at a time.
 
 ### Urgent
 
-- [~] **Route the `music` implementation record** `P1`
-      *`https://w3id.org/sstim/implementation/ttm-music`, published in
-      `8abb8d0`, answered 404 when it was measured on 2026-12-20 and on
-      2026-12-24. The upstream rule is in
-      [perma-id/w3id.org#7665](https://github.com/perma-id/w3id.org/pull/7665),
-      opened 2026-12-24 and tested on a local Apache. The record also broke
-      the implementation shape of 0.21.0, the previous release, which required
-      a framework; 0.22.0 carries the relaxed shape (ADR 0073).*
-
-      *Left: when the pull request merges, `curl -sI -H 'Accept: text/turtle'
-      https://w3id.org/sstim/implementation/ttm-music` answers 303; then update
-      the row in `docs/ecosystem/w3id/sstim/README.md` and
-      `docs/ecosystem/PRODUCT_PROFILES.md`. Ours, after the w3id maintainers.*
-
 - [~] **Vite 6.4.6: a critical dev-server advisory** `P2`
       *GHSA-p4f5-76q4-ffq7. Updated on 2026-12-24 from 6.4.5, with `semver` 7.8.5
       to 7.8.6 and `flake.nix`'s `npmDepsHash`; recorded in `SECURITY.md`
@@ -385,8 +371,7 @@ settle is below. The decision about trademarks comes before anything is filed.
       with the `Accept` headers that matter, compares status, `Location`, final
       status and media type with what `scripts/w3id-negotiation.mjs` predicts,
       and runs weekly, apart from the push gate because it needs the network.
-      Instrument: it passes today except for `implementation/ttm-music`, which
-      waits for perma-id/w3id.org#7665, and fails when the copy is edited on
+      Instrument: it passes today, and fails when the copy is edited on
       purpose. Ours.*
 
 - [ ] **Teach `make truth-audit` the facts that went stale unseen** `P2`
@@ -2013,6 +1998,20 @@ indexed, examiner-searchable records.
       since both touch protected files (`CLAUDE.md` §3.4). The NCOR example
       (§7) also has to keep specified, delivered and measured apart, so check
       there first. Renato decides.*
+- [?] Point out a delivered rate that misses the specified one `P2`
+      *Found 2026-12-25 with the NCOR example (§7): a 40 Hz flicker asked of a
+      60 Hz screen repeats 20 times a second. A record can state all three
+      rates: the signal, `sstim-ex:displayRefreshRateHz`, and
+      `sstim:channelFrequencyHz`, which is defined "as delivered". Tested with
+      Full 0.22.0: signal 40 Hz, screen 60 Hz and delivered 20 Hz pass
+      together, as do 40 Hz and 60 Hz with no delivered rate, and nothing points
+      out the difference. Nor can a rate say how it is known, since
+      `sstim:valueBasis` is defined for `sstim:StimulusMagnitude` only.*
+
+      *Next step: after the NCOR session of 2027-01-15, decide between a notice
+      in the validator, which needs no new term, and an ADR together with the
+      item above, which touches protected files (`CLAUDE.md` §3.4). Renato
+      decides.*
 - [ ] Record recognized **named methods / schools** (Snoezelen / MSE, Tomatis,
       Bérard AIT, Ayres Sensory Integration, vibroacoustic therapy, sound baths,
       …) as a neutral, evidence-scoped catalogue `P2`
@@ -2462,8 +2461,8 @@ task, is in §2 (Copyright registration).*
       has. `music` was published alone on 2026-12-19, at its owner's
       instruction, as an exception the procedure records; every further
       affiliated record waits for this batch. One w3id.org pull request per
-      batch; `implementation/ttm-music` needs its own upstream rule until then. Once independent implementations
-      are published, give the first one a product profile (ADR 0075,
+      batch. Once independent implementations are published, give the first
+      one a product profile (ADR 0075,
       `docs/ecosystem/PRODUCT_PROFILES.md`) and consider featuring it on
       `/ecosystem/showcase/` in BioSynCare's place, so the worked example is
       no longer the maintainer's own product.*
@@ -2484,8 +2483,8 @@ task, is in §2 (Copyright registration).*
         to update the profile's `exampleOutputs` in `productProfiles.js`.*
       - *Done 2026-12-17: the implementation IRIs' HTML opens
         `/implementation/{id}/` (perma-id/w3id.org#7564), checked live
-        2026-12-22 for `biosyncare` and `bsclab`. `ttm-music` waits for its own
-        pull request (review of 2026-12-20, first item).*
+        2026-12-22 for `biosyncare` and `bsclab`, and 2026-12-25 for `ttm-music`
+        (perma-id/w3id.org#7665).*
       - *Directory search is live (ADR 0076, 2026-12-17; endpoint 0.4.0, live
         smoke passes, MCP Registry hosted entry published the same day).
         Plugins: ChatGPT 0.3.0 submitted for review 2026-12-17 (five tools
@@ -2579,7 +2578,7 @@ task, is in §2 (Copyright registration).*
       [`ADOPTION.md`](docs/ecosystem/ADOPTION.md) §6 identifies as the cheapest,
       which puts the labour on us: nominate a protocol and we will encode it.*
 
-- [ ] **Worked example for NCOR's BFO/CCO office hours** `P1`
+- [~] **Worked example for NCOR's BFO/CCO office hours** `P1`
       *Invited 2026-12-14 (row in
       [`OUTREACH_TARGETS.md`](docs/ecosystem/OUTREACH_TARGETS.md); the
       thread is in `.private/correspondence/2026-12-14-ncor/`). Wanted: one
@@ -2590,17 +2589,23 @@ task, is in §2 (Copyright registration).*
       preliminary diagram or formalization ahead, so the session can judge
       how much existing BFO/CCO covers.*
 
-      *Ours to do: draft the example and the diagram in `~/sstim-drafts/`,
-      starting from the terms SSTIM already has (`sstim:StimulusSpecification`,
-      `sstim:SensoryStimulation` as a BFO process, `sstim:StimulationSignal`,
-      `sstim:SignalRendering`, `sstim:ObservationInstrument`,
-      `sstim:ParticipantObservation`). A candidate case: 40 Hz sinusoidal
-      flicker specified for a 60 Hz display, where the sampled luminance
-      repeats every three frames and so is delivered at 20 Hz; the encoded
-      Wang 2017 speller (sinusoids sampled at a 60 Hz refresh, EEG
-      recorded) is the published neighbour. Renato's to do: the reply with
-      the draft, then the office-hours session. Once it has happened, record
-      what changes in the owning ADR, and publish the example openly.*
+      *Chosen 2026-12-25, in `~/sstim-drafts/2026-12-26-ncor-office-hours/`:
+      a 40 Hz sinusoidal flicker asked of a 60 Hz screen. The light repeats 20
+      times a second, and a camera taking 30 pictures a second records 10
+      (calculated, not measured). The published neighbour is the encoded Wang
+      2017 speller. Modelled with CCO 2.2 and checked with HermiT: linking the
+      specification directly to a delivery that missed its conditions
+      (`prescribes`) is a contradiction, and linking them through the act that
+      carries the specification out works. The same holds on the CCO 3.0
+      proposal (CommonCoreOntologies pull request 974).*
+
+      *Next: CCO 3.0 takes review comments until 2026-12-29, noon Eastern; one
+      is drafted in the same folder and Renato decides whether to post it. Then
+      rerun the model on the released CCO 3.0 (planned for 2026-12-31), draw the
+      diagram, and send the draft by about 2027-01-08 for the session of
+      2027-01-15. Ours to draft; Renato approves the sending and attends.
+      Afterwards, record what changes in the owning ADR, and publish the example
+      openly.*
 
 - [~] **Exporter for whichever experiment tool the first engaged lab runs**
       (PsychoPy, jsPsych, OpenSesame, Lab Streaming Layer) `P2`

@@ -125,13 +125,13 @@ updating both. A new version does not.
 
 ## Recent route changes
 
-On 2026-12-23 the registry's `ids/sstim/.htaccess` differed from the mirror here
-in one route only, the one not submitted yet.
+On 2026-12-25 the registry's `ids/sstim/.htaccess` and the mirror here were
+identical.
 
-- **Open since 2026-12-24,
+- **2026-12-25,
   [#7665](https://github.com/perma-id/w3id.org/pull/7665):** the `music`
-  library's record, `/sstim/implementation/ttm-music`, resolves. 408 requests on
-  Apache agree with the replay.
+  library's record, `/sstim/implementation/ttm-music`, resolves. Tested first with
+  408 requests on Apache, all in agreement with the replay.
 - **2026-12-17,
   [#7564](https://github.com/perma-id/w3id.org/pull/7564):** a browser asking for
   an implementation record reaches its profile page.
