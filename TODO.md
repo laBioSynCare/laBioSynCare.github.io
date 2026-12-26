@@ -2453,7 +2453,14 @@ task, is in §2 (Copyright registration).*
       a time with technique targets and specific roles. Next candidates come
       from the [stakeholder directory](https://w3c-cg.github.io/sstim/ecosystem/directory/).*
 
-- [ ] Publish the first independently owned implementation records `P2`
+      *One company told, 2026-12-26 UTC, in the same message as the next item
+      (who: `.private/correspondence/2026-12-25-independent-records/`). Left
+      for it, in one live publish that Renato approves: the ledger event, and
+      its description, which says "low-frequency" where the company's own
+      pages, read 2026-12-25, do not. The committed directory entry is already
+      corrected.*
+
+- [~] Publish the first independently owned implementation records `P2`
       *Procedure and register: `docs/ecosystem/IMPLEMENTATION_PUBLICATION.md`.
       Draft an identity record for a product of an independently owned
       organization already in the live graph (the first ecosystem batch above
@@ -2466,6 +2473,15 @@ task, is in §2 (Copyright registration).*
       `docs/ecosystem/PRODUCT_PROFILES.md`) and consider featuring it on
       `/ecosystem/showcase/` in BioSynCare's place, so the worked example is
       no longer the maintainer's own product.*
+
+      *Two owners were asked on 2026-12-26 UTC to approve the exact text of an
+      identity record, and a third company agreed on 2026-12-22 to check a free
+      draft made from its public documentation, which we owe it (ours to draft;
+      Renato approves the sending). Who, when and the exact texts:
+      `.private/correspondence/2026-12-25-independent-records/`. Instrument for
+      an answer: the mailbox renato@junto.space. No answer by 2027-01-15: one
+      short reminder, then stop. When one approves: fill the register, then
+      Renato says "modify implementations.ttl".*
 
 - [ ] Product profiles: follow-ups from the 2026-12-16 showcase (ADR 0075) `P2`
       *Procedure and capability matrix: `docs/ecosystem/PRODUCT_PROFILES.md`.*
@@ -2599,8 +2615,10 @@ task, is in §2 (Copyright registration).*
       carries the specification out works. The same holds on the CCO 3.0
       proposal (CommonCoreOntologies pull request 974).*
 
-      *Next: CCO 3.0 takes review comments until 2026-12-29, noon Eastern; one
-      is drafted in the same folder and Renato decides whether to post it. Then
+      *Our review comment for CCO 3.0 was
+      [posted on pull request 974](https://github.com/CommonCoreOntology/CommonCoreOntologies/pull/974#issuecomment-8082756077)
+      on 2026-12-26 UTC; watch it for an answer (comments close 2026-12-29,
+      noon Eastern). Next:
       rerun the model on the released CCO 3.0 (planned for 2026-12-31), draw the
       diagram, and send the draft by about 2027-01-08 for the session of
       2027-01-15. Ours to draft; Renato approves the sending and attends.

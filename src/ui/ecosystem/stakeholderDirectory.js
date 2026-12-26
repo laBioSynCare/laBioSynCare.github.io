@@ -134,7 +134,7 @@ export const STAKEHOLDERS = [
     era: 'active',
     url: 'https://apolloneuro.com',
     agent: 'organization/apollo-neuroscience',
-    summary: 'Makes a wearable that delivers low-frequency vibration patterns intended to support relaxation and focus.',
+    summary: 'Makes a wearable that delivers vibration patterns to the skin, intended to support relaxation and focus.',
   },
   {
     id: 'brain-fm',
