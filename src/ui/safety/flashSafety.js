@@ -60,3 +60,39 @@ export function flashRiskMessage(level) {
       return 'At or below the general-safe 3 Hz flash guidance.'
   }
 }
+
+const RISK_ORDER = ['safe', 'caution', 'high']
+
+/**
+ * What a track card says once flashing above the ceiling is allowed.
+ *
+ * A screen can only change when it refreshes, so it may flash at another rate
+ * than the one asked for: 40 Hz on a 60 Hz screen is 20 flashes a second, in the
+ * peak band. The riskiest number decides. What is drawn can raise the warning
+ * and never softens it.
+ *
+ * @param {{ askedHz?: number|null, drawnHz?: number, mixHz?: number }} rates
+ *   the rate the track asks for, if it asks for one; the flashes counted in one
+ *   second on its card; and the same for all tracks together
+ * @returns {{ level: 'safe'|'caution'|'high', text: string }}
+ */
+export function flashNotice({ askedHz = null, drawnHz = 0, mixHz = 0 }) {
+  // A count over one second can be one off either way. So a count next to the
+  // rate asked for is that rate, and one next to the peak band is in it.
+  const countLevel = (count) => {
+    if (askedHz != null && Math.abs(count - askedHz) <= 1) return flashRiskLevel(askedHz)
+    const nearPeak = count >= FLASH_PEAK_BAND.min - 1 && count <= FLASH_PEAK_BAND.max + 1
+    return nearPeak ? 'high' : flashRiskLevel(count)
+  }
+  const card = { rate: drawnHz, level: countLevel(drawnHz), words: `${drawnHz} flashes a second` }
+  const mix = { rate: mixHz, level: countLevel(mixHz), words: `${mixHz} flashes a second together with the other tracks` }
+  const candidates = [card, mix].sort((a, b) => b.rate - a.rate)
+  if (askedHz != null) {
+    const words = `${askedHz.toFixed(1)} Hz`
+    card.words = `${words} is drawn as ${card.words} on this screen`
+    candidates.splice(0, 2, { rate: askedHz, level: flashRiskLevel(askedHz), words }, card, mix)
+  }
+  const rank = ({ level }) => RISK_ORDER.indexOf(level)
+  const { level, words } = candidates.reduce((worst, next) => (rank(next) > rank(worst) ? next : worst))
+  return { level, text: `${words}: ${flashRiskMessage(level)}` }
+}

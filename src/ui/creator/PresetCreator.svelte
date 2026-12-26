@@ -17,7 +17,7 @@
   import { defaultPatchStore } from '../../storage/patchStores.js'
   import { visualStimulationOn } from '../../ui/safety/visualSafety.js'
   import {
-    FLASH_SAFE_MAX_HZ, clampFlashRate, flashRiskLevel, flashRiskMessage,
+    FLASH_SAFE_MAX_HZ, clampFlashRate,
   } from '../../ui/safety/flashSafety.js'
   import { creatorSession } from './creatorSession.js'
   import { createPatchTransport } from './patchTransport.js'
@@ -2484,10 +2484,9 @@
                 </div>
               {/if}
               {#if $visualStimulationOn && getLive(track, '__flashNotice')}
-                {@const hz = num(getLive(track, '__flashNoticeHz'), 0)}
-                <div class="flash-warn flash-{flashAccepted ? flashRiskLevel(hz) : 'capped'}">
+                <div class="flash-warn flash-{flashAccepted ? getLive(track, '__flashNoticeLevel') : 'capped'}">
                   {#if flashAccepted}
-                    <span>{hz.toFixed(1)} Hz: {flashRiskMessage(flashRiskLevel(hz))}</span>
+                    <span>{getLive(track, '__flashNoticeText')}</span>
                   {:else}
                     <span>Capped at {FLASH_SAFE_MAX_HZ} Hz for photosensitivity safety.</span>
                     <button type="button" class="flash-allow" onclick={() => (flashAccepted = true)}>

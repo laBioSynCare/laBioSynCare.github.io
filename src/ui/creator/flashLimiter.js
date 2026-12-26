@@ -53,7 +53,8 @@ const MAX_TOLERANCE_SEC = 0.02
 
 // A change that waits less than this is late, not lost: no reason for a notice.
 const NOTICE_AFTER_SEC = FLASH_SEC / 2
-// A notice stays up for a while, so that it cannot flicker either.
+// A notice stays up for a while, so that it cannot flicker either. Nor do the
+// numbers on it: each is the highest count of that while.
 const NOTICE_FOR_SEC = 2
 
 /** Every live value that changes what a visual track looks like. */
@@ -414,7 +415,8 @@ function createWatch(first) {
           spot.extreme = signals[i]
           spot.next = [spot.next[1], Math.max(now, spot.next[0]) + FLASH_SEC]
           spot.times.push(now)
-          if (spot.times.length > MAX_CHANGES) spot.times.shift()
+          // The limit needs the last seven, and the notice all of one second.
+          while (spot.times.length > MAX_CHANGES && now - spot.times[0] >= 1) spot.times.shift()
         } else if (move * spot.direction > 0) {
           spot.extreme = signals[i]
         }
@@ -422,15 +424,28 @@ function createWatch(first) {
       return changed
     },
     /** The most flashes any spot showed in the last second. */
-    rateHz(now) {
+    flashes(now) {
       let most = 0
       for (const { times } of spots) {
-        let recent = 0
-        for (const t of times) if (now - t < 1) recent += 1
+        let recent = times.length
+        while (recent > most && now - times[times.length - recent] >= 1) recent -= 1
         if (recent > most) most = recent
       }
-      return most / 2
+      return Math.floor(most / 2)
     },
+  }
+}
+
+/** Keeps the highest of the numbers it is given, until it is NOTICE_FOR_SEC old. */
+function createPeak() {
+  let peak = 0
+  let until = -1
+  return (value, now) => {
+    if (value >= peak || now > until) {
+      peak = value
+      until = now + NOTICE_FOR_SEC
+    }
+    return peak
   }
 }
 
@@ -453,6 +468,7 @@ export function createFlashLimiter() {
   let mix = null
   let mixKey = null
   let mixSignals = null
+  const mixPeak = createPeak()
   const states = new Map()
 
   /**
@@ -463,9 +479,10 @@ export function createFlashLimiter() {
    *   the frame's time in seconds, the time the stage turns its camera by, and
    *   the draft's `visualStage`; with `accepted`, nothing is held and the notices
    *   still come
-   * @returns {{ notices: Map<string, number|null>, rateHz: number }} the tracks to
-   *   put a notice on, with the rate they asked for if it is one, and, if there
-   *   are any, the most flashes a spot showed in the last second
+   * @returns {Map<string, { askedHz: number|null, drawnHz: number, mixHz: number }>}
+   *   the tracks to put a notice on, with the rate they asked for if it is one,
+   *   and the most flashes a spot showed in one second, on their card and in the
+   *   mix (0 where there is no mix)
    */
   function step(tracks, liveValues, { time, sceneTime, stage = {}, accepted = false }) {
     const now = Math.max(lastTime ?? 0, finite(time, lastTime ?? 0))
@@ -517,7 +534,7 @@ export function createFlashLimiter() {
       if (!still) moved = true
       if (!state || state.setting !== setting) {
         state = {
-          ...(state ?? { waitingSince: null, noticeUntil: -1, askedHz: null }),
+          ...(state ?? { waitingSince: null, noticeUntil: -1, askedHz: null, peak: createPeak() }),
           setting, watch: createWatch(signals), drawn: snapshot(live), signals, looks,
         }
         states.set(track.id, state)
@@ -576,8 +593,8 @@ export function createFlashLimiter() {
       const late = held && (accepted || now - state.waitingSince >= NOTICE_AFTER_SEC)
       const lost = wasWaiting && !held && !changed && !mixChanged
       if (askedHz != null || late || lost) state.noticeUntil = now + NOTICE_FOR_SEC
-      if (now <= state.noticeUntil) notices.set(track.id, state.askedHz)
-      else state.askedHz = null
+      if (now > state.noticeUntil) state.askedHz = null
+      else notices.set(track.id, { askedHz: state.askedHz, drawnHz: state.peak(state.watch.flashes(now), now), mixHz: 0 })
 
       if (held && !accepted) {
         for (const name of DRAWN_KEYS) {
@@ -591,12 +608,11 @@ export function createFlashLimiter() {
     }
 
     for (const id of states.keys()) if (!entries.has(id)) states.delete(id)
-    let rateHz = 0
-    if (notices.size) {
-      if (mix) rateHz = mix.rateHz(now)
-      for (const { state } of entries.values()) rateHz = Math.max(rateHz, state.watch.rateHz(now))
+    if (mix && notices.size) {
+      const mixHz = mixPeak(mix.flashes(now), now)
+      for (const notice of notices.values()) notice.mixHz = mixHz
     }
-    return { notices, rateHz }
+    return notices
   }
 
   return { step }

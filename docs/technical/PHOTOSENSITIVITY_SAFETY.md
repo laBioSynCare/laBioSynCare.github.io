@@ -128,6 +128,11 @@ enforcement surface.
   shared patch does not carry its author's consent to the person who opens it.
   Each affected track card shows a notice, with the live risk level after the
   acknowledgement.
+- That level comes from the riskiest of three numbers: the rate asked for, and
+  the flashes counted in the last second on the card and in the mix. A screen can
+  only change when it refreshes, so a 60 Hz screen draws 40 Hz as 20 flashes a
+  second, in the peak band, and the notice says so (`flashNotice` in
+  `flashSafety.js`). What is drawn can raise the level and never lowers it.
 - The stereoscopic depth tracks do **not** implement
   independent per-eye flicker. If dichoptic frequency tagging or any other
   per-eye flicker is added later, it must use the same 3 Hz cap at minimum and

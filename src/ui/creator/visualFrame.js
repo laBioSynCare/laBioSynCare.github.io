@@ -4,6 +4,7 @@
 
 import { createFlashLimiter } from './flashLimiter.js'
 import { advanceVisualPhase } from './patchFrame.js'
+import { flashNotice } from '../safety/flashSafety.js'
 import { isSpatialVisualTrackType } from './visualTrackModel.js'
 
 export function createVisualFrame() {
@@ -17,7 +18,8 @@ export function createVisualFrame() {
 
   /**
    * Writes into each track's live values: __blinkOn, __oscVal, __ringPhase or
-   * __turns for the drawing code; __flashNotice and __flashNoticeHz for the card.
+   * __turns for the drawing code; __flashNotice for the card, with the level and
+   * the words for it once the author allows more than three flashes a second.
    *
    * @param {Array<object>} tracks
    * @param {Record<string, object>} liveValues  already modulated
@@ -48,7 +50,7 @@ export function createVisualFrame() {
       else live.__turns = advanced.turns
     }
 
-    const { notices, rateHz } = limiter.step(tracks, liveValues, {
+    const notices = limiter.step(tracks, liveValues, {
       time: frameTime,
       sceneTime,
       stage,
@@ -56,8 +58,10 @@ export function createVisualFrame() {
     })
     for (const track of tracks) {
       const live = liveValues[track.id]
-      live.__flashNotice = notices.has(track.id)
-      live.__flashNoticeHz = live.__flashNotice ? (notices.get(track.id) ?? rateHz) : null
+      const said = notices.has(track.id) ? flashNotice(notices.get(track.id)) : null
+      live.__flashNotice = said != null
+      live.__flashNoticeLevel = said?.level ?? null
+      live.__flashNoticeText = said?.text ?? null
     }
   }
 

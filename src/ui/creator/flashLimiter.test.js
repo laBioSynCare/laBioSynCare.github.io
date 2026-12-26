@@ -4,6 +4,7 @@ import { controlStateFor } from './patchFrame.js'
 import { EXAMPLE_PATCHES } from './examplePatches.js'
 import { FIELD_STARTERS, createFieldStarterDraft } from './fieldStarters.js'
 import { VISUAL_PARAM_RANGE, VISUAL_TRACK_TYPES, createVisualTrack, visualParamNames } from './presetDraft.js'
+import { createVisualFrame } from './visualFrame.js'
 import { SPATIAL_VISUAL_TRACK_TYPES } from './visualTrackModel.js'
 import { CONTROLS, build, drive, run, worst, worstInside } from './flashTestKit.js'
 
@@ -172,6 +173,76 @@ describe('consent', () => {
       expect(live[track.id].hue).toBeCloseTo(Math.min(360, Math.max(0, 180 + 180 * value)), 6)
     }
     expect(noticed).toBe(true)
+  })
+})
+
+describe('what the notice says after consent', () => {
+  const said = (tracks, controls, options) => {
+    const { frames } = run(tracks, controls, { accepted: true, seconds: 3.5, ...options })
+    return frames.map(({ live }) => live[tracks[0].id])
+  }
+  const blinkAt = (rate, duty = 0.5) => {
+    const track = build('Blink')
+    track.params.blinkRate.value = rate
+    track.params.duty.value = duty
+    return track
+  }
+
+  it('warns of the flashes the screen draws: 35 to 40 Hz is 25 to 20 a second at 60 Hz', () => {
+    for (const rate of [35, 36, 38, 40]) {
+      for (const jitter of [0, 0.3]) {
+        const lives = said([blinkAt(rate)], [], { jitter })
+        for (const live of lives.slice(75)) expect(live.__flashNoticeLevel, `${rate} Hz`).toBe('high')
+        if (jitter) continue
+        expect(lives.at(-1).__flashNoticeText).toContain(`${rate}.0 Hz is drawn as ${60 - rate} flashes a second`)
+      }
+    }
+  })
+
+  it('gives the rate asked for when the screen can draw it', () => {
+    expect(said([blinkAt(20)], []).at(-1)).toMatchObject({
+      __flashNoticeLevel: 'high', __flashNoticeText: expect.stringMatching(/^20\.0 Hz: /),
+    })
+    expect(said([blinkAt(40)], [], { fps: 120 }).at(-1)).toMatchObject({
+      __flashNoticeLevel: 'caution', __flashNoticeText: expect.stringMatching(/^40\.0 Hz: /),
+    })
+  })
+
+  it('counts flashes that no rate asks for', () => {
+    const track = build('ColorField')
+    track.config.blinkEnabled = false
+    const control = CONTROLS.sinusoid(17)
+    drive(track, 'opacity', control)
+    const live = said([track], [control]).at(-1)
+    expect(live.__flashNoticeLevel).toBe('high')
+    expect(live.__flashNoticeText).toMatch(/^17 flashes a second: /)
+  })
+
+  it('counts the tracks together: two short pulses that take turns', () => {
+    const [first, second] = [blinkAt(10, 0.17), blinkAt(10, 0.17)]
+    // The second starts half a cycle later, because it is slower until then.
+    const frame = createVisualFrame()
+    const live = { [first.id]: {}, [second.id]: {} }
+    for (let i = 0; i < 180; i += 1) {
+      live[second.id].blinkRate = i < 12 ? 7.5 : 10
+      frame.step([first, second], live, { dt: 1 / 60, sceneTime: i / 60, frameTime: i / 60, flashAccepted: true })
+    }
+    expect(live[first.id].__flashNoticeText).toMatch(/^20 flashes a second together with the other tracks: /)
+    expect(live[first.id].__flashNoticeLevel).toBe('high')
+  })
+
+  it('holds still while nothing changes, and follows a slower rate within three seconds', () => {
+    const steady = said([blinkAt(40)], [], { jitter: 0.3 }).slice(90)
+    expect(new Set(steady.map((live) => live.__flashNoticeText)).size).toBe(1)
+
+    const track = blinkAt(40)
+    const frame = createVisualFrame()
+    const live = { [track.id]: {} }
+    for (let i = 0; i < 360; i += 1) {
+      live[track.id].blinkRate = i < 180 ? 40 : 5
+      frame.step([track], live, { dt: 1 / 60, sceneTime: i / 60, frameTime: i / 60, flashAccepted: true })
+    }
+    expect(live[track.id]).toMatchObject({ __flashNoticeLevel: 'caution', __flashNoticeText: expect.stringMatching(/^5\.0 Hz: /) })
   })
 })
 
