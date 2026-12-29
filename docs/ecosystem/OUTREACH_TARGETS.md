@@ -7,6 +7,81 @@
 > partners graduate to [`PARTNERS.md`](PARTNERS.md); named people/orgs recorded in
 > RDF follow [ADR 0024](../decisions/0024-stakeholder-ecosystem-modeling.md).
 
+## What the recipient gains
+
+**Before asking for time, a correction or approval, answer “What does my
+organization gain from SSTIM?”** This applies to first contact and follow-ups,
+including free catalog reviews. Use one or two sentences early in the
+message. Name a task the recipient cares about, who could use the result
+and what it would let them do. If you are unsure of their priorities, frame
+the example as a possibility. Keep purely logistical replies brief.
+
+For product owners, cover all three benefits in plain language. Keep the
+explanation separate from the exact entry being reviewed. An existing
+directory listing may already be searchable. Explain what publishing an
+owner-reviewed record adds.
+
+| Benefit | What the recipient can use | Limit to respect |
+|---|---|---|
+| Discoverability | Once published, a stable product page and identifier give researchers and prospective partners a common place to find, cite and link to the product and its maker. | Search ranking, traffic and citations are never guaranteed. |
+| Integration with AI tools | Assistants connected to [SSTIM Reference directory search](../decisions/0076-sstim-reference-searches-the-directory.md) can retrieve a published record's identifier, description, profile and official website. Developers can reuse the identifier across tools. | This requires a connected tool. It does not imply model training, a recommendation or support for any product feature. |
+| Technical credibility | Your team can correct the wording before publication. Partners can check who made the product, where the description came from and who reviewed it. | Owner review and structural validation confer no certification, independent performance verification or W3C endorsement. |
+
+**Try a published example.** In SSTIM Reference, search
+for `music` with `withRecord: true`. Compare the [directory listing](https://w3c-cg.github.io/sstim/ecosystem/directory/#ttm-music)
+with the linked [Python library profile](https://w3c-cg.github.io/sstim/implementation/ttm-music/).
+The result includes a source, a stable identifier and the library website.
+The [review register](IMPLEMENTATION_PUBLICATION.md#register) identifies
+this particular case as a self-review.
+
+**Example for a manufacturer whose controller and mobile app share a name**
+
+> Publishing a page for your haptic controller would give researchers a
+> stable link to find and cite the device separately from your app of the
+> same name. An AI assistant connected to SSTIM Reference could retrieve
+> the description your team checked and link partners to your official
+> product page to verify the details.
+>
+> May we publish the following entry exactly as written?
+
+**Adapt the benefit to the recipient**
+
+- **Research group.** “Clarifying whether 40 Hz describes pulse repetition
+  or the carrier would help other labs reproduce your timing and cite your
+  method accurately.”
+- **Software maintainer.** In a pull request, show what users can now do
+  and how to verify it. For example, “Change the target order and run the
+  example again. The importer still matches each frequency to its event
+  label.”
+- **Community Group participant.** Show how the recipient could shape a
+  definition that matters to their field and who would use it.
+
+### Keep the scope clear
+
+- **Free participation.** Explain the value of reviewing an existing
+  description, contributing a correction or joining the group. Honor prior
+  commitments. Keep owner approvals and scientific reviews free of sales
+  pitches. An approved [identity record](IMPLEMENTATION_PUBLICATION.md)
+  identifies the product. It does not document individual capabilities.
+- **Paid integration.** When a separate commercial discussion is appropriate,
+  connect a real buyer question to the work involved. Examples include
+  mapping capabilities and limits to sources, delivering RDF and JSON-LD,
+  comparing AI answers before and after the integration, and providing
+  sample code. Independent fees cover engineering and testing. Payment
+  cannot buy publication, favorable review or endorsement. Keep client
+  files private unless the owner authorizes a specific public submission.
+- **Research collaboration.** Identify what each party contributes and
+  receives, such as an experiment description from one lab and a
+  reproducible comparison from another. Agree on attribution and release
+  separately.
+
+**Final check.** Can the recipient tell what they gain before reaching the
+request? If the same paragraph could go unchanged to an unrelated organization,
+replace the generic language with a specific example. Distinguish
+[available tools](../concept/REFERENCE_VISION.md#what-is-available-today)
+from proposed work. Finish with one clear request. This guidance grants
+no permission to contact anyone or publish a record.
+
 ## Consent & framing rules (read before contacting anyone)
 
 - **Admission and removal** ([ADR 0024](../decisions/0024-stakeholder-ecosystem-modeling.md),
@@ -26,9 +101,9 @@
   lists organizations and people from public sources without contacting anyone.
   A directory entry carries no record, status or claim of engagement; a target
   graduates from it to a live record by the rule above.
-- **The ask is "encode / reproduce a protocol," never "endorse BSC"** and never
-  "validate our health benefits." Endorsement of a policy charter is an *ethical*
-  commitment, not scientific or product validation.
+- **Ask for a specific contribution** such as checking a protocol parameter,
+  reviewing an identity record or testing an import. Never seek product
+  endorsement or validation of a health claim through participation.
 - **No medical/therapeutic claims** in any outreach material (`CLAUDE.md` §3.5,
   [`../concept/SCOPE.md`](../concept/SCOPE.md)).
 - **Lead with the solved problem** (reproducibility, protocol comparison,
@@ -61,8 +136,9 @@ Status legend: `not-contacted` · `contacted` · `in-dialogue` · `engaged` · `
 
 1. **HED/BIDS bridge** — publish one end-to-end SSTIM–HED/BIDS example; request
    HED WG review. *(Depends on [`HED_BIDS_INTEROP.md`](HED_BIDS_INTEROP.md) + a worked example.)*
-2. **External research use case** — ask Gori/ANTARES and UCL to nominate one
-   protocol each to encode (not to endorse).
+2. **External research use case** — ask each lab which protocol detail
+   others struggle to reproduce. Agree on the work and who will do it
+   before promising an encoding.
 3. ~~**Brain Innovation Days** — apply before 1 Sept.~~ Dropped 2026-09-15; see the target row.
 4. **W3C group growth** — recruit from ≥4 constituencies (experimental
    neuroscience, multisensory HCI, semantic standards, device/software devs).

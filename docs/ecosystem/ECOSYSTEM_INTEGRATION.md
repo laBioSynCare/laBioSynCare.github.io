@@ -170,15 +170,15 @@ the RDF projection.
 > notification alone is insufficient. `PARTNERS.md` / `ADVISORY_BOARD.md` are the
 > *consent-of-record* for named people only when confirmation covers the exact
 > relationship and purpose; confirmed entries may mirror into RDF after
-> the remaining F3/release gates. The ask stays *"encode/reproduce a protocol,"*
-> never *"endorse BSC"* — consistent with the ADR's no-endorsement / no-false-affiliation
-> rule. **Note:** this tracker itself names public professional figures in a public
+> the remaining F3/release gates. Explain [what the recipient gains](OUTREACH_TARGETS.md#what-the-recipient-gains)
+> before asking for a specific contribution. Never ask for endorsement or
+> imply affiliation. **Note:** this tracker itself names public professional figures in a public
 > repo; ADR 0024 permits that (public professional info only), but the best-effort
 > notification obligation still attaches to them.
 
 ### Named targets (new — capture into `PARTNERS.md` / `ADVISORY_BOARD.md` or a new `OUTREACH_TARGETS.md`)
 
-| Circle | Target | Ask (note: encode/reproduce — **not** "endorse BSC") |
+| Circle | Target | Possible contribution |
 |---|---|---|
 | Standards | HED Working Group (INCF-endorsed) | Review one SSTIM–HED/BIDS example |
 | Research | IIT U-VIP (Monica Gori), UniGe–San Martino–IIT **ANTARES** | Nominate one protocol each to encode |
@@ -200,7 +200,7 @@ it is not re-proposed; the live outreach sequence is in
 ### 90-day sequence (source-proposed; adapt into `TODO.md` P2/outreach)
 
 1. **HED/BIDS bridge** — publish one end-to-end SSTIM–HED/BIDS example; request HED WG review. *(→ Workstream 2)*
-2. **External research use case** — ask Gori/ANTARES and UCL to nominate one protocol each to encode.
+2. **External research use case** — identify a protocol each lab wants others to reproduce and agree on the scope of any encoding work.
 3. ~~**Brain Innovation Days** — apply before 15 Sept.~~ Dropped 2026-09-15.
 4. **W3C group growth** — recruit from ≥4 constituencies (experimental neuroscience, multisensory HCI, semantic standards, device/software devs).
 5. **Regional commercialization** — Clust-ER Health 30-day BSC pilot; keep commercial-pilot evidence separate from research validation.

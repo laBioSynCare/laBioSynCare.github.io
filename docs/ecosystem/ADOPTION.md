@@ -461,13 +461,12 @@ individual is named in this file.
    unreleased version costs more than the record was ever going to earn.
 2. **Build A and B.** ✅ Done 2026-09-17. Cheap, self-contained, dependent on
    nobody, and they make every later conversation shorter.
-3. **Send the outreach that is already written.** The one data point available
-   is that the HED approach produced three maintainer replies within two days, a
-   meeting and a merged upstream fix. That is evidence the artifacts are good
-   enough and the messages are not being sent. *Updated 2026-11-28:* broad
-   outreach has gone out since 2026-09-19 (§2). The most specific ask is still
-   unsent from the outreach mailbox: asking the authors of the published
-   protocols in `static/ontology/instances/protocols/` to check our encodings.
+3. **Review each invitation before use.** The HED approach produced three
+   maintainer replies within two days, a meeting and a merged upstream fix.
+   For authors of published protocols, identify a detail whose interpretation
+   matters to another lab. Explain [what the recipient gains](OUTREACH_TARGETS.md#what-the-recipient-gains)
+   before asking them to check it. Verify the current correspondence and
+   permission to send before using an older draft.
 4. **Build C.** ✅ Both clients published 2026-09-18: `sstim` on PyPI, `@sstim/core` on npm.
 5. **Build D against whichever tool the first engaged lab actually uses.**
    Choosing before then is a guess with a large build attached. The
@@ -475,13 +474,15 @@ individual is named in this file.
    examples); only the packaged plugin waits.
 6. **Build E when there is a claimant.**
 
-**The demand-side lever outranks all five.** Nobody adopts a vocabulary; they
-adopt something that gets their work cited. The cheapest first adoption is a
-protocol we encode, they check, and we publish with their name on it. The
-milestone in [ECOSYSTEM_INTEGRATION.md](ECOSYSTEM_INTEGRATION.md) already says
-this. What this file adds is that the encoding labour should be ours: "nominate
-a protocol and we will encode it" is a far smaller ask than "learn our
-ontology", and it is the same outcome.
+**Make the first contribution useful to the contributor.** A lab can correct
+an existing description so others can cite its method and reproduce a
+specific detail without learning RDF. Ask separately about publication and
+attribution. Reviewing our draft is a step toward the
+[independent publication milestone](ECOSYSTEM_INTEGRATION.md). Track feedback
+separately. Under §1, adoption requires an outside party to publish its own
+SSTIM data. Agree on scope and resources before offering new encoding or
+integration work. Free participation does not commit anyone to bespoke
+engineering.
 
 ---
 

@@ -73,6 +73,16 @@ sense with the narrower production-membership record at
 Group is not a programme component. The canonical public explanation and
 applications/initiatives directory are at `/ecosystem/` inside the Workbench.
 
+**Outreach and owner reviews.** Before drafting or reviewing an invitation,
+adoption proposal or request to check a catalog entry, read
+[What the recipient gains](docs/ecosystem/OUTREACH_TARGETS.md#what-the-recipient-gains).
+Answer **“What does my organization gain from SSTIM?”** early, even in a
+free, noncommercial approval request. For product owners, explain how
+publication helps with **discoverability, integration with AI tools and
+technical credibility**. Tie those benefits to their product and keep them
+outside the exact record under review. If a draft only explains what SSTIM
+needs or says that participation is free, revise it.
+
 **Maintained by:** Renato Fabbri (PhD physics, musical composition, creator of the
 `music` Python package on PyPI). Scientific advisor: Juliana Braga de Salles Andrade
 (PhD neuroscience, neuroimaging).

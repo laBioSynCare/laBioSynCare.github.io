@@ -240,9 +240,11 @@ A protocol SSTIM contributors encode for an external partner is a useful
 assisted-adoption step, but distinguish it from the partner independently
 maintaining or consuming the artifact.
 
-Begin recruitment in parallel with the demonstration; do not wait for an
-MCP implementation. Offer to encode a nominated protocol, ask the external
-owner to verify semantics, and record which work was independently performed.
+Begin recruitment alongside the demonstration. Explain
+[what the recipient gains](OUTREACH_TARGETS.md#what-the-recipient-gains)
+from making a particular method easier to compare or reproduce. Agree on
+the scope of any encoding work, ask the owner to check the meaning and
+record which work was independently performed.
 Use [ADOPTION.md](ADOPTION.md) for the definition and measurement of
 adoption and [ECOSYSTEM_INTEGRATION.md](ECOSYSTEM_INTEGRATION.md)
 for the living external-ecosystem tracker. This proposal does not create a

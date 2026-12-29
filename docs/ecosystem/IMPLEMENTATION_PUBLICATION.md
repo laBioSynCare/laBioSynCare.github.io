@@ -35,7 +35,10 @@ descriptions and people can cite.
    is `https://w3id.org/sstim/implementation/{id}`, where `{id}` is the
    product's directory id, never a bare generic word. A person is named only
    after being notified ([ADR 0032](../decisions/0032-visible-pending-status-ecosystem-records.md)).
-3. **Reviewed by the owner.** The owner reviews the exact text, and the
+3. **Reviewed by the owner.** Explain [what the owner gains](OUTREACH_TARGETS.md#what-the-recipient-gains)
+   before requesting approval, including when asking about revised wording.
+   Keep the benefit in the covering message so the owner can approve the
+   exact entry separately. The owner reviews the exact text, and the
    register below records who reviewed it, when, and their relationship to the
    product and to SSTIM's maintainer. When the owner is also the curator or
    SSTIM's maintainer, the review is a self review. It is recorded as one, and

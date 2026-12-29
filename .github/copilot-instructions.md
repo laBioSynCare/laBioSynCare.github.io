@@ -79,6 +79,7 @@ and includes the reasoning, which matters more than the rule.
 
 | Touching | Read first |
 |---|---|
+| Outreach, invitations, catalog approvals | [What the recipient gains](../docs/ecosystem/OUTREACH_TARGETS.md#what-the-recipient-gains) — lead with a concrete benefit. For product owners, cover discoverability, integration with AI tools and technical credibility, even in free reviews. |
 | Presets, voices, bands, groups | `../CLAUDE.md` §4 — the enums are **case-sensitive** and wrong case fails silently: `Binaural`, `Martigli`, `Martigli-Binaural`, `Symmetry`; groups `Heal`, `Support`, `Perform`, `Indulge`, `Transcend`; waveform fields are numeric `0`, never `"sine"` |
 | RDF, OWL, SKOS, SHACL | `../CLAUDE.md` §5 and `static/ontology/README.md` |
 | Audio engines, worklets, timing | `../CLAUDE.md` §3.1–3.3 and §6, `src/engines/README.md` |

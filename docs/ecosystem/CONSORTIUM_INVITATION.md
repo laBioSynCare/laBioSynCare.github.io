@@ -64,39 +64,24 @@ Subject: Invitation to participate — W3C Sensory Stimulation Vocabulary Commun
 
 Dear [Name],
 
-I am writing to invite you to participate in the W3C Sensory Stimulation
-Vocabulary Community Group, a launched open community at the World Wide Web
-Consortium (its charter is not yet ratified).
+Your work on [SPECIFIC RELEVANT WORK] involves [SENSORY TASK]. A shared
+description of [PARAMETER OR TECHNIQUE] could help [USERS] achieve
+[CONCRETE RESULT]. By contributing an example, your team could help
+shape how other groups describe that same task.
 
-The group's goal is to develop shared terminology, semantic vocabularies,
-ontology modules, JSON-LD contexts, SHACL validation profiles, and
-implementation guidance for describing sensory stimulation sessions, stimuli,
-modalities, parameters, devices, safety metadata, evidence annotations, and
-related datasets on the Web.
+The W3C Sensory Stimulation Vocabulary Community Group develops
+[SSTIM](https://w3id.org/sstim), an open vocabulary for describing stimuli,
+devices and protocols. For example, [LINK TO A DEFINITION OR WORKED EXAMPLE]
+shows how we describe [DETAIL THAT MATTERS TO THIS TEAM]. Your experience
+could help us decide [SPECIFIC OPEN QUESTION].
 
-The group develops a lightweight SKOS/OWL vocabulary published at
-`https://w3id.org/sstim`, aligned to BFO 2020 and the OBO Foundry
-ontologies your community already uses. The vocabulary currently covers
-frequency bands, evidence tiers, stimulation mechanisms, sensory modalities,
-and preset protocol structure. It is seeded from the open-source SSTIM Workbench
-(formerly BSC Lab, https://github.com/w3c-cg/sstim) and intended
-to be a community resource governed independently of any single product.
+Participation is free. You can review proposals on GitHub and join optional
+calls. The [draft charter](https://github.com/w3c-cg/sstim/blob/main/CHARTER.md)
+describes the scope and contribution terms and awaits ratification.
+Participation carries no product endorsement or certification.
 
-Given your work on [SPECIFIC RELEVANT WORK], I believe your perspective would
-be valuable in shaping the vocabulary scope and the evidence framework that
-governs what claims the ontology can represent.
-
-Participation requires:
-- Consent to be named in the charter and vocabulary metadata
-- Roughly 1–2 hours per month for async review and optional video calls
-- Signing the W3C Community Contributor License Agreement
-
-There is no financial commitment, no exclusive relationship with SSTIM Workbench
-or BioSynCare, and no requirement to use their software.
-
-If you are interested, I would welcome a 30-minute call to discuss the scope
-and answer any questions. Alternatively, please find the draft charter at
-[LINK] and the ontology documentation at https://w3id.org/sstim.
+Would you [join the group](https://www.w3.org/groups/cg/sstim/) to help
+shape this definition?
 
 With best regards,
 
@@ -114,7 +99,8 @@ Before sending this invitation:
 - [ ] Confirm charter draft is stable (see `CHARTER.md` at the repository root)
 - [ ] Confirm `https://w3id.org/sstim` is registered and resolves
 - [ ] Confirm GitHub repository is public and README is complete
-- [ ] Personalize [Name], [SPECIFIC RELEVANT WORK], and [LINK]
+- [ ] Personalize every bracketed field and check that the opening explains
+      [what this recipient gains](OUTREACH_TARGETS.md#what-the-recipient-gains)
 - [ ] Confirm with Renato Fabbri that timing is appropriate
 - [ ] After sending: log it in the private outreach log, never here. This
       repository is public
