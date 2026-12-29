@@ -28,6 +28,12 @@ identify sources, affected versions and reproducible observations. The
 GitHub issue draft for review; no machine contribution changes canonical
 SSTIM automatically.
 
+**Support SSTIM.** If your team relies on the vocabulary, validation tools
+or Workbench, [contribute to the open project on Open Collective](https://opencollective.com/sstim-open-sensory-stimulation).
+Open Source Europe hosts the project fund. You can also
+[sponsor the maintainer directly](https://github.com/sponsors/ttm).
+Participation is free. Funding gives no preference in reviews or listings.
+
 The **SSTIM ecosystem** is broader than the standard itself. It includes SSTIM,
 its reference tooling and community, and the wider field of sensory-stimulation
 applications and initiatives whether they adopt SSTIM, contribute to it, support
