@@ -2567,6 +2567,22 @@ task, is in §2 (Copyright registration).*
 > Targets, asks, consent status, the 90-day sequence, and KPIs live in
 > [`docs/ecosystem/OUTREACH_TARGETS.md`](docs/ecosystem/OUTREACH_TARGETS.md) and
 > [`docs/ecosystem/ECOSYSTEM_INTEGRATION.md`](docs/ecosystem/ECOSYSTEM_INTEGRATION.md).
+- [ ] **Answer the reviewers of three outside pull requests** `P1`
+      Opened 2026-12-30: txus/farfield#7 (`sstim` package in use),
+      sylvchev/dataset-ssvep-exoskeleton#2 (SSTIM data) and
+      biocontext-ai/registry#102 (a listing). *Instrument:* `gh pr view <n> -R
+      <repo> --comments`. *Who acts:* Claude Code answers; no reminder before
+      2027-01-20. On a merge, move the row from §5 to §3 or §2 of
+      `docs/ecosystem/SSTIM_PRESENCE.md` and record it in `ADOPTION.md`,
+      keeping use, data and listings apart.
+- [ ] **Say what farfield's export could not** `P2`
+      Writing txus/farfield#7 met four things its sessions state and the
+      `sstim` package's `Stimulus` cannot: when a channel starts within the
+      stimulus, a level relative to the mix, a movement of the sound made by
+      interaural phase (its SAM groups, with no rendering mechanism for it),
+      and crossfeed between the ears. *Next step:* check each against
+      `TERM_INDEX.md` for a term the builder merely leaves out, then propose
+      what is left. *Who acts:* Claude Code drafts, Renato decides on terms.
 - [–] **Brain Innovation Days 2026 (Brussels, 18–19 Nov)** — dropped
       2026-09-15 `P1`
       *Kept so it is not re-proposed. Both dates passed with the item open: the
