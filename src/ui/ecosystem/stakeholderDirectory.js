@@ -64,7 +64,7 @@ export const STAKEHOLDERS = [
     era: 'active',
     url: 'https://www.cognitotx.com',
     agent: 'organization/cognito-therapeutics',
-    summary: 'Develops a headset that delivers 40 Hz light and sound stimulation (gamma sensory stimulation), in clinical trials for Alzheimer’s disease.',
+    summary: 'Develops Spectris, a headset that delivers 40 Hz light and sound stimulation (gamma sensory stimulation), studied in a completed pivotal trial in Alzheimer’s disease.',
   },
   {
     id: 'optoceutics',
@@ -76,7 +76,7 @@ export const STAKEHOLDERS = [
     era: 'active',
     url: 'https://www.optoceutics.com',
     agent: 'organization/optoceutics',
-    summary: 'Develops 40 Hz light stimulation designed to look steady to the viewer (invisible spectral flicker), studied in dementia research.',
+    summary: 'Develops 40 Hz light stimulation designed to look steady to the viewer (invisible spectral flicker). Sells the EVY light; its clinical studies use a separate system.',
   },
   {
     id: 'neosensory',
@@ -109,7 +109,7 @@ export const STAKEHOLDERS = [
     modalities: ['auditory', 'tactile'],
     review: 'candidate',
     era: 'active',
-    url: 'https://www.lenire.com',
+    url: 'https://neuromod.com',
     agent: 'organization/neuromod-devices',
     summary: 'Makes Lenire, a bimodal device that pairs sound through headphones with mild electrical stimulation of the tongue, authorised for tinnitus.',
   },
@@ -565,7 +565,7 @@ export const STAKEHOLDERS = [
     era: 'active',
     url: 'https://mahrc.music.utoronto.ca',
     agent: 'organization/music-and-health-science-research-collaboratory',
-    summary: 'Michael Thaut’s research centre on music and the brain, which developed Neurologic Music Therapy and rhythmic auditory stimulation for movement rehabilitation.',
+    summary: 'Research centre on music, neuroscience and health, directed by Michael Thaut, founder of Neurologic Music Therapy and an author of early studies of rhythmic auditory stimulation in gait training.',
   },
   {
     id: 'brams',
