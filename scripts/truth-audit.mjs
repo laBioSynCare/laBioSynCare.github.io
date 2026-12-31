@@ -21,7 +21,11 @@ import { execSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { Parser } from 'n3'
 import { RELEASE_MENTIONS, TYPED_ON_PURPOSE, syncMentions, typedReleases } from './release-mentions.mjs'
-import { isSstimNpmVersion } from './truth-audit-version.js'
+import { isMappingVersion, isSstimNpmVersion } from './truth-audit-version.js'
+import {
+  TOOL_COUNTS, brokenReferences, missingPaths, publishedVersions, registeredTools, staleInstalls, wrongToolCount,
+} from './doc-references.mjs'
+import { makeDispatcher } from '../packages/sstim-mcp/server.mjs'
 
 const VERBOSE = process.argv.includes('--verbose')
 const problems = []
@@ -151,7 +155,9 @@ const PROSE = ['README.md', 'SECURITY.md', 'docs/technical/PORTABLE_DEPLOYMENT.m
   'docs/ontology/MODULE_ARCHITECTURE.md',
   'docs/ontology/PUBLICATION_AND_INTERLINKING_PLAN.md',
   'docs/ontology/REGISTRY_SUBMISSIONS.md', 'docs/ecosystem/w3id/README.md',
-  'docs/ecosystem/w3id/sstim/README.md']
+  'docs/ecosystem/w3id/sstim/README.md',
+  // It named a superseded release as current for months, watched by nothing.
+  'docs/ecosystem/ECOSYSTEM_INTEGRATION.md']
 
 // Any SSTIM x.y.z that is not the current one, outside a changelog/history line.
 const olderVersion = /\bv?(\d+\.\d+\.\d+)\b/g
@@ -207,7 +213,7 @@ for (const file of PROSE) {
     if (!/sstim|ontology|release/i.test(line)) return
     for (const m of line.matchAll(olderVersion)) {
       const found = m[1]
-      if (isSstimNpmVersion(line, m.index)) continue
+      if (isSstimNpmVersion(line, m.index) || isMappingVersion(line, m.index)) continue
       if (found === VERSION.split('-', 1)[0] || found === RELEASE_VERSION || found === APP_VERSION) continue
       // Only complain about things shaped like an SSTIM release.
       if (!/^0\.\d+\.\d+$/.test(found)) continue
@@ -413,6 +419,50 @@ for (const file of tracked) {
   })
 }
 ok(`${links} relative doc links resolve`)
+
+// ── what else a document names ───────────────────────────────────────────────
+//
+// A link is not the only reference that breaks. A guide went on installing
+// 0.4.0 for 18 days after 0.4.2 came out, and documents counted the servers'
+// tools, named make targets and pointed at headings that nothing compared with
+// the thing itself. scripts/doc-references.mjs holds the rules and exceptions.
+{
+  const living = tracked.filter((file) => !/^static\/ontology\/\d/.test(file))
+  const files = new Set(execSync('git ls-files', { encoding: 'utf8', maxBuffer: 1 << 26 }).trim().split('\n'))
+  const folders = new Set()
+  for (const file of files) {
+    const parts = file.split('/')
+    while (parts.pop() && parts.length) folders.add(parts.join('/'))
+  }
+  const targets = new Set([...read('Makefile').matchAll(/^([A-Za-z0-9_. -]+):(?!=)/gm)].flatMap((m) => m[1].split(' ')))
+  const scripts = new Set(Object.keys(pkg.scripts))
+  const published = publishedVersions(read('packages/README.md'))
+  const texts = new Map(living.map((file) => [file, read(file)]).filter(([, text]) => text != null))
+  const textOf = (file) => texts.get(file) ?? null
+  for (const [file, text] of texts) {
+    for (const [line, message] of [
+      ...brokenReferences(file, text, { targets, scripts, textOf }),
+      ...missingPaths(file, text, { files, folders }),
+      ...staleInstalls(file, text, published),
+    ]) fail(`${file}:${line}`, message)
+  }
+  if (Object.keys(published).length !== 2) fail('packages/README.md', 'the release table no longer lists both npm packages')
+  ok(`headings, commands, paths and install versions named in ${texts.size} documents exist`)
+
+  const dispatch = makeDispatcher()
+  await dispatch({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: {} } })
+  await dispatch({ jsonrpc: '2.0', method: 'notifications/initialized' })
+  const listed = await dispatch({ jsonrpc: '2.0', id: 2, method: 'tools/list' })
+  const counts = {
+    stdio: listed.result?.tools.length,
+    hosted: registeredTools(read('services/sstim-mcp-remote/netlify/functions/mcp.mjs')).size,
+  }
+  for (const [file, phrase, server] of TOOL_COUNTS) {
+    const problem = wrongToolCount(read(file), phrase, counts[server])
+    if (problem) fail(file, problem)
+  }
+  ok(`${TOOL_COUNTS.length} sentences count the servers' tools (${counts.stdio} local, ${counts.hosted} hosted)`)
+}
 
 // ── the changelog's own link references ──────────────────────────────────────
 //

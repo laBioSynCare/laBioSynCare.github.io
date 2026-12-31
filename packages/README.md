@@ -103,7 +103,8 @@ step: no workflow publishes on push.
    version is available for users to install. Find them all with
    `git grep -nE '@sstim/(mcp|core)@[0-9]+\.' -- ':!CHANGELOG.md'`, and leave the
    dated records (this table, `ADOPTION.md`, `MCP_DISTRIBUTION.md`) as they are.
-   Nothing checks the pins: they stayed at 0.4.0 for 18 days after 0.4.2 came out.
+   `make truth-audit` compares the versions a reader would copy with the last row
+   of the table above, so it fails until the guides follow a new row.
 3. **Build and dry-run.** `make sstim-package-build` writes `dist/python/`;
    check it with `twine check dist/python/*`. In each npm folder, run
    `npm publish --dry-run` and read every warning: npm 11.21 silently drops a

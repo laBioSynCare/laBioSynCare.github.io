@@ -293,7 +293,7 @@ agent is a person—self-publication or scoped-consent gate is satisfied. The gr
 > **Superseded in part.** KR-02 and KR-03, named below as blocking session bundles
 > and participant observations, were closed by
 > [ADR 0048](../decisions/0048-session-events-and-qualified-observations.md)
-> (SSTIM 0.14.0), and KR-04 by
+> (released in SSTIM 0.14.0), and KR-04 by
 > [ADR 0050](../decisions/0050-public-claim-applicability-contract.md) on
 > 2026-08-15. ADRs 0028 and 0029 are still Proposed. The table of closed findings is
 > in [`CURRENT_STATE.md`](../ontology/CURRENT_STATE.md).
@@ -454,10 +454,10 @@ publication, and removal procedure is recorded in
    reports or private identifiers to public logs.
    F3 remains marked in progress only because the staged w3id namespace routes still
    need their upstream merge and live verification.
-5. **`[x]` Release gate — stabilize the contract.** SSTIM `0.7.0` includes the
-   ecosystem term contract and migration notes after the pinned validation,
-   test, check, and build suites passed. Its Zenodo version DOI is
-   `10.5281/zenodo.21380171`. This closes the term-release gate independently
+5. **`[x]` Release gate — stabilize the contract.** Released in SSTIM `0.7.0`:
+   the ecosystem term contract and migration notes, after the pinned validation,
+   test, check, and build suites passed. That release's version DOI was
+   minted as `10.5281/zenodo.21380171`, since superseded. This closes the term-release gate independently
    from the mutable live-data channel.
 6. **`[~]` F4 — author each real RDF aggregate atomically, then activate it in
    the external mutable store.**

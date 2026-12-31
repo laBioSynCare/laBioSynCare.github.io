@@ -364,25 +364,18 @@ settle is below. The decision about trademarks comes before anything is filed.
       `w3c-cg/sstim` only. It passed that day, and failed on a copy whose person
       and organization rule was edited on purpose.*
 
-- [ ] **Teach `make truth-audit` the facts that went stale unseen** `P2`
-      *It compares versions, DOIs, counts and relative links, and it passed while
-      each of these was wrong somewhere. Add, each with a fixture that fails:*
-      - *the documented `@sstim/mcp` and `@sstim/core` versions, against the
-        published ones in `packages/README.md` (the guides said 0.4.0 for 18 days
-        after 0.4.2);*
-      - *the number of tools the guides give the npm server and the hosted
-        endpoint, against the two servers' own lists;*
-      - *the `make` targets, `npm run` scripts, repository paths and heading
-        anchors a document names, and links broken across two lines, which
-        render as plain text (a working scan is in
-        `~/sstim-drafts/2026-12-22-docs-review/scan.py`);*
-      - *the "amended by" notes in `docs/decisions/README.md`, against the ADRs
-        that amend;*
-      - *`docs/ecosystem/ECOSYSTEM_INTEGRATION.md`, in the list of audited prose
-        (it named a superseded release, 0.11.0, as current).*
-
-      *Instrument: it fails at `16ac6b6` and passes once this review's changes
-      are in. Ours.*
+- [x] **Teach `make truth-audit` the facts that went stale unseen** `P2`
+      *Done 2026-12-31. `scripts/doc-references.mjs`, run by `make truth-audit`,
+      compares what the tracked Markdown names with what exists: headings, `make`
+      targets, `npm run` scripts, repository paths, links broken across two
+      lines, the npm versions a reader would copy, and the 13 sentences that
+      count the servers' tools. Paths absent on purpose are listed with a
+      reason, and an entry no longer needed fails. `make adr-index` compares the
+      "amended by" notes with the records, in both directions, and
+      `ECOSYSTEM_INTEGRATION.md` is among the audited prose. Each rule has a
+      case that fails. On its first run it found one mistake nobody had: the
+      listing line prepared in `MCP_DISTRIBUTION.md` installed `@sstim/mcp`
+      0.3.1.*
 
 - [ ] **Check quotations and outside links on a schedule** `P2`
       *A product page quotes its owner's public pages. One quotation, about an

@@ -17,6 +17,10 @@ it verifies rather than regenerates.
 Supersession is the part that makes 51 tractable. An ADR that says it was
 superseded must say so in the index too, or the index quietly recommends a
 decision that no longer holds.
+
+Amendment is the same promise in a weaker form. Either record may state it (0074
+amends 0003 and 0003 need not say so), so both directions are collected, and the
+index must name every one of them and no other.
 """
 
 from __future__ import annotations
@@ -36,6 +40,62 @@ INDEX_ROW = re.compile(r"^\|\s*\[(\d{4})\]\(([^)]+)\)\s*\|(.*)\|\s*([^|]+?)\s*\|
 STATUS_LINE = re.compile(r"^\*\*Status:\*\*\s*(.+)$", re.MULTILINE)
 # "Superseded by ADR 0043", "superseded by 0043", "Superseded by [0043](...)"
 SUPERSEDED_BY = re.compile(r"supersed(?:ed)\s+by\s+(?:ADR\s+)?\[?(\d{4})", re.IGNORECASE)
+
+ADR_LINK = re.compile(r"\[?(?:ADR )?\b(0\d{3})\b(?!-)\]?(?:\([^)]*\))?")
+AMENDED_BY = re.compile(r"\bamended(?: \d{4}-\d{2}-\d{2})? by\b", re.IGNORECASE)
+AMENDS = re.compile(r"\bamends\b", re.IGNORECASE)
+
+
+def listed_after(verb: re.Pattern[str], text: str) -> set[str]:
+    """The ADR numbers in the unbroken list that follows `verb`.
+
+    "Amends 0007 and 0033, and changes what 0072 admits" amends two records, so
+    the list ends at the first words that are not a comma or an "and".
+    """
+    numbers: set[str] = set()
+    for match in verb.finditer(text):
+        rest = text[match.end():]
+        first = ADR_LINK.search(rest[:60])
+        # Words such as "P7.1 and P7.3 of" may come first, but not a new sentence.
+        if not first or re.search(r"[.;]\s", rest[: first.start()]):
+            continue
+        while first:
+            numbers.add(first.group(1))
+            rest = rest[first.end():]
+            joint = re.match(r"(?:\s*\([^)]*\))?\s*(?:, and|,|and)\s+", rest)
+            rest = rest[joint.end():] if joint else ""
+            first = ADR_LINK.match(rest)
+    return numbers
+
+
+def header(text: str) -> str:
+    """Everything before the first section, on one line and without quote marks."""
+    return re.sub(r"\s*\n>?\s*", " ", text.split("\n## ")[0])
+
+
+def amendments(texts: dict[str, str]) -> dict[str, set[str]]:
+    """Which records amend each ADR, as either side states it."""
+    found: dict[str, set[str]] = {}
+    for number, text in texts.items():
+        head = header(text)
+        for by in listed_after(AMENDED_BY, head):
+            found.setdefault(number, set()).add(by)
+        for amended in listed_after(AMENDS, head):
+            found.setdefault(amended, set()).add(number)
+    return found
+
+
+def amendment_failures(texts: dict[str, str], claims: dict[str, str]) -> list[str]:
+    stated = amendments(texts)
+    failures = []
+    for number in sorted(set(stated) | set(claims)):
+        want = stated.get(number, set())
+        said = listed_after(AMENDED_BY, claims.get(number, ""))
+        for by in sorted(want - said):
+            failures.append(f"ADR {number} is amended by {by}, which its index row does not say")
+        for by in sorted(said - want):
+            failures.append(f"the index says ADR {number} is amended by {by}, which neither record states")
+    return failures
 
 
 def declared_status(text: str) -> tuple[str, str]:
@@ -108,6 +168,9 @@ def main() -> int:
             f"{claimed!r} — a reader would take a retired decision as current"
         )
 
+    texts = {number: path.read_text(encoding="utf-8") for number, path in files.items()}
+    failures += amendment_failures(texts, {number: row[1] for number, row in rows.items()})
+
     if failures:
         print(f"adr-index: FAILED ({len(failures)})", file=sys.stderr)
         for failure in failures:
@@ -119,7 +182,8 @@ def main() -> int:
         word, _ = declared_status(files[number].read_text(encoding="utf-8"))
         tally[word] = tally.get(word, 0) + 1
     summary = ", ".join(f"{count} {word.lower()}" for word, count in sorted(tally.items()))
-    print(f"adr-index: passed ({len(files)} ADRs indexed — {summary})")
+    print(f"adr-index: passed ({len(files)} ADRs indexed — {summary}; "
+          f"{len(amendments(texts))} amended)")
     return 0
 
 

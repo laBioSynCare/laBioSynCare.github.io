@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isSstimNpmVersion } from './truth-audit-version.js'
+import { isMappingVersion, isSstimNpmVersion } from './truth-audit-version.js'
 
 function staleMentions(line) {
   return [...line.matchAll(/\bv?(\d+\.\d+\.\d+)\b/g)]
@@ -14,6 +14,12 @@ describe('truth-audit distinguishes npm packages from ontology releases', () => 
     expect(staleMentions('args = ["--yes", "@sstim/mcp@0.2.0"]')).toEqual([])
     expect(staleMentions('https://www.npmjs.com/package/@sstim/mcp/v/0.2.0'))
       .toEqual(['0.2.0'])
+  })
+
+  it('knows the HED mapping has a version of its own', () => {
+    const line = 'Mapping 0.6.0 follows SSTIM 0.17.0'
+    expect(isMappingVersion(line, line.indexOf('0.6.0'))).toBe(true)
+    expect(isMappingVersion(line, line.indexOf('0.17.0'))).toBe(false)
   })
 
   it('still catches a stale bare SSTIM suite version on the same line', () => {

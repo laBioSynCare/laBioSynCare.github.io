@@ -4,3 +4,8 @@
 export function isSstimNpmVersion(line, versionStart) {
   return /@sstim\/(?:mcp|core)@v?$/.test(line.slice(0, versionStart))
 }
+
+// The HED mapping has a version of its own, written "Mapping 0.6.0".
+export function isMappingVersion(line, versionStart) {
+  return /\bmapping `?v?$/i.test(line.slice(0, versionStart))
+}
