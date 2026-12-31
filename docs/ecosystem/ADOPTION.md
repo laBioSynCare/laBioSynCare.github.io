@@ -20,18 +20,27 @@ from here, not restated.
 
 ---
 
-## 1. Three different things get called adoption
+## 1. Four different things get called adoption
 
 **Citation.** An external record points at an SSTIM IRI, DOI or namespace.
 Owned by [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md). Largely
-achieved.
+achieved: Wikidata alone has carried SSTIM identifiers since 2026-09-06, on 58
+items when read on 2026-12-31, added from the maintainer's own account.
+
+**Identifiers in use.** The people who run an outside project accept SSTIM
+identifiers into their own code, pages or data, to say what their own things
+are. It is more than a citation: somebody outside decided to have the
+identifier there, and maintains it. First reached on 2026-12-31, when
+[`web-audio-api`](https://github.com/audiojs/web-audio-api/pull/106) merged
+SSTIM identifiers that tell its binaural and monaural beat examples apart
+([USAGE_SIGNALS.md](USAGE_SIGNALS.md) §7).
 
 **Tooling.** Someone installs or runs something that speaks SSTIM. Three
 packages and a hosted MCP endpoint exist to be used (§3 C).
 
 **Data.** Someone publishes a protocol, session or assessment in SSTIM, under
-their own namespace. **Only this one is adoption.** The other two exist to
-produce it.
+their own namespace. **Only this one is adoption in full,** and it is the next
+goal. The other three lead to it, and each is counted under its own name.
 
 The distinction matters because the public record currently reads strongest
 exactly where the project is weakest. A registry listing proves that SSTIM is
@@ -49,7 +58,8 @@ Per `CLAUDE.md` §3.6, every reading below names the instrument that produced it
 |---|---|---|
 | Does any external record point at SSTIM? | `make wikidata-inbound`, `make registry-verify`, [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §1 | Yes, across registries, the scholarly graph, w3.org and Wikidata |
 | Is there anything to install? | the PyPI and npm registries, 2026-11-28 | Yes: `sstim` on PyPI and `@sstim/core` on npm since 2026-09-18, `@sstim/mcp` since 2026-10-10 ([packages/README.md](../../packages/README.md)). On 2026-09-17, before §3 C, all three names answered 404 |
-| Has anyone outside encoded anything in SSTIM? | every instance file under `static/ontology/instances/` is single-author, as [USE_CASES_AND_REQUIREMENTS.md](USE_CASES_AND_REQUIREMENTS.md) states of its own source material; [PARTNERS.md](PARTNERS.md) records no formally active partner | No |
+| Has an outside project's maintainer accepted SSTIM identifiers into its own work? | `gh pr view 106 -R audiojs/web-audio-api`, and the project's live pages, 2026-12-31 | Yes, one: `web-audio-api`. The change was proposed by SSTIM's maintainer and accepted by the project's |
+| Has anyone outside encoded a protocol, session or assessment in SSTIM? | every instance file under `static/ontology/instances/` is single-author, as [USE_CASES_AND_REQUIREMENTS.md](USE_CASES_AND_REQUIREMENTS.md) states of its own source material; [PARTNERS.md](PARTNERS.md) records no formally active partner | No |
 | Has the outreach been sent? | the maintainer's outreach mailbox and private tracker, 2026-11-28 | Yes, since 2026-09-19: researchers, companies and foundations by email, and researchers met in person in Dublin in late October 2026. Several conversations are open. None has yet produced outside data, a dependent or a new Community Group participant. The per-contact log is private; see the [OUTREACH_TARGETS.md](OUTREACH_TARGETS.md) log |
 | Is anything being fetched, installed or joined? | [USAGE_SIGNALS.md](USAGE_SIGNALS.md), first reading 2026-11-28 | Release views are rising, one outside party fetched a whole release through a CDN, and six third parties use SSTIM as material. No dependents, citations or new participants |
 
@@ -479,8 +489,8 @@ an existing description so others can cite its method and reproduce a
 specific detail without learning RDF. Ask separately about publication and
 attribution. Reviewing our draft is a step toward the
 [independent publication milestone](ECOSYSTEM_INTEGRATION.md). Track feedback
-separately. Under §1, adoption requires an outside party to publish its own
-SSTIM data. Agree on scope and resources before offering new encoding or
+separately. Under §1, adoption in full requires an outside party to publish its
+own SSTIM data. Agree on scope and resources before offering new encoding or
 integration work. Free participation does not commit anyone to bespoke
 engineering.
 

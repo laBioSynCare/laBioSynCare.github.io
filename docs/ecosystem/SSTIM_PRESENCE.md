@@ -2,7 +2,7 @@
 
 **Status:** listing; a first full sweep and a second, deeper one, both on
 2026-12-12 (UTC). Rows read again since carry their own date, the latest
-2026-12-23. Maintainer: Renato Fabbri.
+2026-12-31. Maintainer: Renato Fabbri.
 
 This file lists every known place where SSTIM, the vocabulary and the tools
 built for it, is published, listed, used or mentioned, with the date each was
@@ -18,7 +18,8 @@ outside records that point at SSTIM,
 [MCP_DISTRIBUTION.md](MCP_DISTRIBUTION.md) for the MCP channels and
 [USAGE_SIGNALS.md](USAGE_SIGNALS.md) for usage readings. Being listed here says
 nothing about adoption, which [ADOPTION.md](ADOPTION.md) §1 defines: none of
-the outside places below is an adoption in that sense.
+the outside places below is adoption in full. In one, `web-audio-api` (§3), the
+project's maintainer accepted SSTIM identifiers into its own code and pages.
 
 **"Every known place" means everything the instruments in §8 could see on the
 date given.** Several surfaces refuse scripts or need an account; §7 names
@@ -170,11 +171,13 @@ PublicMCPs and Awesome Copilot), and its ledger holds the others
 
 ## 3. Used by others
 
-None of these is an adoption in the sense of ADOPTION.md §1. All are outside
-parties unless marked first-party.
+None of these is adoption in full in the sense of ADOPTION.md §1. The first row
+is the first case of its "identifiers in use". All are outside parties unless
+marked first-party.
 
 | Place | What | Since | Checked |
 |---|---|---|---|
+| [audiojs/web-audio-api#106](https://github.com/audiojs/web-audio-api/pull/106) | The library's example catalog and pages use SSTIM identifiers to tell [binaural](https://audio.js.org/web-audio-api/examples/binaural-beats/) from [monaural](https://audio.js.org/web-audio-api/examples/beating/) beats, and its site test checks them. Proposed by SSTIM's maintainer, merged by the project's ([USAGE_SIGNALS.md](USAGE_SIGNALS.md) §7) | 2026-12-31 | 2026-12-31, GitHub API and both live pages |
 | [linked-data-python/corpus-study](https://github.com/linked-data-python/corpus-study) | A study of real RDFLib code ran SSTIM scripts against the released modules | before 2026-11-28 | 2026-12-12, code search |
 | [Just-Denzel/MCPScan](https://github.com/Just-Denzel/MCPScan) | An MCP scanning project includes `@sstim/mcp` 0.3.0 in its control sample | before 2026-11-23 | 2026-12-12, code search |
 | [yunusarda-sudo/mcp-benchmark](https://github.com/yunusarda-sudo/mcp-benchmark) | An MCP quality benchmark holds a copy of the hosted endpoint's registry entry | not dated | 2026-12-12, code search |

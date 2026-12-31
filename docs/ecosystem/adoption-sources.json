@@ -190,6 +190,16 @@
   ],
   "outside_evidence": [
     {
+      "url": "https://github.com/audiojs/web-audio-api/pull/106",
+      "subject": "vocabulary",
+      "kind": "integration",
+      "party": "outside",
+      "outcome": "web-audio-api's example catalog and pages use SSTIM identifiers to tell binaural from monaural beats, and its site test checks them; proposed by SSTIM's maintainer, merged by the project's on 2026-12-31. Identifiers in use, not a published protocol, session or assessment",
+      "recorded_on": "2026-12-31",
+      "meets_adoption_definition": false,
+      "recorded_in": "docs/ecosystem/USAGE_SIGNALS.md"
+    },
+    {
       "url": "https://github.com/linked-data-python/corpus-study",
       "subject": "vocabulary",
       "kind": "used_as_material",

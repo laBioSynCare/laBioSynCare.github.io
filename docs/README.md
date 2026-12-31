@@ -171,7 +171,8 @@ of `static/favicon.svg` and `static/icons/`.
 - [`AI_INTEROPERABILITY_AND_EVALUATION_PROPOSAL.md`](ecosystem/AI_INTEROPERABILITY_AND_EVALUATION_PROPOSAL.md) — **candidate, not adopted** AI-oriented interoperability demonstration, independently graded with/without-SSTIM evaluation, optional read-only agent tools, and independent-adoption gates. Complements the standing ontology directions and adoption plan without altering either.
 - [`ADOPTION.md`](ecosystem/ADOPTION.md): the **supply side** of that tracker,
   what has to exist before an outside party can adopt SSTIM, what counts as
-  having adopted it (citation, tooling and data are three different things), the
+  having adopted it (citation, identifiers in use, tooling and data are four
+  different things), the
   segment map with the unit of adoption per segment, and the measurement with
   its named instruments. Who to contact stays in `OUTREACH_TARGETS.md`.
 - [`USAGE_SIGNALS.md`](ecosystem/USAGE_SIGNALS.md): dated readings of every

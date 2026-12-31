@@ -74,7 +74,8 @@ Workbench, so its counts are labelled `vocabulary_and_workbench`.
    accounts, citations of the concept DOI (OpenAlex, DataCite), package
    dependents (deps.dev) and Community Group participants. Each item says what
    it is: an open issue, an accepted directory pull request and a citation are
-   different outcomes, and none of the current entries meets ADOPTION.md §1.
+   different outcomes, and none of the current entries is adoption in full
+   (ADOPTION.md §1).
 
 **Reading rules,** repeated in every report:
 
@@ -117,7 +118,9 @@ first, then record its `kind` (`integration`, `reproducible_example`,
 `contribution`, `citation`, `used_as_material` or `catalog_import`), its
 `party` (`outside` or `first_party`), its `outcome` in words, and whether it
 `meets_adoption_definition`. A submission of our own belongs in
-`directory_listings`, not in the ledger.
+`directory_listings`, not in the ledger. An outside project's own code, pages
+or data that use SSTIM belong in the ledger even when we proposed the change;
+the `outcome` then says who proposed it and who accepted it.
 
 ## Scheduling
 

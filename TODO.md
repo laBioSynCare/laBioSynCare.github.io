@@ -2601,6 +2601,13 @@ task, is in §2 (Copyright registration).*
       2027-01-20. On a merge, move the row from §5 to §3 or §2 of
       `docs/ecosystem/SSTIM_PRESENCE.md` and record it in `ADOPTION.md`,
       keeping use, data and listings apart.
+- [ ] **Check that `web-audio-api`'s next release carries the SSTIM identifiers** `P3`
+      Its catalog has used them since 2026-12-31 (audiojs/web-audio-api#106,
+      `docs/ecosystem/USAGE_SIGNALS.md` §7); npm's newest version, 1.6.0,
+      predates them. *Instrument:* `npm view web-audio-api version`, then
+      `examples/catalog.js` in the package. *Next step:* at the first version
+      after 1.6.0, add the result to that section. *Who acts:* Claude Code;
+      nothing to ask the project.
 - [ ] **Say what farfield's export could not** `P2`
       Writing txus/farfield#7 met four things its sessions state and the
       `sstim` package's `Stimulus` cannot: when a channel starts within the

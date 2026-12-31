@@ -1,6 +1,7 @@
 # Usage signals: is anyone using SSTIM?
 
-**Status:** measurement record, first reading 2026-11-28. Maintainer: Renato Fabbri.
+**Status:** measurement record, first reading 2026-11-28, latest 2026-12-31 (§7).
+Maintainer: Renato Fabbri.
 
 [ADOPTION.md](ADOPTION.md) §2 asked for an instrument that reads whether SSTIM's
 artifacts are being fetched, and said that until one existed, both "nobody is
@@ -163,3 +164,44 @@ November, leaving out SSTIM's own checks:
 A registry entry made the endpoint visible to machines at once; it has not yet
 brought measurable use by people. The next reading should say whether the
 `probablePeople` totals move, and which terms they look up.
+
+## 7. The reading of 2026-12-31: an outside project accepts SSTIM identifiers
+
+**The maintainer of an outside software project has accepted SSTIM identifiers
+into its code and pages, the first case we know of.** [`web-audio-api`](https://github.com/audiojs/web-audio-api)
+runs the Web Audio API outside browsers. It has two examples that are easily
+confused: one mixes two tones, the other sends one tone to each ear. Its
+catalog now names the first as
+[monaural beats](https://w3id.org/sstim/vocab#techMonauralBeats) and the second
+as [binaural beats](https://w3id.org/sstim/vocab#techBinauralBeats).
+
+| Question | Instrument | Reading |
+|---|---|---|
+| Was it accepted? | `gh pr view 106 -R audiojs/web-audio-api` | [Pull request #106](https://github.com/audiojs/web-audio-api/pull/106), merged by the project's maintainer on 2026-12-31 at 02:48 UTC |
+| Is it published? | The JSON-LD on both live pages | Yes: [binaural beats](https://audio.js.org/web-audio-api/examples/binaural-beats/) and [beating](https://audio.js.org/web-audio-api/examples/beating/) carry the two identifiers |
+| Will it stay? | The merged change and the project's checks | Its site test compares each page's subject with the catalog, and its checks passed on the merge commit |
+| How far does it reach? | GitHub and npm's download API | 957 stars; 64,629 npm downloads from 2026-11-30 to 2026-12-29, which include automated installs (§3) |
+
+SSTIM's maintainer proposed the change and the project's maintainer accepted
+it without comment. It counts as identifiers in use
+([ADOPTION.md](ADOPTION.md) §1), not yet as adoption in full: the project
+describes its examples with SSTIM's terms, and has not published a protocol,
+session or assessment in it.
+
+It is not the first outside place to hold the identifiers. Wikidata has held
+them since 2026-09-06: 60 statements on 58 items, read from its query service
+on 2026-12-31, including its items for binaural beats and monaural beats. The
+maintainer's account added those ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md)
+§1), and Wikidata has no maintainer who accepts an edit before it is published,
+so they count as citations. What is new here is an outside maintainer's
+decision.
+
+"First" rests on three instruments: every merged pull request from the
+maintainer's account, GitHub code search for `w3id.org/sstim`, and the readings
+above. Earlier outside merges were routes, catalog entries and plugin listings
+for SSTIM itself. Code search does not index every repository, so an earlier
+use may exist.
+
+The next reading should check whether the npm package carries the identifiers.
+The newest version on this date, 1.6.0 of 2026-10-07, predates them, and
+`examples/catalog.js`, which holds them, is among the files it ships.
