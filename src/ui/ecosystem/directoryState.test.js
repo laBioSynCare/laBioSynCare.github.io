@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   correctionUrl,
   EMPTY_STATE,
-  filterEntries,
+  findEntries,
   isFiltered,
   PROFILE_REQUEST_URL,
   PROPOSAL_URL,
@@ -46,13 +46,35 @@ describe('filtering and sorting', () => {
   ]
 
   it('combines facets, search and the record filter', () => {
-    const ids = (state, hasRecord) => filterEntries(entries, { ...EMPTY_STATE, ...state }, hasRecord).map(item => item.id)
+    const ids = (state, hasRecord) => findEntries(entries, { ...EMPTY_STATE, ...state }, hasRecord).entries.map(item => item.id)
     expect(ids({ kind: 'company' })).toEqual(['alpha'])
     expect(ids({ modality: 'visual' })).toEqual(['beta'])
     expect(ids({ query: 'TACTILE' })).toEqual(['alpha'])
     expect(ids({ query: 'brazil' })).toEqual(['alpha'])
     expect(ids({ recorded: true }, item => item.id === 'gamma')).toEqual(['gamma'])
     expect(ids({ recorded: true })).toEqual([])
+  })
+
+  it('matches words in any order, in the name, summary, country, kind or senses', () => {
+    const search = query => findEntries(STAKEHOLDERS, { ...EMPTY_STATE, query })
+    const ids = query => search(query).entries.map(item => item.id)
+    expect(ids('Netherlands multisensory rooms')).toEqual(['nenko', 'barry-emons'])
+    expect(ids('olfactory')).toContain('ovr-technology')
+    expect(ids('Developpement Tomatis')).toEqual(['tomatis'])
+    expect(ids('tactile companies in Israel')).toEqual(['woojer'])
+    // "bed" is not found inside "described", nor "40" inside "140".
+    expect(search('bed').entries.every(item => /\bbed/i.test(item.summary))).toBe(true)
+    expect(search('multisensory rooms').closest).toBe(false)
+  })
+
+  it('shows the closest entries, and says so, when none has every word', () => {
+    const search = query => findEntries(STAKEHOLDERS, { ...EMPTY_STATE, query })
+    const italy = search('companies in Italy')
+    expect(italy.closest).toBe(true)
+    expect(italy.entries.map(item => item.country)).toEqual(['Italy'])
+    expect(search('vibroacoustic bed manufacturer').entries.map(item => item.id)).toEqual(['soundbeam'])
+    expect(search('zzzz')).toEqual({ entries: [], closest: false })
+    expect(search('of the').entries).toHaveLength(STAKEHOLDERS.length)
   })
 
   it('sorts by name, kind or country, entries without a country last', () => {

@@ -64,20 +64,78 @@ export function isFiltered(state) {
   return Boolean(state.query.trim() || state.kind || state.modality || state.review || state.era || state.recorded)
 }
 
+const fold = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+
+// Words of a question that say nothing about an entry.
+const STOP = new Set(['and', 'or', 'the', 'of', 'for', 'with', 'in', 'on', 'to', 'by', 'from', 'at', 'an',
+  'who', 'which', 'what', 'that', 'are', 'is', 'any', 'all'])
+
+/** The words of a search, each with its singular: companies also finds company. */
+function searchWords(query) {
+  const words = fold(query).split(/[^\p{L}\p{N}]+/u)
+    .filter(word => (word.length > 1 || /\d/.test(word)) && !STOP.has(word))
+  return [...new Set(words)].map(word => {
+    if (word.length > 4 && word.endsWith('ies')) return [word, `${word.slice(0, -3)}y`]
+    if (word.length > 3 && word.endsWith('s') && !word.endsWith('ss')) return [word, word.slice(0, -1)]
+    return [word]
+  })
+}
+
+/** A short word must start one in the text: "bed" is not in "described". */
+function holds(text, form) {
+  if (form.length > 3) return text.includes(form)
+  return text.split(/[^\p{L}\p{N}]+/u).some(word => word.startsWith(form))
+}
+
+const labels = (list) => new Map(list.map(item => [item.id, item.label]))
+const KIND_LABELS = labels(DIRECTORY_KINDS)
+const MODALITY_LABELS = labels(DIRECTORY_MODALITIES)
+
+function entryText(entry) {
+  return fold([
+    entry.name, entry.summary, entry.country, KIND_LABELS.get(entry.kind),
+    ...entry.modalities.map(id => MODALITY_LABELS.get(id)),
+  ].filter(Boolean).join(' '))
+}
+
 /**
+ * The entries a state shows. Every word of the search must be in the entry's
+ * name, summary, country, kind or senses, in any order. When no entry has them
+ * all, the closest are returned and `closest` is true, so the page can say so:
+ * a word few entries have counts for more, as "Italy" does in "companies in
+ * Italy".
+ *
  * @param {Array} entries
  * @param {object} state
  * @param {(entry: object) => boolean} hasRecord whether SSTIM holds a record for it
+ * @returns {{ entries: Array, closest: boolean }}
  */
-export function filterEntries(entries, state, hasRecord = () => false) {
-  const needle = state.query.trim().toLowerCase()
-  return entries.filter(entry =>
+export function findEntries(entries, state, hasRecord = () => false) {
+  const candidates = entries.filter(entry =>
     (!state.kind || entry.kind === state.kind) &&
     (!state.modality || entry.modalities.includes(state.modality)) &&
     (!state.review || entry.review === state.review) &&
     (!state.era || entry.era === state.era) &&
-    (!state.recorded || hasRecord(entry)) &&
-    (!needle || `${entry.name} ${entry.summary} ${entry.country ?? ''}`.toLowerCase().includes(needle)))
+    (!state.recorded || hasRecord(entry)))
+  const words = searchWords(state.query)
+  if (!words.length) return { entries: candidates, closest: false }
+
+  const found = candidates.map(entry => {
+    const text = entryText(entry)
+    return { entry, has: words.map(forms => forms.some(form => holds(text, form))) }
+  })
+  const every = found.filter(item => item.has.every(Boolean))
+  if (every.length) return { entries: every.map(item => item.entry), closest: false }
+
+  const weight = words.map((_, index) =>
+    Math.log((candidates.length + 1) / (found.filter(item => item.has[index]).length || 1)))
+  const scored = found.map(item => ({
+    entry: item.entry,
+    score: weight.reduce((sum, value, index) => sum + (item.has[index] ? value : 0), 0),
+  }))
+  const best = Math.max(0, ...scored.map(item => item.score))
+  const near = scored.filter(item => item.score > 0 && item.score >= best * 0.7).map(item => item.entry)
+  return { entries: near, closest: near.length > 0 }
 }
 
 export function sortEntries(entries, sort = 'name') {

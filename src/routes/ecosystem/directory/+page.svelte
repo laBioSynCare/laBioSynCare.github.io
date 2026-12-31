@@ -9,7 +9,7 @@
     PROFILE_REQUEST_URL,
     PROPOSAL_URL,
     correctionUrl,
-    filterEntries,
+    findEntries,
     isFiltered,
     readDirectoryState,
     sortEntries,
@@ -65,7 +65,8 @@
     return typeof window === 'undefined' ? '' : `${window.location.origin}${window.location.pathname}`
   }
 
-  const visible = $derived(sortEntries(filterEntries(STAKEHOLDERS, filters, hasRecord), filters.sort))
+  const found = $derived(findEntries(STAKEHOLDERS, filters, hasRecord))
+  const visible = $derived(sortEntries(found.entries, filters.sort))
   const filtered = $derived(isFiltered(filters))
   const graphCount = $derived(liveAgents ? STAKEHOLDERS.filter(inGraph).length : 0)
 
@@ -154,7 +155,7 @@
   <section class="controls" aria-label="Search and filter the directory">
     <label class="search">
       <span>Search</span>
-      <input type="search" bind:value={filters.query} placeholder="Name, field or country" />
+      <input type="search" bind:value={filters.query} placeholder="Name, sense, field or country" />
     </label>
     <label>
       <span>Kind</span>
@@ -208,7 +209,7 @@
 
   <div class="tally" aria-live="polite">
     <p>
-      Showing {visible.length} of {STAKEHOLDERS.length}.
+      {found.closest ? 'No entry has all of these words. Showing the closest' : 'Showing'} {visible.length} of {STAKEHOLDERS.length}.
       {#if live === null}
         Reading the live SSTIM graph…
       {:else if liveAgents}
