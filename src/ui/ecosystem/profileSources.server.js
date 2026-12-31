@@ -15,7 +15,7 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { DataFactory, Parser, Store } from 'n3'
 import SHACLValidator from 'rdf-validate-shacl'
-import { DCT, RDFS, SH, SKOS } from '../../rdf/namespaces.js'
+import { BSC_FRAMEWORK_IRI, DCT, RDFS, SH, SKOS } from '../../rdf/namespaces.js'
 import { parseImplementationRecords, recordTurtle } from './implementationRecords.js'
 import { mappedTerms, PRODUCT_PROFILES, reportedProfile } from './productProfiles.js'
 import { buildProfile } from './profileModel.js'
@@ -25,7 +25,6 @@ const IMPLEMENTATIONS = 'static/ontology/instances/implementations/implementatio
 const FRAMEWORK_RECORDS = 'static/ontology/instances/frameworks/bsc.ttl'
 const FRAMEWORK_VOCABULARY = 'static/ontology/frameworks/bsc/bsc-vocab.ttl'
 const PROTOCOL_DIRECTORY = 'static/ontology/instances/protocols'
-const BSC_FRAMEWORK_BASE = 'https://w3id.org/sstim/framework/bsc'
 
 const read = (path) => readFile(resolve(path), 'utf8')
 const parse = (text) => new Parser().parse(text)
@@ -40,7 +39,7 @@ function describe(store, iri) {
   return {
     label: englishFirst(objects(SKOS('prefLabel'))) ?? englishFirst(objects(RDFS('label'))),
     definition: englishFirst(objects(SKOS('definition'))) ?? englishFirst(objects(DCT('description'))),
-    origin: iri.startsWith(BSC_FRAMEWORK_BASE) ? 'framework' : 'sstim',
+    origin: iri.startsWith(BSC_FRAMEWORK_IRI.value) ? 'framework' : 'sstim',
   }
 }
 

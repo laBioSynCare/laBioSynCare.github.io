@@ -10,9 +10,11 @@
 // (profileSources.server.js) supplies the file.
 
 import { DataFactory, Parser, Writer } from 'n3'
-import { DCT, PREFIXES, PROV, RDF, RDFS, SCHEMA, SSTIM } from '../../rdf/namespaces.js'
+import {
+  DCT, PREFIXES, PROV, RDF, RDFS, SCHEMA, SSTIM, SSTIM_IMPLEMENTATION,
+} from '../../rdf/namespaces.js'
 
-export const IMPLEMENTATION_BASE = 'https://w3id.org/sstim/implementation/'
+export const IMPLEMENTATION_BASE = SSTIM_IMPLEMENTATION('').value
 
 const ONE = (store, subject, predicate) =>
   store.find(quad => quad.subject.value === subject && quad.predicate.value === predicate)?.object ?? null

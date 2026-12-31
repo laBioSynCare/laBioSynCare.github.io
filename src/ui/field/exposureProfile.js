@@ -1,6 +1,6 @@
 import { DataFactory, Writer } from 'n3'
 import {
-  SSTIM, SSTIM_EX, SSTIM_V, SKOS, RDF, RDFS, DCT, XSD, BSCLAB, PREFIXES,
+  SSTIM, SSTIM_EX, SSTIM_V, SKOS, RDF, RDFS, DCT, XSD, BSCLAB, BSC_FRAMEWORK_IRI, PREFIXES,
 } from '../../rdf/namespaces.js'
 import { resolveEarFrequencies } from './fieldState.js'
 
@@ -174,7 +174,7 @@ export function fieldStateToQuads(state, opts = {}) {
   add(protocol, RDFS('label'), en('Sensory Field exposure'))
   add(protocol, DCT('description'), en('A Sensory Field configuration exported from SSTIM Workbench under the preserved BSC Lab implementation identity: a full-screen color field with an independent per-ear tone. Non-clinical; no physiological benefit is asserted.'))
   add(protocol, DCT('created'), literal(now, XSD('dateTime')))
-  add(protocol, SSTIM('definedByFramework'), namedNode('https://w3id.org/sstim/framework/bsc'))
+  add(protocol, SSTIM('definedByFramework'), BSC_FRAMEWORK_IRI)
   for (const t of techniques) add(protocol, SSTIM('usesTechnique'), SSTIM_V(t))
   // Baseline/capability exception: a static field with no beat or blink uses no
   // entrainment technique, so an editorial note satisfies the protocol contract.

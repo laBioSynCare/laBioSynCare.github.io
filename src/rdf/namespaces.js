@@ -15,6 +15,10 @@ export const SSTIM_SH = ns('https://w3id.org/sstim/shapes#')
 export const SSTIM_EX = ns('https://w3id.org/sstim/exposure#')
 export const SSTIM_ECO = ns('https://w3id.org/sstim/ecosystem#')
 export const SSTIM_I  = ns('https://w3id.org/sstim/inst/')
+// Names of the runtime graphs the loader fills (src/rdf/loader.js), and the path
+// every implementation record hangs from.
+export const SSTIM_GRAPH = ns('https://w3id.org/sstim/graph/')
+export const SSTIM_IMPLEMENTATION = ns('https://w3id.org/sstim/implementation/')
 // Public members of sstim-ref: have exact per-entity browser and Turtle routes
 // in the audited preset/reference block of the external w3id.org registry.
 export const SSTIM_REF = ns('https://w3id.org/sstim/ref/')

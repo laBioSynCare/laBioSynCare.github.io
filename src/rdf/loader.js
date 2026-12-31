@@ -16,6 +16,8 @@ const ontologyRuntimeAsset = (reference) => applicationAsset(`/ontology/${refere
 import {
   ECOSYSTEM_AGENTS_GRAPH_IRI,
   ECOSYSTEM_FIXTURE_GRAPH_IRI,
+  PREFIXES,
+  SSTIM_GRAPH,
 } from './namespaces.js'
 
 const { namedNode, quad: makeQuad } = DataFactory
@@ -306,39 +308,39 @@ export const INSTANCE_URLS = {
 export const INSTANCE_SOURCES = {
   programmes: INSTANCE_URLS.programmes.map(url => ({
     url,
-    graph: 'https://w3id.org/sstim/graph/programmes',
+    graph: SSTIM_GRAPH('programmes').value,
   })),
   frameworks: INSTANCE_URLS.frameworks.map(url => ({
     url,
-    graph: 'https://w3id.org/sstim/graph/frameworks',
+    graph: SSTIM_GRAPH('frameworks').value,
   })),
   implementations: INSTANCE_URLS.implementations.map(url => ({
     url,
-    graph: 'https://w3id.org/sstim/graph/implementations',
+    graph: SSTIM_GRAPH('implementations').value,
   })),
   presets: INSTANCE_URLS.presets.map(url => ({
     url,
-    graph: 'https://w3id.org/sstim/implementation/bsclab/preset/',
+    graph: PREFIXES['bsclab-preset'],
   })),
   protocols: INSTANCE_URLS.protocols.map(url => ({
     url,
-    graph: 'https://w3id.org/sstim/implementation/bsclab/protocol/',
+    graph: PREFIXES['bsclab-protocol'],
   })),
   evidence: INSTANCE_URLS.evidence.map(url => ({
     url,
-    graph: 'https://w3id.org/sstim/implementation/bsclab/evidence/',
+    graph: PREFIXES['bsclab-evidence'],
   })),
   experiments: INSTANCE_URLS.experiments.map(url => ({
     url,
-    graph: 'https://w3id.org/sstim/implementation/bsclab/experiment/',
+    graph: PREFIXES['bsclab-experiment'],
   })),
   references: INSTANCE_URLS.references.map(url => ({
     url,
-    graph: 'https://w3id.org/sstim/ref/',
+    graph: PREFIXES['sstim-ref'],
   })),
   sessions: INSTANCE_URLS.sessions.map(url => ({
     url,
-    graph: 'https://w3id.org/sstim/implementation/bsclab/session/',
+    graph: PREFIXES['bsclab-session'],
   })),
   ecosystem: INSTANCE_URLS.ecosystem.map(url => ({
     url,

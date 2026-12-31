@@ -30,7 +30,9 @@
 
 import { select } from './query.js'
 import { MODULE_ID_BY_GRAPH_IRI } from './loader.js'
-import { PROV } from './namespaces.js'
+import {
+  BIOSYNCARE_IRI, BSCLAB, PREFIXES, PROV, SSTIM_ORGANIZATION, SSTIM_ROOT,
+} from './namespaces.js'
 import { recordFamilyOf } from './recordFamilies.js'
 import { recordCanvasLabels } from './recordLabels.js'
 import { DataFactory } from 'n3'
@@ -46,13 +48,13 @@ const DCT  = 'http://purl.org/dc/terms/'
 const ORG  = 'http://www.w3.org/ns/org#'
 const SCHEMA = 'https://schema.org/'
 
-const SSTIM_NS = 'https://w3id.org/sstim#'
-const SSTIM_EX_NS = 'https://w3id.org/sstim/exposure#'
-const SSTIM_ECO = 'https://w3id.org/sstim/ecosystem#'
-const BSC_TECHNIQUE_NS = 'https://w3id.org/sstim/framework/bsc/technique/'
-const BIOSYNCARE_IMPLEMENTATION = 'https://w3id.org/sstim/implementation/biosyncare'
-const BIOSYNCARE_ORGANIZATION = 'https://w3id.org/sstim/organization/biosyncare'
-const PATCH_STUDIO_COMPONENT = 'https://w3id.org/sstim/implementation/bsclab/component/patch-studio'
+const SSTIM_NS = PREFIXES.sstim
+const SSTIM_EX_NS = PREFIXES['sstim-ex']
+const SSTIM_ECO = PREFIXES['sstim-eco']
+const BSC_TECHNIQUE_NS = PREFIXES['bsc-fw-tech']
+const BIOSYNCARE_IMPLEMENTATION = BIOSYNCARE_IRI.value
+const BIOSYNCARE_ORGANIZATION = SSTIM_ORGANIZATION('biosyncare').value
+const PATCH_STUDIO_COMPONENT = BSCLAB('component/patch-studio').value
 
 // Last *non-empty* segment: a namespace-root IRI ends in a separator
 // (…/framework/bsc/), and naively popping the split yields '' — which then
@@ -504,7 +506,7 @@ export async function buildGraphElements(store, { onProgress = null } = {}) {
     const id = subject.value
     const aliases = labelsFor(store, id)
     const baseLabel = aliases[0] ?? localName(id) ?? 'SSTIM'
-    const label = id === 'https://w3id.org/sstim'
+    const label = id === SSTIM_ROOT
       ? 'SSTIM ontology'
       : `${baseLabel} — ontology module`
     addNode(id, {

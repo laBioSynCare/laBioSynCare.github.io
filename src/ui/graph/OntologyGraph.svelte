@@ -360,15 +360,15 @@
   }
 
   const SCHEME_COLORS = {
-    'https://w3id.org/sstim/vocab#FrequencyBandScheme':       '#4db6ac',
-    [PREFIXES['bsc-v'] + 'PresetGroupScheme']:                '#ff8a65',
-    'https://w3id.org/sstim/vocab#EvidenceTierScheme':        '#9575cd',
-    'https://w3id.org/sstim/vocab#EvidenceModalityScheme':    '#f06292',
-    [PREFIXES['bsc-v'] + 'VoiceTypeScheme']:                  '#4dd0e1',
-    'https://w3id.org/sstim/vocab#SensoryModalityScheme':     '#aed581',
-    'https://w3id.org/sstim/vocab#StimulationMechanismScheme':'#ffd54f',
-    [PREFIXES['bsc-v'] + 'PermutationFunctionScheme']:        '#a1887f',
-    'https://w3id.org/sstim/vocab#CautionTagScheme':          '#ef9a9a',
+    [PREFIXES['sstim-v'] + 'FrequencyBandScheme']: '#4db6ac',
+    [PREFIXES['bsc-v'] + 'PresetGroupScheme']: '#ff8a65',
+    [PREFIXES['sstim-v'] + 'EvidenceTierScheme']: '#9575cd',
+    [PREFIXES['sstim-v'] + 'EvidenceModalityScheme']: '#f06292',
+    [PREFIXES['bsc-v'] + 'VoiceTypeScheme']: '#4dd0e1',
+    [PREFIXES['sstim-v'] + 'SensoryModalityScheme']: '#aed581',
+    [PREFIXES['sstim-v'] + 'StimulationMechanismScheme']: '#ffd54f',
+    [PREFIXES['bsc-v'] + 'PermutationFunctionScheme']: '#a1887f',
+    [PREFIXES['sstim-v'] + 'CautionTagScheme']: '#ef9a9a',
   }
 
   // Clicking a legend row spotlights that node type (or concept scheme):
@@ -386,8 +386,8 @@
   // common" draws nine classes and no vocabulary at all. Until concern-specific
   // vocabulary distributions are extracted, scheme membership is the only thing
   // that can slice the controlled terms.
-  const V_SCHEME = 'https://w3id.org/sstim/vocab#'
-  const EX_SCHEME = 'https://w3id.org/sstim/exposure#'
+  const V_SCHEME = PREFIXES['sstim-v']
+  const EX_SCHEME = PREFIXES['sstim-ex']
   // The catalog's voice types, permutation functions and preset groups are the
   // BSC framework's own schemes since ADR 0061; the sstim-v ones are deprecated.
   const BSC_SCHEME = PREFIXES['bsc-v']
