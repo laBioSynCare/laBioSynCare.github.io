@@ -2735,13 +2735,15 @@ task, is in §2 (Copyright registration).*
       needs the usual instruction to edit the ontology.*
 
 - [ ] **List the parts of the field the directory search cannot find** `P2`
-      *Tried 2026-12-31 with 40 buyer-style questions on the published feed
-      (`sstim_search_directory`): nothing for Snoezelen, interactive floor
-      projection, weighted blankets, aromatherapy, flotation or vibrating
-      wristbands, and no maker for vibroacoustic beds or multisensory rooms.
-      Next step: choose entries from public sources under ADR 0062, starting
-      with multisensory-room suppliers. Renato decides on any company there is
-      a conversation with, before it is listed.*
+      *Tried 2026-12-31 with 40 buyer-style questions on the directory feed
+      (`sstim_search_directory`): 10 found nothing. Ten suppliers were added
+      that day from their own pages (multisensory rooms, interactive
+      projection, deep pressure, vibroacoustic, vibrotactile cueing,
+      floatation), and 5 now find nothing. Still open: aromatherapy, vibrating
+      wristbands, any company in Poland, and a maker of vibroacoustic beds.
+      Next step: choose entries for these from public sources under ADR 0062.
+      Renato decides on any company there is correspondence with, before it is
+      listed; those found on 2026-12-31 were left out.*
 
 - [ ] **Register SSTIM Reference's server in the Claude directory** `P1`
       *Opened 2026-12-17. The plugin's Content tab in the Claude developer
