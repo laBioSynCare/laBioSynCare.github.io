@@ -98,7 +98,7 @@ correspondence are left out, and no person is named.
 
 | Place | What | Checked | Record |
 |---|---|---|---|
-| [Wikidata `Q141325360`](https://www.wikidata.org/wiki/Q141325360) | The item for SSTIM, with every release since 0.2.0. Separately, 58 items carry 60 statements (`P2888`, `P1709`) whose values are SSTIM terms | 2026-12-12, Wikidata query service | [WIKIDATA_CONTRIBUTION.md](../ontology/WIKIDATA_CONTRIBUTION.md) |
+| [Wikidata `Q141325360`](https://www.wikidata.org/wiki/Q141325360) | The item for SSTIM, with every release since 0.2.0. Separately, 78 items carry 80 statements (`P2888`, `P1709`) whose values are SSTIM terms, two of them BSC framework terms | 2026-12-31, Wikidata API and query service | [WIKIDATA_CONTRIBUTION.md](../ontology/WIKIDATA_CONTRIBUTION.md) |
 | [Bioregistry](https://bioregistry.io/sstim) | Four prefixes: `sstim`, `sstim.vocab`, `sstim.exposure`, `sstim.ecosystem`; `bioregistry.io/sstim:alpha` redirects to the term | 2026-12-12, registry API, 200 each | [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md) §3 |
 | [Semantic Farm](https://semantic.farm/registry/sstim) | A front end to Bioregistry data, with a page per prefix | 2026-12-12, 200 | |
 | [BioPortal](https://bioportal.bioontology.org/ontologies/SSTIM) | The ontology, 36 submissions since 0.6.0; the current one is 0.22.0 (submission 36). Its Released field shows the ontology's creation date until it is corrected | 2026-12-25, BioPortal API with the project's key; the web pages refuse scripts | [REGISTRY_SUBMISSIONS.md](../ontology/REGISTRY_SUBMISSIONS.md) |

@@ -46,7 +46,7 @@ from datetime import date
 from pathlib import Path
 
 from rdflib import Graph, URIRef
-from rdflib.namespace import DCTERMS, SKOS
+from rdflib.namespace import DCTERMS, OWL, SKOS
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "static" / "ontology" / "manifest.json"
@@ -100,7 +100,11 @@ def load_modules() -> Graph:
 
 
 def wikidata_mappings(graph: Graph, include_related: bool):
-    """[(qid, relation-as-seen-from-Wikidata, sstim iri)], sorted and deduped."""
+    """[(qid, relation-as-seen-from-Wikidata, sstim iri)], sorted and deduped.
+
+    Deprecated terms are left out: a mapping written before the deprecation stays
+    in the alignment module, but Wikidata should point at the current term.
+    """
     rows = []
     for predicate in MAPPING_PREDICATES:
         name = str(predicate).split("#")[-1]
@@ -109,6 +113,9 @@ def wikidata_mappings(graph: Graph, include_related: bool):
         for subject, target in graph.subject_objects(predicate):
             match = WIKIDATA_ENTITY.match(str(target))
             if not match or not str(subject).startswith("https://w3id.org/sstim"):
+                continue
+            if (subject, OWL.deprecated, None) in graph or (
+                    subject, DCTERMS.isReplacedBy, None) in graph:
                 continue
             rows.append((match.group(1), INVERT.get(name, name), str(subject)))
     return sorted(set(rows))

@@ -359,3 +359,43 @@ a neighbouring one, so the whole scheme goes to Wikidata.
 bookkeeping values with no external counterpart, and `designPreclinicalExperiment`
 has no defensible target: its nearest item, `wd:Q7239206`, is preclinical
 development as a stage of drug development rather than an experimental design.
+
+---
+
+## 9. Tranche 4: sleep, evoked responses, quantities, modulation · **applied 2026-12-31**
+
+20 rows, all to Wikidata, taking the module to 130 mappings. Published on
+Wikidata and added to `sstim-alignments.ttl` the same day, on the maintainer's
+instruction naming the file. The rows are written as SSTIM states them, so the
+two `broadMatch` rows read *narrow match* on the Wikidata item.
+
+| SSTIM term | Target | Relation | Reason |
+|---|---|---|---|
+| `sleepSpindle` | `wd:Q2738302` sleep spindle | `closeMatch` | The same EEG event. |
+| `smrOscillation` | `wd:Q4736045` sensorimotor rhythm | `closeMatch` | The same rhythm. Not `wd:Q4309957`, mu wave, which is a different item. |
+| `phenomenonVisualSteadyStateResponse` | `wd:Q7605226` steady state visually evoked potential | `closeMatch` | "Brain responses phase-locked to periodic visual stimulation". |
+| `phenomenonAcousticStartleReflex` | `wd:Q430986` startle response | `broadMatch` | The item is the startle response to any sudden stimulus; this concept is the acoustic case. |
+| `sleepRem` | `wd:Q211402` rapid eye movement sleep | `closeMatch` | The same stage. |
+| `sleepN3` | `wd:Q3964845` slow-wave sleep | `closeMatch` | The item is "3rd and 4th sleep stage", which the definition here names as slow-wave sleep. |
+| `quantitySoundPressureLevel` | `wd:Q14515278` sound pressure level | `closeMatch` | The level in decibels, not `wd:Q1068172`, sound pressure. |
+| `quantityLoudnessLevel` | `wd:Q20737167` loudness level | `closeMatch` | The level in phon, which the item marks as different from loudness. |
+| `quantityLuminance` | `wd:Q355386` luminance | `closeMatch` | The same photometric quantity. |
+| `quantityIlluminance` | `wd:Q194411` illuminance | `closeMatch` | The same quantity. |
+| `quantityIrradiance` | `wd:Q830654` irradiance | `closeMatch` | The same quantity. |
+| `quantityLuminousFlux` | `wd:Q107780` luminous flux | `closeMatch` | The same quantity. |
+| `quantityCurrentDensity` | `wd:Q234072` electric current density | `closeMatch` | The same quantity; here it is stated per area of electrode or tissue. |
+| `quantityElectricFieldStrength` | `wd:Q20989` electric field strength | `closeMatch` | The same quantity; here it is usually the field induced in tissue. |
+| `mechanismAmplitudeModulation` | `wd:Q183755` amplitude modulation | `closeMatch` | The same operation; the item frames it as radio transmission. |
+| `mechanismFrequencyModulation` | `wd:Q181417` frequency modulation | `closeMatch` | Same framing difference. |
+| `paramDutyCycle` | `wd:Q557120` duty cycle | `closeMatch` | "Fraction of a given period in which a signal or system is active". |
+| `synthesisSystematicReview` | `wd:Q1504425` systematic review | `closeMatch` | The item is also a publication type. |
+| `synthesisMetaAnalysis` | `wd:Q815382` meta-analysis | `closeMatch` | The statistical method. |
+| `techSonification` | `wd:Q1416058` sonification | `broadMatch` | The item is any use of non-speech sound to convey information; this concept is limited to physiological and behavioural signals. |
+
+**Considered and left out:** `sleepWake` against `wd:Q246710` wakefulness, a
+state of consciousness where this concept is a scored sleep stage;
+`referencePainThreshold` against `wd:Q1098125` and `referenceHearingThreshold`
+against `wd:Q1504201`, population thresholds where these concepts are measured
+for one participant; `measuredEeg` against `wd:Q4531136`, limited to the scalp;
+and `quantityTempo` against `wd:Q189214`, a musical concept. No item was found
+for the N1 and N2 sleep stages or for the slow oscillation.

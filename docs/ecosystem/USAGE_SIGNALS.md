@@ -193,8 +193,10 @@ them since 2026-09-06: 60 statements on 58 items, read from its query service
 on 2026-12-31, including its items for binaural beats and monaural beats. The
 maintainer's account added those ([INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md)
 §1), and Wikidata has no maintainer who accepts an edit before it is published,
-so they count as citations. What is new here is an outside maintainer's
-decision.
+so they count as citations. They are looked after, though: an outside editor has
+moved six of them to a more precise property since September. 20 more items were
+linked later the same day, for 78 in all. What is new here is an outside
+maintainer's decision.
 
 "First" rests on three instruments: every merged pull request from the
 maintainer's account, GitHub code search for `w3id.org/sstim`, and the readings

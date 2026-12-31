@@ -24,8 +24,8 @@ from here, not restated.
 
 **Citation.** An external record points at an SSTIM IRI, DOI or namespace.
 Owned by [INBOUND_REFERENCES.md](../ontology/INBOUND_REFERENCES.md). Largely
-achieved: Wikidata alone has carried SSTIM identifiers since 2026-09-06, on 58
-items when read on 2026-12-31, added from the maintainer's own account.
+achieved: Wikidata alone has carried SSTIM identifiers since 2026-09-06, on 78
+items by 2026-12-31, added from the maintainer's own account.
 
 **Identifiers in use.** The people who run an outside project accept SSTIM
 identifiers into their own code, pages or data, to say what their own things

@@ -53,9 +53,10 @@
     dct:publisher <https://www.w3.org/community/sstim/> ;
     dct:created "2026-04-12"^^xsd:date ;
     dct:issued "2026-12-24"^^xsd:date ;
-    dct:modified "2026-12-24"^^xsd:date ;
+    dct:modified "2026-12-31"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:historyNote "0.6.0 narrows mappings that had conflated SSTIM's domain with brainwave-entrainment or therapy concepts, removes an unverified Music Ontology association, records the corrected MeSH audit, removes obsolete OBI_0000011, and limits OBI protocol alignment to the actual SSTIM protocol class."@en ;
+    skos:historyNote "Tranche 4, 2026-12-31, adds 20 Wikidata mappings across sleep stages, neural oscillations, evoked responses, quantity kinds, rendering mechanisms and evidence synthesis types. Two are broadMatch, because the item covers more than this vocabulary does: any startle response rather than the acoustic one, and any sonification rather than that of physiological and behavioural signals."@en ;
     skos:historyNote "Tranche 3, 2026-09-07, adds 17 Wikidata mappings across signal shapes, audio noise colours and study designs. Wikidata carries it alone because MeSH's study-design descriptors are publication types, describing an article rather than the design of the study it reports, which is what this vocabulary classifies. Two rows deliberately avoid a better-matching label: shapeNoise takes the signal-processing sense rather than noise as unwanted sound, and shapeEnvelope the waveform envelope rather than the stationery item."@en ;
     skos:historyNote "Tranche 2, 2026-09-06, maps 23 delivery media to MeSH physical-agent descriptors and Wikidata physics concepts, and is the first tranche to reach the exposure namespace, which the module now declares as a dependency. Where a scope note settles containment the row says so rather than defaulting to closeMatch: MeSH Light spans visible, ultraviolet and infrared and is broader than this vocabulary's visible-light medium, while MeSH Sound is the audible band and is contained by its acoustic energy. Eleven media in the same scheme stay unmapped, and two exact-label candidates were rejected as ablative or as a measurement."@en ;
     skos:historyNote "Tranche 1 of the reviewed external mapping pass, 2026-09-05, adds 57 mappings to MeSH descriptors, UBERON anatomical classes and Wikidata items across techniques, neural phenomena, neural systems and neural target sites, and brings the module from two external vocabularies to four. Every target was dereferenced at its own authority; the evidence, the rejected candidates and the predicate reasoning are in docs/ontology/ALIGNMENT_CANDIDATES.md."@en ;
@@ -1570,6 +1571,236 @@ sstim-v:designCaseReport skos:closeMatch wd:Q2782326 .
     dct:date "2026-09-07"^^xsd:date ;
     prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
     skos:editorialNote "The item describes itself as a publication type, while this concept is a study design in an evidence assessment. The extension is nearly the same, since a case report is reported as one, so close rather than exact, with the framing difference recorded rather than smoothed."@en .
+
+###########################################################################
+# External mapping tranche 4 (2026-12-31)
+#
+# Wikidata items for sleep and brain rhythms, evoked responses, measured
+# quantities, modulation and evidence synthesis. Each item was read in full on
+# Wikidata before it was mapped, and each already points back to SSTIM. The
+# table, and the candidates considered and left out, are in
+# docs/ontology/ALIGNMENT_CANDIDATES.md section 9.
+###########################################################################
+
+sstim-v:sleepSpindle skos:closeMatch wd:Q2738302 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:sleepSpindle ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q2738302 ;
+    dct:source <http://www.wikidata.org/entity/Q2738302> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The item is the EEG waveform; this concept also states where the burst is generated and the frequency and stage it is found in. Same event, thinner description, so close rather than exact."@en .
+
+sstim-v:smrOscillation skos:closeMatch wd:Q4736045 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:smrOscillation ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q4736045 ;
+    dct:source <http://www.wikidata.org/entity/Q4736045> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The same named rhythm. The item gives no frequency range, while this concept is delimited at roughly 12 to 15 Hz and by its topography. Deliberately not wd:Q4309957, mu wave, which is a separate item."@en .
+
+sstim-v:phenomenonVisualSteadyStateResponse skos:closeMatch wd:Q7605226 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:phenomenonVisualSteadyStateResponse ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q7605226 ;
+    dct:source <http://www.wikidata.org/entity/Q7605226> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The item describes brain responses phase-locked to periodic visual stimulation, which is this phenomenon under its usual name, the steady-state visually evoked potential. It carries no boundary against neighbouring evoked responses."@en .
+
+sstim-v:phenomenonAcousticStartleReflex skos:broadMatch wd:Q430986 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:phenomenonAcousticStartleReflex ;
+    owl:annotatedProperty skos:broadMatch ;
+    owl:annotatedTarget wd:Q430986 ;
+    dct:source <http://www.wikidata.org/entity/Q430986> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The item is the startle response to any sudden unexpected stimulus, although it lists the acoustic startle response as an alias. This concept is the acoustic case only, so the item is broader."@en .
+
+sstim-v:sleepRem skos:closeMatch wd:Q211402 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:sleepRem ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q211402 ;
+    dct:source <http://www.wikidata.org/entity/Q211402> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The same sleep stage. The item describes it across mammals and birds, while this concept is the stage as scored in a participant."@en .
+
+sstim-v:sleepN3 skos:closeMatch wd:Q3964845 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:sleepN3 ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q3964845 ;
+    dct:source <http://www.wikidata.org/entity/Q3964845> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The item describes itself as the third and fourth sleep stages, the older scoring that this concept names as its own equivalent, slow-wave sleep."@en .
+
+sstim-v:quantitySoundPressureLevel skos:closeMatch wd:Q14515278 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:quantitySoundPressureLevel ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q14515278 ;
+    dct:source <http://www.wikidata.org/entity/Q14515278> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The item is the level, not wd:Q1068172, sound pressure. It does not fix the reference, while this concept states 20 micropascals, the reference for airborne sound."@en .
+
+sstim-v:quantityLoudnessLevel skos:closeMatch wd:Q20737167 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:quantityLoudnessLevel ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q20737167 ;
+    dct:source <http://www.wikidata.org/entity/Q20737167> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The level in phon, which the item marks as different from loudness. The item gives no reference tone, while this concept names the 1 kHz comparison."@en .
+
+sstim-v:quantityLuminance skos:closeMatch wd:Q355386 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:quantityLuminance ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q355386 ;
+    dct:source <http://www.wikidata.org/entity/Q355386> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The same photometric quantity. Under ADR 0021 a controlled value is an information category rather than the quantity it names, so close is the strongest defensible relation, here and for the quantities below."@en .
+
+sstim-v:quantityIlluminance skos:closeMatch wd:Q194411 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:quantityIlluminance ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q194411 ;
+    dct:source <http://www.wikidata.org/entity/Q194411> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The same photometric quantity, which this concept states at the plane that light reaches."@en .
+
+sstim-v:quantityIrradiance skos:closeMatch wd:Q830654 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:quantityIrradiance ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q830654 ;
+    dct:source <http://www.wikidata.org/entity/Q830654> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The same radiometric quantity, not weighted by visual sensitivity."@en .
+
+sstim-v:quantityLuminousFlux skos:closeMatch wd:Q107780 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:quantityLuminousFlux ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q107780 ;
+    dct:source <http://www.wikidata.org/entity/Q107780> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The same photometric quantity. The item covers light emitted, transferred or received, while this concept states what a source puts out."@en .
+
+sstim-v:quantityCurrentDensity skos:closeMatch wd:Q234072 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:quantityCurrentDensity ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q234072 ;
+    dct:source <http://www.wikidata.org/entity/Q234072> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The same quantity, which this concept states per area of electrode or tissue."@en .
+
+sstim-v:quantityElectricFieldStrength skos:closeMatch wd:Q20989 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:quantityElectricFieldStrength ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q20989 ;
+    dct:source <http://www.wikidata.org/entity/Q20989> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The same quantity, which this concept uses mainly for the field induced in tissue by transcranial stimulation."@en .
+
+sstim-v:mechanismAmplitudeModulation skos:closeMatch wd:Q183755 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:mechanismAmplitudeModulation ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q183755 ;
+    dct:source <http://www.wikidata.org/entity/Q183755> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The same operation on a carrier. The item frames it as a way to transmit a waveform, while this concept is a way to render a stimulation frequency."@en .
+
+sstim-v:mechanismFrequencyModulation skos:closeMatch wd:Q181417 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:mechanismFrequencyModulation ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q181417 ;
+    dct:source <http://www.wikidata.org/entity/Q181417> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The same operation on a carrier, with the same difference of framing as amplitude modulation."@en .
+
+sstim-v:paramDutyCycle skos:closeMatch wd:Q557120 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:paramDutyCycle ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q557120 ;
+    dct:source <http://www.wikidata.org/entity/Q557120> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The item is the fraction of a period in which a signal or system is active. This concept applies it to the modulation period of a stimulus channel."@en .
+
+sstim-v:synthesisSystematicReview skos:closeMatch wd:Q1504425 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:synthesisSystematicReview ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q1504425 ;
+    dct:source <http://www.wikidata.org/entity/Q1504425> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The item is a study type and also a publication type, while this concept is a kind of evidence synthesis. Nearly the same extension, with the framing difference recorded."@en .
+
+sstim-v:synthesisMetaAnalysis skos:closeMatch wd:Q815382 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:synthesisMetaAnalysis ;
+    owl:annotatedProperty skos:closeMatch ;
+    owl:annotatedTarget wd:Q815382 ;
+    dct:source <http://www.wikidata.org/entity/Q815382> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The item is the statistical method, while this concept is the kind of evidence synthesis that applies it."@en .
+
+sstim-v:techSonification skos:broadMatch wd:Q1416058 .
+
+[] a owl:Axiom ;
+    owl:annotatedSource sstim-v:techSonification ;
+    owl:annotatedProperty skos:broadMatch ;
+    owl:annotatedTarget wd:Q1416058 ;
+    dct:source <http://www.wikidata.org/entity/Q1416058> ;
+    dct:date "2026-12-31"^^xsd:date ;
+    prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
+    skos:editorialNote "The item is any use of non-speech sound to convey information. This concept is limited to physiological and behavioural signals played back to the listener, so the item is broader."@en .
 
 ###########################################################################
 # Pending alignments (tracked as GitHub Issues)

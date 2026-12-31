@@ -42,7 +42,17 @@ on 2026-09-06** after stages 1 and 2 were published, **37 of 41** the same eveni
 once alignment tranche 2 widened the mapped set, and **58 of 58 on 2026-09-07**,
 after tranche 3's seventeen statements and the six `relatedMatch` rows, all
 posted from this machine rather than pasted. Every Wikidata item SSTIM maps now
-points back. The ontology item is
+points back.
+
+**On 2026-12-31** tranche 4 linked 20 more items
+([ALIGNMENT_CANDIDATES.md](ALIGNMENT_CANDIDATES.md) §9), for 80 statements on 78
+items. Two statements that named terms deprecated in 0.19.0, `voiceBinaural` and
+`voiceSymmetry`, now point to their replacements in the BSC framework
+vocabulary. Between September and November an outside editor moved six of the
+statements from `P2888` to `P1709`, equivalent class. `wikidata-submit.py` now
+reads both properties, and `P1628`, before it adds anything, and leaves
+deprecated terms out; without that it would have posted eight statements to
+undo these changes. The ontology item is
 [`Q141325360`](https://www.wikidata.org/wiki/Q141325360). There is still no
 property for SSTIM identifiers, which is stage 5.
 

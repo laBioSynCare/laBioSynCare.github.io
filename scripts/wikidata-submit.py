@@ -57,6 +57,9 @@ UA = "sstim-wikidata-submit/1.0 (+https://w3id.org/sstim; ttm)"
 # The item for the ontology, cited as "stated in" on every reference.
 STATED_IN = "Q141325360"
 MAPPING_PROPERTY = "P2888"
+# Wikidata editors move some mappings to equivalent class or equivalent property.
+# A mapping held by any of these three is present, and is not added again.
+MAPPING_PROPERTIES = ("P2888", "P1709", "P1628")
 RELATION_QUALIFIER = "P4390"
 
 # Reuse the derivation rather than restating it: same rows, same inversion of
@@ -141,7 +144,7 @@ class Session:
 
 
 def existing_values(session: Session, qids: list[str]) -> dict[str, set[str]]:
-    """The P2888 values each item already carries, so nothing is added twice."""
+    """The mapping values each item already carries, so nothing is added twice."""
     found: dict[str, set[str]] = {}
     for start in range(0, len(qids), 40):
         chunk = qids[start:start + 40]
@@ -151,10 +154,11 @@ def existing_values(session: Session, qids: list[str]) -> dict[str, set[str]]:
         })
         for qid, entity in payload.get("entities", {}).items():
             values = set()
-            for claim in entity.get("claims", {}).get(MAPPING_PROPERTY, []):
-                value = claim.get("mainsnak", {}).get("datavalue", {}).get("value")
-                if isinstance(value, str):
-                    values.add(value)
+            for prop in MAPPING_PROPERTIES:
+                for claim in entity.get("claims", {}).get(prop, []):
+                    value = claim.get("mainsnak", {}).get("datavalue", {}).get("value")
+                    if isinstance(value, str):
+                        values.add(value)
             found[qid] = values
     return found
 

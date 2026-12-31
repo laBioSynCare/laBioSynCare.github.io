@@ -17,7 +17,15 @@ file is the human-readable summary.
 
 ## [Unreleased]
 
-Nothing yet on the 0.23.0-dev line.
+### Added
+
+- **20 Wikidata mappings** in `sstim-alignments.ttl` (tranche 4): sleep spindle,
+  sensorimotor rhythm, REM sleep and stage N3, the visual steady-state response
+  and the acoustic startle reflex, eight quantity kinds, amplitude and frequency
+  modulation, duty cycle, sonification, systematic review and meta-analysis.
+  18 are `skos:closeMatch` and two `skos:broadMatch`, each with its source, date
+  and reason. The Wikidata items link back. No term, definition or shape
+  changes.
 
 ## [0.22.0] - 2026-12-24
 

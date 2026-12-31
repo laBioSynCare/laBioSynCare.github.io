@@ -636,7 +636,7 @@
       "source": {
         "path": "static/ontology/sstim-alignments.ttl",
         "mediaType": "text/turtle",
-        "sha256": "c0ba2a5eddab88b2fbc89f75d7696370ccd679d69e975abfc07a9b0c02c795d6"
+        "sha256": "2e02e26b6746086ba2f350fbddb577ad27153857cc8d74dca77fca46c8b8aace"
       },
       "runtime": {
         "url": "sstim-alignments.ttl",
@@ -908,7 +908,7 @@
         "test/competency/full.rq",
         "test/competency/full-session-timeline.rq"
       ],
-      "sha256": "4657ad7edcf11c16befb5ca7d3efcd919ae7b47d3ec8566c571f0ec531255e50"
+      "sha256": "6fd14a27f583449506d6f95c8ce5d65785798c3b2edc2a829390077617e3765d"
     }
   ]
 }
