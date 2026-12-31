@@ -25,8 +25,9 @@ SSTIM's public data has grown since. Nine protocols encoded from other people's
 published papers
 ([`instances/protocols/`](../../static/ontology/instances/protocols/),
 [ADR 0064](../decisions/0064-published-protocols-schedules-arms-and-control-laws.md))
-and three more presets are not reflected in the use cases below. Checking the
-list against those protocols is a good first task for a reviewer.
+and three more presets came after the use cases below. The protocols are compared
+with the list in
+[Checked against published protocols](#checked-against-published-protocols).
 
 Competency queries referenced below live in
 [`test/competency/`](../../test/competency/) and run under `make validate`.
@@ -194,6 +195,50 @@ selected shape packages
 
 ---
 
+## Checked against published protocols
+
+The nine protocols encoded from other people's papers
+([ADR 0064](../decisions/0064-published-protocols-schedules-arms-and-control-laws.md))
+came after this list. On 2026-12-31 their records were queried for the terms each
+use case depends on. "None" means that no published protocol exercises it, not
+that the use case is wrong.
+
+| Use case | Published protocols that exercise it | Note |
+|---|---|---|
+| UC-01 | [Chan 2022](../../static/ontology/instances/protocols/chan-2022-40hz-audiovisual-daily-home-use.ttl), [Galambos 1981](../../static/ontology/instances/protocols/galambos-1981-40hz-auditory-steady-state-response.ttl), [Iaccarino 2016](../../static/ontology/instances/protocols/iaccarino-2016-40hz-visual-flicker.ttl), [Lane 1998](../../static/ontology/instances/protocols/lane-1998-binaural-beats-vigilance.ttl), [Martorell 2019 (light and sound)](../../static/ontology/instances/protocols/martorell-2019-40hz-audiovisual.ttl), [Martorell 2019 (sound)](../../static/ontology/instances/protocols/martorell-2019-40hz-auditory-tone-train.ttl), [Ngo 2013](../../static/ontology/instances/protocols/ngo-2013-closed-loop-auditory-slow-oscillation.ttl), [Thaut 1996](../../static/ontology/instances/protocols/thaut-1996-rhythmic-auditory-stimulation-gait.ttl), [Wang 2017](../../static/ontology/instances/protocols/wang-2017-ssvep-40-target-speller.ttl) | All nine. |
+| UC-02 | [Chan 2022](../../static/ontology/instances/protocols/chan-2022-40hz-audiovisual-daily-home-use.ttl), [Galambos 1981](../../static/ontology/instances/protocols/galambos-1981-40hz-auditory-steady-state-response.ttl), [Iaccarino 2016](../../static/ontology/instances/protocols/iaccarino-2016-40hz-visual-flicker.ttl), [Lane 1998](../../static/ontology/instances/protocols/lane-1998-binaural-beats-vigilance.ttl), [Martorell 2019 (light and sound)](../../static/ontology/instances/protocols/martorell-2019-40hz-audiovisual.ttl), [Martorell 2019 (sound)](../../static/ontology/instances/protocols/martorell-2019-40hz-auditory-tone-train.ttl), [Ngo 2013](../../static/ontology/instances/protocols/ngo-2013-closed-loop-auditory-slow-oscillation.ttl), [Thaut 1996](../../static/ontology/instances/protocols/thaut-1996-rhythmic-auditory-stimulation-gait.ttl) | Wang 2017 gives no luminance. In five of the eight (Chan, Iaccarino, both Martorell, Ngo), the paper leaves unsaid where at least one level was measured. |
+| UC-03 | none | All nine state medium and modality, but always as the usual pair (light seen, sound in air heard). None shows them diverging. |
+| UC-04 | none | The papers publish protocols, not records of a session. |
+| UC-05 | [Chan 2022](../../static/ontology/instances/protocols/chan-2022-40hz-audiovisual-daily-home-use.ttl), [Iaccarino 2016](../../static/ontology/instances/protocols/iaccarino-2016-40hz-visual-flicker.ttl), [Martorell 2019 (light and sound)](../../static/ontology/instances/protocols/martorell-2019-40hz-audiovisual.ttl), [Wang 2017](../../static/ontology/instances/protocols/wang-2017-ssvep-40-target-speller.ttl) | Photosensitivity only. No protocol carries a hearing boundary, although seven deliver sound. |
+| UC-06 | [Iaccarino 2016](../../static/ontology/instances/protocols/iaccarino-2016-40hz-visual-flicker.ttl), [Martorell 2019 (light and sound)](../../static/ontology/instances/protocols/martorell-2019-40hz-audiovisual.ttl), [Martorell 2019 (sound)](../../static/ontology/instances/protocols/martorell-2019-40hz-auditory-tone-train.ttl), [Ngo 2013](../../static/ontology/instances/protocols/ngo-2013-closed-loop-auditory-slow-oscillation.ttl), [Thaut 1996](../../static/ontology/instances/protocols/thaut-1996-rhythmic-auditory-stimulation-gait.ttl) | As a study arm without a stimulus, not as an exposure profile of silence or darkness. See question 4. |
+| UC-07 | none |  |
+| UC-08 | none |  |
+| UC-09 | [Chan 2022](../../static/ontology/instances/protocols/chan-2022-40hz-audiovisual-daily-home-use.ttl), [Galambos 1981](../../static/ontology/instances/protocols/galambos-1981-40hz-auditory-steady-state-response.ttl), [Iaccarino 2016](../../static/ontology/instances/protocols/iaccarino-2016-40hz-visual-flicker.ttl), [Lane 1998](../../static/ontology/instances/protocols/lane-1998-binaural-beats-vigilance.ttl), [Martorell 2019 (light and sound)](../../static/ontology/instances/protocols/martorell-2019-40hz-audiovisual.ttl), [Martorell 2019 (sound)](../../static/ontology/instances/protocols/martorell-2019-40hz-auditory-tone-train.ttl), [Ngo 2013](../../static/ontology/instances/protocols/ngo-2013-closed-loop-auditory-slow-oscillation.ttl), [Thaut 1996](../../static/ontology/instances/protocols/thaut-1996-rhythmic-auditory-stimulation-gait.ttl), [Wang 2017](../../static/ontology/instances/protocols/wang-2017-ssvep-40-target-speller.ttl) | In part: each states a knowledge status. None has an evidence claim about it. |
+| UC-10 | none |  |
+| UC-11 | [Chan 2022](../../static/ontology/instances/protocols/chan-2022-40hz-audiovisual-daily-home-use.ttl), [Martorell 2019 (light and sound)](../../static/ontology/instances/protocols/martorell-2019-40hz-audiovisual.ttl) | Light and sound together. |
+| UC-12 | [Chan 2022](../../static/ontology/instances/protocols/chan-2022-40hz-audiovisual-daily-home-use.ttl), [Galambos 1981](../../static/ontology/instances/protocols/galambos-1981-40hz-auditory-steady-state-response.ttl), [Lane 1998](../../static/ontology/instances/protocols/lane-1998-binaural-beats-vigilance.ttl), [Ngo 2013](../../static/ontology/instances/protocols/ngo-2013-closed-loop-auditory-slow-oscillation.ttl), [Thaut 1996](../../static/ontology/instances/protocols/thaut-1996-rhythmic-auditory-stimulation-gait.ttl), [Wang 2017](../../static/ontology/instances/protocols/wang-2017-ssvep-40-target-speller.ttl) | Headphones, separate ears, display flicker or light output. |
+| UC-13 | none | A use of releases, not of a protocol. |
+| UC-14 | none | All nine pass the Full shapes, but they were encoded here, so none is a third party's document. |
+
+Four use cases about stimulation itself (UC-03, UC-07, UC-08 and UC-10) therefore
+still rest on one person's examples alone.
+
+The papers also needed things that no use case asks for. The terms exist; the
+reason to have them is missing from this document:
+
+- **a schedule**: sessions a day, days, trials and blocks (all but Galambos 1981);
+- **study arms and how people were assigned to them** (the seven comparisons);
+- **who the participants were** (all nine);
+- **a level set relative to the participant**, such as decibels above their own
+  hearing threshold or a percentage of their walking cadence (Galambos 1981, Lane
+  1998, Thaut 1996);
+- **a stimulus that follows the person's own signal**, such as sound timed to
+  sleep waves (Ngo 2013);
+- **a stimulus that changes over the course**, such as a tempo raised each week
+  (Thaut 1996).
+
+---
+
 ## Requirements
 
 Each requirement is what the use cases jointly demand. Status is measured
@@ -243,6 +288,9 @@ Each has an encoded example attached, so the discussion can be concrete.
    carry tiers or only carry the claim and its source?
 7. **Profile granularity.** Are four profiles the right number, and are the
    boundaries in the right places?
+8. **What the published protocols needed.** Schedules, study arms, participants,
+   relative levels, and stimuli that follow a person's own signal appear in the
+   papers and in no use case. Which of them deserve one?
 
 ## The proposed first substantive topic for the group
 

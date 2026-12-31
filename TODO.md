@@ -414,14 +414,11 @@ settle is below. The decision about trademarks comes before anything is filed.
       elsewhere only the variable, and other network errors carry no such advice
       (`CertificateMessageTest`). Adopters get it with the client's next release.*
 
-- [ ] **Check the use cases against the published protocols** `P2`
-      *`docs/ecosystem/USE_CASES_AND_REQUIREMENTS.md`, the Community Group's
-      draft, was written from one person's records. Nine protocols encoded from
-      other people's papers (ADR 0064) came after it. Next step: name, for each
-      use case, the published protocol that exercises it, or say that none does.
-      Instrument: every use case names a file under
-      `static/ontology/instances/protocols/` or says "none". Ours; the group
-      reviews.*
+- [x] **Check the use cases against the published protocols** `P2`
+      *Done 2026-12-31: `USE_CASES_AND_REQUIREMENTS.md` has a section that names,
+      for each of the 14 use cases, the published protocols that exercise it, or
+      "none" (seven of them), and lists six things the papers needed that no use
+      case asks for, put to the group as question 8. The group reviews.*
 
 - [ ] **Put the modality rule where a reader meets it** `P2`
       *SSTIM has two modality classes: `sstim:SensoryModality`, for what a
