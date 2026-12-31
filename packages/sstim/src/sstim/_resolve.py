@@ -30,6 +30,8 @@ import hashlib
 import json
 import os
 import re
+import ssl
+import sys
 import urllib.request
 
 STABLE_IRI = "https://w3id.org/sstim"
@@ -54,13 +56,32 @@ class Module:
     is_shapes: bool
 
 
+def _certificate_help(error: BaseException) -> str:
+    """What to do when Python found no certificate it can check a server against.
+
+    Python from python.org on macOS ships without any until a script beside it is
+    run, and the error it raises names neither that script nor the variable that
+    works around it.
+    """
+    reason = getattr(error, "reason", None)
+    if not any(isinstance(e, ssl.SSLCertVerificationError) for e in (error, reason)):
+        return ""
+    if sys.platform != "darwin":
+        return ("\nPython could not verify the server's certificate. If your certificates are "
+                "in a bundle Python does not know, name it in the SSL_CERT_FILE variable.")
+    return ("\nPython could not verify the server's certificate. Python from python.org has no "
+            "certificates until you run `Install Certificates.command`, in its folder in "
+            "Applications, once. Or name a bundle for this command: "
+            "SSL_CERT_FILE=/etc/ssl/cert.pem")
+
+
 def _fetch(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             return response.read()
     except Exception as error:  # network, TLS, HTTP, DNS: all the same to a caller
-        raise SstimError(f"could not fetch {url}: {error}") from error
+        raise SstimError(f"could not fetch {url}: {error}{_certificate_help(error)}") from error
 
 
 def latest_release() -> str:

@@ -29,7 +29,7 @@ from rdflib import Graph, Namespace  # noqa: E402
 import sstim  # noqa: E402
 from sstim.cli import main  # noqa: E402
 
-RELEASE = "0.21.0"  # the most recent frozen release, as in test_sstim.py
+RELEASE = "0.22.0"  # the most recent frozen release, as in test_sstim.py
 MANIFEST = ROOT / "static" / "ontology" / RELEASE / "manifest.json"
 FIXTURES = ROOT / "packages" / "fixtures"
 BASE = "https://example.org/stimuli/test/"

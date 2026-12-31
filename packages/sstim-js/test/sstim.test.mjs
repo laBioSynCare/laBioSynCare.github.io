@@ -13,7 +13,7 @@ import {
 // most recent release and the live manifest in this repository, so a failure
 // always means the code and never the network. Move RELEASE when the next
 // release is cut; session.test.mjs and the Python suites name the same one.
-const RELEASE = '0.21.0'
+const RELEASE = '0.22.0'
 const ROOT = new URL('../../../', import.meta.url)
 const RELEASE_DIR = new URL(`static/ontology/${RELEASE}/`, ROOT)
 const FROZEN = new URL('manifest.json', RELEASE_DIR).pathname

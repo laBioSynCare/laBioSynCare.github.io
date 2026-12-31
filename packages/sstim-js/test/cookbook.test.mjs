@@ -11,7 +11,7 @@ import { gamma40, main as gamma40Full } from '../../../examples/cookbook/js/gamm
 // they import '@sstim/core' by its published name, which the test config maps
 // to this checkout's source, so a recipe is tested before it is published.
 const ROOT = new URL('../../../', import.meta.url)
-const MANIFEST = new URL('static/ontology/0.21.0/manifest.json', ROOT).pathname
+const MANIFEST = new URL('static/ontology/0.22.0/manifest.json', ROOT).pathname
 const API = 'https://fixture.test/api/v1/'
 const fetch = async (url) => {
   try {

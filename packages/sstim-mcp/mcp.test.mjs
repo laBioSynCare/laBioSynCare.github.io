@@ -296,7 +296,7 @@ describe('sstim_compare_releases', () => {
 
 describe('sstim_validate', () => {
   // Offline: the validator resolves the frozen manifest in this repository.
-  const MANIFEST = new URL('../../static/ontology/0.21.0/manifest.json', import.meta.url).pathname
+  const MANIFEST = new URL('../../static/ontology/0.22.0/manifest.json', import.meta.url).pathname
   const offline = createValidatorClient({
     load: async () => {
       const core = await import('../sstim-js/src/index.js')
@@ -313,7 +313,7 @@ describe('sstim_validate', () => {
     const reply = await dispatch({ jsonrpc: '2.0', id: 2, method: 'tools/call',
       params: { name: 'sstim_validate', arguments: { turtle: example, profile: 'core' } } })
     expect(reply.result.isError).toBe(false)
-    expect(reply.result.structuredContent).toMatchObject({ ok: true, profile: 'core', release: '0.21.0' })
+    expect(reply.result.structuredContent).toMatchObject({ ok: true, profile: 'core', release: '0.22.0' })
     const wrong = await offline.validate({ turtle: example, profile: 'kernel' })
     expect(wrong.ok).toBe(false)
   }, 60_000)

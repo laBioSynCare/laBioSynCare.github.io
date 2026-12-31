@@ -19,18 +19,21 @@ import hashlib
 import json
 import os
 import sys
+import ssl
 import tempfile
 import unittest
+from unittest import mock
+import urllib.error
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "packages" / "sstim" / "src"))
 
 import sstim  # noqa: E402
-from sstim._resolve import Closure, Module, _cached  # noqa: E402
+from sstim._resolve import Closure, Module, SstimError, _cached, _fetch  # noqa: E402
 
 # The most recent frozen release. Move it when the next one is cut; test_session.py
 # and the JavaScript suites name the same release.
-RELEASE = "0.21.0"
+RELEASE = "0.22.0"
 FROZEN = ROOT / "static" / "ontology" / RELEASE / "manifest.json"
 LIVE = ROOT / "static" / "ontology" / "manifest.json"
 EXAMPLES = ROOT / "examples"
@@ -256,6 +259,32 @@ class CliTest(unittest.TestCase):
         self.assertEqual(
             main(["modules", "--profile", "core", "--manifest", "/nonexistent.json"]), 2
         )
+
+
+class CertificateMessageTest(unittest.TestCase):
+    def message(self, error, platform):
+        with mock.patch("urllib.request.urlopen", side_effect=error), \
+                mock.patch("sys.platform", platform), \
+                self.assertRaises(SstimError) as caught:
+            _fetch("https://w3id.org/sstim")
+        return str(caught.exception)
+
+    def test_missing_certificates_name_both_remedies_on_macos(self):
+        # urllib wraps the TLS error; a proxy or an older Python may not.
+        cause = ssl.SSLCertVerificationError("CERTIFICATE_VERIFY_FAILED")
+        for error in (urllib.error.URLError(cause), cause):
+            text = self.message(error, "darwin")
+            self.assertIn("Install Certificates.command", text)
+            self.assertIn("SSL_CERT_FILE=/etc/ssl/cert.pem", text)
+
+    def test_other_platforms_are_not_sent_to_a_macos_script(self):
+        text = self.message(urllib.error.URLError(ssl.SSLCertVerificationError("x")), "linux")
+        self.assertNotIn("Install Certificates", text)
+        self.assertIn("SSL_CERT_FILE", text)
+
+    def test_other_network_errors_carry_no_certificate_advice(self):
+        text = self.message(urllib.error.URLError("timed out"), "darwin")
+        self.assertNotIn("SSL_CERT_FILE", text)
 
 
 if __name__ == "__main__":

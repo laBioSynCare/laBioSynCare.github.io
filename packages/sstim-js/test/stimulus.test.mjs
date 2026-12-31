@@ -6,7 +6,7 @@ import { SstimError, Stimulus } from '../src/index.js'
 
 // Offline, like the rest of this suite: validation resolves the frozen manifest
 // of the most recent release in this repository.
-const RELEASE = '0.21.0'
+const RELEASE = '0.22.0'
 const ROOT = new URL('../../../', import.meta.url)
 const MANIFEST = new URL(`static/ontology/${RELEASE}/manifest.json`, ROOT).pathname
 const read = (path) => readFileSync(new URL(path, ROOT), 'utf8')

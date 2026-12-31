@@ -31,7 +31,7 @@ import gamma_40_full  # noqa: E402
 import sstim  # noqa: E402
 from sstim import _validate  # noqa: E402
 
-MANIFEST = ROOT / "static" / "ontology" / "0.21.0" / "manifest.json"
+MANIFEST = ROOT / "static" / "ontology" / "0.22.0" / "manifest.json"
 API = (ROOT / "packages" / "fixtures" / "api" / "v1").as_uri() + "/"
 
 
