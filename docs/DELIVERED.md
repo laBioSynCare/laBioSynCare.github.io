@@ -249,6 +249,17 @@ what a working task list cannot.
 - [x] Add RDF individuals for Binaural, Martigli, Symmetry, and
       Martigli-Binaural voice types as technique instances `P1`
       *Done 2026-04-28 in `static/ontology/instances/frameworks/bsc.ttl`.*
+- [x] Correct five published protocol records after re-reading all nine
+      against their papers `P1`
+      *Done 2026-12-30, with Renato's approval naming the files. Chan 2022:
+      Fig 2B gives the light's 50% duty cycle and the common onset of light and
+      sound, which the record had called not stated, and results run to 4
+      months. Martorell 2019, light and sound: the combined 8 Hz comparison and
+      the bulb's 60 W, in the paper's words. Iaccarino 2016: random flicker was
+      also a comparison condition outside the electrophysiology. Thaut 1996:
+      the order of the three tempi is stated only for the self-paced group.
+      Galambos 1981: averages of hundreds to thousands of sounds. Lane 1998,
+      Ngo 2013, Wang 2017 and the Martorell 2019 tones needed no change.*
 
 ### Phase 2 ontology extensions
 - [x] Model session specifications, executed session activities, phased

@@ -31,7 +31,7 @@
 
 bsclab-protocol:martorell-2019-40hz-audiovisual a sstim:SensoryStimulationProtocol, sstim:SensoryRouteNeuromodulationProtocol ;
     rdfs:label "Concurrent 40 Hz light flicker and tone train, 1 hour a day for 7 days, in mice (Martorell et al. 2019)"@en ;
-    dct:description "5XFAD mice in a dark chamber lit by an LED bulb receive 40 Hz light flicker (12.5 ms on, 12.5 ms off) together with a 40 Hz train of 1 ms, 10 kHz tones, for 1 hour a day over 7 days. Comparison conditions were dark and quiet, 40 Hz light alone, 40 Hz tones alone, and random light and tone stimulation; frequency-specificity tests also used combined stimulation at 80 Hz. In the electrophysiology sessions the light and tone pulses were aligned at each pulse onset; the chronic protocol says only that they were delivered simultaneously. The intended neural phenomenon is 40 Hz activity in auditory and visual cortex, hippocampal CA1 and medial prefrontal cortex. Recorded as a description of the published method; it asserts no effect."@en ;
+    dct:description "5XFAD mice in a dark chamber lit by an LED bulb receive 40 Hz light flicker (12.5 ms on, 12.5 ms off) together with a 40 Hz train of 1 ms, 10 kHz tones, for 1 hour a day over 7 days. Comparison conditions were dark and quiet, 40 Hz light alone, 40 Hz tones alone, and random light and tone stimulation; frequency-specificity tests also used combined stimulation at 8 Hz and at 80 Hz. In the electrophysiology sessions the light and tone pulses were aligned at each pulse onset; the chronic protocol says only that they were delivered simultaneously. The intended neural phenomenon is 40 Hz activity in auditory and visual cortex, hippocampal CA1 and medial prefrontal cortex. Recorded as a description of the published method; it asserts no effect."@en ;
     sstim:usesTechnique sstim-v:techAudiovisualEntrainment, sstim-v:techPhoticDriving, sstim-v:techGamma40Auditory, sstim-v:techIsochronicTones ;
     sstim:intendedNeuralPhenomenon sstim-v:phenomenonOscillatoryDynamics ;
     sstim:intendedNeuralSystem sstim-v:systemAuditory, sstim-v:systemVisual ;
@@ -46,10 +46,10 @@ bsclab-protocol:martorell-2019-40hz-audiovisual a sstim:SensoryStimulationProtoc
     sstim:hasStudyArm m2019av:arm-40hz, m2019av:arm-dark-quiet ;
     sstim-ex:hasExposureProfile m2019av:profile ;
     dct:source sstim-ref:MARTORELL_2019 ;
-    skos:editorialNote "Encoded from the PMC author manuscript (PMC6774262): STAR Methods, Concurrent 40 Hz auditory and visual stimulation protocol, with tone and flicker parameters from the auditory and visual protocol paragraphs and Results. The tone level is not restated for this protocol and is not encoded. No phase offset is asserted, because onset alignment is stated only for the electrophysiology sessions. Single-modality and random arms are only described."@en ;
+    skos:editorialNote "Encoded from the PMC author manuscript (PMC6774262): STAR Methods, Concurrent 40 Hz auditory and visual stimulation protocol, with tone and flicker parameters from the auditory and visual protocol paragraphs and Results. The tone level is not restated for this protocol and is not encoded. The bulb's 60 W is kept as the visual protocol paragraph words it. No phase offset is asserted, because onset alignment is stated only for the electrophysiology sessions. Single-modality and random arms are only described."@en ;
     prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
     dct:created "2026-10-13"^^xsd:date ;
-    dct:modified "2026-10-13"^^xsd:date ;
+    dct:modified "2026-12-30"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> .
 
 m2019av:population a sstim:PopulationDescriptor ;
@@ -88,7 +88,19 @@ m2019av:light a sstim-ex:StimulusChannel ;
     sstim-ex:hasDutyCycle "0.5"^^xsd:decimal ;
     sstim:channelDurationSeconds "3600.0"^^xsd:decimal ;
     sstim-ex:hasComfortBoundary sstim-ex:boundaryPhotosensitivity ;
+    sstim:hasMagnitude m2019av:light-power ;
     sstim:hasSignalRendering m2019av:luminance-rendering .
+
+# "60 W" cannot be read as more than a power in watts: for an LED bulb it may
+# be the electrical draw or an incandescent-equivalent rating, and the paper
+# does not say which, nor where. Kept as the paper wrote it.
+m2019av:light-power a sstim:StimulusMagnitude ;
+    sstim:magnitudeQuantity sstim-v:quantityPower ;
+    sstim:magnitudeValue "60.0"^^xsd:decimal ;
+    sstim:magnitudeUnit sstim-v:unitWatt ;
+    sstim:deliveryStage sstim-v:stageUnstated ;
+    sstim:valueBasis sstim-v:valueReported ;
+    sstim:reportedAs "40 Hz (12.5 ms light on, 12.5 ms light off, 60 W)" .
 
 m2019av:tones a sstim-ex:StimulusChannel ;
     rdfs:label "10 kHz tone pips, 1 ms long, every 25 ms"@en ;

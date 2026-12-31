@@ -2466,21 +2466,20 @@ task, is in §2 (Copyright registration).*
       auditory stimulation" (it opened in 2012, after that work), Cognito is
       "in clinical trials" (ClinicalTrials.gov NCT05637801 is completed), and
       Neuromod Devices links to its product's site instead of its own. The
-      directory entries are corrected in the commit that adds this note. Then
-      tell the other seven; drafts are ready for Renato to read. Next:
-      Renato's OK for the live publish, then Claude Code.*
+      directory entries are corrected. A second company was told on 2026-12-30
+      UTC; six are left. Renato approved the live publish that day and the
+      edit is written and tested on the public graph. Next: Renato signs in to
+      Google Cloud, then Claude Code publishes.*
 
-- [ ] Correct five published protocol records after re-reading them against
-      their papers on 2026-12-30 `P1`
-      *Chan 2022 (Fig 2B states the light's duty cycle and the common onset
-      of light and sound, which the record calls not stated; results run to 4
-      months), Martorell 2019 light and sound (the combined 8 Hz comparison;
-      the bulb's 60 W), Iaccarino 2016 (random flicker was a one-hour exposure
-      too), Thaut 1996 (the tempo order is inferred for the rhythmic group)
-      and Galambos 1981 (2,000 to 3,200 sounds per average). The patch passes
-      the shapes on a scratch copy. Next: Renato names the files (CLAUDE.md
-      §3.4), then apply it, `make validate`, commit. Before anyone writes to
-      the papers' authors.*
+- [ ] Hear from the authors of the nine published protocols `P2`
+      *Five of the nine records were corrected on 2026-12-30
+      (`docs/DELIVERED.md` §3). Authors of three of the other four were asked
+      one question each that day; one address refused the message, its
+      co-author's did not (who, and the drafts for the others:
+      `.private/correspondence/2026-12-30-protocol-authors/`). Next: Renato
+      sends or approves the rest once the corrected pages are live; an answer
+      goes into the record with its date. Claude Code reads the replies; one
+      reminder at most, not before 2027-01-20.*
 
 - [~] Publish the first independently owned implementation records `P2`
       *Procedure and register: `docs/ecosystem/IMPLEMENTATION_PUBLICATION.md`.

@@ -31,7 +31,7 @@
 
 bsclab-protocol:iaccarino-2016-40hz-visual-flicker a sstim:SensoryStimulationProtocol, sstim:SensoryRouteNeuromodulationProtocol ;
     rdfs:label "40 Hz visual flicker, 1 hour a day for 7 days, in mice (Iaccarino et al. 2016)"@en ;
-    dct:description "Mice are placed in a dark chamber lit by an LED bulb that flickers at 40 Hz, 12.5 ms on and 12.5 ms off, for 1 hour. In the chronic arm, 6-month-old 5XFAD mice received 1 hour a day for 7 days, and TauP301S mice the same course, against mice kept in the dark. Shorter experiments in the paper also used constant light, 20 Hz and 80 Hz flicker, and, during electrophysiology, random flicker with Poisson-distributed intervals averaging 40 Hz, interleaved with the other conditions in 10 s blocks. The intended neural phenomenon is 40 Hz oscillatory activity in visual cortex. Martorell et al. 2019 call this light-flicker method GENUS (Gamma ENtrainment Using Sensory stimulus). Recorded as a description of the published method; it asserts no effect."@en ;
+    dct:description "Mice are placed in a dark chamber lit by an LED bulb that flickers at 40 Hz, 12.5 ms on and 12.5 ms off, for 1 hour. In the chronic arm, 6-month-old 5XFAD mice received 1 hour a day for 7 days, and TauP301S mice the same course, against mice kept in the dark. Shorter experiments in the paper also used constant light, 20 Hz and 80 Hz flicker, and random flicker, whose light pulses came at Poisson-distributed intervals averaging 40 Hz; during electrophysiology, darkness, constant light, 40 Hz flicker and random flicker were interleaved in 10 s blocks. The intended neural phenomenon is 40 Hz oscillatory activity in visual cortex. Martorell et al. 2019 call this light-flicker method GENUS (Gamma ENtrainment Using Sensory stimulus). Recorded as a description of the published method; it asserts no effect."@en ;
     sstim:usesTechnique sstim-v:techPhoticDriving ;
     sstim:intendedNeuralPhenomenon sstim-v:phenomenonOscillatoryDynamics ;
     sstim:intendedNeuralSystem sstim-v:systemVisual ;
@@ -49,7 +49,7 @@ bsclab-protocol:iaccarino-2016-40hz-visual-flicker a sstim:SensoryStimulationPro
     skos:editorialNote "Encoded from the PMC author manuscript (PMC5656389): Methods, Visual stimulation protocol; Results, chronic visual stimulation. The arms are the chronic design, 40 Hz flicker against darkness; the acute comparison conditions are in the description."@en ;
     prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
     dct:created "2026-10-13"^^xsd:date ;
-    dct:modified "2026-10-13"^^xsd:date ;
+    dct:modified "2026-12-30"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> .
 
 i2016:population a sstim:PopulationDescriptor ;

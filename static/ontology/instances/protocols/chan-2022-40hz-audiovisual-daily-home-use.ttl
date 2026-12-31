@@ -32,7 +32,7 @@
 
 bsclab-protocol:chan-2022-40hz-audiovisual-daily-home-use a sstim:SensoryStimulationProtocol ;
     rdfs:label "Daily 1-hour 40 Hz light and sound stimulation at home, randomized pilot in mild Alzheimer's dementia (Chan et al. 2022)"@en ;
-    dct:description "Participants sit 5 feet from a device that combines a 2 by 2 foot white LED panel (correlated colour temperature 3900 to 4000 K) with a sound bar, both driven by one custom circuit board. The active arm receives 40 Hz light flicker and a 40 Hz train of 1 ms rectangular sound pulses (a 4% duty cycle, 24 ms between pulses), at 68 dB for participants with mild Alzheimer's disease (78 dB in the cognitively normal cohort of the Phase 1 study). The control arm receives constant white light and white noise at 68 dB. Average light intensity at the participant's eyes was about 390 to 400 lux in both arms. In the Phase 2A study (NCT04055376), a single-blind randomized trial assigning participants 1:1, the device was used for 1 hour daily, planned for 6 months, with results reported to the 3-month assessment; a tablet at the centre of the panel showed videos to hold the viewer's attention. The paper does not say where the sound levels were measured, nor the light's duty cycle. Recorded as a description of the published method; it asserts no effect."@en ;
+    dct:description "Participants sit 5 feet from a device that combines a 2 by 2 foot white LED panel (correlated colour temperature 3900 to 4000 K) with a sound bar, both driven by one custom circuit board. The active arm receives 40 Hz light flicker (12.5 ms on and 12.5 ms off) and a 40 Hz train of 1 ms rectangular sound pulses (a 4% duty cycle, 24 ms between pulses), each sound pulse starting together with a light pulse, at 68 dB for participants with mild Alzheimer's disease (78 dB in the cognitively normal cohort of the Phase 1 study). The control arm receives constant white light and white noise at 68 dB. Average light intensity at the participant's eyes was about 390 to 400 lux in both arms. In the Phase 2A study (NCT04055376), a single-blind randomized trial assigning participants 1:1, the device was used for 1 hour daily, planned for 6 months, with results reported up to 4 months, including the 3-month assessment but not the 6-month one, which the COVID-19 pandemic prevented; a tablet at the centre of the panel showed videos to hold the viewer's attention. The paper does not say where the sound levels were measured. Recorded as a description of the published method; it asserts no effect."@en ;
     sstim:usesTechnique sstim-v:techAudiovisualEntrainment, sstim-v:techPhoticDriving, sstim-v:techGamma40Auditory, sstim-v:techClickTrain ;
     sstim:intendedNeuralPhenomenon sstim-v:phenomenonOscillatoryDynamics ;
     sstim:intendedNeuralSystem sstim-v:systemAuditory, sstim-v:systemVisual ;
@@ -46,10 +46,10 @@ bsclab-protocol:chan-2022-40hz-audiovisual-daily-home-use a sstim:SensoryStimula
     sstim:hasStudyArm c2022:arm-active, c2022:arm-control ;
     sstim-ex:hasExposureProfile c2022:profile, c2022:control-profile ;
     dct:source sstim-ref:CHAN_2022 ;
-    skos:editorialNote "Encoded from the open-access full text (PMC9714926): Materials and methods, Study design and Sensory stimulation, and the Fig 2 caption. Light and sound render one 40 Hz signal because one board drives both at 40 Hz; their relative phase is not stated and no phase offset is asserted. Distances and the panel size are the paper's feet converted exactly to metres. The schedule's 6-month course is the planned one."@en ;
+    skos:editorialNote "Encoded from the open-access full text (PMC9714926): Materials and methods, Study design and Sensory stimulation, and Fig 2 with its caption. Light and sound render one 40 Hz signal because one board drives both at 40 Hz. The light's 50% duty cycle and the zero phase offset of the sound are read from Fig 2B, the paper's schematic of the signals that switch the light and the sound, which draws a 12.5 ms light pulse and a 1 ms sound pulse with a common onset in each 25 ms cycle; the text confirms the common onset where it describes the EEG sessions with the same device. Distances and the panel size are the paper's feet converted exactly to metres. The schedule's 6-month course is the planned one."@en ;
     prov:wasAttributedTo <https://orcid.org/0000-0002-9699-629X> ;
     dct:created "2026-10-13"^^xsd:date ;
-    dct:modified "2026-10-13"^^xsd:date ;
+    dct:modified "2026-12-30"^^xsd:date ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> .
 
 c2022:population a sstim:PopulationDescriptor ;
@@ -88,6 +88,7 @@ c2022:light a sstim-ex:StimulusChannel ;
     sstim-ex:hasStimulusPattern sstim-ex:patternBlinking ;
     sstim-ex:channelRole sstim-ex:roleIntendedIntervention ;
     sstim-ex:hasFlickerRateHz "40.0"^^xsd:decimal ;
+    sstim-ex:hasDutyCycle "0.5"^^xsd:decimal ;
     sstim-ex:viewingDistanceMetres "1.524"^^xsd:decimal ;
     sstim-ex:sourceWidthMetres "0.6096"^^xsd:decimal ;
     sstim-ex:sourceHeightMetres "0.6096"^^xsd:decimal ;
@@ -118,6 +119,7 @@ c2022:sound a sstim-ex:StimulusChannel ;
     sstim-ex:channelRole sstim-ex:roleIntendedIntervention ;
     sstim-ex:hasModulationFrequencyHz "40.0"^^xsd:decimal ;
     sstim-ex:hasDutyCycle "0.04"^^xsd:decimal ;
+    sstim-ex:hasPhaseOffset "0.0"^^xsd:decimal ;
     sstim:channelDurationSeconds "3600.0"^^xsd:decimal ;
     sstim:hasMagnitude c2022:sound-level ;
     sstim:hasSignalRendering c2022:click-rendering .
