@@ -39,6 +39,18 @@ export function queryTokens(query) {
     .map(singular))]
 }
 
+/**
+ * Whether folded text holds a query word. A short word must start one there:
+ * inside a word, "bed" is found in "described" and "40" in "140".
+ */
+function holds(text, token) {
+  if (token.length > 3) return text.includes(token)
+  for (let at = text.indexOf(token); at !== -1; at = text.indexOf(token, at + 1)) {
+    if (at === 0 || !/[\p{L}\p{N}]/u.test(text[at - 1])) return true
+  }
+  return false
+}
+
 function directoryUrl(value) {
   const url = new URL(value)
   if (url.search || url.hash || url.username || url.password) {
@@ -127,7 +139,7 @@ export function createDirectoryClient({
       let score = 0
       let hits = 0
       for (const token of tokens) {
-        if (name.includes(token)) { score += 3; hits++ } else if (rest.includes(token)) { score += 1; hits++ }
+        if (holds(name, token)) { score += 3; hits++ } else if (holds(rest, token)) { score += 1; hits++ }
       }
       scored.push({ item, score, hits })
     }

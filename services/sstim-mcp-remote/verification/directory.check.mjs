@@ -67,6 +67,17 @@ test('falls back to items matching some words, and says so', async () => {
   assert.equal(none.total, 0)
 })
 
+test('a short word must start a word: bed is not in described, nor 40 in 140', async () => {
+  const items = [
+    { ...FEED.items[0], name: 'Aurora', summary: 'First described beats at 140 Hz.' },
+    { ...FEED.items[1], name: 'Lab Rest', summary: 'Beds for laboratories, at 40 Hz.', record: null },
+  ]
+  const client = createDirectoryClient({ fetchImpl: fakeFetch({ ...FEED, items }) })
+  for (const query of ['bed', '40', 'lab']) {
+    assert.deepEqual((await client.searchDirectory({ query })).items.map(item => item.name), ['Lab Rest'], query)
+  }
+})
+
 test('ranks by match strength, then name, and never by record', async () => {
   const client = createDirectoryClient({ fetchImpl: fakeFetch() })
   const light = await client.searchDirectory({ query: 'light' })
