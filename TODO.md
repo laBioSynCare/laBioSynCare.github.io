@@ -233,15 +233,16 @@ care, one at a time.
       patch on a preview build, refresh `npmDepsHash`, then update
       `SECURITY.md` and §11's monthly audit line. Instrument: `npm audit` lists no `@grpc/grpc-js` entry. Ours.*
 
-- [ ] **A gate: committed records must conform to the latest release's shapes
+- [x] **A gate: committed records must conform to the latest release's shapes
       too** `P2`
-      *`make validate` checks `static/ontology/instances/**` against the
-      development shapes only, which is how the music record passed while the
-      released shapes reject it. Add a check that also validates them against
-      `latest/`'s shapes, and either fails or lists each exception with the
-      CHANGELOG entry that relaxes the rule, until the next release carries it.
-      Instrument: the new check reports `implementation/ttm-music` at
-      `8abb8d0` and passes once 0.22.0 is cut. Ours.*
+      *Done 2026-12-31: `make shacl-instances-released`, part of `make validate`,
+      checks every committed record against the newest frozen release: its Full
+      shapes, and that every SSTIM term the record uses exists there. A record
+      that needs an unreleased change is listed in
+      `scripts/instances-against-release.py` with the words of its CHANGELOG
+      entry, and an exception no longer needed fails. Against 0.21.0 it reports
+      `implementation/ttm-music` and nothing else; against 0.22.0 it passes with
+      no exceptions.*
 
 - [?] **Give the phases new dates, or none** `P2`
       *What is left of "Correct the status lines this review found out of
@@ -296,21 +297,13 @@ care, one at a time.
       worth one retry before it is read as a failure. Satisfies §11's monthly
       pySHACL check. Ours.*
 
-- [ ] **Literal SSTIM IRIs outside `src/rdf/namespaces.js` (`CLAUDE.md` §5.1)**
+- [x] **Literal SSTIM IRIs outside `src/rdf/namespaces.js` (`CLAUDE.md` §5.1)**
       `P2`
-      *`src/rdf/graph.js:49-54` redefines namespaces that `namespaces.js`
-      already exports (`SSTIM`, `SSTIM_EX`, `SSTIM_ECO`, the BSC technique
-      namespace, the BioSynCare implementation and organization IRIs);
-      `src/ui/field/exposureProfile.js:177` writes the BSC framework IRI, which
-      is `BSC_FRAMEWORK_IRI`; also `src/portability/patchProjection.js:42`,
-      the graph names in `src/rdf/loader.js` (lines 309 to 329), the scheme
-      colours in `src/ui/graph/OntologyGraph.svelte` (lines 363 to 371), and
-      `IMPLEMENTATION_BASE` in `src/ui/ecosystem/implementationRecords.js:15`,
-      which needs a new export. SPARQL `PREFIX` lines and prose may stay. Then
-      add a test that fails on a new literal outside an allowlist. Instrument:
-      `grep -rnE "['\"]https://w3id\.org/sstim" src --include=*.js
-      --include=*.svelte`, less tests, fixtures, `PREFIX` lines and
-      `namespaces.js`. Ours.*
+      *Done 2026-12-31: the files named here import from `namespaces.js`, which
+      gained `SSTIM_GRAPH` and `SSTIM_IMPLEMENTATION`.
+      `src/rdf/namespaceLiterals.test.js` fails on a new quoted SSTIM address
+      outside its allowlist of four files, each with its reason, and on an entry
+      the allowlist no longer needs.*
 
 - [ ] **Split the two largest components** `P2`
       *`src/ui/creator/PresetCreator.svelte` is 5,011 lines; its extraction is
@@ -364,15 +357,12 @@ settle is below. The decision about trademarks comes before anything is filed.
       named there; the record and the log then change to match. Instrument: the
       log in `docs/ecosystem/INTERVIEW_TARGETS.md` records the answer.*
 
-- [ ] **Check the live persistent links on a schedule** `P2`
-      *`make w3id-routes` executes the rules in this repository's copy; nothing
-      asks w3id.org itself. A rewrite upstream once dropped the entity links,
-      and no check saw it. Next step: a script that requests each route family
-      with the `Accept` headers that matter, compares status, `Location`, final
-      status and media type with what `scripts/w3id-negotiation.mjs` predicts,
-      and runs weekly, apart from the push gate because it needs the network.
-      Instrument: it passes today, and fails when the copy is edited on
-      purpose. Ours.*
+- [x] **Check the live persistent links on a schedule** `P2`
+      *Done 2026-12-31: `make w3id-live` sends 221 requests to w3id.org, compares
+      status and `Location` with what the copy predicts, and opens the 50
+      targets. `.github/workflows/w3id-live-check.yml` runs it on Mondays, on
+      `w3c-cg/sstim` only. It passed that day, and failed on a copy whose person
+      and organization rule was edited on purpose.*
 
 - [ ] **Teach `make truth-audit` the facts that went stale unseen** `P2`
       *It compares versions, DOIs, counts and relative links, and it passed while
@@ -418,24 +408,18 @@ settle is below. The decision about trademarks comes before anything is filed.
       Instrument: a scheduled run passes, and fails when a worklet is broken on
       purpose. Ours.*
 
-- [ ] **Run the two newer example tests in a gate** `P2`
-      *`examples/tools/psychopy-tone-log/test_convert.py` and
-      `examples/tools/nwb-template-assignment/test_assignment.py` passed by hand
-      on 2026-12-22, but no Makefile target, script or workflow names them. Next
-      step: add the first to `make sstim-package`, which already tests the other
-      PsychoPy example. The second needs PyNWB, which `flake.nix` does not
-      have: give it a small workflow of its own, or keep it a check by hand, as
-      `examples/tools/README.md` now says. Instrument: a mistake put into
-      `convert.py` on purpose fails `make sstim-package`. Ours.*
+- [x] **Run the two newer example tests in a gate** `P2`
+      *Done 2026-12-31 for the first: `make sstim-package` runs it through
+      `unittest discover`, which fails when it finds no test. Run as a script, as
+      the other suites are, the file executes no test and exits 0. A converter
+      broken on purpose fails it. The second stays a check by hand, because
+      `flake.nix` has no PyNWB; `examples/tools/README.md` says so.*
 
-- [ ] **Let the Python client explain a missing certificate store** `P2`
-      *Python from python.org on macOS has no certificates until its
-      `Install Certificates.command` is run, so `sstim validate` stops with
-      `CERTIFICATE_VERIFY_FAILED`. The guides now give the two remedies; the
-      message itself should. Next step: recognize that one error in `_fetch`
-      (`packages/sstim/src/sstim/_resolve.py`), in the client's next release.
-      Instrument: a test with a stubbed `ssl.SSLCertVerificationError` finds both
-      remedies in the message. Ours.*
+- [x] **Let the Python client explain a missing certificate store** `P2`
+      *Done 2026-12-31 in the source: on macOS the message names
+      `Install Certificates.command` and `SSL_CERT_FILE=/etc/ssl/cert.pem`,
+      elsewhere only the variable, and other network errors carry no such advice
+      (`CertificateMessageTest`). Adopters get it with the client's next release.*
 
 - [ ] **Check the use cases against the published protocols** `P2`
       *`docs/ecosystem/USE_CASES_AND_REQUIREMENTS.md`, the Community Group's

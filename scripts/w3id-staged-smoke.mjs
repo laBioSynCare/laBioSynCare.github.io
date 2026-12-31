@@ -17,7 +17,7 @@ import {
   validateStagedRules,
 } from './w3id-staged-routes.mjs'
 
-function expectedContentType(pathname) {
+export function expectedContentType(pathname) {
   if (pathname.endsWith('.ttl')) return 'text/turtle'
   if (pathname.endsWith('.jsonld')) return 'application/ld+json'
   if (pathname.endsWith('.rdf') || pathname.endsWith('.owl')) return 'application/rdf+xml'

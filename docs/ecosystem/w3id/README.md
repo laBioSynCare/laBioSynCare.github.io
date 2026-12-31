@@ -57,6 +57,13 @@ every literal in its stated lexical form. `make validate` rehearses it with
 
 ## Guarding them
 
+Two checks, with different reach. `make w3id-routes` executes this repository's
+copy of the rules, so it cannot see an edit made upstream. `make w3id-live`
+sends the same requests to w3id.org, compares each status and `Location` with
+the copy, and opens every target. A workflow runs it weekly
+(`.github/workflows/w3id-live-check.yml`); it is not part of `make validate`
+because it needs the network. After an upstream merge, run it by hand.
+
 `make w3id-routes` (part of `make validate`) checks two independent things:
 
 1. the snapshot patterns, executed against every file in every frozen snapshot,

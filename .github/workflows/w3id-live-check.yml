@@ -1,0 +1,27 @@
+name: SSTIM persistent links live check
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/w3id-live-check.yml'
+      - 'scripts/w3id-live-check.mjs'
+  schedule:
+    # Mondays. An upstream edit to w3id.org's rules is invisible to every check
+    # that reads this repository's copy.
+    - cron: '41 7 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    # One check is enough; the legacy origin carries the same workflow file.
+    if: github.repository == 'w3c-cg/sstim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compare w3id.org with this repository's copy of its rules
+        run: node scripts/w3id-live-check.mjs

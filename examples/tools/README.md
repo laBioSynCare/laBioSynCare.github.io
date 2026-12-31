@@ -95,8 +95,9 @@ jsPsych one, each against a small stand-in for its tool, and validates what they
 write against the frozen Full profile. The stand-ins mean what is tested is the
 record, not PsychoPy, jsPsych or pyxdf themselves.
 
-The tone log and the NWB example carry their own tests, which you run with the
-commands in each. No repository check runs those two yet.
+The tone log carries its own test, which `make sstim-package` also runs. The NWB
+example's test needs PyNWB, which the repository's shell does not have, so no
+repository check runs it: use the command in its section.
 
 ## Versions
 

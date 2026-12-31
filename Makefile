@@ -99,7 +99,7 @@ DEPLOY_URL   ?= https://w3c-cg.github.io/sstim
 # `make push`. See CLAUDE.md 3.7.
 GIT_REMOTES ?= origin w3c-cg
 
-.PHONY: disjointness-check build check migrate-test session-conformance truth-audit verify-deploy push pull deploy-firestore-rules firestore-rules-test dev ecosystem-contract ecosystem-publish export export-check export-records export-records-check publish-latest publish-releases publish-releases-check context-roundtrip verify-snapshots bioportal-bundle bioportal-bundle-candidate bioportal-bundle-verify bioportal-ledger-check bioportal-metadata-test bioportal-reproducible ontology-docs vocab-docs preview quality-audit reason shacl shacl-core shacl-full shacl-modules shacl-instances shacl-private-ecosystem shacl-session-negative shacl-session-projection shacl-public-claim-gate shacl-adr-0061 shacl-gb-02 shacl-coverage source-links entailment-check validate-profile preset-contract examples-check sstim-package sstim-package-build term-index term-index-check migration-guide-check adr-index definition-coverage language-coverage hed-crosswalk hed-bundle hed-bundle-check hed-roundtrip registry-verify alignment-verify wikidata-statements wikidata-inbound traffic-snapshot adoption-snapshot wikidata-submit signal-layer protocol-layer sparql-sanity snapshot test validate validate-release-source wasm help manifest-check module-boundaries core-profile-contract full-equivalence w3id-routes release-dryrun studio-browser-check
+.PHONY: disjointness-check build check migrate-test session-conformance truth-audit verify-deploy push pull deploy-firestore-rules firestore-rules-test dev ecosystem-contract ecosystem-publish export export-check export-records export-records-check publish-latest publish-releases publish-releases-check context-roundtrip verify-snapshots bioportal-bundle bioportal-bundle-candidate bioportal-bundle-verify bioportal-ledger-check bioportal-metadata-test bioportal-reproducible ontology-docs vocab-docs preview quality-audit reason shacl shacl-core shacl-full shacl-modules shacl-instances shacl-instances-released shacl-private-ecosystem shacl-session-negative shacl-session-projection shacl-public-claim-gate shacl-adr-0061 shacl-gb-02 shacl-coverage source-links entailment-check validate-profile preset-contract examples-check sstim-package sstim-package-build term-index term-index-check migration-guide-check adr-index definition-coverage language-coverage hed-crosswalk hed-bundle hed-bundle-check hed-roundtrip registry-verify alignment-verify wikidata-statements wikidata-inbound traffic-snapshot adoption-snapshot wikidata-submit signal-layer protocol-layer sparql-sanity snapshot test validate validate-release-source wasm help manifest-check module-boundaries core-profile-contract full-equivalence w3id-routes w3id-live release-dryrun studio-browser-check
 
 ## Build the production bundle
 build:
@@ -316,6 +316,12 @@ shacl-instances:
 		cat $(SHAPES) $(BSC_SHAPES) > "$$shapes"; \
 		$(PYSHACL) -s "$$shapes" "$$tmp"; \
 	fi
+
+## Validate the same instances against the newest *released* shapes, which are
+## what a reader who validates a record gets. A record that needs an unreleased
+## change is listed in the script with its CHANGELOG entry.
+shacl-instances-released:
+	$(PYTHON) scripts/instances-against-release.py
 
 ## Validate the synthetic external/private audit ledger with its separate profile
 shacl-private-ecosystem:
@@ -662,7 +668,7 @@ entailment-check:
 	echo "entailment-check: passed ($$count queries, no unintended type inferred)"
 
 ## Run all SHACL validations
-shacl: shacl-core shacl-full shacl-modules shacl-instances shacl-private-ecosystem shacl-session-negative shacl-session-projection shacl-public-claim-gate shacl-adr-0061 shacl-gb-02 shacl-coverage
+shacl: shacl-core shacl-full shacl-modules shacl-instances shacl-instances-released shacl-private-ecosystem shacl-session-negative shacl-session-projection shacl-public-claim-gate shacl-adr-0061 shacl-gb-02 shacl-coverage
 
 ## Run ROBOT OWL DL consistency over the merged ontology term-space modules
 reason:
@@ -794,6 +800,7 @@ sstim-package:
 	PYTHONPATH=packages/sstim/src:$$PYTHONPATH $(PYTHON) packages/sstim/tests/test_terms.py
 	PYTHONPATH=packages/sstim/src:$$PYTHONPATH $(PYTHON) packages/sstim/tests/test_cookbook.py
 	PYTHONPATH=packages/sstim/src:$$PYTHONPATH $(PYTHON) packages/sstim/tests/test_context.py
+	PYTHONPATH=packages/sstim/src:$$PYTHONPATH $(PYTHON) -m unittest discover -s examples/tools/psychopy-tone-log -p 'test_*.py'
 
 ## Build the `sstim` wheel and sdist into dist/python/ (artifact only, never
 ## committed). --no-isolation because the flake already pins the build backend;
@@ -933,6 +940,12 @@ w3id-routes:
 	node scripts/check-w3id-route-targets.mjs
 	node scripts/w3id-staged-routes.mjs --check
 	node scripts/check-w3id-record-routes.mjs
+
+## Ask w3id.org itself: every route family redirects as this repository's copy of
+## the rules says, and every target is served. Needs the network, so it runs
+## weekly (.github/workflows/w3id-live-check.yml) and by hand, never in `validate`.
+w3id-live:
+	node scripts/w3id-live-check.mjs
 
 ## Every link into SSTIM's own repository names w3c-cg/sstim and an immutable
 ## ref that holds its path, never a branch or the legacy repository (GB-08).
@@ -1233,6 +1246,7 @@ help:
 	@echo "  make context-roundtrip Verify context.jsonld round-trips every ontology + instance document"
 	@echo "  make verify-snapshots Verify recorded ontology snapshots match their checksum ledger"
 	@echo "  make w3id-routes      Verify w3id routes: snapshots current, targets published, every committed record resolves"
+	@echo "  make w3id-live        Ask w3id.org itself whether every route still follows those rules (network)"
 	@echo "  make release-dryrun   Rehearse the next release without cutting one"
 	@echo "  make ontology-docs    Generate WIDOCO HTML docs into $(DOCS_DIR) (DOCS_DIR=)"
 	@echo "  make vocab-docs       Generate pyLODE SKOS docs into $(VOCAB_DOCS_DIR)"
@@ -1249,6 +1263,7 @@ help:
 	@echo "  make shacl-full       Validate the Full semantic closure against the Full shapes"
 	@echo "  make shacl-modules    Validate the merged term-module ontology set"
 	@echo "  make shacl-instances  Validate static/ontology/instances/**/*.ttl (skipped if empty)"
+	@echo "  make shacl-instances-released Validate the same records against the newest released shapes"
 	@echo "  make shacl-coverage   Fail on a property or instance no SSTIM shape covers (GB-02)"
 	@echo "  make ecosystem-contract Validate ecosystem fixtures or an external candidate (PUBLIC_ECOSYSTEM=/external/public.ttl, PRIVATE_LEDGER=/external/audit.ttl, SHACL_WORKERS=N)"
 	@echo "  make ecosystem-publish Validate and publish an external aggregate (PUBLIC_ECOSYSTEM=, PRIVATE_LEDGER=, DRY_RUN=1)"
