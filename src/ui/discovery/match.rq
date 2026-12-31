@@ -1,0 +1,6 @@
+PREFIX schema: <http://schema.org/>
+SELECT ?topic ?app ?guide ?example WHERE {
+  ?timer a schema:WebApplication ; schema:url ?app ; schema:softwareHelp ?article .
+  ?article a schema:Article ; schema:url ?guide ; schema:mentions ?timer ; schema:about ?topic .
+  ?code a schema:SoftwareSourceCode ; schema:about ?topic ; schema:url ?example .
+}

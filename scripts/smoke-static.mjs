@@ -62,6 +62,7 @@ async function main() {
       ['/protocols/', 'Published protocols'],
       ['/logbook/', 'Logbook'],
       ['/ecosystem/', 'SSTIM ecosystem'],
+      ['/ecosystem/discovery/', 'Which audio example matches this guide?'],
       ['/ecosystem/directory/', 'Sensory stimulation directory'],
       // Linked from external documents as "See a product example" and
       // "Explore integration possibilities"; a product profile page, whose

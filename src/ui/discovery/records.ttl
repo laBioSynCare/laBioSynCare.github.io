@@ -1,0 +1,202 @@
+# 31 December 2026. Query fields from the timer proposal and published Web Audio examples.
+# Each example is one SoftwareSourceCode node, including the 44 without a topic.
+# https://github.com/ttm/Progressive-Pomodoro/tree/43a7b12b0adb8f219791c3c52079be22d7addef3
+# https://github.com/audiojs/web-audio-api/tree/087db653e48f2b632a58237cd39fd8dca8262fea/examples
+@prefix schema: <http://schema.org/> .
+@prefix sstim-v: <https://w3id.org/sstim/vocab#> .
+
+<https://progpomo.pages.dev/#app> a schema:WebApplication ;
+    schema:name "Progressive Pomodoro" ;
+    schema:url "https://progpomo.pages.dev/" ;
+    schema:softwareHelp <https://progpomo.pages.dev/binaural-beats.html#article> .
+
+<https://progpomo.pages.dev/binaural-beats.html#article> a schema:Article ;
+    schema:url "https://progpomo.pages.dev/binaural-beats.html" ;
+    schema:mentions <https://progpomo.pages.dev/#app> ;
+    schema:about sstim-v:techBinauralBeats .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Additive synth: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/additive/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Beating: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/beating/" ;
+    schema:about sstim-v:techMonauralBeats .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Binaural beats: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/binaural-beats/" ;
+    schema:about sstim-v:techBinauralBeats .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Continuity illusion: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/continuity/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Drone: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/drone/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "DTMF dialer: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/dtmf/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Euclidean rhythms: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/euclidean/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "FFT spectrum: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/fft/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "FM synth: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/fm-synthesis/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Gamelan: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/gamelan/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Granular synth: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/granular/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Huggins pitch: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/huggins-pitch/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Impulse: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/impulse/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Jazz: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/jazz/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Karplus–Strong: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/karplus-strong/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Latency tester: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/latency-tester/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Level meter: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/level-meter/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "LFO tremolo: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/lfo/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Linked AudioParams: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/linked-params/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Metronome: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/metronome/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Mic level: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/mic/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Missing fundamental: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/missing-fundamental/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Noise: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/noise/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Octave illusion: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/octave-illusion/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Pipe PCM to stdout: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/pipe-stdout/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Process a file: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/process-file/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Sound recorder: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/recorder/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Offline render: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/render-to-buffer/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Convolver reverb: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/reverb/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Risset rhythm: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/risset-rhythm/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Scale illusion: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/scale-illusion/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Step sequencer: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/sequencer/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Twelve-tone: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/serial/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Shepard tone: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/shepard/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Spatial panning: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/spatial/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Speaker hello world: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/speaker/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Stereo test: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/stereo-test/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Auditory streaming: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/streaming/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Subtractive synth: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/subtractive-synth/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Sweep: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/sweep/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Reference tone: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/tone/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Tritone paradox: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/tritone-paradox/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Chromatic tuner: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/tuner/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Wavetable synth: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/wavetable/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "AudioWorklet: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/worklet/" .
+
+[] a schema:SoftwareSourceCode ;
+    schema:name "Zwicker tone: web-audio-api example" ;
+    schema:url "https://audiojs.dev/web-audio-api/examples/zwicker-tone/" .

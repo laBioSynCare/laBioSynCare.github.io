@@ -65,6 +65,7 @@ export const MENU_SECTIONS = [
       { href: applicationRoute('/ecosystem/'), label: 'Ecosystem' },
       { href: applicationRoute('/ecosystem/directory/'), label: 'Sensory stimulation directory' },
       { href: applicationRoute('/ecosystem/showcase/'), label: 'Product example' },
+      { href: applicationRoute('/ecosystem/discovery/'), label: 'Discovery demo', hint: 'Match a guide to a Web Audio example' },
       { href: applicationRoute('/ecosystem/integration/'), label: 'Integration and resources' },
       { href: W3C_GROUP_URL, label: 'W3C Community Group', external: true },
     ],

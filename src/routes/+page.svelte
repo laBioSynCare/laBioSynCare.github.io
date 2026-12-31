@@ -45,6 +45,7 @@
       primary: { label: 'Connect an AI assistant', href: ghBlob('packages/sstim-mcp/README.md'), external: true },
       secondary: [
         { label: 'MCP distribution', href: ghBlob('docs/ecosystem/MCP_DISTRIBUTION.md'), external: true },
+        { label: 'Try the discovery demo', href: applicationRoute('/ecosystem/discovery/') },
         { label: 'Python & JavaScript', href: ghBlob('docs/ADOPTING_SSTIM.md'), external: true },
       ],
     },

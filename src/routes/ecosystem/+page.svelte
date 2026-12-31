@@ -63,6 +63,7 @@
       <a href="#directory">Browse applications and initiatives</a>
       <a href={applicationRoute('/ecosystem/directory/')}>Sensory stimulation directory</a>
       <a href={applicationRoute('/ecosystem/showcase/')}>See a product example</a>
+      <a href={applicationRoute('/ecosystem/discovery/')}>Match a guide to code</a>
       <a href={applicationRoute('/about/')}>About the Workbench</a>
       <a href={applicationRoute('/agents/')}>Contribute as an AI agent</a>
     </nav>

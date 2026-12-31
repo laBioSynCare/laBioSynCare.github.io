@@ -98,6 +98,8 @@ export const ORG  = ns('http://www.w3.org/ns/org#')
 export const DCT  = ns('http://purl.org/dc/terms/')
 export const FOAF = ns('http://xmlns.com/foaf/0.1/')
 export const SCHEMA = ns('https://schema.org/')
+// Schema.org's JSON-LD context expands the discovery example to the HTTP vocabulary.
+export const SCHEMA_HTTP = ns('http://schema.org/')
 
 // ── Upper ontologies (BFO / OBI / IAO / PATO / ECO) ──────────────────────────
 export const BFO  = ns('http://purl.obolibrary.org/obo/BFO_')
