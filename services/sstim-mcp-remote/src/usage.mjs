@@ -131,12 +131,27 @@ export function matchBand(n) {
   return '20-or-more'
 }
 
+// The prefixes the released catalog writes CURIEs with.
+const PREFIXES = [
+  ['https://w3id.org/sstim#', 'sstim:'],
+  ['https://w3id.org/sstim/vocab#', 'sstim-v:'],
+  ['https://w3id.org/sstim/exposure#', 'sstim-ex:'],
+  ['https://w3id.org/sstim/ecosystem#', 'sstim-eco:'],
+]
+
+/** An SSTIM IRI as its CURIE, so one term is one line in the read-out. */
+function shortTerm(term) {
+  const [base, prefix] = PREFIXES.find(([iri]) => term.startsWith(iri)) ?? []
+  const curie = base ? prefix + term.slice(base.length) : ''
+  return CURIE.test(curie) ? curie : term
+}
+
 /** A term the released catalog returned, as it names it; anything else is `-`. */
 export function catalogTerm(term) {
   const iri = typeof term?.iri === 'string' ? term.iri : ''
   if (!SSTIM_IRI.test(iri)) return '-'
   if (typeof term.curie === 'string' && CURIE.test(term.curie)) return term.curie
-  return iri.length <= 200 ? iri : '-'
+  return iri.length <= 200 ? shortTerm(iri) : '-'
 }
 
 export function utcDay(date = new Date()) {
@@ -212,8 +227,10 @@ export function parseUsageKey(key) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day ?? '') || !client) return null
   if (version === 'v1') return { day, method, tool, outcome, client, country: '-', speed: '-', matches: '-', term: '-' }
   if (version !== 'v2' || parts.length < 11) return null
+  // The store lists a key decoded, so an IRI written as one segment comes back
+  // as several: the term is everything between the ninth slash and the id.
   let term
-  try { term = decodeURIComponent(parts[9]) } catch { term = '-' }
+  try { term = shortTerm(decodeURIComponent(parts.slice(9, -1).join('/'))) } catch { term = '-' }
   return { day, method, tool, outcome, client, country: parts[6], speed: parts[7], matches: parts[8], term }
 }
 

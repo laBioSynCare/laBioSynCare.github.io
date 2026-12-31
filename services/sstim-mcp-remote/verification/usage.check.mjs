@@ -106,7 +106,7 @@ test('records the catalog term, the match band, the country and the speed band',
     'sstim_get_concept error BR 0.25-1s - -',
     'sstim_get_concept ok BR 0.25-1s - -',
     'sstim_get_concept ok BR 0.25-1s - sstim-v:alpha',
-    'sstim_prepare_feedback ok BR 0.25-1s - https://w3id.org/sstim/vocab#alpha',
+    'sstim_prepare_feedback ok BR 0.25-1s - sstim-v:alpha',
     'sstim_search_concepts ok BR 0.25-1s 0 -',
     'sstim_search_concepts ok BR 0.25-1s 5-19 sstim-v:alpha',
   ])
@@ -217,14 +217,17 @@ test('every stored field is reduced to a short, fixed vocabulary', () => {
   assert.deepEqual([0, 1, 4, 5, 19, 20, 400].map(matchBand), ['0', '1-4', '1-4', '5-19', '5-19', '20-or-more', '20-or-more'])
   assert.deepEqual([-1, 2.5, '3', undefined].map(matchBand), ['-', '-', '-', '-'])
   assert.equal(catalogTerm({ iri: 'https://w3id.org/sstim#Stimulus', curie: 'sstim:Stimulus' }), 'sstim:Stimulus')
-  assert.equal(catalogTerm({ iri: 'https://w3id.org/sstim/vocab#alpha' }), 'https://w3id.org/sstim/vocab#alpha')
-  assert.equal(catalogTerm({ iri: 'https://w3id.org/sstim/vocab#alpha', curie: 'not a curie' }), 'https://w3id.org/sstim/vocab#alpha')
+  assert.equal(catalogTerm({ iri: 'https://w3id.org/sstim/vocab#alpha' }), 'sstim-v:alpha')
+  assert.equal(catalogTerm({ iri: 'https://w3id.org/sstim/vocab#alpha', curie: 'not a curie' }), 'sstim-v:alpha')
+  assert.equal(catalogTerm({ iri: 'https://w3id.org/sstim/implementation/x' }), 'https://w3id.org/sstim/implementation/x')
   for (const bad of [null, {}, { iri: 'https://evil.example/x', curie: 'sstim:x' }, { iri: 'https://w3id.org/sstimx#a' },
     { iri: 'https://w3id.org/sstim/' + 'x'.repeat(300) }]) assert.equal(catalogTerm(bad), '-')
   const key = usageKey({ day: '2026-11-29', method: 'tools-call', tool: 'sstim_get_concept', outcome: 'ok',
     client: 'claude-code', country: 'BR', speed: '1-3s', matches: '-', term: 'https://w3id.org/sstim/vocab#alpha' }, 'id')
   assert.equal(key.split('/').length, 11, 'an IRI cannot add separators to the key')
-  assert.equal(parseUsageKey(key).term, 'https://w3id.org/sstim/vocab#alpha')
+  assert.equal(parseUsageKey(key).term, 'sstim-v:alpha')
+  // The store lists keys decoded; a slash in an IRI must not cut it to "https:".
+  assert.equal(parseUsageKey(decodeURIComponent(key)).term, 'sstim-v:alpha')
   assert.equal(parseUsageKey('v1/2026-11-29/initialize/-/ok/sstim-ci/id').country, '-')
   assert.equal(parseUsageKey('v9/2026-11-29/x/y/z/c/id'), null)
 })
