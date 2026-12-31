@@ -2467,17 +2467,22 @@ task, is in §2 (Copyright registration).*
       "in clinical trials" (ClinicalTrials.gov NCT05637801 is completed), and
       Neuromod Devices links to its product's site instead of its own. The
       directory entries are corrected. A second company was told on 2026-12-30
-      UTC; six are left. Renato approved the live publish that day and the
-      edit is written and tested on the public graph. Next: Renato signs in to
-      Google Cloud, then Claude Code publishes.*
+      UTC. The live publish with all four corrections went out on 2026-12-31
+      (audit document admission-2ba5eb8e8ee4dde3915c8dceb4006d50), and the
+      other six organizations were told the same day, so all eight have been
+      asked to correct or remove their entry. Left: the eight private ledger
+      events, written with the next live publish that changes the public
+      graph; and any answer (instrument: the mailbox renato@junto.space,
+      Claude Code reads it; one reminder at most, not before 2027-01-20).*
 
 - [ ] Hear from the authors of the nine published protocols `P2`
       *Five of the nine records were corrected on 2026-12-30
       (`docs/DELIVERED.md` §3). Authors of three of the other four were asked
       one question each that day; one address refused the message, its
-      co-author's did not (who, and the drafts for the others:
-      `.private/correspondence/2026-12-30-protocol-authors/`). Next: Renato
-      sends or approves the rest once the corrected pages are live; an answer
+      co-author's did not. The authors of the corrected records were asked on
+      2026-12-31, once the pages were live; one more letter waits for an
+      earlier answer (who:
+      `.private/correspondence/2026-12-30-protocol-authors/`). Next: an answer
       goes into the record with its date. Claude Code reads the replies; one
       reminder at most, not before 2027-01-20.*
 
