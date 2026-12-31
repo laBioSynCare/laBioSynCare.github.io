@@ -14,6 +14,12 @@ A public, **read-only** Streamable HTTP MCP adapter for SSTIM's released Concept
 
 `sstim_list_releases`, `sstim_search_concepts`, `sstim_get_concept`, `sstim_prepare_feedback` and `sstim_search_directory`. All are read-only. The local stdio package retains additional contribution draft/read/submit tools, but `sstim_submit_contribution` is intentionally **not exposed** here. Use the human-reviewed [Contribution Bridge](https://w3c-cg.github.io/sstim/contribute/) instead.
 
+## Concept search
+
+`sstim_search_concepts` first looks for the whole phrase, as the pinned client does: that answer, its order and its fields are the client's own. When no term contains the phrase, its words are looked up in the same release ([`src/conceptWords.mjs`](src/conceptWords.mjs), since 31 December 2026). The answer then carries `matched`, a `notice` that no term contains the phrase, `matchedWords` on each result, and `wordsNotFound` for words no term has. A term needs at least half of the telling words (`therapy`, `device` or `Hz` alone match nothing), and a word in a name counts more than one in a definition. A made-up identifier still finds nothing. Tests are in [`verification/concept-words.check.mjs`](verification/concept-words.check.mjs).
+
+The reason: assistants send "vibroacoustic therapy device", which no label contains, and 45 of the 184 searches counted from 2 to 31 December 2026 found nothing. The npm and PyPI clients still match the whole phrase only.
+
 ## Directory search
 
 `sstim_search_directory` (live since 17 December 2026, version 0.4.0) searches SSTIM's [sensory stimulation directory](https://w3c-cg.github.io/sstim/ecosystem/directory/) and its implementation records, from the JSON the Workbench build writes beside that page (`ecosystem/directory/index.json`). It is read-only. Every word must match; when no item matches them all, items matching some are returned and the answer says so (`matched`). Results are ordered by words matched, match strength and then name, never by record or maintainer, and each carries its source, directory entry and, where there is one, its record and profile page, with the listing notice ([ADR 0076](../../docs/decisions/0076-sstim-reference-searches-the-directory.md)). The code is [`src/directory.mjs`](src/directory.mjs) and its tests are in [`verification/directory.check.mjs`](verification/directory.check.mjs).
@@ -30,7 +36,7 @@ The daily totals are public:
 curl -s "https://sstim-mcp.netlify.app/usage?days=30"   # 1 to 90 days
 ```
 
-Besides `byDay`, the read-out summarises the whole window one dimension at a time: `countries`, `speed`, `searchMatches`, `lookups`, `searchTopHits` and `feedbackTerms`. `probablePeople` repeats the totals and terms for calls from software people use interactively, so they stay visible among crawler traffic ([ADR 0071](../../docs/decisions/0071-usage-read-out-separates-probable-people.md)); the client list it matches is in [`src/usage.mjs`](src/usage.mjs). Clients named `sstim-*` are SSTIM's own tests and live checks; `byDay` includes them and the summaries leave them out. The counts measure calls, not people, and include directory reviewers and scanners. For ChatGPT and Claude the country is that of the provider's servers.
+Besides `byDay`, the read-out summarises the whole window one dimension at a time: `countries`, `speed`, `searchMatches`, `lookups`, `searchTopHits` and `feedbackTerms`. `probablePeople` repeats the totals and terms for calls from software people use interactively, so they stay visible among crawler traffic ([ADR 0071](../../docs/decisions/0071-usage-read-out-separates-probable-people.md)); the client list it matches is in [`src/usage.mjs`](src/usage.mjs). Clients named `sstim-*` are SSTIM's own tests and live checks; `byDay` includes them and the summaries leave them out. The counts measure calls, not people, and include directory reviewers and scanners. In `searchMatches`, a concept search counted under `0` failed on the whole phrase until 31 December 2026, and on its words too since then: the two are not one series. For ChatGPT and Claude the country is that of the provider's servers.
 
 ## Netlify deployment (live since 2026-11-17)
 

@@ -6,11 +6,13 @@ import { getStore } from '@netlify/blobs'
 import { z } from 'zod'
 import { STORE, recordUsage, usageEvents } from '../../src/usage.mjs'
 import { createDirectoryClient } from '../../src/directory.mjs'
+import { withWordSearch } from '../../src/conceptWords.mjs'
 
 // The hosted entry's own version: 0.4.0 added directory search. The concept
-// tools still come from the pinned @sstim/mcp 0.3.1 client.
+// tools still come from the pinned @sstim/mcp 0.3.1 client; a phrase it finds
+// in no term is then tried word by word (src/conceptWords.mjs).
 const serverInfo = { name: 'sstim-reference', version: '0.4.0' }
-const source = createConceptClient()
+const source = withWordSearch(createConceptClient())
 const directorySource = createDirectoryClient()
 // Directory search (ADR 0076), switched on 2026-12-17 together with new
 // ChatGPT and Claude plugin versions that describe it. Turning it off again

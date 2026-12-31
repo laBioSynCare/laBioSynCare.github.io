@@ -2717,6 +2717,23 @@ task, is in §2 (Copyright registration).*
       `displayName`, `defaultEnabled`) in the next plugin version, not in a
       version of its own. The `icon` warning says no action is needed.*
 
+- [ ] **Follow up the word search of SSTIM Reference** `P2`
+      *Since 2026-12-31 the hosted endpoint looks up the words of a phrase that
+      no term contains ([README](services/sstim-mcp-remote/README.md#concept-search)).
+      45 of the 184 searches counted from 2 to 31 December had found nothing.
+      Three steps, all ours. (1) At the end of January 2027 read `searchMatches`
+      at <https://sstim-mcp.netlify.app/usage?days=30>: the `0` band should be
+      far below a quarter. (2) Carry the same rule into `@sstim/mcp`,
+      `@sstim/core` and the Python client with one shared fixture
+      (`packages/fixtures/terms-search.json`), in the next package release,
+      and then drop the endpoint's own copy. (3) Words people use that no name,
+      alias or definition of a current term holds in 0.22.0, read on 2026-12-31
+      in the Concept Reference API's catalog: SSVEP (only in deprecated terms;
+      `sstim-v:phenomenonVisualSteadyStateResponse` has no alias), photobiomodulation, aromatherapy, Snoezelen
+      (also §3, named methods), sensory deprivation, flotation, interactive
+      projection. Each is a candidate for `skos:altLabel` or a term (§3), and
+      needs the usual instruction to edit the ontology.*
+
 - [ ] **Register SSTIM Reference's server in the Claude directory** `P1`
       *Opened 2026-12-17. The plugin's Content tab in the Claude developer
       portal lists its connector `sstim` (`sstim-mcp.netlify.app`) as

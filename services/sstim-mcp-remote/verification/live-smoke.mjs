@@ -76,6 +76,18 @@ const search = jsonText(await invoke('tools/call', {
 assert.ok(Array.isArray(search.results))
 assert.ok(search.results.length > 0, 'Search produced no results')
 assert.ok(search.results.every(x => /^https:\/\//.test(x.iri)))
+// A phrase no term contains is tried word by word (src/conceptWords.mjs). Its
+// tool list did not change with it, so wait for the deploy here too.
+const wordSearch = async () => jsonText(await invoke('tools/call', {
+  name: 'sstim_search_concepts', arguments: { query: 'vibroacoustic therapy device', limit: 3 },
+}, 11))
+let byWords = await wordSearch()
+for (let attempt = 0; attempt < 20 && !byWords.totalMatches; attempt++) {
+  await new Promise(resolve => setTimeout(resolve, 10000))
+  byWords = await wordSearch()
+}
+assert.equal(byWords.results[0]?.curie, 'sstim-v:techVibroacoustic', 'Word search did not find the vibroacoustic term')
+assert.ok(byWords.notice && byWords.results[0].matchedWords.length, 'Word search did not say that it matched words')
 const first = search.results[0]
 const concept = jsonText(await invoke('tools/call', {
   name:'sstim_get_concept', arguments:{ identifier:first.curie || first.iri, release:search.release },
