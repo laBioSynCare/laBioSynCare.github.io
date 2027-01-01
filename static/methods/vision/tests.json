@@ -1,0 +1,76 @@
+{
+  "slug": "vision",
+  "props": {
+    "hz": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#signal-1",
+        "https://w3id.org/sstim#hzMin"
+      ],
+      [
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#signal-1",
+        "https://w3id.org/sstim#hzMax"
+      ]
+    ],
+    "seconds": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#channel-1",
+        "https://w3id.org/sstim#channelDurationSeconds"
+      ]
+    ],
+    "refresh": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#channel-1",
+        "https://w3id.org/sstim/exposure#displayRefreshRateHz"
+      ]
+    ],
+    "faceEvery": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#field-faceEvery"
+      ]
+    ],
+    "centralSeconds": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#field-centralSeconds"
+      ]
+    ],
+    "fadeEachEndSeconds": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#field-fadeEachEndSeconds"
+      ]
+    ],
+    "reportedImages": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#field-reportedImages"
+      ]
+    ]
+  },
+  "controls": [
+    [
+      "Use 1.2 Hz as the base",
+      {
+        "hz": 1.2
+      },
+      "Applying the same five-image rule again would yield 0.24 Hz for faces. The base must describe all images."
+    ],
+    [
+      "Replace 409 with 408",
+      {
+        "reportedImages": 408
+      },
+      "The calculated number of intervals cannot replace the source count without knowing which endpoints the authors counted."
+    ]
+  ],
+  "expected": {
+    "hz": 6,
+    "seconds": 68,
+    "refresh": 120,
+    "faceEvery": 5,
+    "centralSeconds": 64,
+    "fadeEachEndSeconds": 2,
+    "reportedImages": 409
+  }
+}

@@ -1,0 +1,34 @@
+PREFIX s: <https://w3id.org/sstim#>
+PREFIX ex: <https://w3id.org/sstim/exposure#>
+PREFIX v: <https://w3id.org/sstim/vocab#>
+PREFIX local: <https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field->
+PREFIX dct: <http://purl.org/dc/terms/>
+ASK WHERE {
+  ?trial a s:StimulusSpecification ;
+         s:stimulusRegime "determinate" ;
+         dct:source <https://doi.org/10.1523/JNEUROSCI.0782-26.2026> ;
+         s:hasSignal ?sig ;
+         s:hasStimulusChannel ?ch .
+  ?ch a ex:StimulusChannel ; s:hasSignalRendering ?ren ; s:channelDurationSeconds ?seconds .
+  ?ren a s:SignalRendering ; s:rendersSignal ?sig .
+  ?sig a s:StimulationSignal ; s:hzMin ?hz ; s:hzMax ?hi .
+  FILTER (?hz = ?hi)
+  FILTER NOT EXISTS { ?trial s:hasSignal ?extra . FILTER (?extra != ?sig) }
+  FILTER NOT EXISTS { ?trial s:hasStimulusChannel ?extra . FILTER (?extra != ?ch) }
+  FILTER NOT EXISTS { ?ch s:hasSignalRendering ?extra . FILTER (?extra != ?ren) }
+  ?ren s:renderingCarrierHz ?carrier .
+  ?trial local:fingerOrder ?fingerOrder .
+  FILTER NOT EXISTS { ?trial local:fingerOrder ?other . FILTER (?other != ?fingerOrder) }
+  ?trial local:sweeps ?sweeps .
+  FILTER NOT EXISTS { ?trial local:sweeps ?other . FILTER (?other != ?sweeps) }
+  ?trial local:blankEachEndSeconds ?blankEachEndSeconds .
+  FILTER NOT EXISTS { ?trial local:blankEachEndSeconds ?other . FILTER (?other != ?blankEachEndSeconds) }
+  ?trial local:runSeconds ?runSeconds .
+  FILTER NOT EXISTS { ?trial local:runSeconds ?other . FILTER (?other != ?runSeconds) }
+  ?sig s:hasSignalShape v:shapeSine .
+  ?ch ex:deliveryMedium ex:mediumMechanicalVibration ; ex:hasBodyPlacement ex:placementHands ; ex:perceivedModality ex:modalityTactile .
+  ?ren s:hasRenderingMechanism v:mechanismAmplitudeModulation ; s:rendersOntoParameter v:paramVibrationIntensity .
+  FILTER (?hz = 1 && ?carrier = 110 && ?seconds = 5)
+  FILTER (?fingerOrder = "thumb,index,middle,ring,little" && ?sweeps = 10 && ?blankEachEndSeconds = 5)
+  FILTER (?runSeconds = 260 && 2 * ?blankEachEndSeconds + ?seconds * 5 * ?sweeps = ?runSeconds)
+}

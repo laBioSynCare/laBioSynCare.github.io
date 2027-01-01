@@ -1,0 +1,35 @@
+PREFIX s: <https://w3id.org/sstim#>
+PREFIX ex: <https://w3id.org/sstim/exposure#>
+PREFIX v: <https://w3id.org/sstim/vocab#>
+PREFIX local: <https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#field->
+PREFIX dct: <http://purl.org/dc/terms/>
+ASK WHERE {
+  ?trial a s:StimulusSpecification ;
+         s:stimulusRegime "determinate" ;
+         dct:source <https://doi.org/10.1523/ENEURO.0317-24.2024> ;
+         s:hasSignal ?sig ;
+         s:hasStimulusChannel ?ch .
+  ?ch a ex:StimulusChannel ; s:hasSignalRendering ?ren ; s:channelDurationSeconds ?seconds .
+  ?ren a s:SignalRendering ; s:rendersSignal ?sig .
+  ?sig a s:StimulationSignal ; s:hzMin ?hz ; s:hzMax ?hi .
+  FILTER (?hz = ?hi)
+  FILTER NOT EXISTS { ?trial s:hasSignal ?extra . FILTER (?extra != ?sig) }
+  FILTER NOT EXISTS { ?trial s:hasStimulusChannel ?extra . FILTER (?extra != ?ch) }
+  FILTER NOT EXISTS { ?ch s:hasSignalRendering ?extra . FILTER (?extra != ?ren) }
+  ?ch ex:displayRefreshRateHz ?refresh .
+  ?trial local:faceEvery ?faceEvery .
+  FILTER NOT EXISTS { ?trial local:faceEvery ?other . FILTER (?other != ?faceEvery) }
+  ?trial local:centralSeconds ?centralSeconds .
+  FILTER NOT EXISTS { ?trial local:centralSeconds ?other . FILTER (?other != ?centralSeconds) }
+  ?trial local:fadeEachEndSeconds ?fadeEachEndSeconds .
+  FILTER NOT EXISTS { ?trial local:fadeEachEndSeconds ?other . FILTER (?other != ?fadeEachEndSeconds) }
+  ?trial local:reportedImages ?reportedImages .
+  FILTER NOT EXISTS { ?trial local:reportedImages ?other . FILTER (?other != ?reportedImages) }
+  ?sig s:hasSignalShape v:shapeSine .
+  ?ch ex:deliveryMedium ex:mediumVisualLight ; ex:hasBodyPlacement ex:placementEyes ; ex:perceivedModality ex:modalityVisual .
+  ?ren s:hasRenderingMechanism v:mechanismDirectPresentation ; s:rendersOntoParameter v:paramAmplitude .
+  FILTER NOT EXISTS { ?ren s:renderingCarrierHz ?any }
+  FILTER (?hz = 6 && ?faceEvery = 5 && ?hz / ?faceEvery = 1.2 && ?refresh = 120)
+  FILTER (?seconds = 68 && ?centralSeconds = 64 && ?fadeEachEndSeconds = 2)
+  FILTER (?seconds = ?centralSeconds + 2 * ?fadeEachEndSeconds && ?reportedImages = 409)
+}

@@ -1,0 +1,199 @@
+[
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#channel-1",
+    "@type": [
+      "https://w3id.org/sstim/exposure#StimulusChannel"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Fingertip vibration"
+      }
+    ],
+    "https://w3id.org/sstim#channelDurationSeconds": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "5.0"
+      }
+    ],
+    "https://w3id.org/sstim#hasSignalRendering": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#rendering-1"
+      }
+    ],
+    "https://w3id.org/sstim/exposure#deliveryMedium": [
+      {
+        "@id": "https://w3id.org/sstim/exposure#mediumMechanicalVibration"
+      }
+    ],
+    "https://w3id.org/sstim/exposure#hasBodyPlacement": [
+      {
+        "@id": "https://w3id.org/sstim/exposure#placementHands"
+      }
+    ],
+    "https://w3id.org/sstim/exposure#perceivedModality": [
+      {
+        "@id": "https://w3id.org/sstim/exposure#modalityTactile"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-blankEachEndSeconds",
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Blank at each end in seconds"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-fingerOrder",
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Order within each sweep"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-runSeconds",
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Published length of one run in seconds"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-sweeps",
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Sweeps per run"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#rendering-1",
+    "@type": [
+      "https://w3id.org/sstim#SignalRendering"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Fingertip vibration: amplitude-modulation onto vibration-intensity"
+      }
+    ],
+    "https://w3id.org/sstim#hasRenderingMechanism": [
+      {
+        "@id": "https://w3id.org/sstim/vocab#mechanismAmplitudeModulation"
+      }
+    ],
+    "https://w3id.org/sstim#hasRenderingPresence": [
+      {
+        "@id": "https://w3id.org/sstim/vocab#presencePhysical"
+      }
+    ],
+    "https://w3id.org/sstim#renderingCarrierHz": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "110.0"
+      }
+    ],
+    "https://w3id.org/sstim#rendersOntoParameter": [
+      {
+        "@id": "https://w3id.org/sstim/vocab#paramVibrationIntensity"
+      }
+    ],
+    "https://w3id.org/sstim#rendersSignal": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#signal-1"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#signal-1",
+    "@type": [
+      "https://w3id.org/sstim#StimulationSignal"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Sinusoidal vibration envelope"
+      }
+    ],
+    "https://w3id.org/sstim#hasSignalShape": [
+      {
+        "@id": "https://w3id.org/sstim/vocab#shapeSine"
+      }
+    ],
+    "https://w3id.org/sstim#hzMax": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "1.0"
+      }
+    ],
+    "https://w3id.org/sstim#hzMin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "1.0"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#stimulus",
+    "@type": [
+      "https://w3id.org/sstim#StimulusSpecification"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "One finger epoch in the fMRI localizer. The five-second duration belongs to the epoch. The 260-second duration belongs to one run."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://doi.org/10.1523/JNEUROSCI.0782-26.2026"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "One fingertip epoch in the fMRI localizer"
+      }
+    ],
+    "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-blankEachEndSeconds": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 5
+      }
+    ],
+    "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-fingerOrder": [
+      {
+        "@value": "thumb,index,middle,ring,little"
+      }
+    ],
+    "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-runSeconds": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 260
+      }
+    ],
+    "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-sweeps": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 10
+      }
+    ],
+    "https://w3id.org/sstim#hasSignal": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#signal-1"
+      }
+    ],
+    "https://w3id.org/sstim#hasStimulusChannel": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#channel-1"
+      }
+    ],
+    "https://w3id.org/sstim#stimulusRegime": [
+      {
+        "@value": "determinate"
+      }
+    ]
+  }
+]

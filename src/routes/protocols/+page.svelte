@@ -1,6 +1,6 @@
 <script>
   import { onMount, tick } from 'svelte'
-  import { applicationRoute } from '../../config/applicationUrls.js'
+  import { applicationAsset, applicationRoute } from '../../config/applicationUrls.js'
   import { loadStaticKnowledgeGraph } from '../../rdf/loader.js'
   import { toCurie } from '../../rdf/namespaces.js'
   import {
@@ -240,6 +240,10 @@
         how loud or bright and where that was measured, how often, compared with what, and in whom.
         A record asserts no effect. Values a paper does not state are left out, not guessed.
         <a href={applicationRoute('/contribute/')}>Report an error in an encoding.</a>
+      </p>
+      <p class="subhead">
+        <a data-sveltekit-reload href={applicationAsset('/methods/index.html')}>Try three interactive checks</a>
+        to see how a timing error can survive a data export in touch, vision or sound research.
       </p>
     </div>
 

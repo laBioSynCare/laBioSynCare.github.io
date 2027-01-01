@@ -1,0 +1,50 @@
+@prefix : <https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix local: <https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix sstim-v: <https://w3id.org/sstim/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+local:blankEachEndSeconds rdfs:comment "Blank at each end in seconds"@en .
+
+local:fingerOrder rdfs:comment "Order within each sweep"@en .
+
+local:runSeconds rdfs:comment "Published length of one run in seconds"@en .
+
+local:sweeps rdfs:comment "Sweeps per run"@en .
+
+:stimulus a sstim:StimulusSpecification ;
+    rdfs:label "One fingertip epoch in the fMRI localizer" ;
+    dct:description "One finger epoch in the fMRI localizer. The five-second duration belongs to the epoch. The 260-second duration belongs to one run." ;
+    dct:source <https://doi.org/10.1523/JNEUROSCI.0782-26.2026> ;
+    local:blankEachEndSeconds 5 ;
+    local:fingerOrder "thumb,index,middle,ring,little" ;
+    local:runSeconds 260 ;
+    local:sweeps 10 ;
+    sstim:hasSignal :signal-1 ;
+    sstim:hasStimulusChannel :channel-1 ;
+    sstim:stimulusRegime "determinate" .
+
+:channel-1 a sstim-ex:StimulusChannel ;
+    rdfs:label "Fingertip vibration" ;
+    sstim:channelDurationSeconds 5.0 ;
+    sstim:hasSignalRendering :rendering-1 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumMechanicalVibration ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementHands ;
+    sstim-ex:perceivedModality sstim-ex:modalityTactile .
+
+:rendering-1 a sstim:SignalRendering ;
+    rdfs:label "Fingertip vibration: amplitude-modulation onto vibration-intensity" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismAmplitudeModulation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:renderingCarrierHz 110.0 ;
+    sstim:rendersOntoParameter sstim-v:paramVibrationIntensity ;
+    sstim:rendersSignal :signal-1 .
+
+:signal-1 a sstim:StimulationSignal ;
+    rdfs:label "Sinusoidal vibration envelope" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 1.0 ;
+    sstim:hzMin 1.0 .

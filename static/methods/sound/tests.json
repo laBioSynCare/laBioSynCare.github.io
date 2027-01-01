@@ -1,0 +1,69 @@
+{
+  "slug": "sound",
+  "props": {
+    "hz": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#signal-1",
+        "https://w3id.org/sstim#hzMin"
+      ],
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#signal-1",
+        "https://w3id.org/sstim#hzMax"
+      ]
+    ],
+    "seconds": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#channel-1",
+        "https://w3id.org/sstim#channelDurationSeconds"
+      ]
+    ],
+    "carrier": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#rendering-1",
+        "https://w3id.org/sstim#renderingCarrierHz"
+      ]
+    ],
+    "secondModulationHz": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-secondModulationHz"
+      ]
+    ],
+    "binaryGroup": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-binaryGroup"
+      ]
+    ],
+    "ternaryGroup": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-ternaryGroup"
+      ]
+    ]
+  },
+  "controls": [
+    [
+      "Use the binary rate as sound",
+      {
+        "hz": 1.2
+      },
+      "This would halve both derived rates. The binary instruction groups the original beats. It leaves the base periodicity at 2.4 Hz."
+    ],
+    [
+      "Include the probe segment",
+      {
+        "seconds": 36
+      },
+      "The extra three seconds belong to the extended trial. They would put the probe segment inside the shared window."
+    ]
+  ],
+  "expected": {
+    "hz": 2.4,
+    "seconds": 33,
+    "carrier": 333.3,
+    "secondModulationHz": 11,
+    "binaryGroup": 2,
+    "ternaryGroup": 3
+  }
+}

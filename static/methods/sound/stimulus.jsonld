@@ -1,0 +1,150 @@
+[
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#channel-1",
+    "@type": [
+      "https://w3id.org/sstim/exposure#StimulusChannel"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Auditory presentation"
+      }
+    ],
+    "https://w3id.org/sstim#channelDurationSeconds": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "33.0"
+      }
+    ],
+    "https://w3id.org/sstim#hasSignalRendering": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#rendering-1"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-binaryGroup",
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Beats per imagined binary group"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-secondModulationHz",
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Frequency of additional sinusoidal amplitude modulation in Hz"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-ternaryGroup",
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Beats per imagined ternary group"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#rendering-1",
+    "@type": [
+      "https://w3id.org/sstim#SignalRendering"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Auditory presentation: Primary modulation periodicity on a 333.3 Hz carrier"
+      }
+    ],
+    "https://w3id.org/sstim#renderingCarrierHz": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "333.3"
+      }
+    ],
+    "https://w3id.org/sstim#rendersSignal": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#signal-1"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#signal-1",
+    "@type": [
+      "https://w3id.org/sstim#StimulationSignal"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Primary modulation periodicity"
+      }
+    ],
+    "https://w3id.org/sstim#hzMax": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "2.4"
+      }
+    ],
+    "https://w3id.org/sstim#hzMin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "2.4"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#stimulus",
+    "@type": [
+      "https://w3id.org/sstim#StimulusSpecification"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "The shared first 33 seconds of the binary and ternary imagery trials. The 3-second extension, probe, training and control trials are outside this record."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://doi.org/10.1177/25152459261443491"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Common pre-probe sound in the imagery conditions"
+      }
+    ],
+    "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-binaryGroup": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 2
+      }
+    ],
+    "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-secondModulationHz": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 11
+      }
+    ],
+    "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-ternaryGroup": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 3
+      }
+    ],
+    "https://w3id.org/sstim#hasSignal": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#signal-1"
+      }
+    ],
+    "https://w3id.org/sstim#hasStimulusChannel": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#channel-1"
+      }
+    ],
+    "https://w3id.org/sstim#stimulusRegime": [
+      {
+        "@value": "determinate"
+      }
+    ]
+  }
+]

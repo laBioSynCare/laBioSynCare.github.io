@@ -1,0 +1,50 @@
+@prefix : <https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix local: <https://w3c-cg.github.io/sstim/methods/vision/stimulus.ttl#field-> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix sstim-v: <https://w3id.org/sstim/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+local:centralSeconds rdfs:comment "Seconds between the fades"@en .
+
+local:faceEvery rdfs:comment "Every nth slot contains a face, starting at n"@en .
+
+local:fadeEachEndSeconds rdfs:comment "Duration of each fade in seconds"@en .
+
+local:reportedImages rdfs:comment "Image count reported in the paper, independent of cycle arithmetic"@en .
+
+:stimulus a sstim:StimulusSpecification ;
+    rdfs:label "Image timing in the face categorization task" ;
+    dct:description "The timing of the fast periodic visual stimulation trial only. Image identities, randomization, EEG measurements and the separate ERP paradigms are outside this record." ;
+    dct:source <https://doi.org/10.1523/ENEURO.0317-24.2024> ;
+    local:centralSeconds 64 ;
+    local:faceEvery 5 ;
+    local:fadeEachEndSeconds 2 ;
+    local:reportedImages 409 ;
+    sstim:hasSignal :signal-1 ;
+    sstim:hasStimulusChannel :channel-1 ;
+    sstim:stimulusRegime "determinate" .
+
+:channel-1 a sstim-ex:StimulusChannel ;
+    rdfs:label "Screen image contrast" ;
+    sstim:channelDurationSeconds 68.0 ;
+    sstim:hasSignalRendering :rendering-1 ;
+    sstim-ex:deliveryMedium sstim-ex:mediumVisualLight ;
+    sstim-ex:displayRefreshRateHz 120.0 ;
+    sstim-ex:hasBodyPlacement sstim-ex:placementEyes ;
+    sstim-ex:perceivedModality sstim-ex:modalityVisual .
+
+:rendering-1 a sstim:SignalRendering ;
+    rdfs:label "Screen image contrast: direct-presentation onto amplitude" ;
+    sstim:hasRenderingMechanism sstim-v:mechanismDirectPresentation ;
+    sstim:hasRenderingPresence sstim-v:presencePhysical ;
+    sstim:rendersOntoParameter sstim-v:paramAmplitude ;
+    sstim:rendersSignal :signal-1 .
+
+:signal-1 a sstim:StimulationSignal ;
+    rdfs:label "Sinusoidal contrast cycle" ;
+    sstim:hasSignalShape sstim-v:shapeSine ;
+    sstim:hzMax 6.0 ;
+    sstim:hzMin 6.0 .

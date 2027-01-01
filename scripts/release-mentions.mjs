@@ -42,9 +42,22 @@ export const RELEASE_MENTIONS = {
   ],
 }
 
+// The published examples record a validation run against a frozen profile.
+// Each glossary links to that same snapshot for every term in its graph.
+const methodsValidation = (profile) => [
+  `passed the SSTIM ${profile} profile for release 0.22.0.`,
+  'SSTIM 0.22.0 · term identifiers and release records',
+  `SSTIM 0.22.0 · ${profile} · Metadata only`,
+  /https:\/\/w3c-cg\.github\.io\/sstim\/api\/v1\/releases\/0\.22\.0\/terms\/[a-f0-9]{64}\.json">0\.22\.0 record<\/a>/g,
+]
+
 // The only release numbers typed into the site's own source, each for a reason
 // that a newer release does not change.
 export const TYPED_ON_PURPOSE = {
+  'static/methods/index.html': ['SSTIM 0.22.0 · Metadata only'],
+  'static/methods/touch/index.html': methodsValidation('Full'),
+  'static/methods/vision/index.html': methodsValidation('Full'),
+  'static/methods/sound/index.html': methodsValidation('Core'),
   // The definition of Gamma 40 Hz changed between these two releases.
   'src/ui/manual/chapters.js': [
     'explain(term, release="0.20.0")',

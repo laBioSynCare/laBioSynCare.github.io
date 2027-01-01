@@ -1,0 +1,29 @@
+PREFIX s: <https://w3id.org/sstim#>
+PREFIX ex: <https://w3id.org/sstim/exposure#>
+PREFIX v: <https://w3id.org/sstim/vocab#>
+PREFIX local: <https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field->
+PREFIX dct: <http://purl.org/dc/terms/>
+ASK WHERE {
+  ?trial a s:StimulusSpecification ;
+         s:stimulusRegime "determinate" ;
+         dct:source <https://doi.org/10.1177/25152459261443491> ;
+         s:hasSignal ?sig ;
+         s:hasStimulusChannel ?ch .
+  ?ch a ex:StimulusChannel ; s:hasSignalRendering ?ren ; s:channelDurationSeconds ?seconds .
+  ?ren a s:SignalRendering ; s:rendersSignal ?sig .
+  ?sig a s:StimulationSignal ; s:hzMin ?hz ; s:hzMax ?hi .
+  FILTER (?hz = ?hi)
+  FILTER NOT EXISTS { ?trial s:hasSignal ?extra . FILTER (?extra != ?sig) }
+  FILTER NOT EXISTS { ?trial s:hasStimulusChannel ?extra . FILTER (?extra != ?ch) }
+  FILTER NOT EXISTS { ?ch s:hasSignalRendering ?extra . FILTER (?extra != ?ren) }
+  ?ren s:renderingCarrierHz ?carrier .
+  ?trial local:secondModulationHz ?secondModulationHz .
+  FILTER NOT EXISTS { ?trial local:secondModulationHz ?other . FILTER (?other != ?secondModulationHz) }
+  ?trial local:binaryGroup ?binaryGroup .
+  FILTER NOT EXISTS { ?trial local:binaryGroup ?other . FILTER (?other != ?binaryGroup) }
+  ?trial local:ternaryGroup ?ternaryGroup .
+  FILTER NOT EXISTS { ?trial local:ternaryGroup ?other . FILTER (?other != ?ternaryGroup) }
+  FILTER (?hz = 2.4 && ?carrier = 333.3 && ?secondModulationHz = 11 && ?seconds = 33)
+  FILTER (?binaryGroup = 2 && ?ternaryGroup = 3)
+  FILTER (?hz / ?binaryGroup = 1.2 && ?hz / ?ternaryGroup = 0.8)
+}

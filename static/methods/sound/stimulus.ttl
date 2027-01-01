@@ -1,0 +1,39 @@
+@prefix : <https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix local: <https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sstim: <https://w3id.org/sstim#> .
+@prefix sstim-ex: <https://w3id.org/sstim/exposure#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+local:binaryGroup rdfs:comment "Beats per imagined binary group"@en .
+
+local:secondModulationHz rdfs:comment "Frequency of additional sinusoidal amplitude modulation in Hz"@en .
+
+local:ternaryGroup rdfs:comment "Beats per imagined ternary group"@en .
+
+:stimulus a sstim:StimulusSpecification ;
+    rdfs:label "Common pre-probe sound in the imagery conditions" ;
+    dct:description "The shared first 33 seconds of the binary and ternary imagery trials. The 3-second extension, probe, training and control trials are outside this record." ;
+    dct:source <https://doi.org/10.1177/25152459261443491> ;
+    local:binaryGroup 2 ;
+    local:secondModulationHz 11 ;
+    local:ternaryGroup 3 ;
+    sstim:hasSignal :signal-1 ;
+    sstim:hasStimulusChannel :channel-1 ;
+    sstim:stimulusRegime "determinate" .
+
+:channel-1 a sstim-ex:StimulusChannel ;
+    rdfs:label "Auditory presentation" ;
+    sstim:channelDurationSeconds 33.0 ;
+    sstim:hasSignalRendering :rendering-1 .
+
+:rendering-1 a sstim:SignalRendering ;
+    rdfs:label "Auditory presentation: Primary modulation periodicity on a 333.3 Hz carrier" ;
+    sstim:renderingCarrierHz 333.3 ;
+    sstim:rendersSignal :signal-1 .
+
+:signal-1 a sstim:StimulationSignal ;
+    rdfs:label "Primary modulation periodicity" ;
+    sstim:hzMax 2.4 ;
+    sstim:hzMin 2.4 .

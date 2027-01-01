@@ -1,0 +1,77 @@
+{
+  "slug": "touch",
+  "props": {
+    "hz": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#signal-1",
+        "https://w3id.org/sstim#hzMin"
+      ],
+      [
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#signal-1",
+        "https://w3id.org/sstim#hzMax"
+      ]
+    ],
+    "seconds": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#channel-1",
+        "https://w3id.org/sstim#channelDurationSeconds"
+      ]
+    ],
+    "carrier": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#rendering-1",
+        "https://w3id.org/sstim#renderingCarrierHz"
+      ]
+    ],
+    "fingerOrder": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-fingerOrder"
+      ]
+    ],
+    "sweeps": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-sweeps"
+      ]
+    ],
+    "blankEachEndSeconds": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-blankEachEndSeconds"
+      ]
+    ],
+    "runSeconds": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/touch/stimulus.ttl#field-runSeconds"
+      ]
+    ]
+  },
+  "controls": [
+    [
+      "Swap the rates",
+      {
+        "hz": 110,
+        "carrier": 1
+      },
+      "The swap preserves two positive numbers. It turns five envelope cycles into 550 and assigns 1 Hz to the carrier."
+    ],
+    [
+      "Drop both blanks",
+      {
+        "blankEachEndSeconds": 0
+      },
+      "The active part lasts 250 seconds. Removing the two blanks shortens the run and moves the first onset to zero."
+    ]
+  ],
+  "expected": {
+    "hz": 1,
+    "seconds": 5,
+    "carrier": 110,
+    "fingerOrder": "thumb,index,middle,ring,little",
+    "sweeps": 10,
+    "blankEachEndSeconds": 5,
+    "runSeconds": 260
+  }
+}

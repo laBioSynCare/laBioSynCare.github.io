@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="canonical" href="https://w3c-cg.github.io/sstim/methods/sound/"><meta name="description" content="The common sound has a 2.4 Hz beat. Grouping it in twos or threes changes the imagined meter while the base sound stays the same.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What changed between instructions? · SSTIM</title><style>:root{--ink:#172a2c;--sub:#476063;--paper:#f8f8f4;--line:#d5ddda;--accent:#056456;--wash:#e1f3eb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(980px,90%);margin:0 auto 60px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:22px 0 16px;border-bottom:1px solid var(--ink)}
+small,.cap,header,footer{font:600 12px/1.5 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.075em}
+header span:first-child,.cap,small{color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1,h2,.num,.q{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.07;letter-spacing:-.033em}
+h1{font-size:clamp(36px,5.25vw,60px);max-width:920px;margin:12px 0 15px}
+h2{font-size:clamp(25px,3vw,33px);margin-bottom:10px}
+h3{font-size:17px}
+.lead{font-size:clamp(18px,2.1vw,22px);max-width:770px;line-height:1.4;color:#34494d}
+.intro{padding:30px 0 24px}
+p+p{margin-top:11px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ca7200;outline-offset:3px}
+.box{background:white;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;overflow:hidden}
+.inside{padding:20px 24px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{color:var(--ink);font:600 14px/1.35 -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;background:white;border:1px solid #99aeac;border-radius:6px;padding:11px 15px;text-align:left;min-height:44px}
+button:hover{background:#f0f3f5}
+button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:21px 0 19px;gap:1px;background:var(--line)}
+.metric{padding:4px 16px;background:white}
+.metric:first-child{padding-left:0}
+.num{display:block;color:var(--accent);font-size:clamp(31px,4.2vw,46px);margin-bottom:5px}
+.label{font-size:14px;color:var(--sub)}
+.answer{padding:16px 24px;background:var(--wash);display:grid;gap:6px}
+.answer strong{color:var(--accent);font-size:17px}
+.answer.bad{background:#ffede1}
+.answer.bad strong{color:#8f311b}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:28px 0}
+.split h2{margin-bottom:12px}
+cite,.muted{color:var(--sub);font-style:normal;font-size:14px}
+.rule{margin-top:18px;border-left:3px solid var(--accent);padding:4px 0 4px 16px;font-weight:600}
+.q{font-size:clamp(23px,3vw,30px);margin-top:8px;line-height:1.2}
+.ask{padding:23px;background:var(--wash);border-radius:8px;margin-bottom:24px}
+details{border-top:1px solid var(--line);padding:13px 0}
+summary{font-weight:600;cursor:pointer;color:var(--accent)}
+details p,details li{font-size:15px;overflow-wrap:anywhere;margin-top:9px}
+details ul{padding-left:21px}
+code,pre{font:13px/1.6 ui-monospace,Menlo,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef0ee;padding:16px;margin:14px 0 2px;border-radius:6px;max-height:380px;overflow:auto}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;font-size:15px;margin:12px 0}
+footer{padding-top:17px;border-top:1px solid var(--ink);color:var(--sub);font-size:11px;margin-top:14px}
+.pick{display:grid;grid-template-columns:40px 1fr minmax(120px,185px);gap:22px;border-top:1px solid var(--line);padding:27px 0;align-items:start}
+.pick h2{margin-top:6px}
+.pick .num{font-size:32px}
+.pick a.open{display:inline-block;padding:11px 18px;border-radius:6px;text-decoration:none;background:var(--accent);color:white;min-height:44px;font-weight:600}
+.pick a.open:hover{text-decoration:underline}
+.pick .take{font-weight:600;margin-top:11px;color:var(--accent)}
+.pick .muted{margin-top:8px}
+.pick .links{margin-bottom:0}
+@media(max-width:700px){.split{grid-template-columns:1fr;gap:22px}.metrics{grid-template-columns:1fr 1fr;gap:10px;background:white}.metric,.metric:first-child{padding:8px;background:#f7f8f7}.inside,.answer,.ask{padding:16px}
+.intro{padding:21px 0}.choices{display:grid}.pick{grid-template-columns:1fr;gap:10px}.pick .num{display:none}.pick .links{margin-top:6px}header{font-size:10px;gap:5px}.num{font-size:32px}
+.cap{font-size:11px}.row{gap:4px}button{width:100%}}
+@media print{body{background:white;font-size:11pt}main{width:100%;margin:0}header{padding-top:0}.choices,.interactive,.links,details{display:none}.box,.ask,.split,.pick{break-inside:avoid}.num{font-size:27px}.intro{padding:15px 0}h1{font-size:32px}.lead{font-size:16px}.split{padding:15px 0}.answer{border-top:1px solid var(--line)}.q{font-size:18px}}
+
+@media(max-width:440px){header{flex-direction:column;align-items:flex-start}}
+:root{--accent:#904222;--wash:#f9e8dc}</style></head>
+<body><main><header><span><a href="https://w3c-cg.github.io/sstim/">SSTIM</a> &nbsp;/&nbsp; <a href="https://w3c-cg.github.io/sstim/methods/">All examples</a></span><span>Sound · Methods check</span></header>
+<section class="intro"><span class="cap">Nave et al. · Advances in Methods and Practices in Psychological Science · 2026</span>
+<h1>What changed between instructions?</h1><p class="lead">The common sound has a 2.4 Hz beat. Grouping it in twos or threes changes the imagined meter while the base sound stays the same.</p></section>
+<section class="box" aria-label="Interactive comparison">
+<div class="inside">
+<div id="switches" hidden><div class="row"><small>Try an export error</small><span class="muted">Changes stay in this tab</span></div>
+<div role="group" aria-label="Choose a test case" class="choices"><button type="button" aria-pressed="true">Published values</button><button type="button" aria-pressed="false">Use the binary rate as sound</button><button type="button" aria-pressed="false">Include the probe segment</button></div></div>
+<div class="metrics" id="figures"></div>
+<noscript><p>2.4 ÷ 2 = 1.2 Hz · 2.4 ÷ 3 = 0.8 Hz</p></noscript>
+</div>
+<div id="answer" class="answer" role="status" aria-live="polite" aria-atomic="true"><strong id="status">Source calculation</strong><span id="why">2.4 ÷ 2 = 1.2 Hz · 2.4 ÷ 3 = 0.8 Hz</span></div></section>
+<section class="split"><div><h2>What the paper says</h2>
+<p>A 333.3 Hz tone has an asymmetric 2.4 Hz modulation and a further 11 Hz sinusoidal modulation. Participants imagined groups of two or three beats. A later extension carried a probe. The report also analyzes 1.6 Hz as a harmonic of the ternary rate.</p>
+<p class="muted"><a href="https://doi.org/10.1177/25152459261443491">Open the paper</a> · Method, Stimuli, Task and Fig. 1</p></div>
+<div><h2>What the record means</h2><p>Core records the primary periodicity on the signal and the carrier on its rendering. The second modulation and the two instructions use local fields. The two grouping rates are analysis targets derived from the instructions. Neither is asserted as an extra physical modulation or an observed EEG peak.</p><p class="rule">2.4 ÷ 2 = 1.2 Hz · 2.4 ÷ 3 = 0.8 Hz</p></div></section>
+<section class="ask"><small>An open question</small><p class="q">Does the split between the shared 33-second sound and the two imagery instructions preserve what another site needs to distinguish the conditions?</p></section>
+<h2>Inspect the record</h2><p>The shared first 33 seconds of the binary and ternary imagery trials. The 3-second extension, probe, training and control trials are outside this record.</p>
+<div class="links"><a href="../sound.zip" download>Download the offline example (ZIP)</a><a href="stimulus.ttl" download>Turtle</a><a href="stimulus.jsonld" download>JSON-LD</a><a href="check.rq" download>SPARQL check</a><a href="README.md">Check instructions</a></div>
+<details><summary>Which fields are being compared?</summary>
+<p>The page reads a copy of the bundled JSON-LD and compares these values with the study. Choosing an error changes only that copy. The files retain the baseline.</p>
+<pre id="readout">Enable JavaScript to inspect the selection.</pre>
+<p>Equal minimum and maximum frequencies encode a single signal rate in hertz. Seconds refer to the channel duration. Carrier and refresh rates, when present, are separate from that signal.</p>
+<p>These local fields belong to the demonstration and are outside the SSTIM vocabulary.</p><ul><li><code>secondModulationHz</code> · Frequency of additional sinusoidal amplitude modulation in Hz</li><li><code>binaryGroup</code> · Beats per imagined binary group</li><li><code>ternaryGroup</code> · Beats per imagined ternary group</li></ul></details>
+<details><summary>How do the checks differ?</summary><p>The baseline passed the SSTIM Core profile for release 0.22.0. The first simulated error, “Use the binary rate as sound”, also passed that structural validation. The paper-specific SPARQL query rejected both simulated errors and accepted the original graph.</p>
+<p>The browser performs a small field comparison. The included Python check runs the query against both supplied formats. Neither check establishes what a device delivered. These are independent examples. The simulated errors are introduced here for testing.</p>
+<pre>PREFIX s: &lt;https://w3id.org/sstim#&gt;
+PREFIX ex: &lt;https://w3id.org/sstim/exposure#&gt;
+PREFIX v: &lt;https://w3id.org/sstim/vocab#&gt;
+PREFIX local: &lt;https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+ASK WHERE {
+  ?trial a s:StimulusSpecification ;
+         s:stimulusRegime &quot;determinate&quot; ;
+         dct:source &lt;https://doi.org/10.1177/25152459261443491&gt; ;
+         s:hasSignal ?sig ;
+         s:hasStimulusChannel ?ch .
+  ?ch a ex:StimulusChannel ; s:hasSignalRendering ?ren ; s:channelDurationSeconds ?seconds .
+  ?ren a s:SignalRendering ; s:rendersSignal ?sig .
+  ?sig a s:StimulationSignal ; s:hzMin ?hz ; s:hzMax ?hi .
+  FILTER (?hz = ?hi)
+  FILTER NOT EXISTS { ?trial s:hasSignal ?extra . FILTER (?extra != ?sig) }
+  FILTER NOT EXISTS { ?trial s:hasStimulusChannel ?extra . FILTER (?extra != ?ch) }
+  FILTER NOT EXISTS { ?ch s:hasSignalRendering ?extra . FILTER (?extra != ?ren) }
+  ?ren s:renderingCarrierHz ?carrier .
+  ?trial local:secondModulationHz ?secondModulationHz .
+  FILTER NOT EXISTS { ?trial local:secondModulationHz ?other . FILTER (?other != ?secondModulationHz) }
+  ?trial local:binaryGroup ?binaryGroup .
+  FILTER NOT EXISTS { ?trial local:binaryGroup ?other . FILTER (?other != ?binaryGroup) }
+  ?trial local:ternaryGroup ?ternaryGroup .
+  FILTER NOT EXISTS { ?trial local:ternaryGroup ?other . FILTER (?other != ?ternaryGroup) }
+  FILTER (?hz = 2.4 &amp;&amp; ?carrier = 333.3 &amp;&amp; ?secondModulationHz = 11 &amp;&amp; ?seconds = 33)
+  FILTER (?binaryGroup = 2 &amp;&amp; ?ternaryGroup = 3)
+  FILTER (?hz / ?binaryGroup = 1.2 &amp;&amp; ?hz / ?ternaryGroup = 0.8)
+}
+</pre></details>
+<details><summary>Read the original Turtle graph · 25 triples</summary><pre>@prefix : &lt;https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#&gt; .
+@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
+@prefix local: &lt;https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix sstim: &lt;https://w3id.org/sstim#&gt; .
+@prefix sstim-ex: &lt;https://w3id.org/sstim/exposure#&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+local:binaryGroup rdfs:comment &quot;Beats per imagined binary group&quot;@en .
+
+local:secondModulationHz rdfs:comment &quot;Frequency of additional sinusoidal amplitude modulation in Hz&quot;@en .
+
+local:ternaryGroup rdfs:comment &quot;Beats per imagined ternary group&quot;@en .
+
+:stimulus a sstim:StimulusSpecification ;
+    rdfs:label &quot;Common pre-probe sound in the imagery conditions&quot; ;
+    dct:description &quot;The shared first 33 seconds of the binary and ternary imagery trials. The 3-second extension, probe, training and control trials are outside this record.&quot; ;
+    dct:source &lt;https://doi.org/10.1177/25152459261443491&gt; ;
+    local:binaryGroup 2 ;
+    local:secondModulationHz 11 ;
+    local:ternaryGroup 3 ;
+    sstim:hasSignal :signal-1 ;
+    sstim:hasStimulusChannel :channel-1 ;
+    sstim:stimulusRegime &quot;determinate&quot; .
+
+:channel-1 a sstim-ex:StimulusChannel ;
+    rdfs:label &quot;Auditory presentation&quot; ;
+    sstim:channelDurationSeconds 33.0 ;
+    sstim:hasSignalRendering :rendering-1 .
+
+:rendering-1 a sstim:SignalRendering ;
+    rdfs:label &quot;Auditory presentation: Primary modulation periodicity on a 333.3 Hz carrier&quot; ;
+    sstim:renderingCarrierHz 333.3 ;
+    sstim:rendersSignal :signal-1 .
+
+:signal-1 a sstim:StimulationSignal ;
+    rdfs:label &quot;Primary modulation periodicity&quot; ;
+    sstim:hzMax 2.4 ;
+    sstim:hzMin 2.4 .
+
+</pre></details>
+<details><summary>SSTIM 0.22.0 · term identifiers and release records</summary><p>Identifiers under this example’s stimulus.ttl refer to this study record and its local fields. The links below identify the SSTIM terms.</p><ul><li><a href="https://w3id.org/sstim/exposure#StimulusChannel">sstim-ex:StimulusChannel</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/b682c260e57e8583e782202bf53f831a1746e76d9f3c6017b9962d9ad5c93c2e.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#SignalRendering">sstim:SignalRendering</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/5aedc572d8f6e510063467f41a18fcb2f27fd6879acc8c7a353c5b4c1b6b7f3a.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#StimulationSignal">sstim:StimulationSignal</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/faf7302e73323a14c9e2d40fce79ab0d071b948415f233901b14815643758691.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#StimulusSpecification">sstim:StimulusSpecification</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/fa07999c40fc2e458c31d4e5b8001f68270ec288c7dc22dcb4d4da78b2b77803.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#channelDurationSeconds">sstim:channelDurationSeconds</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/0dd2f8512148aab5ed73ffa9c9bbf0b7fc3d5982b83acbecfc2bf99b572177be.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#hasSignal">sstim:hasSignal</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/c3e01a253edc5a0ea5d647c37a9a70cd8d4b0c838cc3772cdf2c7befd7779ba4.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#hasSignalRendering">sstim:hasSignalRendering</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/02f71f2282442d90943bb38a45f9a5d40511fc740f129b64c9111470bdebb29e.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#hasStimulusChannel">sstim:hasStimulusChannel</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/632867280eab21cd37ba74ae22d234587c3af40d2ddc8d49fada9d62f65f033c.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#hzMax">sstim:hzMax</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/a45f971e66e02c2bb5b7d0dd7f41229b968121ba2321be590d83a57473d6464d.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#hzMin">sstim:hzMin</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/705d6a3c3a3124e406ecea4872946ebfbade07b42aee6515effe505e2a921db9.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#renderingCarrierHz">sstim:renderingCarrierHz</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/0683bd9812e063b3b61996c629bab1ff69a1faed18c7f8732c4e9fc097acd697.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#rendersSignal">sstim:rendersSignal</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/1786fab8a50768d4b1ef2655e4dc5666f5d1acb8ad2b81befb5919521107bf32.json">0.22.0 record</a></li><li><a href="https://w3id.org/sstim#stimulusRegime">sstim:stimulusRegime</a> · <a href="https://w3c-cg.github.io/sstim/api/v1/releases/0.22.0/terms/133a7226a693f4026e8eb423ab66ace88f1f16091611edf8501ee4ef78ceae4e.json">0.22.0 record</a></li></ul></details>
+<script type="application/json" id="graph">[
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#channel-1",
+    "@type": [
+      "https://w3id.org/sstim/exposure#StimulusChannel"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Auditory presentation"
+      }
+    ],
+    "https://w3id.org/sstim#channelDurationSeconds": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "33.0"
+      }
+    ],
+    "https://w3id.org/sstim#hasSignalRendering": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#rendering-1"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-binaryGroup",
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Beats per imagined binary group"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-secondModulationHz",
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Frequency of additional sinusoidal amplitude modulation in Hz"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-ternaryGroup",
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Beats per imagined ternary group"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#rendering-1",
+    "@type": [
+      "https://w3id.org/sstim#SignalRendering"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Auditory presentation: Primary modulation periodicity on a 333.3 Hz carrier"
+      }
+    ],
+    "https://w3id.org/sstim#renderingCarrierHz": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "333.3"
+      }
+    ],
+    "https://w3id.org/sstim#rendersSignal": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#signal-1"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#signal-1",
+    "@type": [
+      "https://w3id.org/sstim#StimulationSignal"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Primary modulation periodicity"
+      }
+    ],
+    "https://w3id.org/sstim#hzMax": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "2.4"
+      }
+    ],
+    "https://w3id.org/sstim#hzMin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "2.4"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#stimulus",
+    "@type": [
+      "https://w3id.org/sstim#StimulusSpecification"
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "The shared first 33 seconds of the binary and ternary imagery trials. The 3-second extension, probe, training and control trials are outside this record."
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://doi.org/10.1177/25152459261443491"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Common pre-probe sound in the imagery conditions"
+      }
+    ],
+    "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-binaryGroup": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 2
+      }
+    ],
+    "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-secondModulationHz": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 11
+      }
+    ],
+    "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-ternaryGroup": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 3
+      }
+    ],
+    "https://w3id.org/sstim#hasSignal": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#signal-1"
+      }
+    ],
+    "https://w3id.org/sstim#hasStimulusChannel": [
+      {
+        "@id": "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#channel-1"
+      }
+    ],
+    "https://w3id.org/sstim#stimulusRegime": [
+      {
+        "@value": "determinate"
+      }
+    ]
+  }
+]
+</script>
+<script type="application/json" id="metadata">{
+  "slug": "sound",
+  "props": {
+    "hz": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#signal-1",
+        "https://w3id.org/sstim#hzMin"
+      ],
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#signal-1",
+        "https://w3id.org/sstim#hzMax"
+      ]
+    ],
+    "seconds": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#channel-1",
+        "https://w3id.org/sstim#channelDurationSeconds"
+      ]
+    ],
+    "carrier": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#rendering-1",
+        "https://w3id.org/sstim#renderingCarrierHz"
+      ]
+    ],
+    "secondModulationHz": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-secondModulationHz"
+      ]
+    ],
+    "binaryGroup": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-binaryGroup"
+      ]
+    ],
+    "ternaryGroup": [
+      [
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#stimulus",
+        "https://w3c-cg.github.io/sstim/methods/sound/stimulus.ttl#field-ternaryGroup"
+      ]
+    ]
+  },
+  "controls": [
+    [
+      "Use the binary rate as sound",
+      {
+        "hz": 1.2
+      },
+      "This would halve both derived rates. The binary instruction groups the original beats. It leaves the base periodicity at 2.4 Hz."
+    ],
+    [
+      "Include the probe segment",
+      {
+        "seconds": 36
+      },
+      "The extra three seconds belong to the extended trial. They would put the probe segment inside the shared window."
+    ]
+  ],
+  "expected": {
+    "hz": 2.4,
+    "seconds": 33,
+    "carrier": 333.3,
+    "secondModulationHz": 11,
+    "binaryGroup": 2,
+    "ternaryGroup": 3
+  }
+}</script>
+<script>'use strict';
+const byId=id=>document.getElementById(id);
+const read=id=>JSON.parse(byId(id).textContent);
+const data=read("metadata"), source=read("graph");
+const controls=Array.from(document.querySelectorAll("button"));
+function show(which) {
+  const alt=which===0 ? null:data.controls[which-1];
+  const nodes=JSON.parse(JSON.stringify(source));
+  const take=([sub,pred])=>{
+    const a=nodes.find(x=>x["@id"]===sub)?.[pred];
+    if(!a || a.length!==1)throw Error("Missing or repeated value");
+    return a[0];
+  };
+  if(alt)for(const [k,v] of Object.entries(alt[1]))for(const path of data.props[k]) {
+    const item=take(path);
+    item["@value"]=typeof item["@value"]==="string"?String(v):v;
+  }
+  const parsed={};
+  let pass=true;
+  for(const [k,paths] of Object.entries(data.props)) {
+    const vals=paths.map(path=>take(path)["@value"]);
+    const expected=data.expected[k];
+    const convert=x=>typeof expected==="number"?Number(x):x;
+    parsed[k]=convert(vals[0]);
+    if(vals.some(x=>convert(x)!==expected))pass=false;
+  }
+  const n=x=>Number(x.toFixed(5));
+  const a=parsed;
+  let m=[], why="";
+  switch(data.slug) {
+    case "touch":{
+      const run=a.seconds*a.fingerOrder.split(",").length*a.sweeps+2*a.blankEachEndSeconds;
+      m=[[a.carrier+" Hz","Carrier"],[a.hz+" Hz","Envelope"],[a.seconds*a.hz,"Cycles per epoch"],[run+" s","Calculated run"]];
+      why="The first finger starts at "+a.blankEachEndSeconds+" s. The last ends at "+(run-a.blankEachEndSeconds)+" s. The paper gives "+a.runSeconds+" s per run.";
+      break;
+    }
+    case "vision":
+      m=[[a.hz+" Hz","Image cycles"],[n(a.hz/a.faceEvery)+" Hz","Faces"],[n(a.hz*a.seconds),"Cycle intervals"],[a.reportedImages,"Stored image count"]];
+      why=a.refresh+" Hz display ÷ "+a.hz+" Hz = "+n(a.refresh/a.hz)+" refreshes per cycle. The category rule uses every fifth slot.";
+      break;
+    case "sound":
+      m=[[a.hz+" Hz","Primary modulation"],[n(a.hz/a.binaryGroup)+" Hz","Binary grouping"],[n(a.hz/a.ternaryGroup)+" Hz","Ternary grouping"],[a.seconds+" s","Window"]];
+      why="The "+a.carrier+" Hz carrier and additional "+a.secondModulationHz+" Hz modulation stay fixed.";
+      break;
+  }
+  const tiles=m.map(([v,label])=>{
+    const box=document.createElement("div");box.className="metric";
+    const val=document.createElement("span");val.className="num";val.textContent=v;
+    const desc=document.createElement("span");desc.className="label";desc.textContent=label;
+    box.append(val,desc);return box;
+  });
+  byId("figures").replaceChildren(...tiles);
+  byId("answer").classList.toggle("bad",!pass);
+  byId("status").textContent=pass?"Match · published values preserved":"Mismatch · simulated export error";
+  byId("why").textContent=(alt?alt[2]+" ":"")+why;
+  byId("readout").textContent=JSON.stringify(parsed,null,2);
+  controls.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===which)));
+}
+try{
+  show(0);
+  controls.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+  byId("switches").hidden=false;
+}catch(err){
+  byId("status").textContent="Unable to read the embedded record.";
+  byId("why").textContent=err.message;
+  byId("answer").classList.add("bad");
+}
+</script><footer><span>Independent example · 01 Jan 2027</span><span>SSTIM 0.22.0 · Core · Metadata only</span></footer></main></body></html>
