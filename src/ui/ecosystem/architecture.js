@@ -33,6 +33,17 @@ export const ARCHITECTURE_ENTITIES = [
       'making Workbench behavior normative.',
   },
   {
+    id: 'tools',
+    name: 'SSTIM tools for developers and AI',
+    tag: 'Open packages and services',
+    color: 'var(--app-accent)',
+    body:
+      'Python and JavaScript packages that find SSTIM terms and check descriptions against ' +
+      'its profiles, and an MCP server that gives AI assistants released SSTIM terms with ' +
+      'their definitions and sources. The server runs locally or as a hosted, read-only ' +
+      'service, with plugins for ChatGPT and Claude. None of these tools can change SSTIM itself.',
+  },
+  {
     id: 'community-group',
     name: 'W3C Sensory Stimulation Vocabulary Community Group',
     tag: 'Open community',
@@ -52,6 +63,28 @@ export const ARCHITECTURE_ENTITIES = [
       'adopts and contributes to SSTIM, supports the development of SSTIM and SSTIM ' +
       'Workbench, participates in the SSTIM ecosystem, and has an application-centered ' +
       'ecosystem that overlaps with it.',
+  },
+  {
+    id: 'music',
+    name: 'music',
+    tag: 'Separate open-source Python package',
+    color: 'var(--app-visual)',
+    body:
+      'Synthesizes sound sample by sample, from musical notes and singing to auditory stimuli ' +
+      'such as binaural beats and isochronic tones. It writes its stimuli and sessions as SSTIM ' +
+      'descriptions and renders them back as sound. It is based on the MASS framework and ' +
+      'maintained by Renato Fabbri, who also maintains SSTIM.',
+  },
+  {
+    id: 'podcast',
+    name: 'BioSynCare & SSTIM — Sensory Stimulation',
+    tag: 'Podcast',
+    color: 'var(--app-control)',
+    body:
+      'Short conversations between two AI voices about what sensory stimulation is, why its ' +
+      'evidence is mixed, and how SSTIM and BioSynCare approach it. Produced by Renato Fabbri, ' +
+      'founder of BioSynCare and co-chair of the Community Group. It is not a publication of ' +
+      'the Community Group or W3C.',
   },
 ]
 

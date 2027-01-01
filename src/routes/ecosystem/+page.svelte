@@ -11,6 +11,8 @@
   import {
     BIOSYNCARE_URL,
     GITHUB_URL,
+    MUSIC_URL,
+    PODCAST_URL,
     W3C_GROUP_URL,
     ghBlob,
   } from '../../ui/externalLinks.js'
@@ -21,8 +23,11 @@
 
   const sstim = entityById.get('sstim')
   const workbench = entityById.get('workbench')
+  const tools = entityById.get('tools')
   const communityGroup = entityById.get('community-group')
   const biosyncare = entityById.get('biosyncare')
+  const music = entityById.get('music')
+  const podcast = entityById.get('podcast')
 
   const entityKinds = [
     'Application or other software',
@@ -37,7 +42,7 @@
   <title>SSTIM ecosystem | SSTIM Workbench</title>
   <meta
     name="description"
-    content="The architecture of SSTIM, SSTIM Workbench, the W3C Community Group, BioSynCare, and the wider sensory-stimulation ecosystem."
+    content="The architecture of SSTIM, SSTIM Workbench, the W3C Community Group, BioSynCare, the music package, and the wider sensory-stimulation ecosystem."
   />
 </svelte:head>
 
@@ -101,6 +106,13 @@
             </div>
             <p>{workbench.body}</p>
           </article>
+
+          <article class="entity-card" style="--entity-color: {tools.color}">
+            <span class="entity-tag">{tools.tag}</span>
+            <h3>{tools.name}</h3>
+            <p>{tools.body}</p>
+            <a class="text-link" href={applicationRoute('/manual/tools/')}>Choose a tool</a>
+          </article>
           <article class="entity-card" style="--entity-color: {communityGroup.color}">
             <span class="entity-tag">{communityGroup.tag}</span>
             <h3>{communityGroup.name}</h3>
@@ -120,14 +132,30 @@
             SSTIM adoption or support relationship is currently recorded.
           </p>
         </div>
-        <article class="entity-card compact" style="--entity-color: {biosyncare.color}">
-          <span class="entity-tag">{biosyncare.tag}</span>
-          <div class="entity-title">
-            <Isotype name={biosyncare.mark} size={34} title="BioSynCare isotype" />
-            <h3>{biosyncare.name}</h3>
-          </div>
-          <p>{biosyncare.body}</p>
-        </article>
+        <div class="wider-entities">
+          <article class="entity-card compact" style="--entity-color: {biosyncare.color}">
+            <span class="entity-tag">{biosyncare.tag}</span>
+            <div class="entity-title">
+              <Isotype name={biosyncare.mark} size={34} title="BioSynCare isotype" />
+              <h3>{biosyncare.name}</h3>
+            </div>
+            <p>{biosyncare.body}</p>
+          </article>
+
+          <article class="entity-card compact" style="--entity-color: {music.color}">
+            <span class="entity-tag">{music.tag}</span>
+            <h3>{music.name}</h3>
+            <p>{music.body}</p>
+            <a class="text-link" href={MUSIC_URL} rel="external">Open the music documentation</a>
+          </article>
+
+          <article class="entity-card compact" style="--entity-color: {podcast.color}">
+            <span class="entity-tag">{podcast.tag}</span>
+            <h3>{podcast.name}</h3>
+            <p>{podcast.body}</p>
+            <a class="text-link" href={PODCAST_URL} rel="external">Listen on Apple Podcasts</a>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -433,9 +461,10 @@
   }
   .core-connections span:first-child { border-right: 1px solid var(--app-border); }
   .core-connections span:last-child { border-left: 1px solid var(--app-border); }
-  .connected-entities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+  .connected-entities,
+  .wider-entities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
 
-  .wider-field { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr); gap: 1rem; align-items: center; }
+  .wider-field { display: grid; gap: 1rem; }
   .wider-field h3 { margin: 0; color: var(--app-text-strong); font-size: 1.12rem; }
 
   .overlap-map { display: grid; grid-template-columns: 1fr minmax(180px, 0.48fr) 1fr; gap: 0.75rem; align-items: stretch; }
@@ -540,7 +569,8 @@
 
   @media (max-width: 860px) {
     .section-heading,
-    .wider-field { grid-template-columns: 1fr; gap: 0.6rem; }
+    .connected-entities,
+    .wider-entities { grid-template-columns: 1fr; gap: 0.6rem; }
     .facet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .facet.review { grid-column: 1 / -1; }
     .overlap-map { grid-template-columns: 1fr; }
@@ -552,7 +582,6 @@
   @media (max-width: 620px) {
     .ecosystem-page { padding-inline: 0.75rem; }
     .hero { padding: 1.25rem; }
-    .connected-entities,
     .facet-grid { grid-template-columns: 1fr; }
     .facet.review { grid-column: auto; }
     .core-connections { display: none; }

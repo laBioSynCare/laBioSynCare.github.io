@@ -25,6 +25,10 @@ export const W3C_GROUP_URL = 'https://www.w3.org/groups/cg/sstim/'
 // the institutional footer rather than inside a door.
 export const BIOSYNCARE_URL = 'https://biosyncare.com/'
 
+// Separate projects shown beside BioSynCare on the ecosystem page.
+export const MUSIC_URL = 'https://ttm.github.io/music/'
+export const PODCAST_URL = 'https://podcasts.apple.com/us/podcast/biosyncare-sstim-sensory-stimulation/id6849745313'
+
 // Historical contributor and steward of the BSC/BioSynCare implementation
 // records. This does not make BioSynCare the identity or owner of SSTIM.
 export const AETERNI_URL = 'https://aeterni.github.io/'

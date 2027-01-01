@@ -235,7 +235,7 @@
       ecosystem and the center of its own overlapping application ecosystem.
     </p>
     <div class="layer-grid">
-      {#each ARCHITECTURE_ENTITIES as layer}
+      {#each ARCHITECTURE_ENTITIES.filter((entity) => entity.id !== 'podcast') as layer}
         <article class="layer-card" style="--card-color: {layer.color}">
           <span class="layer-tag">{layer.tag}</span>
           <div class="layer-head">
