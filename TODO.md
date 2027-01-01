@@ -2582,6 +2582,15 @@ task, is in §2 (Copyright registration).*
       `examples/catalog.js` in the package. *Next step:* at the first version
       after 1.6.0, add the result to that section. *Who acts:* Claude Code;
       nothing to ask the project.
+- [ ] **Run the HED event bundles through the next HED validators** `P2`
+      The public `hed-tests` changelog lists many new cases as unreleased, so
+      validators that follow them should come. Today's are `hedtools` 1.3.0
+      (PyPI) and `hed-validator` 4.2.0 (npm), read 2027-01-01.
+      *Next step:* at the first newer release, run the three fixtures in
+      `test/fixtures/hed-bundle*` through both, in a separate environment first
+      (the flake pins `hedtools`), and report any difference to the HED group.
+      *Instrument:* `https://pypi.org/pypi/hedtools/json` and `npm view
+      hed-validator version`. *Who acts:* Claude Code; Renato approves the message.
 - [ ] **Say what farfield's export could not** `P2`
       Writing txus/farfield#7 met four things its sessions state and the
       `sstim` package's `Stimulus` cannot: when a channel starts within the
@@ -2590,6 +2599,12 @@ task, is in §2 (Copyright registration).*
       and crossfeed between the ears. *Next step:* check each against
       `TERM_INDEX.md` for a term the builder merely leaves out, then propose
       what is left. *Who acts:* Claude Code drafts, Renato decides on terms.
+      *2027-01-01:* the exporter now lives in `ttm/sstim-exchange`
+      (`adapters/farfield`) and was run on farfield of 31 December: 22 of 30
+      presets export, and 8 are refused (SAM, rotation, placement). It also
+      refuses carrier frequency modulation, which farfield added that day and no
+      preset uses yet. SSTIM has `sstim-v:mechanismFrequencyModulation`, so only
+      the exporter would change once a preset needs it.
 - [–] **Brain Innovation Days 2026 (Brussels, 18–19 Nov)** — dropped
       2026-09-15 `P1`
       *Kept so it is not re-proposed. Both dates passed with the item open: the
