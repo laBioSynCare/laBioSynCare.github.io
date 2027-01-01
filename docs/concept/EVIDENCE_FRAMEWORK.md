@@ -508,9 +508,7 @@ validated; the module can.
 
 ## Quick reference for content and AI
 
-This table summarizes the language permitted and required at each tier.
-Memorize the "never" column — violations of those rules are not style
-errors but regulatory and scientific integrity failures.
+This table summarizes how strongly product copy may state an effect at each tier.
 
 | Tier | Label | Permitted | Required caveat | Never |
 |---|---|---|---|---|

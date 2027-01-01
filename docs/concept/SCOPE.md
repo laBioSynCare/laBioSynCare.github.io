@@ -180,12 +180,7 @@ For an explicit list of items outside the group's remit, see
 
 # Part 2 — BSC Lab Scope
 
-> **For AI agents:** This is the claims and regulatory boundary document.
-> Before generating any user-facing text, preset descriptions, web copy,
-> or documentation about what BSC or BSC Lab does, read this document.
-> The language rules in `CLAUDE.md` section 3.5 implement these constraints.
-> This document is the authoritative source for what the platform claims
-> and what it explicitly does not claim.
+> This document states what the platform claims and what it does not claim.
 
 ---
 
@@ -491,15 +486,6 @@ or lifestyle in individuals without disease — does not. BSC and BSC
 Lab are positioned in the second category: general wellness software
 with no diagnostic or treatment claims.
 
-This positioning is maintained through consistent, audited language
-across all user-facing materials. The language rules in `CLAUDE.md`
-implement this technically. The key rule is: preferred verbs are
-*support*, *promote*, *facilitate*, *encourage*, *help*, *guide*,
-*invite*. Prohibited constructions include: treat, cure, fix, eliminate,
-rewire, correct pathology, restore diseased function, clinically proven
-to, scientifically proven to, prevents [condition], or any statement
-that implies a diagnostic or therapeutic claim.
-
 **Brazil (LGPD and ANVISA).** BioSynCare and BSC Lab are also subject
 to Brazilian data protection law (LGPD, Lei 13.709/2018) given significant
 Brazilian user base and Renato Fabbri's Brazilian operations. The wellness
@@ -512,9 +498,6 @@ rights implementation (see `TODO.md` Phase 3 for the consent flow design).
 require that health-related apps not make medical claims and comply
 with applicable health regulations in the markets they operate in.
 BioSynCare's wellness positioning is consistent with these policies.
-Any change to session descriptions, app store copy, or in-app text
-must be reviewed against these policies and against the language rules
-in `CLAUDE.md` before submission.
 
 **What regulatory change would require.** If future clinical evidence
 for a specific protocol reaches the level where a treatment claim is
@@ -561,39 +544,9 @@ annotation layer is designed for.
 
 ---
 
-## Language reference
-
-This is a quick reference for anyone writing about BSC or BSC Lab.
-
-**Use:**
-support, promote, facilitate, help, encourage, guide, invite,
-designed to, intended to, may support, associated with, in
-sessions where users report, the research suggests.
-
-**Do not use:**
-treat, cure, fix, eliminate, rewire, heal (as a verb applied
-to a condition), correct, restore diseased function, proven to,
-clinically proven, scientifically proven, guaranteed to, always,
-prevents, reduces [clinical condition].
-
-**Specific constructions:**
-
-Instead of: "Reduces anxiety"
-Write: "Designed to support calm in moments of heightened stress"
-
-Instead of: "Treats insomnia"
-Write: "Supports sleep onset through guided breathing and low-frequency targeting"
-
-Instead of: "Proven to improve focus"
-Write: "Designed to support sustained attention during work; evidence is mixed and task-dependent"
-
-Instead of: "Cures depression"
-Write: Never. If mood-oriented framing is necessary: "Designed to support mood and mental clarity during low-motivation periods"
-
----
-
 *Document version: April 2026. The delivery modalities and the safety section
-were corrected against the code on 2026-12-23.*
+were corrected against the code on 2026-12-23. The language lists were removed
+on 2027-01-01.*
 *Maintained by: Renato Fabbri (BSC Lab)*
 *Review required when: App Store policies change, EU MDR guidance updates,
 new clinical evidence changes tier assignments for any core preset, or

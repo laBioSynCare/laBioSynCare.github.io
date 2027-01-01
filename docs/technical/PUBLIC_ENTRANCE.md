@@ -175,10 +175,6 @@ front door.
   SSTIM/BioSynCare relationship without conflating either application or
   ecosystem with ownership or W3C endorsement.)
 
-All copy uses permitted wellness verbs only (support, facilitate, encourage,
-explore, guide, invite); no "treat/cure/proven" (`CLAUDE.md` §3.5,
-[`../concept/SCOPE.md`](../concept/SCOPE.md)).
-
 ## Persona → door mapping
 
 Seven audience archetypes, grouped into four doors (a door may serve several).

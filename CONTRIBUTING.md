@@ -126,7 +126,6 @@ their own, in seconds, while you work on a preset or a session.
   uses Svelte 5 runes exclusively
 - Bundled AudioWorklet files — `static/worklets/` files must remain unbundled
 - Imports inside `AudioWorkletProcessor.process()` — no allocation, no imports
-- User-facing strings that contain health, treatment, or medical claims
 
 ### Code standards
 
@@ -203,13 +202,13 @@ Before submitting a new or revised preset:
 - [ ] Frequency sweep bounds: `center ± ma` within [50, 450] Hz for MB/Martigli
 - [ ] `evidenceTier` assigned using criteria in `docs/concept/EVIDENCE_FRAMEWORK.md`
 - [ ] `cautionTags` complete and accurate
-- [ ] `techDesc*` contains no fabricated citations, numeric effect sizes without references, or treatment claims
+- [ ] `techDesc*` contains no fabricated citations or numeric effect sizes without references
 
 ### Evidence tier requirements by group
 
 | Group | Minimum tier | Notes |
 |---|---|---|
-| Heal | 3 (preliminary) | Conservative wellness framing required |
+| Heal | 3 (preliminary) | |
 | Support | 2 (anecdotal) | Explicit evidence limitation statement in techDesc |
 | Perform | 2 (anecdotal) | Performance framing; no cognitive enhancement claims |
 | Indulge | 1 (speculative) | No mechanism claim required |
@@ -222,11 +221,9 @@ may be stronger than any other. If the English description says "may support,"
 Italian, Portuguese, and Spanish must use equivalent hedged language. The
 evidence tier constrains what can be said in any language.
 
-Prohibited in any language in any user-facing field:
-- Treatment, cure, diagnosis, prevention claims
+Not in any user-facing field, in any language:
 - Specific effect sizes ("increases alpha by 30%")
 - Unqualified mechanism assertions ("synchronizes your brainwaves to 10 Hz")
-- Any language that implies BioSynCare is a medical device
 
 ---
 
@@ -346,8 +343,7 @@ Every PR must:
 2. Include a summary of what changed and why
 3. Reference the Issue it addresses (or explain why no Issue exists)
 4. Not modify protected files without explicit maintainer approval in the Issue
-5. Not include health or treatment claims in any user-facing string
-6. Not introduce dependencies not approved in `CLAUDE.md` section 2
+5. Not introduce dependencies not approved in `CLAUDE.md` section 2
 
 ### PR size guidelines
 

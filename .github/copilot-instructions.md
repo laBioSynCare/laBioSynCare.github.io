@@ -53,21 +53,15 @@ and includes the reasoning, which matters more than the rule.
    file.** Everything under `static/ontology/` — `manifest.json` is the
    authoritative inventory — plus the three defensive publications in
    `docs/technical/`, which are timestamped prior-art records.
-5. **Product copy is wellness-framed; scientific description is not.** A claim
-   about what the software does for its user stays wellness-framed, which is
-   regulatory and not stylistic. A definition of a technique, an evidence
-   assessment or anything in `docs/` is held to accuracy instead: sensory
-   stimulation is used clinically, and SSTIM publishes terms for it, including
-   `sstim-v:techElectroconvulsiveTherapy`. See `docs/concept/SCOPE.md`.
-6. **Name your instrument before claiming something is missing.** Before writing
+5. **Name your instrument before claiming something is missing.** Before writing
    that anything is absent, untested or undone, say what you checked with and
    confirm it could see where the thing lives. Use
    `python3 scripts/locate-iri.py <iri>` for SSTIM identifiers, and
    `docs/ontology/TERM_INDEX.md` before saying a term does not exist. An
    unreachable instrument is INCOMPLETE, never absence.
-7. **Svelte 5 runes only.** `$props()`, `$state()`, `$derived()`, `onclick`,
+6. **Svelte 5 runes only.** `$props()`, `$state()`, `$derived()`, `onclick`,
    `{@render children()}`. Not `export let`, `$:`, `on:click`, `<slot />`.
-8. **A push reaches both remotes, or it has not happened.** This repository
+7. **A push reaches both remotes, or it has not happened.** This repository
    publishes to `origin` and to `w3c-cg` (`w3c-cg/sstim`), which is the source
    registry records and the published packages name. `make push` sends the
    current branch and its annotated tags to both and reads each remote back.
@@ -85,7 +79,6 @@ and includes the reasoning, which matters more than the rule.
 | Audio engines, worklets, timing | `../CLAUDE.md` §3.1–3.3 and §6, `src/engines/README.md` |
 | Service worker / PWA | `../CLAUDE.md` §9 and ADR 0009 — never auto-reload, never intercept cross-origin, never precache the heavy assets |
 | Svelte components | `../CLAUDE.md` §2 — runes only |
-| Product copy (UI, presets, store) | `docs/concept/SCOPE.md` — wellness framing, no treatment claims |
 | Term definitions, evidence, docs | `docs/concept/SCOPE.md` — describe clinical use accurately |
 
 ## Before you commit
